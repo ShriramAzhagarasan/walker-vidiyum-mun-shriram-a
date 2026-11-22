@@ -226,6 +226,12 @@ phase-boundary frames are kept (`captures/startled/r<N>/`), with the preview's p
   lean ≈ 9°) against 25 % in r0; clip frame 1 (png 12) ≈ 37 % (r0 ≈ 3 %); frames 6–36 (png 17 on) identical to r0. In
   play: a snap back that settles into the held pose instead of a swing through it. If the pendulum feel comes from the
   recovery rather than the startup, this won't remove it.
-- **Strip:** `captures/startled/r1/` — *pending (Shriram captures).*
-- **Claude's comparison with the prediction:** *pending.*
-- **Shriram's verdict in play:** *pending.*
+- **Strip:** `captures/startled/r1/` (frames 9–14, 17, 23, 29, 38, 46, 47; `strip_FIXTURE.png`;
+  `compare_r0_r1_FIXTURE.png`, r0 on top, r1 below, clip frames 0/1/3/6/18), log `logs/startled_r1_frames.log`.
+  Captured by Shriram, Movie Maker 30 fps.
+- **Claude's comparison with the prediction (a claim):** as predicted. The r1 log reads jolt 0.0320 m / lean 4.0° at
+  clip frame 1 (37 %) and 0.0720 m / 9.1° at clip frame 3 (82 %), against 0.0219 m / 2.8° at frame 3 in r0. Frames 6,
+  12, 18, 27, 35 and 36 log the same values as r0. In the comparison strip, r1 at clip frame 3 already shows most of
+  the lean and lift, where r0 is still nearly upright; frames 6 and 18 look the same in both. (r0's frame 12 wasn't
+  kept, so that slot is empty.)
+- **Shriram's verdict in play:** "now i feel this is much more natural way of startling, when he's shocked". **Kept.**

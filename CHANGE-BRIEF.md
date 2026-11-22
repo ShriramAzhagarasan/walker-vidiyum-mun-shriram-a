@@ -409,3 +409,5 @@ Instead of checking an imported animation library, I will verify a clean checkou
   unchanged, as are the key frames 0/6/18/36, their values and the 36-frame length. Reason: Shriram in play, "the
   flinch felt like a pendulum, he flinched back and then came forward … a bit unnatural and robotic". Record:
   TUNING.md, A7 r0–r1. Verdict pending at the time of this revision.
+- *(Added 2026-11-22 after the r1 strip and play:)* Shriram's verdict: "now i feel this is much more natural way of
+  startling, when he's shocked". Kept.
