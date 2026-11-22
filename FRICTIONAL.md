@@ -424,3 +424,67 @@ that every screenshot showed" (TEST-REPORT A6.6b). Evidence: `evidence/a6/gpu-vu
 When I first checked GPU performance under Metal, the profiler showed 0.0 ms, so I tried running the test again using Vulkan. One attempt wasn't useful because the profiler had stopped recording, and Claude pointed out that every screenshot showed the same frame number, 6835. I learned that I need to check whether the profiler is actually updating before trusting the results.
 
 Even with Vulkan, individual frame times varied more than the small cost I was trying to measure. Because of this, I still can't confirm that the effects meet their GPU budgets. To properly verify them, I would need to collect more frames, compare repeated runs with each effect on and off, and use reliable GPU timing measurements instead of individual screenshots.
+
+# Assignment 7: two animations
+
+## 2026-11-21 ~19:50 – 2026-11-22 ~19:00: brief, build, edges, tuning (AI-recorded; Shriram's words quoted)
+
+- **Due date.** Claude's notes said Nov 15. On 2026-11-21 Claude flagged that the date had passed; Shriram checked
+  Canvas: "the due date is nov 22nd". Claude corrected its memory.
+- **Wrapper and baseline (Claude).** The assignment's `scripts/run-test.sh` was committed word for word (`53118bc`;
+  the only change is `Failed loading resource` in the grep). All 16 earlier runs passed at their A6 counts (`a82232b`).
+- **Choices (Shriram, from options Claude laid out).**
+  - Shriram picked the STARTLED flinch as a cutout rig over an E-key phone check or an imported CC0 rig, and Hari's
+    own walk frames packed into a sheet over a found sheet.
+  - Shriram answered "Approve all four" to Claude's engine-check edits E1–E4: flat rig parts (a billboard ignores its
+    parent's rotation), facing via two walk clips, the adapter node as the authority, and the flash ending on frame 36.
+  - Shriram chose a keyed bob and a `_travel`-phase start.
+  - Shriram said "yes" to E5.
+- **Reference.** Shriram's YouTube clip was a top-down doorbell view. Claude made contact sheets and reported that it
+  couldn't be measured; Shriram chose "use the note". The phase counts stay design targets.
+- **Brief (Shriram, ChatGPT-assisted).** Shriram wrote Parts A–L; Claude placed them with the marked edits and
+  committed them before the first setup prompt (`daf0219`).
+- **Step 1, interrupted session.** `prompts/a7/prompt-1.txt` ran as a scoped `claude -p` with read-only git. It stopped
+  at `--max-turns` (`error_max_turns`, 41 turns, 4 permission denials for `sed` and `git -C` calls). The session was
+  not continued. Its draft was committed unedited (`fa5831e`), and Claude's review fixed it in a separate commit
+  (`a3b4886`):
+  - it called the node "AnimationPlayer" instead of the brief's `Animator`;
+  - it said the clips are editor-authored (they're baked by a tool script);
+  - it treated `AnimatedSprite3D` as a Godot 3 name;
+  - it lacked the A7 tests and the confirmed headless facts.
+- **Pins before the change (Claude).** 19/19 on the pre-A7 code in a worktree at `daf0219` (logs/a7-pins-before). Two expected
+  values were Claude's estimates and failed on the old code (1.93 m; the state sequence without the load-time PHONE).
+  They were corrected to the observed values, not loosened, before the commit.
+- **Clips and art (Claude).**
+  - The first torso/legs split put the tip of the right slipper in the torso, because a column rule caught the foot as
+    well as the hand. Claude saw it in a preview and restricted the hand region before committing.
+  - slice.gd's lamp tint (`modulate`) would have left the new sprites glowing, as in A2's playtest 2. Claude extended
+    the tint and recorded slice.gd as the `modulate` writer in CLAUDE.md.
+  - Read-back 135/135.
+- **Wiring (Claude, "approve the wiring" from Shriram).** State, authority and edge test 102/102. Its first draft read
+  the flash timer before the P tap, so 6 P edge cases failed. That was a test bug, fixed in the test; the game code was
+  unchanged.
+- **Mutations (Claude, each in a worktree).** Three caught. The first empty-cache `--import` aborted once (Abort trap
+  6); the re-run imported and passed. Both are recorded.
+- **Tuning.**
+  - Shriram, r0: "it works exactly as expected", then "everything is perfect … i tried both facing right and left".
+  - Asked whether anything would make it better: "the flinch felt like a pendulum, he flinched back and then came
+    forward … a bit unnatural and robotic".
+  - Claude traced it to its own eased-in start key (2.0, a bake-tool value, not the brief's) and proposed 0.4 with a
+    prediction (82 % at clip frame 3). Shriram answered "Approve 0.4"; the r1 log read 82 %.
+  - Shriram, r1: "now i feel this is much more natural way of startling, when he's shocked".
+  - Claude's r0 reading had also flagged the ~9 cm hop; Shriram kept it.
+- **Accepted / modified / rejected.**
+  - Accepted: Claude's E1–E5, the bake route, the art scripts, the adapter, the tests.
+  - Modified: the Step 1 draft (Claude's review).
+  - Rejected: Claude's suggestion that the hop might read wrong (Shriram kept it), and the found reference clip as a
+    measurement.
+- **Unresolved.**
+  - The phase counts aren't measured.
+  - The billboard reasoning is confirmed only by eye in the strips.
+  - The walk bob no longer scales with speed, and the turn squash isn't shown during WALK.
+
+## 2026-11-22: A7 reflection (Shriram's)
+
+*[Shriram: your reflection goes here, in your words. What you decided, what surprised you, where the agent was wrong,
+and what you'd do differently. If ChatGPT helps, say so and it goes into SOURCES.md.]*

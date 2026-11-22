@@ -1,8 +1,8 @@
 # walker-vidiyum-mun-shriram-a: Vidiyum Mun (விடியும் முன், "Before Dawn")
 
-**CSYE 7270 Fall 2026 · current submission: Assignment 6, Creating Particle Effects with Godot and Claude (tag `a6`; see
-["Assignment 6"](#assignment-6-particle-effects-tag-a6)). The game began in Assignment 2 (art, sound and music);
-Assignment 3 added Blender models, Assignment 5 shaders and materials.**
+**CSYE 7270 Fall 2026 · current submission: Assignment 7, Doing Animation with Claude and Godot (tag `a7`; see
+["Assignment 7"](#assignment-7-two-animations-tag-a7)). The game began in Assignment 2 (art, sound and music);
+Assignment 3 added Blender models, Assignment 5 shaders and materials, Assignment 6 particle effects.**
 **Student:** Shriram Alagarasan · **Engine:** Godot 4.7.2.stable.official (macOS) · **Renderer:** Forward+
 
 A time-loop mystery at the last party on a rich family's illegally fenced beach on ECR, Chennai. You play Hari, a middle-class engineering student. Every dawn ends in tragedy and he wakes at 8 PM again, keeping only what he learned. This repo holds the **asset slice**: one playable 2.5D scene (Telltale-style 3D deck, generated cel-shaded characters) that proves the generated art, sound effects and music work together in the engine.
@@ -224,6 +224,53 @@ Claude's prediction and Shriram's verdict, is in [TUNING.md](TUNING.md).
       not the submitted film.
     - Revision 2 changes only B24. Its narration and stills add Shriram's Vulkan GPU measurement (TEST-REPORT A6.6b) to
       the Metal result. Shriram approved this change.
+
+## Assignment 7: two animations (tag `a7`)
+
+The brief is [CHANGE-BRIEF.md](CHANGE-BRIEF.md): Shriram's Parts A–L, Claude's §0, edits E1–E5 and Revision 2. Both clips
+play on Hari in `godot/scenes/slice.tscn`, through one `AnimationPlayer`, `Hari/Animator`. Its clips are baked into
+`godot/animations/` by `godot/tools/bake_hari_clips.gd` from the brief's tables, and nothing builds them at runtime.
+
+| | Walk cycle | Startled flinch |
+|---|---|---|
+| Loops or commits | loops (`LOOP_LINEAR`) | commits (`LOOP_NONE`): startup 0–5, active 6–17, recovery 18–35 at 30 fps |
+| Route | `Sprite3D` + AnimationPlayer frame track | cutout rig keyed by a baked clip |
+| Node | `Hari/WalkSheet` (clips `walk_right` / `walk_left`) | `Hari/StartleRig/Root/{Legs, Waist/Torso}` (clip `startled`) |
+| Frame rate | 5.2381 frames/s (one frame per 0.42 m at 2.2 m/s); `speed_scale` follows speed | 30 fps, 36 frames = STARTLED's 1.2 s flash |
+| Art | `walk_sheet.png`, 4×1 cells of 286×692, packed by `scripts/pack_hari_walk.py` from `walk_1..4.png` | `startled_legs.png` / `startled_torso.png`, cut by `scripts/split_hari_startled.py` from `startled.png` |
+| Plays on | Story's shown state WALK | Story's shown state STARTLED (every loop from loop 2) |
+
+- **The one authority:** `Hari/AnimState` (`godot/scenes/hari_anim_state.gd`) is the only thing that calls
+  `Animator.play()`. It reads `Story.hari_state_changed`, Hari's speed, facing and `_travel`, and writes no game state.
+  `Animator` is the only writer of every keyed property. `hari.gd` keeps the old `Sprite`, hides it in WALK and
+  STARTLED, and mirrors `StartleRig` for facing. `slice.gd` tints every character sprite's `modulate` for the lamps,
+  which is never keyed. The full table is in CLAUDE.md, "One authority".
+- **Art provenance:** both clips use Hari's own FLUX.2 [klein] 4B art made under A2's rules (SOURCES.md,
+  ASSET-LOG.md). The originals stay committed beside the derived images, and the scripts are committed.
+- **Tests:**
+  ```bash
+  scripts/run-test.sh test_a7_pins.gd 60             # 19/19 before and after: presentation-only change
+  scripts/run-test.sh test_a7_clips_readback.gd 60   # 147/147: tracks, key times, step, loop_mode, frame range, seams
+  scripts/run-test.sh test_a7_state.gd 60 300        # 102/102: state table, authority, 27 phase-boundary edges
+  ```
+- **Mutations** (each in a git worktree; `logs/a7-mutations/`): a broken subname, a flipped loop mode and an
+  out-of-sheet cell each fail the read-back. An empty import cache passes, as it should for a rig that isn't imported.
+- **Frame strips (fixtures):** `godot/previews/hari_anim_preview.tscn`. You capture them yourself:
+  ```bash
+  godot --path godot res://previews/hari_anim_preview.tscn --write-movie "$PWD/captures/startled/rN/frame.png" --fixed-fps 30 --quit-after 60
+  ```
+  Use `-- walk`, `-- dark` or `-- left` for the other variants.
+- **Tuning:** one observation-driven revision. Shriram saw "a pendulum" in r0, so r1 changed the start key's
+  transition 2.0 → 0.4, and Shriram's verdict was "much more natural" (TUNING.md, A7).
+- **See it in play:** hold **T** to fast-forward to dawn and let the crash happen. Loop 2 starts with the flinch.
+- **Known limitations:**
+  - The flinch's frame counts are design targets: the reference clip couldn't be measured (brief, Part D).
+  - The flinch always plays at x = 7.5, the lit stretch.
+  - The walk's bob amplitude no longer scales with speed (the old code did), and the turn squash isn't shown during
+    WALK.
+  - The billboard reasoning behind E1/E2 is from Godot's billboard maths, confirmed only by eye in the strips.
+  - Headless tests prove structure and state, not how the motion reads.
+- **Film:** *(filled in when the film is done)*
 
 ## Docs
 [CONCEPT](CONCEPT.md) · [STORYBOARD](STORYBOARD.md) · [CHARACTER-SHEET](CHARACTER-SHEET.md) · [CHANGE-BRIEF](CHANGE-BRIEF.md) (A6; the earlier briefs are in [design/briefs/](design/briefs/)) · [TUNING](TUNING.md) · [DIALOGUE](DIALOGUE.md) · [ASSET-LOG](ASSET-LOG.md) · [SOURCES](SOURCES.md) · [FRICTIONAL](FRICTIONAL.md) · [TEST-REPORT](TEST-REPORT.md) · [MATERIALS](godot/MATERIALS.md) · [LANGUAGE-NOTES](LANGUAGE-NOTES.md) · my original story and decisions: [design/input/](design/input/)

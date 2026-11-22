@@ -650,3 +650,114 @@ The logs this run rewrote are byte-identical to the committed ones (`git status`
 exit-time notices: "ObjectDB instances were leaked", "resources still in use" and, for the moth suites, one leaked
 `DummyShader` RID. These come from engine cleanup after the test has finished. They are not SCRIPT ERROR or SHADER
 ERROR, and they do not change any result.
+
+---
+
+# Assignment 7: two animations
+
+- **Source revision:** game source `b50089b` (r1 kept). Later commits change only docs, captures, logs and the film
+  records (`git diff b50089b a7 -- godot scripts` is empty). Godot 4.7.2.stable.official.ed1daf0bf · Forward+ (Metal) ·
+  macOS 26.6.2 · Apple M1 Pro. All tests run through `scripts/run-test.sh` (A7 version, which also fails on
+  `Failed loading resource`) in the mode shown. **[AUTO]** = Claude ran it; **[HUMAN]** = Shriram, in their words.
+
+## A7.1 Baseline (before any A7 code, `a82232b`, `logs/a7-baseline/SUMMARY.txt`) [AUTO]
+All 16 earlier runs passed through the new wrapper with their A6 counts: 70, 10, 86 (realtime), 36 (realtime),
+13 (realtime), 31, 17, 33 ×3 (30/60/144 fps), 156, 11, 128, 19, 255, 63. No log contains SCRIPT ERROR, SHADER ERROR or
+Failed loading resource.
+
+## A7.2 Pins (Step 2, `godot/tests/test_a7_pins.gd`, 60 fps) [AUTO]
+| Run | Code | Result |
+|---|---|---|
+| Before | pre-A7 code (worktree at `daf0219`), `logs/a7-pins-before/` | 19/19 |
+| After the clips, before wiring | `121cee1` (clips commit state) | 19/19 |
+| After wiring (re-pin) | `a5a6d2a`, `logs/a7-wired/` | 19/19 |
+| After r1 | `b50089b` | 19/19 (A7.9) |
+
+Pinned: the shown states in order (`PHONE, IDLE, WALK, IDLE`, then `STARTLED, PHONE, IDLE` in loop 2), 60 frames of D
+move Hari 1.949 m, `_travel` follows the distance, STARTLED's flash lasts 72 frames at 60 fps with movement locked and
+E taps not changing the shown state, and P freezes the flash timer. **No pin changed**: the brief (Part H) said this
+change is presentation-only. Two expected values in the first draft were Claude's estimates (1.93 m; the sequence
+without the load-time PHONE). They were corrected to the observed pre-A7 values before the pins were committed.
+
+## A7.3 Read-back (`godot/tests/test_a7_clips_readback.gd`, 60 fps) [AUTO]
+135/135 at the clips commit, **147/147** after r1 (12 transition checks added). Assertions:
+- **Tracks:** `track_problems` (the assignment's code, verbatim) finds no track pointing at a missing node or property.
+  Every track is a value track.
+- **Clips present:** every clip the adapter requests exists. `Animator` uses `callback_mode_process = PROCESS_IDLE`,
+  its `autoplay` is empty, and the clips live in `godot/animations/`.
+- **Walk** (`walk_right`, `walk_left`):
+  - `loop_mode == LOOP_LINEAR`, `step == 1/5.2381`, length 4 periods;
+  - the frame track is `UPDATE_DISCRETE` with 4 keys at k × 0.19091 s (within half a period), showing cells 0–3, each
+    `< hframes * vframes` (4);
+  - seam: no duplicate cell across the wrap, and last key to length = one interval;
+  - `flip_h` keyed per facing;
+  - the bob track is continuous, equal at 0 and at length, lowest mid-contact and highest mid-passing.
+- **Sheet:** 4 × 1, 1144 × 692 px, maps to 1.75 m, fixed-Y billboard.
+- **Startled:**
+  - `loop_mode == LOOP_NONE`, `step == 1/30`, length 1.2 s;
+  - Root position, Root scale and Waist rotation have keys on frames 0, 6, 18 and 36 (within 1/60 s) with the Part D
+    values and transitions 0.4 / 1.0 / 0.5 / 1.0;
+  - Legs and Torso are flat (billboard disabled), use the split art, and line up at rest.
+- **Hidden:** both new presentations invisible.
+
+## A7.4 State machine, authority and edges (`godot/tests/test_a7_state.gd`, 60 fps) [AUTO]
+**102/102.** Drives the real slice with real keys (`Input.parse_input_event`); reads the clip with
+`AnimationPlayer.current_animation` (and `assigned_animation` after a one-shot ends).
+- **Structure:** every Story state maps to a clip that exists, and every Story state has a row in the table.
+- **Walk:**
+  - D gives `walk_right` and A gives `walk_left` with `flip_h`;
+  - `speed_scale` stays within 0.16 of speed / 2.2 every frame;
+  - the clip's phase stays within 0.055 m of `fmod(_travel, 1.68)`;
+  - releasing the key gives `hidden` with the old Sprite back.
+- **Startled:**
+  - plays from frame 0, with the old Sprite and WalkSheet hidden;
+  - `StartleRig.scale.x == -1` when facing left;
+  - the recovered pose holds while STARTLED stays shown;
+  - leaving STARTLED gives `hidden`.
+- **Edges:** at each phase boundary (30-fps frames 6, 18 and 36 = 60-fps frames 12, 36 and 72), an input one frame
+  before, on and after: **E** (the shown state stays STARTLED; the clip isn't restarted), **D** (Hari doesn't move; the
+  clip isn't restarted), **P** (the clip and the flash timer hold while paused; unpause continues from the held frame).
+  27 cases × 2–3 assertions.
+- **One fix while writing:** the first draft read the flash timer before the P tap, which itself takes two frames, so
+  6 P cases failed. Reading it after the tap, as the pins do, fixed them. The game code was unchanged.
+
+## A7.5 Mutations (Step 6), each from its own git worktree (`logs/a7-mutations/SUMMARY.txt`) [AUTO]
+| Mutation | Test | Result |
+|---|---|---|
+| `startled.tres`: `Waist:rotation` → `Waist:rotaton` (clip only) | read-back | **exit 1**; `track_problems`: "Waist has no property rotaton" |
+| `walk_right.tres`: `loop_mode` LOOP_LINEAR → LOOP_NONE | read-back | **exit 1** |
+| `walk_right.tres`: last frame key 3 → 4 (= hframes × vframes) | read-back | **exit 1** (cell 4 not in sheet) |
+| `rm -rf godot/.godot`, `--import`, read-back | read-back | **passes 135/135**, as expected: the rig isn't imported; loop modes live in committed `.tres` |
+
+The first empty-cache attempt's `--import` aborted (Abort trap 6), so the read-back failed on unrelated assets that
+weren't imported. A manual re-run imported cleanly and passed. Both logs are kept.
+
+## A7.6 Fresh cache
+Every mutation worktree starts with no `godot/.godot` and imports from scratch; the read-back passed in each before its
+mutation was applied (A7.5). The fresh-clone check of the tag is in A7.10.
+
+## A7.7 Frame strips (FIXTURE captures, Shriram, Movie Maker 30 fps) and tuning
+`captures/startled/r0/` and `r1/`, with logs `logs/startled_r0_frames.log` and `startled_r1_frames.log`. One
+observation-driven revision, r1: the start key's transition 2.0 → 0.4 after Shriram's "felt like a pendulum".
+Prediction, both strips, Claude's comparison and Shriram's verdict ("much more natural", kept) are in TUNING.md.
+
+## A7.8 Human checks (Shriram, real game and preview, 2026-11-22) [HUMAN]
+| Check | Shriram's words |
+|---|---|
+| The action in play (startup, active, recovery distinct; interrupts) | r0: "it works exactly as expected"; in play: "the startle worked as expected"; then "the flinch felt like a pendulum … a bit unnatural and robotic" → r1: "much more natural way of startling, when he's shocked" |
+| Cycle seam (5+ wraps), facing, registration, dark and lit stretches | "i just watched everything and i can verify everything is perfect and exactly the way it should be, i tried both facing right and left" (after Claude's checklist: walk 5+ s under the lights and at the gate end, left and right, drift, stop/start) |
+| Against the background | Same play session. The flinch always happens at x = 7.5, the lit stretch; the walk was checked lit and dark |
+
+**Two clocks (measured):**
+- Both clips and STARTLED's flash timer advance on the process tick.
+- The test asserts that the clip's end and the flash's end fall within one frame of each other (60 fps).
+- In the 30-fps capture, clip frame 0 shows on both capture frames 10 and 11: a one-process-frame lag between Story's
+  signal and the Animator, i.e. 1/30 s at 30 fps and 1/60 s at 60 fps.
+- Movement runs on the 60 Hz physics tick, and no gameplay fact is read from a clip.
+
+**Claude against Shriram:**
+- Claude's r0 reading flagged two things: the ~9 cm hop at frames 6–18, and the eased-in startup.
+- Shriram kept the hop, overruling that part of Claude's reading.
+- Shriram's own observation, the pendulum, drove r1, which changed the startup.
+- Shriram's first two verdicts ("exactly as expected", "perfect") came before that observation.
+
