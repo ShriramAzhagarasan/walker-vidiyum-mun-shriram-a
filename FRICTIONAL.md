@@ -484,7 +484,22 @@ Even with Vulkan, individual frame times varied more than the small cost I was t
   - The billboard reasoning is confirmed only by eye in the strips.
   - The walk bob no longer scales with speed, and the turn squash isn't shown during WALK.
 
-## 2026-11-22: A7 reflection (Shriram's)
+## 2026-11-22: A7 reflection (Shriram's; initial draft Shriram's, formatting with ChatGPT's help)
 
-*[Shriram: your reflection goes here, in your words. What you decided, what surprised you, where the agent was wrong,
-and what you'd do differently. If ChatGPT helps, say so and it goes into SOURCES.md.]*
+*Placed unchanged. Shriram: "chatgpt helped me with formatting but the inital draft was mine" (SOURCES.md).*
+
+### FRICTIONAL — Assignment 7: Animations
+
+For A7, I wanted to make Hari's movement feel more natural without changing how the game actually works. I chose two animations: a looping walk cycle using my existing A2 artwork and a STARTLED flinch using a cutout rig. I wrote the brief with ChatGPT's help and used Claude for the implementation.
+
+The first challenge was getting the animation setup right. During the engine checks, we found that the rig parts couldn't use billboarding because the torso rotation wouldn't show properly. We also had to handle facing using two walk clips. I chose to keep the walk bob and make the animation start from Hari's existing walked distance, so the footsteps would still line up with the dust scuffs from A6. I also decided to keep the small hop in the flinch because I felt it helped communicate the sudden reaction.
+
+The biggest issue I noticed was with the STARTLED animation. Initially, I thought it worked perfectly because the movement and timing matched what I expected. But after watching it a few more times, I realized the torso movement felt like a pendulum. It looked robotic rather than like someone actually getting startled. Claude had used an easing value of 2.0, which made the motion accelerate into the peak and swing back. We changed it to 0.4, and the prediction was that 82% of the jolt would happen by frame 3. The next capture confirmed exactly 82%. After watching the updated version, I felt it looked much more natural. This showed me that an animation can be technically correct but still look wrong when played in the game.
+
+There were also a few mistakes during implementation. The first Claude session ran out of turns and produced a CLAUDE.md with incorrect details. We committed the original draft and corrected it separately. Later, the torso cut accidentally included part of Hari's slipper, two test values were based on guesses, and one pause test checked the timer too early. These were caught and corrected before being committed. We also found that the new sprites weren't receiving the nighttime lamp tint, which would have made them glow incorrectly. That was fixed as well.
+
+For testing, the 16 existing suites and 19 behavior pins stayed unchanged. The new animation read-back passed 147/147 checks, and the state tests passed 102/102, including 27 interruption cases around the phase boundaries. We also deliberately broke a track name, a loop setting, and a sprite frame index to confirm that the tests would catch those problems. The animation and STARTLED timer stayed within one frame of each other.
+
+One thing I couldn't properly verify was the flinch reference. The video I found had a top-down doorbell camera angle, so I couldn't reliably measure the movement from it. I kept the 6-frame startup, 12-frame active phase, and 18-frame recovery as design targets instead of claiming they were measured. The billboard behavior was also checked visually rather than fully proven, and the walk bob no longer scales with speed.
+
+My biggest takeaway from this assignment is that passing tests doesn't automatically mean the animation looks good. The tests helped me confirm the timing, state behavior, and boundaries, but I only noticed the robotic movement by watching Hari in the actual game. I also learned to question Claude's implementation choices instead of assuming they are correct just because the code runs. For the next improvement, I would use a better side-view reference to measure the flinch and revisit how the walk bob responds to different movement speeds.

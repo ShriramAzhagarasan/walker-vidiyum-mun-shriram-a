@@ -172,6 +172,8 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
 
 - **ChatGPT (same app model as A5/A6; the exact version wasn't noted):** Shriram drafted CHANGE-BRIEF.md Parts A–L with
   ChatGPT's assistance, "subject to my review and approval" (Shriram, 2026-11-22, in the brief's authorship line).
+- **ChatGPT, FRICTIONAL.md A7 reflection:** the initial draft is Shriram's; ChatGPT helped with the formatting
+  (Shriram, 2026-11-22: "chatgpt helped me with formatting but the inital draft was mine").
 - **Flinch reference (viewed, not committed or shown):** "Woman Gets Startled by Stranger and Screams || ViralHog",
   https://www.youtube.com/watch?v=-VEN64Wzg5U (ViralHog, uploaded 2022-06-02, 30 fps), chosen by Shriram. Claude
   downloaded it to a scratch folder only to make contact sheets for counting frames. It couldn't be measured (CHANGE-BRIEF
