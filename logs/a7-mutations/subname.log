@@ -1,0 +1,135 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#27095205323> Story:<Node#27783071181> SoundBank:<Node#28135392719>
+[PASS] Hari/Animator is an AnimationPlayer   Animator:<AnimationPlayer#48402269833>
+[FAIL] every track resolves to a real node and property (track_problems)   ["startled track 4: Waist has no property rotaton"]
+[PASS] clip 'walk_right' exists (requested by the adapter)   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] clip 'walk_left' exists (requested by the adapter)   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] clip 'startled' exists (requested by the adapter)   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] clip 'hidden' exists (requested by the adapter)   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] Animator advances on the process tick (Part F)   1
+[PASS] Animator autoplay is empty (only the adapter calls play)   
+[PASS] Animator root_node is Hari   ..
+[PASS] clips live in godot/animations/ (Ownership)   res://animations/startled.tres
+[PASS] hidden track 0 (WalkSheet:visible) is a value track   0
+[PASS] hidden track 1 (StartleRig/Root:visible) is a value track   0
+[PASS] startled track 0 (WalkSheet:visible) is a value track   0
+[PASS] startled track 1 (StartleRig/Root:visible) is a value track   0
+[PASS] startled track 2 (StartleRig/Root:position) is a value track   0
+[PASS] startled track 3 (StartleRig/Root:scale) is a value track   0
+[PASS] startled track 4 (StartleRig/Root/Waist:rotaton) is a value track   0
+[PASS] walk_left track 0 (WalkSheet:frame) is a value track   0
+[PASS] walk_left track 1 (WalkSheet:flip_h) is a value track   0
+[PASS] walk_left track 2 (WalkSheet:visible) is a value track   0
+[PASS] walk_left track 3 (StartleRig/Root:visible) is a value track   0
+[PASS] walk_left track 4 (WalkSheet:position:y) is a value track   0
+[PASS] walk_right track 0 (WalkSheet:frame) is a value track   0
+[PASS] walk_right track 1 (WalkSheet:flip_h) is a value track   0
+[PASS] walk_right track 2 (WalkSheet:visible) is a value track   0
+[PASS] walk_right track 3 (StartleRig/Root:visible) is a value track   0
+[PASS] walk_right track 4 (WalkSheet:position:y) is a value track   0
+[PASS] WalkSheet sliced 4 x 1 (Part B)   [4, 1]
+[PASS] walk_sheet.png is 1144 x 692: four 286 x 692 cells   (1144.0, 692.0)
+[PASS] WalkSheet image height maps to 1.75 m   0.00252890167758
+[PASS] WalkSheet is a fixed-Y billboard   2
+[PASS] walk_right: loop_mode LOOP_LINEAR   1
+[PASS] walk_right: step is one frame period (1/5.2381 s)   0.19090908765793
+[PASS] walk_right: length is 4 frame periods   0.76363636363636
+[PASS] walk_right: has a WalkSheet:frame track   0
+[PASS] walk_right: frame track is discrete   1
+[PASS] walk_right: 4 frame keys   4
+[PASS] walk_right: key 0 at frame period 0 (0.00000 s)   0.0
+[PASS] walk_right: key 0 shows cell 0 (Part B order)   0
+[PASS] walk_right: key 0 cell 0 is in the sheet (< hframes * vframes)   4
+[PASS] walk_right: key 1 at frame period 1 (0.19091 s)   0.19090908765793
+[PASS] walk_right: key 1 shows cell 1 (Part B order)   1
+[PASS] walk_right: key 1 cell 1 is in the sheet (< hframes * vframes)   4
+[PASS] walk_right: key 2 at frame period 2 (0.38182 s)   0.38181817531586
+[PASS] walk_right: key 2 shows cell 2 (Part B order)   2
+[PASS] walk_right: key 2 cell 2 is in the sheet (< hframes * vframes)   4
+[PASS] walk_right: key 3 at frame period 3 (0.57273 s)   0.57272726297379
+[PASS] walk_right: key 3 shows cell 3 (Part B order)   3
+[PASS] walk_right: key 3 cell 3 is in the sheet (< hframes * vframes)   4
+[PASS] walk_right seam: no duplicate across the wrap (last cell != first cell)   [3, 0]
+[PASS] walk_right seam: last key to length = one key interval   0.19090910066258
+[PASS] walk_right: flip_h keyed false (facing, E2)   false
+[PASS] walk_right: shows WalkSheet, hides StartleRig/Root   
+[PASS] walk_right: has the bob track WalkSheet:position:y   4
+[PASS] walk_right: bob track is continuous   0
+[PASS] walk_right bob seam: value at 0 equals value at length (continuous rule)   [0.8925, 0.8925]
+[PASS] walk_right bob: lowest (0.875) mid-contact, half-interval 1   0.87499999990066
+[PASS] walk_right bob: lowest (0.875) mid-contact, half-interval 5   0.875
+[PASS] walk_right bob: highest (0.910) mid-passing, half-interval 3   0.91
+[PASS] walk_right bob: highest (0.910) mid-passing, half-interval 7   0.91000000112587
+[PASS] walk_left: loop_mode LOOP_LINEAR   1
+[PASS] walk_left: step is one frame period (1/5.2381 s)   0.19090908765793
+[PASS] walk_left: length is 4 frame periods   0.76363636363636
+[PASS] walk_left: has a WalkSheet:frame track   0
+[PASS] walk_left: frame track is discrete   1
+[PASS] walk_left: 4 frame keys   4
+[PASS] walk_left: key 0 at frame period 0 (0.00000 s)   0.0
+[PASS] walk_left: key 0 shows cell 0 (Part B order)   0
+[PASS] walk_left: key 0 cell 0 is in the sheet (< hframes * vframes)   4
+[PASS] walk_left: key 1 at frame period 1 (0.19091 s)   0.19090908765793
+[PASS] walk_left: key 1 shows cell 1 (Part B order)   1
+[PASS] walk_left: key 1 cell 1 is in the sheet (< hframes * vframes)   4
+[PASS] walk_left: key 2 at frame period 2 (0.38182 s)   0.38181817531586
+[PASS] walk_left: key 2 shows cell 2 (Part B order)   2
+[PASS] walk_left: key 2 cell 2 is in the sheet (< hframes * vframes)   4
+[PASS] walk_left: key 3 at frame period 3 (0.57273 s)   0.57272726297379
+[PASS] walk_left: key 3 shows cell 3 (Part B order)   3
+[PASS] walk_left: key 3 cell 3 is in the sheet (< hframes * vframes)   4
+[PASS] walk_left seam: no duplicate across the wrap (last cell != first cell)   [3, 0]
+[PASS] walk_left seam: last key to length = one key interval   0.19090910066258
+[PASS] walk_left: flip_h keyed true (facing, E2)   true
+[PASS] walk_left: shows WalkSheet, hides StartleRig/Root   
+[PASS] walk_left: has the bob track WalkSheet:position:y   4
+[PASS] walk_left: bob track is continuous   0
+[PASS] walk_left bob seam: value at 0 equals value at length (continuous rule)   [0.8925, 0.8925]
+[PASS] walk_left bob: lowest (0.875) mid-contact, half-interval 1   0.87499999990066
+[PASS] walk_left bob: lowest (0.875) mid-contact, half-interval 5   0.875
+[PASS] walk_left bob: highest (0.910) mid-passing, half-interval 3   0.91
+[PASS] walk_left bob: highest (0.910) mid-passing, half-interval 7   0.91000000112587
+[PASS] startled: loop_mode LOOP_NONE (commits once)   0
+[PASS] startled: step is one frame period at 30 fps   0.0333333350718
+[PASS] startled: length 36 frames = STARTLED's 1.2 s flash   1.2
+[PASS] startled: hides WalkSheet, shows StartleRig/Root   
+[PASS] startled: has track StartleRig/Root:position   2
+[PASS] startled: StartleRig/Root:position is continuous   0
+[PASS] startled: StartleRig/Root:position has a key at every phase boundary (4 keys)   4
+[PASS] startled: StartleRig/Root:position key 0 on frame 0 (0.0000 s)   0.0
+[PASS] startled: StartleRig/Root:position value on frame 0 is (0.0, 0.0, 0.0)   (0.0, 0.0, 0.0)
+[PASS] startled: StartleRig/Root:position key 1 on frame 6 (0.2000 s)   0.20000000298023
+[PASS] startled: StartleRig/Root:position value on frame 6 is (0.0, 0.0875, 0.0)   (0.0, 0.0875, 0.0)
+[PASS] startled: StartleRig/Root:position key 2 on frame 18 (0.6000 s)   0.60000002384186
+[PASS] startled: StartleRig/Root:position value on frame 18 is (0.0, 0.07, 0.0)   (0.0, 0.07, 0.0)
+[PASS] startled: StartleRig/Root:position key 3 on frame 36 (1.2000 s)   1.20000004768372
+[PASS] startled: StartleRig/Root:position value on frame 36 is (0.0, 0.0, 0.0)   (0.0, 0.0, 0.0)
+[PASS] startled: has track StartleRig/Root:scale   3
+[PASS] startled: StartleRig/Root:scale is continuous   0
+[PASS] startled: StartleRig/Root:scale has a key at every phase boundary (4 keys)   4
+[PASS] startled: StartleRig/Root:scale key 0 on frame 0 (0.0000 s)   0.0
+[PASS] startled: StartleRig/Root:scale value on frame 0 is (1.0, 1.0, 1.0)   (1.0, 1.0, 1.0)
+[PASS] startled: StartleRig/Root:scale key 1 on frame 6 (0.2000 s)   0.20000000298023
+[PASS] startled: StartleRig/Root:scale value on frame 6 is (1.04, 0.93, 1.0)   (1.04, 0.93, 1.0)
+[PASS] startled: StartleRig/Root:scale key 2 on frame 18 (0.6000 s)   0.60000002384186
+[PASS] startled: StartleRig/Root:scale value on frame 18 is (1.02, 0.96, 1.0)   (1.02, 0.96, 1.0)
+[PASS] startled: StartleRig/Root:scale key 3 on frame 36 (1.2000 s)   1.20000004768372
+[PASS] startled: StartleRig/Root:scale value on frame 36 is (1.0, 1.0, 1.0)   (1.0, 1.0, 1.0)
+[FAIL] startled: has track StartleRig/Root/Waist:rotation   -1
+[PASS] rig: Legs under Root and Torso under Waist are Sprite3D parts   [Legs:<Sprite3D#48351938182>, Torso:<Sprite3D#48385492616>]
+[PASS] rig: parts are flat, billboard disabled (E1)   [0, 0]
+[PASS] rig: parts use the split art   ["res://assets/art/hari/startled_legs.png", "res://assets/art/hari/startled_torso.png"]
+[PASS] rig: parts' height maps to 1.75 m   0.00252890167758
+[PASS] rig: at rest the torso lines up with the legs (same centre)   [(7.5, 0.875, 1.0), (7.5, 0.875, 1.002)]
+[PASS] hidden: LOOP_NONE   0
+[PASS] hidden: keys both new presentations invisible   
+[PASS] test script ran to completion   true
+
+test_a7_clips_readback.gd: 125 checks, 2 failed -> FAIL
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+exit=1

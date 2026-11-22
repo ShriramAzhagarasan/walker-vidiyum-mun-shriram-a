@@ -1,0 +1,491 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Cannot open file 'res://.godot/imported/phone_buzz.ogg-c259e868dca2ce81c9ea7f75a3bbae0a.oggvorbisstr'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] load_stream (res://autoload/sound_bank.gd:104)
+       [1] _ready (res://autoload/sound_bank.gd:39)
+ERROR: Failed loading resource: res://.godot/imported/phone_buzz.ogg-c259e868dca2ce81c9ea7f75a3bbae0a.oggvorbisstr.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_stream (res://autoload/sound_bank.gd:104)
+       [1] _ready (res://autoload/sound_bank.gd:39)
+ERROR: Failed loading resource: res://assets/audio/sfx/phone_buzz.ogg.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_stream (res://autoload/sound_bank.gd:104)
+       [1] _ready (res://autoload/sound_bank.gd:39)
+[PASS] autoloads present   LoopState:<Node#27095205323> Story:<Node#27783071181> SoundBank:<Node#28135392719>
+ERROR: Unable to open file: res://.godot/imported/marble_01_diff_2k.png-cd0d1db0cda71fa36e38b5ab5bdac86a.s3tc.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/marble_01_diff_2k.png-cd0d1db0cda71fa36e38b5ab5bdac86a.s3tc.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/textures/marble_01/marble_01_diff_2k.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/marble_01_rough_2k.png-8d5be556c5d385fbf26bb62daaf82aba.s3tc.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/marble_01_rough_2k.png-8d5be556c5d385fbf26bb62daaf82aba.s3tc.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/textures/marble_01/marble_01_rough_2k.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/marble_01_nor_gl_2k.png-158fdd66366c001b71c342b59f4fbc0d.s3tc.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/marble_01_nor_gl_2k.png-158fdd66366c001b71c342b59f4fbc0d.s3tc.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/textures/marble_01/marble_01_nor_gl_2k.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://materials/marble_dry.tres:10 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/textures/marble_01/marble_01_diff_2k.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://materials/marble_dry.tres:10 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/textures/marble_01/marble_01_diff_2k.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://materials/marble_dry.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/marble_01_diff_2k.png-cd0d1db0cda71fa36e38b5ab5bdac86a.s3tc.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/marble_01_diff_2k.png-cd0d1db0cda71fa36e38b5ab5bdac86a.s3tc.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/textures/marble_01/marble_01_diff_2k.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/marble_01_rough_2k.png-8d5be556c5d385fbf26bb62daaf82aba.s3tc.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/marble_01_rough_2k.png-8d5be556c5d385fbf26bb62daaf82aba.s3tc.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/textures/marble_01/marble_01_rough_2k.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/marble_01_nor_gl_2k.png-158fdd66366c001b71c342b59f4fbc0d.s3tc.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/marble_01_nor_gl_2k.png-158fdd66366c001b71c342b59f4fbc0d.s3tc.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/textures/marble_01/marble_01_nor_gl_2k.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://materials/marble_wet.tres:10 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/textures/marble_01/marble_01_diff_2k.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://materials/marble_wet.tres:10 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/textures/marble_01/marble_01_diff_2k.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://materials/marble_wet.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/walk_sheet.png-824f32268531a28d49da39337b4b0116.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/walk_sheet.png-824f32268531a28d49da39337b4b0116.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/hari/walk_sheet.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/startled_legs.png-9e0aea61089b4d6b1a9b7c48d8088b6b.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/startled_legs.png-9e0aea61089b4d6b1a9b7c48d8088b6b.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/hari/startled_legs.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/startled_torso.png-070062b6a3e20ca8ecd2198b9da33ff1.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/startled_torso.png-070062b6a3e20ca8ecd2198b9da33ff1.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/hari/startled_torso.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://scenes/slice.tscn:110 - Parse Error: [ext_resource] referenced non-existent resource at: res://materials/marble_dry.tres.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://scenes/slice.tscn:115 - Parse Error: [ext_resource] referenced non-existent resource at: res://materials/marble_dry.tres.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://scenes/slice.tscn:120 - Parse Error: [ext_resource] referenced non-existent resource at: res://materials/marble_wet.tres.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://scenes/slice.tscn:125 - Parse Error: [ext_resource] referenced non-existent resource at: res://materials/marble_dry.tres.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://scenes/slice.tscn:272 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/art/hari/walk_sheet.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://scenes/slice.tscn:284 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/art/hari/startled_legs.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: res://scenes/slice.tscn:293 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/art/hari/startled_torso.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_a7_clips_readback.gd:57)
+       [1] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/villa.png-f0bb69e20c3b4c47817ec5c3ca0f73bd.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/fallback_prop.gd:13)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/villa.png-f0bb69e20c3b4c47817ec5c3ca0f73bd.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/fallback_prop.gd:13)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/env/villa.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/fallback_prop.gd:13)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/beach_backdrop.png-ca3410b55e94534a44b3f1dcaae6b703.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/textured_surface.gd:19)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/beach_backdrop.png-ca3410b55e94534a44b3f1dcaae6b703.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/textured_surface.gd:19)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/env/beach_backdrop.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/textured_surface.gd:19)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/fire_glow.png-1c333ba9d77af6fdc40078b335614bf1.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/textured_surface.gd:19)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/fire_glow.png-1c333ba9d77af6fdc40078b335614bf1.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/textured_surface.gd:19)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/env/fire_glow.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/textured_surface.gd:19)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/suv.png-64fc9af3e7dea252d197eb9ffe6da42b.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/fallback_prop.gd:13)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/suv.png-64fc9af3e7dea252d197eb9ffe6da42b.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/fallback_prop.gd:13)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/env/suv.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] _ready (res://scenes/fallback_prop.gd:13)
+       [2] run (res://tests/test_a7_clips_readback.gd:58)
+       [3] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/manikandan.png-ecba3bd3bbc014fa1329767cd47fb904.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/manikandan.png-ecba3bd3bbc014fa1329767cd47fb904.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/npc/manikandan.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/advay.png-64b905ac13d0db1a3f03179a2d5ae180.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/advay.png-64b905ac13d0db1a3f03179a2d5ae180.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/npc/advay.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/krishna.png-c4cda4c9411f520cd0a0c41bb80cd4d2.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/krishna.png-c4cda4c9411f520cd0a0c41bb80cd4d2.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/npc/krishna.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/idle.png-97f2e26f0d9c7914555f175685561b3a.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/idle.png-97f2e26f0d9c7914555f175685561b3a.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/hari/idle.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] _ready (res://scenes/billboard_art.gd:21)
+       [3] run (res://tests/test_a7_clips_readback.gd:58)
+       [4] _run_and_report (res://tests/harness.gd:24)
+ERROR: Unable to open file: res://.godot/imported/phone.png-a0fa9a13a6552591ab339557272609de.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] set_art (res://scenes/billboard_art.gd:28)
+       [3] _show_state (res://scenes/hari.gd:84)
+       [4] _refresh_state (res://autoload/story.gd:131)
+       [5] set_hari_state (res://autoload/story.gd:125)
+       [6] _show_line (res://autoload/story.gd:154)
+       [7] start_conversation (res://autoload/story.gd:110)
+       [8] _on_loop_started (res://autoload/story.gd:183)
+       [9] start_loop (res://autoload/loop_state.gd:87)
+       [10] begin_slice (res://autoload/loop_state.gd:76)
+       [11] _ready (res://scenes/slice.gd:76)
+       [12] run (res://tests/test_a7_clips_readback.gd:58)
+       [13] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://.godot/imported/phone.png-a0fa9a13a6552591ab339557272609de.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] set_art (res://scenes/billboard_art.gd:28)
+       [3] _show_state (res://scenes/hari.gd:84)
+       [4] _refresh_state (res://autoload/story.gd:131)
+       [5] set_hari_state (res://autoload/story.gd:125)
+       [6] _show_line (res://autoload/story.gd:154)
+       [7] start_conversation (res://autoload/story.gd:110)
+       [8] _on_loop_started (res://autoload/story.gd:183)
+       [9] start_loop (res://autoload/loop_state.gd:87)
+       [10] begin_slice (res://autoload/loop_state.gd:76)
+       [11] _ready (res://scenes/slice.gd:76)
+       [12] run (res://tests/test_a7_clips_readback.gd:58)
+       [13] _run_and_report (res://tests/harness.gd:24)
+ERROR: Failed loading resource: res://assets/art/hari/phone.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] load_texture (res://scenes/art3d.gd:16)
+       [1] refresh (res://scenes/billboard_art.gd:31)
+       [2] set_art (res://scenes/billboard_art.gd:28)
+       [3] _show_state (res://scenes/hari.gd:84)
+       [4] _refresh_state (res://autoload/story.gd:131)
+       [5] set_hari_state (res://autoload/story.gd:125)
+       [6] _show_line (res://autoload/story.gd:154)
+       [7] start_conversation (res://autoload/story.gd:110)
+       [8] _on_loop_started (res://autoload/story.gd:183)
+       [9] start_loop (res://autoload/loop_state.gd:87)
+       [10] begin_slice (res://autoload/loop_state.gd:76)
+       [11] _ready (res://scenes/slice.gd:76)
+       [12] run (res://tests/test_a7_clips_readback.gd:58)
+       [13] _run_and_report (res://tests/harness.gd:24)
+[PASS] Hari/Animator is an AnimationPlayer   Animator:<AnimationPlayer#49157244536>
+[PASS] every track resolves to a real node and property (track_problems)   []
+[PASS] clip 'walk_right' exists (requested by the adapter)   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] clip 'walk_left' exists (requested by the adapter)   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] clip 'startled' exists (requested by the adapter)   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] clip 'hidden' exists (requested by the adapter)   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] Animator advances on the process tick (Part F)   1
+[PASS] Animator autoplay is empty (only the adapter calls play)   
+[PASS] Animator root_node is Hari   ..
+[PASS] clips live in godot/animations/ (Ownership)   res://animations/startled.tres
+[PASS] hidden track 0 (WalkSheet:visible) is a value track   0
+[PASS] hidden track 1 (StartleRig/Root:visible) is a value track   0
+[PASS] startled track 0 (WalkSheet:visible) is a value track   0
+[PASS] startled track 1 (StartleRig/Root:visible) is a value track   0
+[PASS] startled track 2 (StartleRig/Root:position) is a value track   0
+[PASS] startled track 3 (StartleRig/Root:scale) is a value track   0
+[PASS] startled track 4 (StartleRig/Root/Waist:rotation) is a value track   0
+[PASS] walk_left track 0 (WalkSheet:frame) is a value track   0
+[PASS] walk_left track 1 (WalkSheet:flip_h) is a value track   0
+[PASS] walk_left track 2 (WalkSheet:visible) is a value track   0
+[PASS] walk_left track 3 (StartleRig/Root:visible) is a value track   0
+[PASS] walk_left track 4 (WalkSheet:position:y) is a value track   0
+[PASS] walk_right track 0 (WalkSheet:frame) is a value track   0
+[PASS] walk_right track 1 (WalkSheet:flip_h) is a value track   0
+[PASS] walk_right track 2 (WalkSheet:visible) is a value track   0
+[PASS] walk_right track 3 (StartleRig/Root:visible) is a value track   0
+[PASS] walk_right track 4 (WalkSheet:position:y) is a value track   0
+[PASS] WalkSheet sliced 4 x 1 (Part B)   [4, 1]
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: run (res://tests/test_a7_clips_readback.gd:83)
+          GDScript backtrace (most recent call first):
+              [0] run (res://tests/test_a7_clips_readback.gd:83)
+              [1] steps (res://tests/harness.gd:45)
+[FAIL] test script ran to completion   false
+
+test_a7_clips_readback.gd: 30 checks, 1 failed -> FAIL
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+exit=1

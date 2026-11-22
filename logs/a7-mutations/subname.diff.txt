@@ -1,0 +1,15 @@
+ godot/animations/startled.tres | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/godot/animations/startled.tres b/godot/animations/startled.tres
+index 7f2273e..885816a 100644
+--- a/godot/animations/startled.tres
++++ b/godot/animations/startled.tres
+@@ -53,7 +53,7 @@ tracks/3/keys = {
+ tracks/4/type = "value"
+ tracks/4/imported = false
+ tracks/4/enabled = true
+-tracks/4/path = NodePath("StartleRig/Root/Waist:rotation")
++tracks/4/path = NodePath("StartleRig/Root/Waist:rotaton")
+ tracks/4/interp = 1
+ tracks/4/loop_wrap = true
+ tracks/4/keys = {

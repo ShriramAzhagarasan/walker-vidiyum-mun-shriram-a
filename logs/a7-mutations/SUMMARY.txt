@@ -1,0 +1,13 @@
+A7 Step 6 mutations, 2026-11-22 18:21, each in its own git worktree at 874d180 (git worktree add ../a7-mutate-<name> HEAD;
+removed after). Every worktree starts with no godot/.godot, runs --import, then the test through scripts/run-test.sh.
+Script: Claude's scratch mutate.sh (commands in each <name>.diff.txt). Claude ran them.
+
+1 subname    startled.tres: Waist:rotation -> Waist:rotaton (clip only)      read-back 125 checks, 2 failed, exit 1  CAUGHT
+             track_problems: "startled track 4: Waist has no property rotaton"
+2 loopmode   walk_right.tres: loop_mode 1 (LOOP_LINEAR) -> 0 (LOOP_NONE)       read-back 135 checks, 1 failed, exit 1  CAUGHT
+3 cell       walk_right.tres: last frame key 3 -> 4 (= hframes * vframes)      read-back 135 checks, 2 failed, exit 1  CAUGHT
+4 emptycache rm -rf godot/.godot, --import, read-back                           expected to PASS (rig not imported)
+             first attempt: --import aborted (Abort trap 6), nothing imported, read-back failed on "Failed loading
+             resource" for unrelated assets (emptycache-first-import-aborted.log). Not a finding about the clips.
+             re-run by hand: --import exit 0, read-back 135/135, exit 0 (emptycache-rerun.log). The clips' loop modes
+             live in committed .tres files, so a reimport cannot lose them; the abort did not repeat.
