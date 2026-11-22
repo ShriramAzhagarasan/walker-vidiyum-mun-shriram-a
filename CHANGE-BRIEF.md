@@ -1,754 +1,402 @@
-# Change brief: Assignment 6, two particle effects (A6)
+# Change brief: Assignment 7, two animations (A7)
 
-*Revision 1, 2026-11-08, committed before the first build prompt.*
-*Authorship: Parts A–H are Shriram's: the intent, every value, every rule, every prediction, the budget and the
-short answers. Shriram wrote them with **ChatGPT's help** (disclosed in SOURCES.md) and pasted them in the chat on
-2026-11-08. Claude placed them unchanged, except for seven edits Shriram dictated after Claude's engine check (A size
-curve `max_value`, billboard mode, one sentence removed, the scuff's position; B positions, fixed seeds, `cull_mask`)
-and the second trigger frame in Part E, which Shriram chose from options. Shriram chose the two effects and the
-retrigger rule from options Claude laid out. Claude wrote §0 (project facts, each checked in the files or in the
-engine) and the headings, and chose no value, rule, prediction or budget. Later changes go in dated revisions at the
-bottom; this text is not rewritten.*
+*Revision 1, 2026-11-21, committed before the first setup prompt.*
+*Authorship: Parts A–L are Shriram's. In Shriram's words: "Parts A–L drafted with ChatGPT assistance, subject to my
+review and approval. Claude prepared §0 and the section headings. I will record ChatGPT's assistance in `SOURCES.md`."
+Shriram pasted them in the chat on 2026-11-22, and Claude placed them unchanged except for:
+- four edits Shriram approved after Claude's engine check, marked **[E1]–[E5]** in the text: E1, flat rig parts; E2,
+  facing through two walk clips and `StartleRig.scale.x`; E3, the adapter node as the authority; E4, the flash ends at
+  frame 36; E5, the Part G row for `StartleRig` means `Root` and its children;
+- two choices Shriram made from options Claude laid out (the step bob and the walk's start phase, end of Part C);
+- Part D's reference status, replaced with wording Claude proposed and Shriram chose.
 
-The A5 brief is at tag `a5` and archived in `design/briefs/CHANGE-BRIEF-A5.md`; the A2/A3 briefs are in
-`design/briefs/CHANGE-BRIEF-A2-A3.md`.
+Shriram also chose the two clips (Hari's walk cycle as the sprite loop, a STARTLED flinch as the cutout-rig action)
+from options Claude laid out. Claude wrote §0 (project facts, each checked in the files or in the engine) and the
+headings, and chose no value, rule, prediction or frame count. Later changes go in dated revisions at the bottom; this
+text is not rewritten.*
+
+The A6 brief is at tag `a6` and archived in `design/briefs/CHANGE-BRIEF-A6.md`; earlier briefs are in `design/briefs/`.
 
 ---
 
-## 0. Project facts (Claude, checked 2026-11-08)
+## 0. Project facts (Claude, checked 2026-11-21)
 
-**Engine.** Godot 4.7.2.stable.official.ed1daf0bf, Forward+ (`godot/project.godot:38`). Viewport 1280×720, stretch
-`canvas_items` (`project.godot:31-34`). The game scene is `res://scenes/slice.tscn`. It is 3D, so both effects are 3D.
+**Engine.** Godot 4.7.2.stable.official.ed1daf0bf, Forward+ (`godot/project.godot:38`), viewport 1280×720
+(`project.godot:31-32`). Physics runs at the default 60 ticks/s (no `physics_ticks_per_second` in `project.godot`;
+read back as 60) with `physics/common/physics_interpolation=true` (`project.godot:43`). Both clips play in the 3D
+game scene `res://scenes/slice.tscn`. Today there is no `AnimationPlayer`, `AnimationTree` or `Skeleton3D` anywhere in
+`godot/`.
 
-**Hari and the footstep event (Effect A).**
-- Hari is a `CharacterBody3D` (`slice.tscn:236`, `godot/scenes/hari.gd`). He is 1.75 m tall and walks at 2.2 m/s
-  (`godot/logic/hari_spec.gd:4,7`).
-- Walk frames advance every `STRIDE_M = 0.42` m of travel (`hari.gd:11,69,72`). There are 4 frames (`walk_1..4.png`).
-- The step bob is lowest, which is the foot contact, when `_travel / STRIDE_M` = 2k + 0.5 (`hari.gd:74-75`). That makes
-  one footfall per 0.84 m, about every **0.38 s** at full speed.
-- **No footstep signal exists today.** The trigger code in Step 3 has to detect the contact.
-- `Story.hari_state` is `"WALK"` while moving (`godot/autoload/story.gd:25,60`). Movement stops while
-  `Story.movement_locked()` (`hari.gd:43`).
+**The player's state machine.** `Story` (autoload, `godot/autoload/story.gd`) owns Hari's shown state:
+- `STATES` = IDLE, WALK, TALK, PHONE, NOTES, OVERHEAR, STARTLED, KEYS, WHITEOUT, RELIEF (`story.gd:16`).
+- `hari_state` is a held base state with an optional queued "flash" shown on top (`story.gd:25,122-131`).
+  `hari_state_changed(state)` is emitted only when the shown state changes (`story.gd:127-131`).
+- Flash lengths: `FLASH_SECONDS = {NOTES: 1.5, STARTLED: 1.2, KEYS: 1.5}` (`story.gd:17`). The flash timer counts down
+  with `delta` in `Story._process`, the process tick (`story.gd:45-56`). Story is pausable (it sets no `process_mode`).
+- WALK/IDLE come from `set_moving()` (`story.gd:58-60`), which Hari calls every physics tick (`hari.gd:62`).
+- Movement is locked during dialogue, during any flash, and outside NIGHT (`story.gd:62-63`).
 
-**String lights (Effect B).** Built in code by `godot/scenes/deck_dressing.gd`:
-- Poles stand at x = 6, 10, 14, 18 and z = −3.6 (`:11-12`).
-- Seven bulbs per span sag between y = 3.1 and 2.65 at z ≈ −3.55 (`:39-41`).
-- One warm `OmniLight3D` per span sits at x = 8, 12, 16, y = 2.7, z = −2.4. Its colour is (1.0, 0.66, 0.36), about
-  2700 K (`:13,42-46`).
+**When STARTLED shows.** On every loop from loop 2 on (`story.gd:176-183`):
+1. `flash_state("STARTLED")` queues a 1.2 s flash. The shown state becomes STARTLED and the signal fires once.
+2. `start_conversation("amma_call_repeat")` opens. Its first three lines, D8, D8b and D8c, also set the base state to
+   STARTLED (`godot/data/dialogue.json:42,49,56`).
+3. So the shown state stays STARTLED from the loop start until the flash has ended **and** D8c has been advanced past.
+   The signal doesn't fire again when the flash ends, because base and shown are both STARTLED.
+4. E advances a line no sooner than `MIN_LINE_SECONDS = 0.15` s after it shows (`story.gd:19,134`). While the flash
+   is up, advancing lines doesn't change the shown state, because the flash is on top. Moving is locked throughout.
+5. A new loop starts 4 s after a crash (`loop_state.gd:60-63`). Hari is teleported to `HARI_START = (7.5, 0, 1.0)`
+   (`godot/scenes/slice.gd:16,101-103`), which is under the string lights: the lit stretch of the deck.
 
-**Night, dawn, crash, pause.**
-- `LoopState.phase` is one of `NIGHT, CRASH, SAFE_DAWN, ENDED` (`godot/autoload/loop_state.gd:18`).
-- `clock_minutes` counts from midnight of the party day, so 8:00 PM = 1200 and 5:50 AM dawn = 1790 (`:21,30`).
-- The sky starts to lighten at **1740 (5:00 AM)** (`godot/scenes/slice.gd:28`). The fire glow starts at 4:45 AM
-  (`loop_state.gd:29`).
-- A crash resets the loop to 8:00 PM after 4 s (`loop_state.gd:31,60-63`).
-- P or Esc pauses the tree (`godot/logic/input_setup.gd:13`, `controls.gd:19-20`, `loop_state.gd:90-91`).
+**Hari's sprite today.** `Hari` is a `CharacterBody3D` (`slice.tscn:239`, start `position = (7.5, 0, 1)`) with:
+- a `Sprite` child of type `Sprite3D` (`slice.tscn:246`), script `godot/scenes/billboard_art.gd`
+  (`extends Sprite3D`, fixed-Y billboard, unshaded, `pixel_size = height_m / texture height`, `:1-35`);
+- a `StateLabel` (`Label3D`, `slice.tscn:253`).
 
-**Camera.** The deck preset sits 4.5 m from Hari and 1.9 m up, FOV 45° (`godot/scenes/camera_rig.gd:7`).
+**Writers to `Hari/Sprite` today: only `hari.gd`.**
+- The texture, through `set_art()`: the distance-driven walk swap (`hari.gd:72-73`) and the per-state image
+  (`hari.gd:83-88`, connected at `:39`).
+- `position.y` (step bob, `hari.gd:76`).
+- `flip_h` (facing, `hari.gd:80`).
+- `scale` (idle breath and turn squash, `hari.gd:81`).
+
+The rest of `hari.gd` is movement (`_physics_process`, `hari.gd:42-63`), which is out of scope.
+
+**Walk today.**
+- One frame per `STRIDE_M = 0.42` m of travel: `frame = int(_travel / STRIDE_M) % 4` (`hari.gd:11,72`), over
+  `walk_1..4.png`.
+- At `WALK_SPEED = 2.2` m/s (`godot/logic/hari_spec.gd:7`), a 4-frame cycle is 1.68 m = 0.764 s, i.e. 5.24 frames/s.
+- The bob is lowest (foot contact) at `_travel / STRIDE_M = 2k + 0.5`, the middle of frames 1 and 3 (`hari.gd:74-75`).
+- **A6 dependency:** the A6 footstep scuff reads `hari._travel` with its own `STRIDE_M = 0.42`
+  (`godot/effects/footstep_scuff_trigger.gd:3,9-21`). As long as `_travel` is unchanged, the scuff is unchanged.
+
+**The walk frames (the sheet's source).** All are FLUX.2 [klein] 4B reference edits made under A2's rules, recorded in
+`ASSET-LOG.md:25,31,180` and `SOURCES.md:20`.
+- `walk_1.png` is byte-identical to `walk.png`: a contact pose, 282×692 px.
+- `walk_3.png` is a second contact pose, 286×692 px.
+- `walk_2.png` and `walk_4.png` are both byte-identical to `idle.png`: the passing pose, 252×692 px.
+- Every frame was "padded, centred on legs, feet 4 px above bottom" (`ASSET-LOG.md:25,31,180`).
+- The widths differ, so a sheet needs a uniform cell at least 286 px wide, with each frame centred in it.
+- The raw FLUX outputs aren't in git; the committed PNGs are the originals.
+
+**Other art and sprite facts.**
+- `startled.png` is 296×692 px.
+- In 4.7.2, `Sprite3D` has `hframes`, `vframes`, `frame` and `frame_coords` (read back).
+- `billboard_art.gd:33` takes `pixel_size` from the whole texture's height. That's correct for a one-row sheet and
+  wrong when `vframes > 1`.
+
+**Input and tests.**
+- `Controls` polls actions in `_process` with `Input.is_action_just_pressed` and `Input.get_vector`
+  (`godot/autoload/controls.gd:11-41`).
+- Interact is E or Space, pause is Esc or P (`godot/logic/input_setup.gd:9,13`).
+- The test harness injects keys with `Input.parse_input_event` (`godot/tests/harness.gd:47-53`). `steps(n)` waits for
+  n pairs of physics frame and process frame (`harness.gd:42-45`).
+
+**Animation API in 4.7.2** (read back headless on this machine):
+- `Animation.step` defaults to 0.0333333 (1/30 s) and `length` to 1.0.
+- `loop_mode` defaults to `LOOP_NONE` (0); `LOOP_LINEAR` = 1 and `LOOP_PINGPONG` = 2. There is **no** boolean `loop`
+  property on `Animation`.
+- `UPDATE_CONTINUOUS` = 0, `UPDATE_DISCRETE` = 1, `UPDATE_CAPTURE` = 2.
+- `AnimationPlayer.callback_mode_process` defaults to `ANIMATION_CALLBACK_MODE_PROCESS_IDLE` (the process tick);
+  `ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS` is the physics tick.
+- `AnimationPlayer` has `speed_scale`, `current_animation`, `root_node` and `autoplay`, and no `playback_speed`.
 
 **Background.**
-- The deck floor is dark marble (A5's `marble_dry`/`marble_wet`), lit warm under the string lights between x ≈ 4 and 21
-  (`slice.gd:208`) and cool-dark elsewhere.
-- The sky is near-black navy until 5:00 AM (`slice.gd:24-28`).
-- The darkest stretch is the gate end (x < 5). The lightest is the deck right under the bulbs and the pool glow.
-
-**Node types available in this build** (checked with `get_property_list()` on 4.7.2):
-- `GPUParticles3D` has `amount_ratio`, `use_fixed_seed`, `seed`, `preprocess`, `visibility_aabb`, `trail_enabled`
-  and `sub_emitter`.
-- `CPUParticles3D` has **no** `amount_ratio`, turbulence or attractor.
-- `GPUParticlesAttractorSphere3D` exists (`radius`, `strength`, `attenuation`, `directionality`).
-- `ParticleProcessMaterial` has `initial_velocity_min/_max`, `scale_min/_max`, `scale_curve`, `color_ramp`,
-  `alpha_curve`, `hue_variation_min/_max`, `damping_min/_max` and the `turbulence_*` properties.
-- `StandardMaterial3D` has `vertex_color_use_as_albedo`, `transparency`, `billboard_mode` (`BILLBOARD_PARTICLES` = 3)
-  and `blend_mode`.
-
-**Godot 3 names in this build.**
-- `scale_random` does not exist.
-- `initial_velocity` and `scale` exist only as editor-only `Vector2` aliases (usage 12, not stored).
-- Setting `initial_velocity = 5.0` the Godot 3 way leaves `initial_velocity_min/_max` at their default 0.
-- The scene loads without an error either way.
-
-**Pause behaviour.** A `GPUParticles3D` whose `can_process()` is false stops advancing while the tree is paused. Headless
-can observe `can_process()`, `emitting` and `visible`, never the frozen picture.
+- The deck at night: the darkest stretch is the gate end (x < 5). The lightest is under the string lights, between
+  x ≈ 4 and 21 (`godot/scenes/slice.gd:208`).
+- STARTLED always begins at `HARI_START`, x = 7.5, in the lit stretch. The walk can be seen anywhere on the deck.
 
 ---
 
-## Part A — Sand Scuff on Footsteps
+## Part A — The two clips
 
-### A.1 — The job
+### A.1 — Walk cycle (sprite, loops)
 
-**1. What does the scuff tell the player?**
+The walk cycle communicates Hari's movement through alternating foot-contact and passing poses. It should make his steps feel connected to how quickly he moves, rather than looking like an animation running independently.
 
-I want a small sand-and-dust scuff whenever Hari takes a step across the deck. It should make his movement feel connected to the ground, instead of looking like he is sliding across the marble.
+- **Object:** `Hari/WalkSheet`, a `Sprite3D`.
+- **Route:** Four-frame sprite sheet animated by `AnimationPlayer`. **[E2: two clips, `walk_right` and `walk_left`, identical except that each keys `flip_h` (false / true) beside the frame.]**
+- **Authority:** **[E3: the presentation adapter `Hari/AnimState` (`godot/scenes/hari_anim_state.gd`), reading]** `Story.hari_state_changed`, with movement speed read from Hari.
+- **Behavior:** Loops while WALK is shown, stops when Hari changes state.
 
-At night, the deck has dark areas and patches of warm light. The scuff should give a small visual confirmation of each footfall without becoming distracting or covering clues.
+I chose a sprite sheet because the existing artwork already provides four usable frames. It avoids creating unnecessary geometry for ordinary walking.
 
-There is no footstep signal yet. The effect should use the walked-distance tracking in Hari's movement code, with a footfall every **0.38 seconds of walking**. The exact script and variable should come from §0.
+### A.2 — Startled flinch (cutout rig, commits)
 
-### A.2 — How it should look
+The flinch communicates Hari's sudden reaction at the beginning of a repeated loop. I want a quick upward jolt, a backward lean, and a slower recovery. It should look involuntary rather than like a deliberate movement.
 
-**2. Timing**
+- **Object:** `Hari/StartleRig`.
+- **Route:** A cutout rig with separate legs and torso.
+- **Authority:** **[E3: the presentation adapter `Hari/AnimState`, reading]** `Story.hari_state_changed("STARTLED")`.
+- **Behavior:** Plays once on entry, completes its 1.2-second action, and holds its ending pose until the shown state changes.
 
-The first frame should show a small, visible patch of dust directly under Hari's foot.
+The cutout route allows the upper body to move independently of the legs, which a single flat sprite cannot demonstrate.
 
-During the first **0.20 seconds**, it should spread outward and slightly upward. After that, it should slow down and fade.
+## Part B — The sheet
 
-The visible puff should mostly disappear by about **0.75 seconds**, with the last tiny grains gone by **1.15 seconds**.
+**Source:** The existing `walk_1.png`, `walk_2.png`, `walk_3.png`, and `walk_4.png`, originally created using FLUX.2 [klein] 4B reference edits for A2.
 
-Since Hari takes another step every 0.38 seconds, there can be several small scuffs at once.
+**Author and rights:** My project artwork, created with AI assistance under the A2 asset rules. The model and provenance are recorded in `ASSET-LOG.md` and `SOURCES.md`. Checked against the project records dated November 21, 2026.
 
-**3. Contrast**
+| Setting | Value |
+|---|---|
+| Cell size | 286 × 692 px |
+| Grid | 4 horizontal × 1 vertical |
+| Output dimensions | 1144 × 692 px |
+| `hframes` | 4 |
+| `vframes` | 1 |
+| Frame order | walk_1, walk_2, walk_3, walk_4 |
+| Horizontal offsets | 2, 17, 0, 17 px |
 
-At the dark gate end, I want the main dust puff to be a light sandy beige so it stands out against the dark marble.
+I will retain the four committed PNGs as source assets. A committed `scripts/pack_hari_walk.py` script will generate the new sheet beside the source artwork, centering each frame within its cell without resizing it.
 
-Under the warm bulbs, that same beige might blend into the brighter floor. To help with that, I want a second layer of slightly darker brown grains.
+The one-row layout preserves the existing billboard sizing behavior, because the sheet's height stays at 692 pixels. The frame sequence is contact, passing, contact, passing.
 
-I don't want an extremely bright or glowing effect. It should look like ordinary dust catching the light. I will check both locations in the running game before deciding if the colours need adjusting.
+## Part C — Cycle spec, walk
 
-**4. Size**
+- **Frames:** 4.
+- **Base rate:** \(2.2 / 0.42 = 5.2381\) frames/s.
+- **Frame interval:** approximately 0.19091 seconds.
+- **Cycle duration:** approximately 0.76364 seconds.
+- **Loop mode:** `Animation.LOOP_LINEAR`.
+- **Frame-track update mode:** `Animation.UPDATE_DISCRETE`.
+- **Animation.step:** approximately 0.19091 seconds.
 
-The scuff should stay around Hari's ankles, not reach his knees.
+The frame keys are placed at 0.00000, 0.19091, 0.38182 and 0.57273 seconds. The final frame remains visible until the animation ends at 0.76364 seconds.
 
-Hari is 1.75 metres tall. I want the dust to rise roughly **0.10–0.18 metres** at most and spread about **0.35–0.45 metres** across the floor.
+The gap between the last key and the loop boundary is one frame interval. No extra first-frame key is placed at the end.
 
-It should be noticeable when watching him walk but still small compared with his body.
+**Speed decision:** The cycle follows Hari's movement speed.
 
-**5. Change over its life**
+While WALK is active:
 
-The dust begins as a warm beige with moderate transparency.
+`speed_scale = horizontal_speed / 2.2`
 
-As it spreads, it becomes a little lighter, grows softer, and loses opacity. I want the cloud to expand first, then shrink slightly as it disappears.
+This makes the animation run at its baseline rate when Hari moves at 2.2 m/s. The adapter resets `speed_scale` to 1.0 before STARTLED or other non-walk animations.
 
-The darker grains should start more visible, travel outward, and fade before becoming distracting.
+This should reduce foot sliding while preserving the existing `_travel` calculation used by the A6 footstep scuff.
 
-**6. Variation**
+*(Added 2026-11-22 before commit, Shriram's choices from options Claude laid out:)*
+- **Step bob.** Each walk clip also keys a bob on `WalkSheet:position:y`. It's a continuous track that reproduces
+  `hari.gd`'s bob (`BOB_M = 0.035` m, `hari.gd:12,74-76`): lowest in the middle of the contact frames (0.5 and 2.5
+  intervals), highest in the middle of the passing frames (1.5 and 3.5 intervals), half-way at 0 and at length. Its
+  seam rule is the continuous-track rule: the value at 0 equals the value at length.
+- **Start phase.** On entering WALK, the adapter seeks the walk clip to `fmod(_travel, 1.68) / 2.2` s. The frame shown
+  is then the frame today's `int(_travel / 0.42) % 4` would show, so the A6 scuffs stay on the contact frames. The
+  adapter reads `_travel`; it never writes it.
 
-Every step should look a little different.
+## Part D — Phase table, startled flinch
 
-I want some randomness in speed, size, direction, rotation, and colour. The colour should only vary slightly between beige and light brown, not turn into noticeably different colours.
+**Reference plan:** I will use a side-on, 30 fps recording of my own startled movement, counting from the first visible recoil to the recovered stance.
 
-**7. Layers**
+**Reference status:** *(Replaced 2026-11-22 before commit, Shriram's choice of the wording Claude proposed:)*
+I tried a found clip (https://www.youtube.com/watch?v=-VEN64Wzg5U, ViralHog, 30 fps). It is a top-down doorbell view.
+The reaction onset (head turn, about frame 300) to hand-at-chest (about frame 318) is about 18 frames, but there is
+no side-on lean and the recovery leaves the shot, so it could not be measured. The counts below are design targets,
+not measurements; the frame strip and play will test them. (The clip is not committed or shown; only its link is
+cited. The frame numbers are Claude's reading of contact sheets.)
 
-I want two emitters inside one scuff scene:
+**Animation frame rate:** 30 fps.
 
-- **SoftDust:** Ten soft particles that form the main cloud. This makes the footstep readable at a glance.
-- **FineGrit:** Five smaller, darker particles that scatter outward. These add detail and help the effect remain visible against brighter marble.
+**Animation.step:** `1.0 / 30.0` seconds.
 
-Both start on the same footfall. Together, they should look like one small scuff rather than two separate effects.
+**Total duration:** 36 frames = 1.2 seconds.
 
-### A.3 — Planned particle settings
+| Phase | Frames (begins on) | What the player may do | What the game reads |
+|---|---|---|---|
+| Startup | 0–5 (frame 0) | No movement; E may advance dialogue under the flash | STARTLED remains shown; flash timer counts down |
+| Active | 6–17 (frame 6) | Same restrictions | STARTLED remains shown; movement stays locked |
+| Recovery | 18–35 (frame 18) | E may advance dialogue; movement stays locked while blocked by Story | **[E4: The flash ends at frame 36 (1.2 s), when the clip ends;]** the base dialogue state can keep STARTLED shown |
 
-**Node type:** Two `CPUParticles3D` emitters under one `FootstepScuff` root.
+### Rig hierarchy
 
-I'm choosing CPU particles because the scuff is small and only needs basic movement, gravity, colour, and scale changes. The moth effect will use GPU particles and turbulence, making the two effects technically different.
+```text
+Hari
+└── StartleRig
+    └── Root (Node3D, feet pivot)
+        ├── Legs (Sprite3D)
+        └── Waist (Node3D)
+            └── Torso (Sprite3D)
+```
 
-#### Emission
+**[E1: `Legs` and `Torso` are flat `Sprite3D`s with billboard disabled, facing +z. A billboarded sprite ignores its
+parent's rotation, so the Waist's rotation would move the torso without tilting it. At loop start (x = 7.5) the camera
+is the "deck" preset, straight in front of Hari along +z (`godot/scenes/camera_rig.gd:7`).]**
 
-| Setting | SoftDust | FineGrit |
+A committed `scripts/split_hari_startled.py` script will split my existing `startled.png` into upper and lower images at the waist. The script will preserve their alignment, scale, and transparency.
+
+**Motion keys (proposed):**
+
+| Frame | Root position / scale | Waist rotation |
 |---|---|---|
-| `amount` | 10 | 5 |
-| `one_shot` | `true` | `true` |
-| `explosiveness` | 1.0 | 1.0 |
-| `lifetime` | 1.15 s | 1.15 s |
-| `emitting` initially | `false` | `false` |
-| `emission_shape` | Box | Box |
-| `emission_box_extents` | (0.08, 0.01, 0.05) m | (0.06, 0.01, 0.04) m |
+| 0 | Original position, scale 1.0 | 0° |
+| 6 | Upward jolt of 0.05 character heights, Y scale 0.93 | 11° backward |
+| 18 | Height 0.04 character heights, Y scale 0.96 | 8° backward |
+| 36 | Original position, scale 1.0 | 0° |
 
-The emitters should be placed about 0.03 metres above the floor. The boxes keep the particles close to the footprint instead of making them appear from a single identical point.
+The Root also expands slightly in X, reaching 1.04 at frame 6 and 1.02 at frame 18. Transform values interpolate smoothly between keys.
 
-#### Process
+The legs and torso move together during the jolt, while the torso also rotates independently around the waist. This makes it a two-part rig rather than a single sliding image.
 
-| Setting | SoftDust | FineGrit |
-|---|---|---|
-| `direction` | (0, 1, 0) | (0, 1, 0) |
-| `spread` | 80° | 85° |
-| `initial_velocity_min` | 0.25 m/s | 0.35 m/s |
-| `initial_velocity_max` | 0.65 m/s | 0.80 m/s |
-| `gravity` | (0, -0.9, 0) | (0, -1.8, 0) |
-| `damping_min` | 1.5 | 1.0 |
-| `damping_max` | 2.5 | 2.0 |
-| `scale_amount_min` | 0.8 | 0.7 |
-| `scale_amount_max` | 1.2 | 1.3 |
-| `hue_variation_min` | -0.02 | -0.02 |
-| `hue_variation_max` | 0.02 | 0.02 |
-| Initial rotation | 0–360° | 0–360° |
-| Angular velocity | -40 to 40°/s | -60 to 60°/s |
+After frame 36, the rig holds the recovered geometry. Hari still displays the startled artwork if Story's shown state remains STARTLED. The animation does not change Story's state or shorten the dialogue.
 
-**SoftDust colour and alpha curve**
+## Part E — State machine
 
-- 0% life: warm beige `#D9C5A4`, alpha 0.55
-- 20%: lighter beige `#E2D1B5`, alpha 0.45
-- 50%: pale sand `#E5D8C5`, alpha 0.18
-- 70%: same colour, alpha 0
-- 100%: alpha 0
+`Story` remains the only owner of Hari's gameplay state. The animation adapter only presents what Story reports.
 
-**FineGrit colour and alpha curve**
-
-- 0% life: brown `#806448`, alpha 0.85
-- 30%: lighter brown `#A1835B`, alpha 0.65
-- 65%: light tan `#B89A71`, alpha 0.15
-- 100%: alpha 0
-
-**Size curve**
-
-- SoftDust: scale multiplier 0.6 at birth, 1.3 at 25% life, 1.0 at 50%, and 0.4 at the end. The SoftDust `scale_amount_curve` resource's `max_value` = 1.3, so the planned peak multiplier of 1.3 isn't clipped.
-- FineGrit: 1.0 at birth, 0.9 at 50%, and 0.2 at the end.
-
-The puff becomes larger quickly, while the grains gradually get smaller.
-
-#### Draw
-
-| Setting | SoftDust | FineGrit |
-|---|---|---|
-| Mesh | `QuadMesh` | `QuadMesh` |
-| Quad size | 0.12 × 0.12 m | 0.035 × 0.035 m |
-| Texture | Procedural soft circular gradient | Procedural circular gradient |
-| Material | `StandardMaterial3D` | `StandardMaterial3D` |
-| Transparency | Alpha | Alpha |
-| Blend mode | Mix / normal | Mix / normal |
-| Shading | Unshaded | Unshaded |
-| Billboard | `BaseMaterial3D.BILLBOARD_PARTICLES` | `BaseMaterial3D.BILLBOARD_PARTICLES` |
-| Use vertex colour as albedo | `true` | `true` |
-
-The texture should be created procedurally, so I don't need an external image. Its centre should be opaque and its edge transparent.
-
-I want normal alpha blending, not additive blending, because this is dust rather than sparks or magic.
-
-#### Node settings
-
-| Setting | Value |
+| Shown state | Presentation |
 |---|---|
-| `local_coords` | `false` on both emitters |
-| `preprocess` | 0.0 s |
-| `speed_scale` | 1.0 |
-| `visibility_aabb` | AABB((-0.6, -0.1, -0.6), (1.2, 0.6, 1.2)) |
-| Process mode | Pausable |
-| Retrigger | New `FootstepScuff` instance per footfall |
-| Cleanup | Free each instance after its particles finish |
+| WALK | Play looping `walk` **[E2: `walk_right` or `walk_left`, by Hari's facing]** |
+| STARTLED | Play one-shot `startled` |
+| IDLE | Show existing Sprite |
+| TALK, PHONE, NOTES, OVERHEAR, KEYS, WHITEOUT, RELIEF | Show existing per-state Sprite artwork |
 
-`local_coords` is false because I want the dust to remain at the spot where Hari's foot landed. It should not follow him across the deck.
+The adapter responds to `Story.hari_state_changed` rather than inventing another gameplay state machine.
 
-The proposed AABB should be checked against the actual particle bounds in the running preview.
+A transition into WALK starts the cycle. A transition into STARTLED stops the walk and starts the flinch from the beginning. A transition into any legacy state hides the new animation objects and returns presentation to the existing Sprite.
 
-### A.4 — Observable rules
+The adapter must not restart STARTLED when the flash timer expires if the shown state is still STARTLED because of dialogue.
 
-**8. When does it fire?**
+**Interrupt rules:** During STARTLED, movement and ordinary state changes remain governed by Story. E may advance dialogue underneath without interrupting the clip. Pause freezes playback and the Story flash timer. A repeated request that does not produce a new shown-state transition must not restart the clip.
 
-The scuff should fire once for every actual footfall while Hari is walking.
+## Part F — Two clocks
 
-It must not fire when the scene first loads, while he is standing still, while movement is blocked by dialogue, or when the game is paused.
+The shared `Hari/Animator` uses:
 
-The movement code should track actual distance walked and trigger the effect when that distance reaches the next footfall threshold. It should only read movement state and must not change Hari's movement timing.
+`AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE`
 
-Every scuff should appear at Hari's world position projected onto the deck floor, with the emitter 0.03 m above the surface. No foot-bone tracking is required.
+Both clips therefore advance on the process tick.
 
-**9. What happens when steps overlap?**
+The STARTLED flash timer also advances in `Story._process`, so the committing animation and its gameplay timer use the same kind of tick.
 
-I want overlapping bursts rather than restarting or ignoring the previous one.
+Movement and velocity updates occur on the physics tick at 60 Hz, or approximately 0.01667 seconds per tick.
 
-Each burst lasts 1.15 seconds, and steps happen every 0.38 seconds.
+A state signal and animation update may still be observed one process frame apart because of callback ordering. At 30 fps, that is up to approximately 0.03333 seconds; at 60 fps, 0.01667 seconds; at 144 fps, 0.00694 seconds.
 
-`ceil(1.15 / 0.38) = 4`
+Using the same process clock avoids cumulative drift between the STARTLED timer and animation. Tests should still check their boundary alignment.
 
-So there can be **up to four scuff instances alive at once**.
+## Part G — One authority
 
-Each instance contains 10 dust particles and 5 grit particles, giving a maximum configured capacity of:
-
-`4 × (10 + 5) = 60 particles`
-
-This is the planned upper bound, not a measured rendered count.
-
-**10. What happens if Hari's node is freed?**
-
-The scuff should be created under a separate effects container in the active level, not as a child that depends on Hari staying alive.
-
-If Hari's node is freed, an existing scuff should finish fading at the original footfall position. No new scuffs should be created.
-
-If the entire level is unloaded, its effects container can be freed normally.
-
-This keeps the presentation effect separate from the gameplay object's lifetime.
-
----
-
-## Part B — Moths Around the String Lights
-
-### B.1 — The job
-
-**1. What do the moths tell the player?**
-
-I want a few moths flying around the string lights on the deck at night. The purpose is to make the environment feel more alive, especially when Hari is walking around and trying to understand what happened before dawn.
-
-The moths are not meant to warn the player or give any gameplay advantage. They are just a small environmental detail that makes the warm lights feel like they belong in a real outdoor setting.
-
-**When they appear**
-
-The moths should only appear when:
-
-- The game phase is `NIGHT`.
-- The game clock is before 5:00 AM, represented as minute `1740` on the extended overnight clock.
-- The string-light area is visible and the level is active.
-
-When the game reaches 5:00 AM or leaves the night phase, new moths should stop spawning and the remaining ones should fade away.
-
-**Special feature**
-
-I'm choosing both **turbulence and a weak attractor**.
-
-Turbulence gives the moths irregular movement, so they don't fly in straight lines. The attractor gently pulls them toward the lights without making them stick to the bulbs.
-
-Effect A doesn't use either feature. This is why I'm using `GPUParticles3D` with a `ParticleProcessMaterial` for Effect B.
-
-### B.2 — How it should look
-
-**1. Timing**
-
-Unlike the footstep scuff, the moths should not appear as a sudden burst.
-
-I want them to already be flying around the lights when the player enters the night scene. I'll use preprocessing so they are visible from the first rendered frame.
-
-Each moth should live for around **2.4 seconds**, with a short fade-in at the beginning, irregular flying during most of its life, and a fade-out near the end.
-
-New moths should keep appearing gradually, so the group looks continuous rather than disappearing and restarting.
-
-**2. Contrast**
-
-Against the near-black sky, the moths should be small pale cream shapes. They need to be visible, but not so bright that they look like glowing sparks.
-
-Near the warm bulbs, the moths should be a little darker than the light itself. I want their small wing shapes to remain visible instead of becoming white dots that blend into the bulbs.
-
-The main colours should be cream, light beige and a slightly darker brown in the centre.
-
-**3. Size**
-
-Hari is 1.75 metres tall, so the moths need to be tiny compared with him.
-
-I want each moth to have a visible wingspan of around **0.05–0.08 metres**.
-
-They should stay within roughly one metre of their bulbs. They should look like small insects flying around lights, not large butterflies.
-
-**4. Change over life**
-
-A moth should start small and transparent, become visible quickly, and keep roughly the same size while flying.
-
-During the last part of its life, it should become more transparent and slightly smaller before disappearing.
-
-Its colour should stay mostly pale cream. I don't want big colour changes because that would make it look like a magical particle effect instead of a moth.
-
-**5. Variation**
-
-Each moth should move differently.
-
-I want random starting positions, small differences in speed and size, slightly different cream and beige colours, and different rotations.
-
-The turbulence should make them change direction naturally. Some moths should move close to the bulb, while others drift a little farther away.
-
-I don't want all of them following the same circular path.
-
-**6. Layers and emitters**
-
-I want three emitters, with one group of moths near each string-light section.
-
-Each emitter has the same general settings, but a different random seed so the three groups don't move identically.
-
-I don't want extra glowing particles or sparkles. The moth sprite itself should include two small wings and a darker body.
-
-This keeps the effect simple and prevents it from becoming too distracting.
-
-### B.3 — Planned particle settings
-
-**Node type:** `GPUParticles3D`, using a `ParticleProcessMaterial`.
-
-There will be three GPU particle emitters inside one `StringLightMoths` root. Each emitter gets a nearby `GPUParticlesAttractorSphere3D`.
-
-The intended emitter positions are based on the three gaps between the string-light supports:
-
-| Emitter | Planned world position |
+| Animated node or property | Sole writer |
 |---|---|
-| `MothsWest` | (8.0, 2.85, -3.4) |
-| `MothsMiddle` | (12.0, 2.85, -3.4) |
-| `MothsEast` | (16.0, 2.85, -3.4) |
+| `Hari/WalkSheet` frame, visibility, transforms | `Hari/Animator` |
+| `Hari/StartleRig` visibility and keyed transforms | `Hari/Animator` |
+| Existing `Hari/Sprite` artwork, scale, facing, bob and visibility | `hari.gd` |
+| Story gameplay state and flash timer | `Story` |
+| Animation selection and `speed_scale` | New presentation adapter |
 
-These positions should be checked against the actual bulb positions recorded in §0 before building.
+Only the presentation adapter calls `Animator.play()`.
 
-#### Emission settings
+`hari.gd` stops performing its old distance-driven sprite swap. During WALK and STARTLED, it hides the old Sprite but retains ownership of its existing properties.
 
-| Setting | Value per emitter |
+**[E2: Facing. A billboarded sprite also discards the sign of its parent's scale, so a mirrored pivot can't flip
+`WalkSheet`. `WalkSheet:flip_h` is keyed in `walk_right` (false) and `walk_left` (true), so `Hari/Animator` stays its
+only writer. The adapter picks the clip by Hari's facing; when facing flips mid-walk, it switches clips at the same
+playback position. `StartleRig`'s parts are flat (E1), so they mirror through `StartleRig.scale.x = -1`, written only
+by `hari.gd`, the facing owner. `Hari/Animator` keys `Root`, `Waist` and their children, never `StartleRig` itself.]**
+**[E5: so the table's "`Hari/StartleRig` visibility and keyed transforms" row means `Root` (where visibility is keyed)
+and its children.]**
+
+No other script should directly change the WalkSheet's animation frame or the rig's keyed transforms.
+
+## Part H — Boundaries
+
+This change is presentation-only.
+
+I will preserve movement and collision behavior, `WALK_SPEED`, `_travel`, `STRIDE_M`, Story transitions, dialogue timing, input bindings, pause rules and the existing A6 footstep scuff behavior.
+
+I will not change the 1.2-second STARTLED flash or move its timer into the animation system.
+
+The older per-state Sprite artwork must continue working for all states outside WALK and STARTLED.
+
+The A5 shader files, existing particle effects and unrelated scenes remain untouched.
+
+Generated sprite and cutout assets must be reproducible from committed scripts and the committed original images.
+
+## Part I — Evidence split
+
+| Rule | Read-back / pin / strip / my eyes, and how |
 |---|---|
-| `amount` | 12 |
-| `amount_ratio` | 1.0 |
-| `one_shot` | `false` |
-| `explosiveness` | 0.0 |
-| `randomness` | 0.4 |
-| `lifetime` | 2.4 seconds |
-| `emission_shape` | `EMISSION_SHAPE_BOX` |
-| `emission_box_extents` | Vector3(0.65, 0.30, 0.40) |
-| `preprocess` | 2.4 seconds |
-| `fixed_fps` | 30 |
-| `speed_scale` | 1.0 |
-| `use_fixed_seed` | `false` in the actual effect scene. Only the preview copies use `true` |
-| Seeds | 101, 202 and 303 (preview copies only) |
+| Sheet dimensions and frame order | Read-back of the generated image and Sprite3D properties |
+| Walk loop and seam | Animation key read-back plus frame strip across the wrap |
+| Speed matching | Pin at zero, half and full movement speed; inspect walking |
+| STARTLED phase timing | Read-back of keys; 30 fps strip at phase boundaries |
+| Rig has two independently moving parts | Read-back of node hierarchy and transform tracks; visual inspection |
+| STARTLED is not restarted by E | State pin test with repeated dialogue input |
+| Pause freezes the animation and timer | Pin timer and playback position before, during and after pause |
+| Footstep scuff unchanged | State test plus comparison in the running game |
+| Facing and artwork alignment | Visual inspection in both directions |
+| Readability under different lighting | My eyes, using the dark and lit deck stretches |
 
-The emission box allows moths to start around the light instead of all appearing from one point.
+Headless tests establish property values and state behavior. Rendered strips and direct inspection establish visual quality.
 
-Preprocessing should fill the scene with moths before the first visible frame. This is a prediction that needs to be confirmed using the preview capture.
+## Part J — Frame strip
 
-#### Process settings
+The main STARTLED strip will use Hari's loop-start position, x = 7.5, under the string lights.
 
-| Setting | Value |
+**Trigger frame:** The first process frame on which STARTLED becomes the shown state.
+
+At 30 fps, capture:
+
+| Frame | Expected visual |
 |---|---|
-| `direction` | Vector3(0, 1, 0) |
-| `spread` | 85° |
-| `initial_velocity_min` | 0.06 m/s |
-| `initial_velocity_max` | 0.28 m/s |
-| `gravity` | Vector3(0, 0, 0) |
-| `damping_min` | 0.12 |
-| `damping_max` | 0.35 |
-| `scale_min` | 0.7 |
-| `scale_max` | 1.2 |
-| `angle_min` | -35° |
-| `angle_max` | 35° |
-| `angular_velocity_min` | -110°/s |
-| `angular_velocity_max` | 110°/s |
-| `hue_variation_min` | -0.03 |
-| `hue_variation_max` | 0.03 |
-| `attractor_interaction_enabled` | `true` |
+| 0 | Starting startled pose |
+| 3 | Upward recoil developing |
+| 6 | Peak jolt and backward lean |
+| 12 | Upper body still leaning back |
+| 18 | Recovery begins |
+| 27 | Mostly recovered |
+| 35 | Almost neutral |
+| 36 | Recovered pose held if STARTLED remains shown |
 
-The zero gravity lets them float in different directions. The attractor and turbulence should produce their wandering movement instead of gravity pulling them down.
+For WALK, capture one complete cycle and the first frame of the next cycle. Check the contact/passing sequence, the wrap interval and the feet.
 
-**Scale curve (`scale_curve`)**
+I will inspect walking in both the dark gate-end stretch and the brighter string-light area.
 
-| Life progress | Scale multiplier |
-|---|---|
-| 0% | 0.7 |
-| 15% | 1.0 |
-| 75% | 1.0 |
-| 100% | 0.6 |
+The first visual pass must also confirm that the cutout seam is invisible and neither character representation unexpectedly overlaps the other.
 
-**Colour and alpha ramp (`color_ramp`)**
-
-| Life progress | Colour | Alpha |
-|---|---|---|
-| 0% | `#D8CAB0` | 0.0 |
-| 15% | `#E9DFC9` | 0.8 |
-| 70% | `#EFE6D2` | 0.7 |
-| 100% | `#D8CAB0` | 0.0 |
-
-The moths should fade into view, stay visible for most of their life, and disappear smoothly.
-
-#### Turbulence settings
-
-| Setting | Value |
-|---|---|
-| `turbulence_enabled` | `true` |
-| `turbulence_noise_strength` | 0.45 |
-| `turbulence_noise_scale` | 5.0 |
-| `turbulence_noise_speed` | Vector3(0.15, 0.08, 0.12) |
-| `turbulence_noise_speed_random` | 0.2 |
-| `turbulence_influence_min` | 0.12 |
-| `turbulence_influence_max` | 0.30 |
-| `turbulence_initial_displacement_min` | 0.0 |
-| `turbulence_initial_displacement_max` | 0.06 |
-
-I want gentle but noticeable direction changes. If the turbulence makes them shake too quickly or fly too far from the bulbs, I will reduce its strength during tuning.
-
-#### Attractor settings
-
-Each moth emitter gets one `GPUParticlesAttractorSphere3D` near its bulb.
-
-| Setting | Value |
-|---|---|
-| Position | Same X/Z as its emitter, Y = 2.85 |
-| `radius` | 1.0 m |
-| `strength` | 0.30 |
-| `attenuation` | 1.0 |
-| `directionality` | 0.0 |
-| `cull_mask` | 4294967295 (all layers). This is the Godot 4.7 default, and the attractor won't affect Effect A's CPU particles |
-
-The positive strength should gently pull moths toward the light. The turbulence should prevent them from moving directly into the centre and staying there.
-
-The particle material must have attractor interaction enabled, and the visibility bounds must include the region in which attraction occurs.
-
-#### Draw settings
-
-| Setting | Value |
-|---|---|
-| Mesh | `QuadMesh` |
-| Base quad size | 0.07 × 0.045 m |
-| Texture | Procedurally generated moth silhouette |
-| Main colour | Pale beige |
-| Body colour | Muted dark brown |
-| Material | `StandardMaterial3D` |
-| Transparency | Alpha |
-| Blend mode | Normal / Mix |
-| Shading | Unshaded |
-| Billboard mode | Particle billboard |
-| `vertex_color_use_as_albedo` | `true` |
-
-The moth texture should have two simple wings and a small darker centre. It can be generated with a short GDScript and committed with its source, so no external artwork is required.
-
-I want the wings to be recognizable in the preview but not overly detailed. The moths should look like tiny moving shapes, not bright glowing squares.
-
-#### Node settings
-
-| Setting | Value |
-|---|---|
-| `local_coords` | `false` |
-| `preprocess` | 2.4 seconds |
-| `visibility_aabb` | AABB((-1.5, -1.1, -1.5), (3.0, 2.2, 3.0)) |
-| `process_mode` | Pausable |
-| `emitting` | Controlled by the night condition |
-| `visible` | Controlled by the active/hidden state |
-| `one_shot` | `false` |
-| `speed_scale` | 1.0 |
-| `trail_enabled` | `false` |
-
-`local_coords` is false because the moths should fly in world space around the lights. They should not suddenly shift position if their emitter node moves.
-
-The AABB is a planned starting value. It needs to be checked using the actual rendered motion so particles aren't unexpectedly culled.
-
-### B.4 — Observable rules
-
-**1. When does the effect start?**
-
-When the scene is active, the game is in `NIGHT`, and the extended clock is before minute 1740, all three emitters should be active.
-
-If the scene loads during that condition, the moths should already appear populated on the first rendered frame because of preprocessing.
-
-The exact clock variable must come from §0. The particle controller may read the game state but must not change it.
-
-**2. When does the effect stop?**
-
-At 5:00 AM or whenever the phase stops being `NIGHT`, all three emitters should set `emitting = false`.
-
-Existing moths may finish fading over their remaining lifetime of up to 2.4 seconds. After that, the group should be hidden.
-
-I prefer this over making every moth disappear instantly, because a short fade feels more natural.
-
-**3. What happens when the game is paused?**
-
-The moths should freeze in place when the game is paused.
-
-They should not continue flying or spawning while the clock and player are paused.
-
-The particle nodes should use pausable processing and resume from the same state when the game continues.
-
-**4. What happens when the area is hidden?**
-
-If the moth group or its area is intentionally hidden, all three emitters should become invisible and stop emitting.
-
-When the area becomes visible again, the controller checks the night condition.
-
-If the condition is still active, the emitters should restart with preprocessing so the player sees a populated group rather than waiting for new moths to appear.
-
-If the condition is no longer active, they stay hidden.
-
-**5. What happens on the first frame after loading?**
-
-If the scene loads at night before 5:00 AM, I expect the moths to already be visible around the bulbs.
-
-If the scene loads during daytime or after the cutoff, there should be no moths, not even for one frame.
-
-The controller should initialize visibility and emission from the current game state before the scene's first rendered frame.
-
-**6. How many moths can exist?**
-
-Each emitter has an `amount` of 12, with three emitters.
-
-Maximum configured particle capacity:
-
-`3 × 12 = 36 moths`
-
-This should be enough to make the string lights feel alive without filling the entire screen.
-
-The real visible count may be lower because individual particles fade in and out. The GPU performance impact will be measured separately.
-
-### Expected result
-
-I want the final effect to feel subtle. When Hari walks near the string lights, there should be a few pale moths drifting irregularly around the bulbs. Some should move closer to the light while others wander a little farther away.
-
-From a distance, the player should mainly notice that something small is moving around the lights. The moths should add atmosphere without distracting from the story, dialogue, or objects the player needs to inspect.
-
----
-
-## C. Boundaries
-
-The particle effects are only visual additions to Vidiyum Mun.
-
-- Do not change Hari's movement, the 0.38-second walking step interval, collision, or input.
-- Do not change the clock, night phases, dialogue, story logic, or existing test expectations.
-- Do not edit any Assignment 5 shaders or their materials.
-- Particle controllers may read the current game state but must never change it.
-- Keep particle scenes and test code separate from existing gameplay logic.
-
-## D. Evidence split
-
-| Rule | How I will check it |
-|---|---|
-| A fires on every actual footfall | Headless state test using real movement |
-| A does not fire on load, standing still, dialogue, or pause | Headless state test |
-| A appears at Hari's floor position | Headless position assertion, then visual check |
-| A allows overlapping bursts | Headless test with two steps within one lifetime |
-| A survives Hari being freed | Headless lifetime/cleanup test |
-| A has the planned emission, process, and draw settings | Configuration read-back test |
-| A looks like ankle-high dust in dark and bright areas | Frame strips and my in-game check |
-| B activates only during NIGHT before minute 1740 | Headless state test |
-| B stops emitting when the condition ends | Headless state test |
-| B freezes while paused | State test and visual check |
-| B handles hiding and showing correctly | State test and frame strip |
-| B is populated on its first active frame | Movie Maker frame strip |
-| B stays near the bulbs without becoming distracting | Frame strip and in-game check |
-| B has the planned turbulence, attractor, and draw settings | Configuration read-back test |
-
-A headless test can verify node configuration and gameplay conditions, but it cannot prove that the particles actually look correct.
-
-## E. Frame-strip predictions
-
-All frame predictions below assume a 30 FPS Movie Maker capture.
-
-### Effect A — Sand scuff
-
-Use the real deck background near the dark gate, then repeat the preview under the warm string lights.
-
-The preview triggers one footstep at frame 10.
-
-*(Added 2026-11-08 before commit, Shriram's choice:)* With the preview's retrigger export on, a second footstep
-triggers at **frame 21**, 11 frames (0.37 s, one real step) after the first, while the first scuff is still alive.
-
-| Frame | Predicted appearance |
-|---|---|
-| 10 | A small beige puff and a few darker grains appear at ground level |
-| 12 | Dust begins spreading outward while remaining clearly visible |
-| 15 | Main puff is wider, with fine grit moving slightly farther out |
-| 20 | Dust has spread and started fading; the grains are becoming less visible |
-| 30 | Only faint remaining particles should be visible |
-| 50 | The entire scuff should be gone |
-
-The effect should remain small compared with Hari and not rise above his ankles.
-
-### Effect B — Moths
-
-Use the real string-light background, including the dark sky and warm bulbs.
-
-For the preview, begin in the active night condition with preprocessing enabled, then switch to the inactive condition at frame 70.
-
-| Frame | Predicted appearance |
-|---|---|
-| 10 | Moths are already visible around the bulbs because of preprocessing |
-| 30 | Several moths are flying irregularly, with different positions and rotations |
-| 70 | The night condition ends; new particles stop being emitted |
-| 85 | Some existing moths may still be fading away |
-| 145 | All moths should be gone |
-
-A second preview should start outside the night condition and confirm that no moths appear on frame one.
-
-## F. Predicted failures
+## Part K — Predicted failures
 
 | Predicted problem | Check that should catch it |
 |---|---|
-| A's scale curve clips the planned 1.3 peak | Configuration test checks the Curve's maximum; frame strip checks size |
-| A's particles follow Hari instead of remaining where he stepped | Headless check of `local_coords`, followed by a moving-camera visual check |
-| A's particles appear as flat squares or fail to rotate properly | Draw-material read-back and frame strip |
-| B's moths appear too far in front of the bulbs | Position read-back and real-scene frame strip |
-| B's visibility AABB cuts off drifting moths | Frame-strip comparison at the edge of their movement |
-| B's colour or alpha ramp is invisible because vertex colour is not used | Material read-back and visual inspection |
-| B appears during daytime or on the wrong first frame | State test and first-frame capture |
-| A Godot 3 property name silently leaves a setting at its default | Configuration test with a deliberate invalid-name mutation |
+| Unequal original widths cause a shifted or cropped walk frame | Generated-sheet dimension read-back and four-frame strip |
+| Duplicate frame or incorrect timing causes a hitch at the loop seam | Strip across the final-to-first-frame transition |
+| Continuous frame interpolation causes unexpected sprite changes | Track update-mode read-back and frame-by-frame capture |
+| STARTLED restarts when dialogue advances or the flash expires | State pin across E inputs and flash expiration |
+| Animation progresses while Story is paused | Compare flash time and animation position throughout pause |
+| Torso and legs separate visibly at the waist | Frame strips at maximum lean and maximum squash |
+| Walk animation and A6 footstep scuff become misaligned | Gameplay capture and `_travel`/scuff regression test |
+| Facing reverses the wrong image or the lean direction | Left/right visual comparison |
 
-I will keep these as predictions until the tests and real captures confirm or reject them.
+I expect the seam and waist alignment to be the most important visual checks because the source images were not originally prepared as cutout rig pieces.
 
-## G. Performance prices and budgets
+## Part L — Seven short answers
 
-These are **predicted prices before implementation**, not measured results.
+**1. Which route does each clip use?**
 
-| Metric | Effect A: Sand scuff | Effect B: Moths |
-|---|---|---|
-| Particle node | `CPUParticles3D` | `GPUParticles3D` |
-| Emitters | 2 per burst | 3 continuous |
-| Peak instances | 4 bursts | 3 emitters |
-| Peak configured particles | 60 | 36 |
-| Predicted extra headless CPU time | 0.04 ms/frame | 0.005 ms/frame |
-| Predicted extra GPU time | 0.03 ms/frame | 0.06 ms/frame |
-| Headless CPU budget | ≤0.15 ms/frame | Not the primary budget |
-| GPU budget | ≤0.20 ms/frame | ≤0.20 ms/frame |
+WALK uses the sprite-sheet route. Its read-back checks the frame count, sheet layout, discrete track, loop mode and seam timing. STARTLED uses the cutout-rig route, whose read-back additionally checks the hierarchy, separate transform tracks and pose keys.
 
-For A, I will compare the measured headless CPU time against the empty-scene control and the 0.15 ms budget. I will also measure its GPU cost.
+**2. What happens with continuous frame updates?**
 
-For B, the important measurement is GPU time from Godot's Visual Profiler, compared with the 0.20 ms budget. Its headless CPU cost can be close to zero because headless Godot does not actually render or simulate GPU particles in the same way as a real GPU run.
+The integer sprite frame can be evaluated through interpolation rather than being held unchanged between keys. This can produce early or unintended frame changes. A discrete track holds each image until its next key.
 
-Both effects will be measured with the effects enabled and disabled under otherwise identical conditions. I will record the actual numbers even if they exceed these predictions.
+**3. What is `Animation.step`?**
 
-## H. Six technical answers
+WALK uses approximately 0.19091 seconds to match its frame spacing. STARTLED uses 1/30 second for measured frame boundaries. Leaving the default 1/30-second editor grid for WALK could cause newly inserted keys to snap away from the intended stride intervals. Existing stored key times must be checked explicitly.
 
-### 1. Which node types did I choose, and what features do they lack?
+**4. Who owns each animated node?**
 
-I chose `CPUParticles3D` for the sand scuff because it only needs basic movement, gravity, fading, and scaling.
+`Hari/Animator` owns the WalkSheet and StartleRig animation properties. The presentation adapter selects clips. `hari.gd` still owns the original Sprite. The old distance-based texture swap is removed to prevent conflicting presentation systems.
 
-For the moths, I chose `GPUParticles3D` because I want turbulence and attractor interaction. These are features my CPU particle effect doesn't support.
+**5. Which clocks are used?**
 
-### 2. What happens when the parent moves?
+Both animations advance on the idle process tick. Story's STARTLED timer also runs on the process tick. Movement is read from the 60 Hz physics tick. The process-tick boundary disagreement may reach one process frame, approximately 0.0333 seconds at 30 fps.
 
-Both effects have `local_coords = false`.
+**6. What is the loop seam rule?**
 
-This means particles that have already spawned remain in world space instead of moving with their emitter. The scuff stays where Hari stepped, and the moths continue moving around their spawn area even if the emitter node moves.
+The gap from the last frame key to animation length equals one normal frame interval. There must be no duplicate first-frame key at the end. Otherwise, a contact pose can appear to pause at the wrap instead of cycling naturally.
 
-### 3. How many bursts can overlap, and what is the peak count?
+**7. What about imported rigs and loop settings?**
 
-The scuff lifetime is 1.15 seconds, and Hari takes a step every 0.38 seconds.
+My cutout rig is constructed from project-owned artwork, not imported as a skeletal animation. Its loop mode lives on the Godot `Animation` resources: WALK uses `LOOP_LINEAR` and STARTLED uses `LOOP_NONE`.
 
-`ceil(1.15 / 0.38) = 4`
-
-So up to four bursts can overlap.
-
-Each burst has 15 particles, giving a peak configured capacity of 60 particles.
-
-For the moths, three emitters with 12 particles each give a capacity of 36.
-
-### 4. What does a GPU effect cost in a headless test, and what does FPS show with vsync enabled?
-
-A GPU effect can show almost no extra headless CPU cost because the headless test does not draw and process its GPU particles on a real graphics card.
-
-With vsync enabled, FPS often remains at the monitor's refresh rate until the workload causes frames to miss their deadlines. This can hide small performance differences.
-
-That is why I need the Visual Profiler's GPU time, not just FPS.
-
-### 5. What should B show on its first frame, while paused, and while hidden?
-
-With 2.4 seconds of preprocessing, the moths should already be spread around the bulbs on the first active rendered frame.
-
-Without preprocessing, the scene begins with few or no moths, and they gradually appear as the emitter runs.
-
-When the game is paused, the moths should freeze. When the area is hidden, emission stops and the effect isn't displayed. If the area becomes visible while the night condition is still active, the effect should restart and populate again.
-
-### 6. Which settings belong to emission, process, and draw?
-
-**Emission** determines when and where particles appear. It includes `amount`, `one_shot`, `lifetime`, `explosiveness`, and emission shape.
-
-**Process** determines how particles move and change. It includes velocity, gravity, damping, spread, turbulence, scale curves, and colour ramps.
-
-**Draw** determines what the particles look like. It includes the quad mesh, texture, transparency, blend mode, and billboard material.
-
-Separating these helped me understand that a particle effect can trigger correctly while still looking wrong because of its process or draw configuration.
-
----
-
-## Revision 2, 2026-11-08 (Effect A tuning r1, kept by Shriram; the text above is unchanged)
-- **§A.3 SoftDust colour and alpha curve:** alpha at 50 % life 0.18 → **0.30**, at 70 % life 0 → **0.15** (colours and
-  offsets unchanged; 100 % stays 0). So the "visible puff should mostly disappear by about 0.75 seconds" in §A.2 now
-  reads "by about 1.0 s". Reason: Shriram's verdict in play, "the timing was way too fast". Record: TUNING.md, Effect A
-  r1. The lifetime (1.15 s), the overlap rule (at most 4 alive) and the 60-particle peak are unchanged.
-
-## Revision 3, 2026-11-08 (tuning, approved by Shriram; the text above is unchanged)
-- **§A.3 Draw, SoftDust texture** (Effect A r2, kept): the procedural soft circular gradient is alpha 0.85 at the centre,
-  0.30 at 45 % of the radius and 0 at the edge (was 1.0 out to 60 %, 0.4, 0). Reason: Shriram saw "cotton balls" in play.
-- **§B.3 Draw, base quad size** (Effect B r1): 0.07 × 0.045 m → **0.21 × 0.135 m**. Reason: at the real camera distance
-  the moths were 1–3 px specks Shriram could not see. Verdict pending at the time of this revision (TUNING.md, Effect B).
-- **§A.4 #8 position:** the scuff lands at Hari's centre, which reads as behind the front foot while walking; Shriram
-  kept this and records it as a known limitation.
-
-## Revision 4, 2026-11-08 (Effect B tuning, approved by Shriram; the text above is unchanged)
-- **§B.3 colour and alpha ramp** (r2): colours dark umber #3B2F25 (0 %, 100 %) and #4A3B2E (15 %, 70 %); alphas
-  unchanged. §B.2's "pale cream shapes" no longer holds: the bulbs hang in front of the pale villa wall and lit windows,
-  not the dark sky.
-- **§B.3 draw, texture** (r3): the procedurally generated moth silhouette has solid wings and body with a narrow soft
-  edge (at least 700 of 2560 texels above 0.8 alpha). The r1 quad size (0.21 × 0.135 m, revision 3) stays.
-- Shriram's verdict on r3: "it reads as moths". Record: TUNING.md, Effect B r1–r3.
+Instead of checking an imported animation library, I will verify a clean checkout with an empty `.godot` cache, regenerate the derived artwork, run the Godot import, and read back the node hierarchy, animation resources, tracks and loop modes.
