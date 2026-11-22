@@ -1,4 +1,6 @@
-# Tuning log (Assignment 6)
+# Tuning log (Assignments 6 and 7)
+
+*A7 entries are at the end. The A6 entries are unchanged.*
 
 Every strip under `captures/` is a **fixture capture**: a preview scene (`godot/previews/`) rendered by Godot's Movie
 Maker mode at 30 fps on the real renderer (Forward+, Apple M1 Pro), started by Shriram. Claude's reading of a strip is a
@@ -184,3 +186,46 @@ two-winged shapes in clusters around all three spans (`evidence/a6/effect-b-tuni
 **My verdict** (Shriram, running preview, 1280×720): **kept** — "it reads as moths".
 
 **Strips:** `captures/string_light_moths/r0/`, `r1/`, `r2/`, `r3/`. All fixture captures.
+
+---
+
+# Assignment 7 — the startled flinch (cutout rig, `startled` clip)
+
+Strips are fixture captures of `godot/previews/hari_anim_preview.tscn` (the real slice, HUD hidden; loop 2 starts on
+capture frame 10, so clip frame k is capture frame 11 + k; the one-frame hold at 10–11 is the callback-order lag
+CHANGE-BRIEF Part F predicts). Movie Maker, 30 fps, Forward+, Apple M1 Pro, started by Shriram. Only the trigger and
+phase-boundary frames are kept (`captures/startled/r<N>/`), with the preview's per-frame log in `logs/`.
+
+## 2026-11-22 — r0 (as built from the brief)
+
+- **Strip:** `captures/startled/r0/` (frames 9–11, 14, 17, 23, 29, 38, 46, 47; `strip_FIXTURE.png`), log
+  `logs/startled_r0_frames.log`. Commit `874d180`.
+- **Shriram's first verdict (preview, before Claude read anything):** "it works exactly as expected".
+- **Shriram in play, after watching both facings:** "everything is perfect and exactly the way it should be, i tried
+  both facing right and left, the startle worked as expected". Then, asked whether anything would make it better:
+  **"the flinch felt like a pendulum, he flinched back and then came forward, the motion of him going back like this
+  felt a bit unnatural and robotic and not very natural."**
+- **Claude's reading of r0 (a claim):** the lean shows (11° at clip frame 6, still back at 12 and 18), no gap at the
+  waist at this size, mostly recovered by 27, neutral and held at 36; every logged value matches Part D's keys. Two
+  possible disagreements with the table: the feet leave the floor by ~9 cm at frames 6–18 (the 0.05-height jolt reads
+  as a small hop), and the startup eases in — at clip frame 3 Hari is only 25 % of the way to the peak (jolt 0.022 of
+  0.0875 m, lean 2.8° of 11°), because the startup key's transition is 2.0, a value Claude chose in the bake tool,
+  not one from the brief.
+- **Where motion and table disagree (Claude, after Shriram's observation):** Part D calls the startup a "quick upward
+  jolt". With transition 2.0 the body accelerates all the way into frame 6 and reverses there: speeding into the
+  turnaround and swinging back out is a pendulum's motion. A startle is fastest on its first frame and brakes into
+  the tense pose.
+
+## 2026-11-22 — r1 (observation-driven: "felt like a pendulum")
+
+- **Change (one, approved by Shriram: "Approve 0.4"):** the startup key's transition (frame 0, on the Root position,
+  Root scale and Waist rotation tracks) 2.0 → **0.4** (eases out: fastest at frame 0). Key frames 0/6/18/36, their
+  values, the 36-frame length and the other transitions are unchanged. Made in `godot/tools/bake_hari_clips.gd`
+  (`FLINCH_TRANSITIONS`), re-baked; the read-back now pins the transitions. CHANGE-BRIEF Revision 2.
+- **Claude's prediction, before the capture:** clip frame 3 (png 14) ≈ 82 % of the way to the peak (jolt ≈ 0.072 m,
+  lean ≈ 9°) against 25 % in r0; clip frame 1 (png 12) ≈ 37 % (r0 ≈ 3 %); frames 6–36 (png 17 on) identical to r0. In
+  play: a snap back that settles into the held pose instead of a swing through it. If the pendulum feel comes from the
+  recovery rather than the startup, this won't remove it.
+- **Strip:** `captures/startled/r1/` — *pending (Shriram captures).*
+- **Claude's comparison with the prediction:** *pending.*
+- **Shriram's verdict in play:** *pending.*
