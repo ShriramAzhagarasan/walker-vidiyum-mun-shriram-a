@@ -2,66 +2,54 @@
 
 ## Project context
 
-**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, macOS (feature `"4.7"` at
-`godot/project.godot:16`; `README.md:6`). **Renderer:** Forward+ (`project.godot:38`).
-**Main scene:** `res://scenes/intro.tscn` (`project.godot:15`). Both A6 effects live in the
-gameplay scene `res://scenes/slice.tscn` (root `Slice`, `Node3D` at `slice.tscn:78`).
+**Engine:** Godot 4.7.2.stable.official.ed1daf0bf, macOS (`godot/project.godot:16`). **Renderer:**
+Forward+ (`project.godot:38`). **Main scene:** `res://scenes/intro.tscn` (`project.godot:15`). Both A7
+clips play in `res://scenes/slice.tscn` on `Hari`, a `CharacterBody3D` at `slice.tscn:239`
+(`godot/scenes/hari.gd`). A7 adds three nodes under `Hari`, none present today: `WalkSheet`, a
+`Sprite3D` driven by a shared `Hari/AnimationPlayer` through clips `walk_right`/`walk_left` keying
+`WalkSheet:frame`, `:flip_h` and the `:position:y` bob (CHANGE-BRIEF §A.1, §B, §C); `StartleRig/Root`,
+a `Node3D` pivot with `Legs` and `Waist/Torso` flat `Sprite3D` children (billboard disabled), driven
+by the same `AnimationPlayer` through a one-shot `startled` clip (§A.2, §D); and `AnimState`
+(`godot/scenes/hari_anim_state.gd`), the only caller of `AnimationPlayer.play()`, which listens to
+`Story.hari_state_changed` and sets `speed_scale = horizontal_speed / 2.2` during WALK (§A, §C, §G).
 
-**Effect A — Sand scuff on footsteps.** Two `CPUParticles3D` emitters (SoftDust, FineGrit)
-under a `FootstepScuff` root, one instance per footfall (overlap, CHANGE-BRIEF §A.3-A.4). Trigger owner: Hari, a `CharacterBody3D`
-(`slice.tscn:236`, `godot/scenes/hari.gd`). Walked distance in `hari.gd:11,69,72`
-(`STRIDE_M = 0.42`, `_travel += speed * delta`); foot contact at `_travel / STRIDE_M` = 2k + 0.5
-(`hari.gd:74-75`), ~0.38 s at `WALK_SPEED = 2.2` (`godot/logic/hari_spec.gd:4,7`).
-**No footstep signal exists today** — the trigger must detect contact crossings itself.
-Gate on `Story.hari_state == "WALK"` (`godot/autoload/story.gd:25,60`) and
-`Story.movement_locked()` (respected at `hari.gd:43`); pause = tree pause set by `Controls`
-on `pause` (`godot/autoload/controls.gd:19-20`; `godot/logic/input_setup.gd:13`).
-
-**Effect B — Moths around the string lights.** Three `GPUParticles3D` emitters using a
-`ParticleProcessMaterial`, each paired with a `GPUParticlesAttractorSphere3D`. Chosen for
-`turbulence_*` and attractor interaction, which `CPUParticles3D` lacks here (CHANGE-BRIEF §0).
-String lights (poles, bulbs, warm `OmniLight3D` per span) are built by
-`godot/scenes/deck_dressing.gd:11-13,42-46`, attached from `slice.tscn:91`. Condition owner:
-`LoopState.phase == Phase.NIGHT` (enum `godot/autoload/loop_state.gd:18`) and
-`LoopState.clock_minutes < 1740` (sky-lighten threshold `godot/scenes/slice.gd:28`; clock
-written at `loop_state.gd:59`). **No signal fires at minute 1740** — the controller must
-poll each frame. Pause = tree pause.
+**State machine.** `Story` (`godot/autoload/story.gd`) is the sole owner of Hari's shown state:
+`STATES` (`:16`), `hari_state`/`_refresh_state()` (`:25,122-131`), `hari_state_changed(state)` (`:10`),
+`FLASH_SECONDS` incl. 1.2 s STARTLED (`:17`), flash timer in `Story._process` (`:45-56`). `LoopState`
+(`godot/autoload/loop_state.gd`) owns phases and the clock.
 
 ### Tests (all through `scripts/run-test.sh`)
 
 `scripts/run-test.sh <file.gd> <fps|realtime> [timeout-seconds]` runs
-`godot --headless --path godot --script res://tests/<file>`, adds `--fixed-fps <fps>` when
-`$2` is numeric and omits it when `$2` is `realtime`; tees to `logs/<name>_<fps|realtime>.log`
-and exits 1 on `SHADER ERROR`/`SCRIPT ERROR` (`scripts/run-test.sh:1-14`; default timeout 120 s).
-Baseline in `logs/a6-baseline/SUMMARY.txt`. The three wall-clock A2 tests need `realtime`;
-the rest pass at any fps.
+`godot --headless --path godot --script res://tests/<file>`, adds `--fixed-fps <fps>` when `$2` is
+numeric and omits it when `$2` is `realtime`; tees to `logs/<name>_<fps|realtime>.log` and exits 1 on
+`SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (`scripts/run-test.sh:1-14`; default
+timeout 120 s). The three wall-clock A2 suites need `realtime`; the rest pass at any fps.
 
 ```bash
-scripts/run-test.sh test_assets_present.gd 60        # A2  70/70
-scripts/run-test.sh test_audio_mix.gd 60             # A2  10/10
-scripts/run-test.sh test_sound_triggers.gd realtime  # A2  86/86 wall-clock (53/86 at --fixed-fps 60)
-scripts/run-test.sh test_loop_logic.gd realtime      # A2  36/36 wall-clock (4/36  at --fixed-fps 60)
-scripts/run-test.sh test_slice_smoke.gd realtime     # A2  13/13 wall-clock (4/13  at --fixed-fps 60)
-scripts/run-test.sh check_a3_assets.gd 60            # A3  31/31
-scripts/run-test.sh check_a3_selftest.gd 60          # A3  17/17
-scripts/run-test.sh test_night_skip.gd 30            # A5  33/33 (also at 60 and 144)
-scripts/run-test.sh test_materials.gd 60             # A5  156/156
-scripts/run-test.sh normal_map_check.gd 60           # A5  11/11
+scripts/run-test.sh test_assets_present.gd 60                 # A2 70/70
+scripts/run-test.sh test_audio_mix.gd 60                      # A2 10/10
+scripts/run-test.sh test_sound_triggers.gd realtime           # A2 86/86 wall-clock
+scripts/run-test.sh test_loop_logic.gd realtime               # A2 36/36 wall-clock
+scripts/run-test.sh test_slice_smoke.gd realtime              # A2 13/13 wall-clock
+scripts/run-test.sh check_a3_assets.gd 60                     # A3 31/31
+scripts/run-test.sh check_a3_selftest.gd 60                   # A3 17/17
+scripts/run-test.sh test_night_skip.gd 30                     # A5 33/33 (also 60, 144)
+scripts/run-test.sh test_materials.gd 60                      # A5 156/156
+scripts/run-test.sh normal_map_check.gd 60                    # A5 11/11
+scripts/run-test.sh test_footstep_scuff_config.gd 60          # A6
+scripts/run-test.sh test_footstep_scuff_trigger.gd 60         # A6
+scripts/run-test.sh test_string_light_moths_config.gd 60      # A6
+scripts/run-test.sh test_string_light_moths_controller.gd 60  # A6
+scripts/run-test.sh cost_effects.gd 60 300                    # A6 price
 ```
 
-`harness.gd` is the base class; `a3_measure.gd`/`capture_a3.gd` are helpers. New A6 tests
-(CHANGE-BRIEF §D) use the same wrapper and frame `delta`, never `Time.get_ticks_msec()`.
-
-### Headless facts
-`godot` on PATH: `/opt/homebrew/bin/godot` → `~/Downloads/Godot.app/Contents/MacOS/Godot`
-(README's `/Applications` path is wrong here). `timeout` is GNU coreutils at
-`/opt/homebrew/bin/timeout` (exit 124 = hung). Never add `--rendering-driver`.
-- A headless run uses a dummy renderer: it draws no particles and runs no GPU particle
-  process. Node state (emitting, one_shot, amount_ratio, visibility, instance counts) is
-  observable; the look is not. *(Confirmed 2026-11-08: empty video adapter name;
-  `GPUParticles3D.capture_aabb()` stays zero-size after 30 emitting frames.)*
-- A GPU effect's headless CPU price is near zero by construction.
-- Frame strips come from a windowed Movie Maker run, which I start.
+A7 tests use the same wrapper, frame `delta` (never `Time.get_ticks_msec()`), and base class
+`godot/tests/harness.gd` (`tap()`/`key()` + `Input.parse_input_event` `:47-53`; `steps(n)` for n
+physics+process pairs `:42-45`). `godot` on PATH: `/opt/homebrew/bin/godot`; never add
+`--rendering-driver`. Headless uses a dummy renderer: `AnimationPlayer.current_animation`/
+`:current_animation_position`, `Animation.loop_mode`, keyed properties and `Sprite3D.frame`/`visible`
+are observable; the look is not — frame strips are a windowed Movie Maker run Shriram starts.
 
 ## Current change
 
@@ -69,51 +57,63 @@ scripts/run-test.sh normal_map_check.gd 60           # A5  11/11
 
 ## Ownership
 
-Files in `godot/shaders/` are hand-written by Shriram. An agent must never create, edit, or
-rewrite any `.gdshader` file (both A5 shaders and the hint-experiment shader) or the one
-`COLOR` line in `fragment()`. Agent sessions leave `git diff --stat godot/shaders/` empty.
-Shriram's A6 brief text (Parts A–H), every prediction, every verdict and the process-shader
-notes are Shriram's and aren't rewritten. `godot/shaders/particles_generated.gdshader` (Step 6)
-is saved by Shriram from the editor; no agent creates or edits it.
+Files in `godot/shaders/` are hand-written by Shriram. An agent must never create, edit, or rewrite
+any `.gdshader` file (A5 shaders, the hint-experiment shader, and
+`godot/shaders/particles_generated.gdshader`, the A6 process shader Shriram saved from the editor).
+Agent sessions leave `git diff --stat godot/shaders/` empty. Shriram's A7 brief text (Parts A–L),
+every prediction and every verdict are Shriram's and aren't rewritten.
 
-**A6 particle effects** — every per-emitter setting (emission, process, draw, turbulence,
-attractor) lives in scene files under `godot/effects/` (`.tscn` + the `.tres` they
-reference), **not** in code. Scripts in `godot/effects/` may trigger, position, show, hide,
-pause, and free those instances, and may read `LoopState`/`Story`, but must not construct
-`ParticleProcessMaterial`, curves, or ramps programmatically — the values from CHANGE-BRIEF
-§A.3 and §B.3 belong in the scene.
+**A6 particle effects (unchanged)** — every per-emitter setting lives in scene files under
+`godot/effects/` (`.tscn` + `.tres`), not in code. **A7 animation clips** — the `Animation` resources
+and the `AnimationLibrary` holding them live in `godot/animations/` (new) or as sub-resources in the
+scene that owns the `AnimationPlayer`; authored in the editor and never built, keyed, or mutated in
+code at runtime. Scripts may `play()`, seek, set `speed_scale`, read `Story`/`_travel`, and show/hide
+the new nodes — but never construct `Animation` objects or insert tracks or keys programmatically.
+
+## One authority — exactly one script writes to each animated node or property; no second writer added.
+
+| Node or property | Sole writer |
+|---|---|
+| `Hari/WalkSheet` `frame`, `flip_h`, `visible`, `position:y` (bob) | `Hari/AnimationPlayer` via `walk_right`/`walk_left` |
+| `Hari/StartleRig/Root` and children (`Legs`, `Waist`, `Torso`) — visibility and keyed transforms | `Hari/AnimationPlayer` via `startled` |
+| `Hari/StartleRig.scale.x` (cutout rig facing mirror) | `hari.gd` |
+| `Hari/Sprite` artwork, scale, facing, bob, visibility (legacy non-WALK/STARTLED states) | `hari.gd` |
+| `Story.hari_state`, `_base_state`, flash queue and timer | `Story` |
+| Clip selection and `AnimationPlayer.speed_scale` | `Hari/AnimState` (the only `play()` caller) |
 
 ## Godot 4 names
 
-Use Godot 4 names for 4.7.2, not Godot 3 names. If I'm unsure a property or enum exists
-here, I say so instead of guessing.
+Use Godot 4 / 4.7.2 names, not Godot 3 names; if unsure a property or enum exists here, say so.
 
-- **`ParticleProcessMaterial`** (not `ParticlesMaterial`). Ranges are min/max pairs:
-  `initial_velocity_min/_max`, `scale_min/_max`, `damping_min/_max`, `hue_variation_min/_max`.
-  Setting the Godot 3 scalar `initial_velocity`/`scale` leaves the pair at 0 and the scene
-  still loads silently (CHANGE-BRIEF §0). `scale_random` doesn't exist here.
-- **`GPUParticles3D`** (`amount_ratio`, `use_fixed_seed`, `seed`, `preprocess`,
-  `visibility_aabb`, `trail_enabled`, `sub_emitter`) vs **`CPUParticles3D`** (no
-  `amount_ratio`, turbulence, or attractor). Attractor: **`GPUParticlesAttractorSphere3D`**
-  (`radius`, `strength`, `attenuation`, `directionality`).
-- **`StandardMaterial3D`**: `vertex_color_use_as_albedo`, `transparency`, `blend_mode`,
-  `billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES` (= 3).
-- **`Curve`** clamps points to `min_value..max_value` (default 0..1): a 1.3 point needs
-  `max_value >= 1.3` (checked 2026-11-08).
+- **`AnimationPlayer`** (not `AnimatedSprite`/`AnimatedSprite3D`) has `speed_scale` (not
+  `playback_speed`), `current_animation`, `current_animation_position`, `root_node`, `autoplay`,
+  `callback_mode_process` ∈ {`ANIMATION_CALLBACK_MODE_PROCESS_IDLE` (default), `_PROCESS_PHYSICS`}.
+- **`Animation`** has `step`, `length`, `loop_mode` ∈ {`LOOP_NONE`=0, `LOOP_LINEAR`=1,
+  `LOOP_PINGPONG`=2} — **no** boolean `loop`. Value-track update modes: `UPDATE_CONTINUOUS`=0,
+  `UPDATE_DISCRETE`=1, `UPDATE_CAPTURE`=2 (CHANGE-BRIEF §0).
+- **`Sprite3D`**: `hframes`, `vframes`, `frame`, `frame_coords`, `flip_h`, `pixel_size`; the rig's
+  `Legs`/`Torso` need `BILLBOARD_DISABLED` so Waist rotation tilts the torso (§D [E1]). A5/A6
+  reminders hold: `ParticleProcessMaterial` min/max pairs, `GPU`/`CPUParticles3D`, attractors,
+  `StandardMaterial3D`, `Curve` clamping.
 
 ## Out of scope
 
-The A6 change must not touch: Hari's movement, the 0.38 s footstep interval, collision or input
-(`hari.gd`, `controls.gd`, `input_setup.gd`, `hari_spec.gd`); `LoopState`/`Story` logic, phases or
-clock rate (read-only); A5 shaders and materials; the string lights in `deck_dressing.gd` (read-only);
-existing tests and their expectations; `scripts/run-test.sh` (diff it in every review);
-`Story._now()` (`story.gd:203`); any HUD element or 3D object other than the new effect scenes
-and their trigger/controller scripts; `project.godot` renderer, display, physics and autoloads.
+A7 must not touch: Hari's movement, collision or input (`hari.gd` `_physics_process`, `controls.gd`,
+`input_setup.gd`, `hari_spec.gd`); `_travel`, `STRIDE_M`, `WALK_SPEED`, `BOB_M` or the step-bob math
+the A6 scuff reads; `Story`'s state machine, `FLASH_SECONDS` (incl. the 1.2 s STARTLED flash),
+`MIN_LINE_SECONDS`, or the `dialogue.json` lines that hold STARTLED; `LoopState` phases and the clock
+(read-only); A5 shaders and materials; A6 particle scenes, `.tres` and triggers under
+`godot/effects/`; the string lights in `deck_dressing.gd` (read-only); existing tests and their
+expectations; `scripts/run-test.sh` (diff it in every review); any HUD or 3D node other than
+`WalkSheet`, `StartleRig`, `AnimationPlayer` and `AnimState`; `project.godot` renderer, display,
+physics and autoloads. The legacy `Hari/Sprite` must keep working for every non-WALK/STARTLED state.
 
 ## Unconfirmed
 
-- No `AGENTS.md` at the repository root. `godot/effects/` doesn't exist until the first build.
-- Editor sessions rewrite `project.godot`, `default_bus_layout.tres` and scenes; restore
-  with git after each (TEST-REPORT A5.8). Assumed to still hold for A6.
-- Whether a hidden `GPUParticles3D` keeps simulating in 4.7.2 is unconfirmed; B.4 stops
-  emission explicitly when hidden, so tests assert `emitting`/`visible`, not GPU state.
+- No `AGENTS.md` at the repository root. `godot/animations/`, `Hari/WalkSheet`, `Hari/StartleRig`,
+  `Hari/AnimationPlayer` and `Hari/AnimState` do not exist until the A7 build begins.
+- Editor sessions rewrite `project.godot`, `default_bus_layout.tres` and scenes; restore with git
+  after each (TEST-REPORT A5.8 / A6). Assumed to still hold for A7.
+- Whether a hidden `AnimationPlayer` keeps advancing `current_animation_position` in 4.7.2 is
+  unconfirmed; A7 tests should assert `is_playing()`, `current_animation` and
+  `:current_animation_position` directly, not infer from visibility alone.
