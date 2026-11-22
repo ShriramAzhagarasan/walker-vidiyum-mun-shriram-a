@@ -203,8 +203,11 @@ func _tint_characters(m: float) -> void:
 	var night := Color(0.74, 0.75, 0.88)
 	var dawn := Color(1.0, 0.93, 0.88)
 	var t_dawn := clampf((m - 1740.0) / 60.0, 0.0, 1.0)
-	for pair in [[hari, hari.get_node("Sprite")], [manikandan, manikandan_sprite], [advay, advay.get_node("Sprite")], [krishna, krishna.get_node("Sprite")]]:
+	# Hari's A7 walk sheet and startled cutout parts take the same tint as his Sprite (modulate only, never keyed).
+	var hari_sprites := [hari.get_node("Sprite"), hari.get_node("WalkSheet"), hari.get_node("StartleRig/Root/Legs"), hari.get_node("StartleRig/Root/Waist/Torso")]
+	for pair in [[hari, hari_sprites], [manikandan, [manikandan_sprite]], [advay, [advay.get_node("Sprite")]], [krishna, [krishna.get_node("Sprite")]]]:
 		var x: float = pair[0].global_position.x
 		var warm := smoothstep(4.0, 6.0, x) * (1.0 - smoothstep(19.0, 21.0, x))   # under the string lights
 		var lit := night.lerp(Color(1.0, 0.94, 0.84), warm * 0.85)
-		pair[1].modulate = lit.lerp(dawn, t_dawn).lerp(Color.WHITE, sunrise)
+		for sprite: Sprite3D in pair[1]:
+			sprite.modulate = lit.lerp(dawn, t_dawn).lerp(Color.WHITE, sunrise)

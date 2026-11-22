@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Animation" path="res://animations/hidden.tres" id="1_nwv5h"]
+[ext_resource type="Animation" path="res://animations/startled.tres" id="2_u7vlq"]
+[ext_resource type="Animation" path="res://animations/walk_left.tres" id="3_n0uha"]
+[ext_resource type="Animation" path="res://animations/walk_right.tres" id="4_x3nsy"]
+
+[resource]
+_data = {
+&"hidden": ExtResource("1_nwv5h"),
+&"startled": ExtResource("2_u7vlq"),
+&"walk_left": ExtResource("3_n0uha"),
+&"walk_right": ExtResource("4_x3nsy")
+}

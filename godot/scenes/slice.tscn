@@ -20,6 +20,10 @@
 [ext_resource type="Script" path="res://effects/footstep_scuff_trigger.gd" id="18_scuff"]
 [ext_resource type="Script" path="res://effects/string_light_moths_controller.gd" id="19_moths"]
 [ext_resource type="Script" path="res://effects/effects_debug_keys.gd" id="20_debugkeys"]
+[ext_resource type="Texture2D" path="res://assets/art/hari/walk_sheet.png" id="21_walksheet"]
+[ext_resource type="Texture2D" path="res://assets/art/hari/startled_legs.png" id="22_legs"]
+[ext_resource type="Texture2D" path="res://assets/art/hari/startled_torso.png" id="23_torso"]
+[ext_resource type="AnimationLibrary" path="res://animations/hari_clips.tres" id="24_clips"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.11, 0.1, 0.31, 1)
@@ -257,6 +261,41 @@ pixel_size = 0.004
 font_size = 40
 outline_size = 8
 text = "IDLE"
+
+[node name="WalkSheet" type="Sprite3D" parent="Hari"]
+visible = false
+position = Vector3(0, 0.875, 0)
+pixel_size = 0.0025289017
+billboard = 2
+alpha_cut = 2
+texture = ExtResource("21_walksheet")
+hframes = 4
+
+[node name="StartleRig" type="Node3D" parent="Hari"]
+
+[node name="Root" type="Node3D" parent="Hari/StartleRig"]
+visible = false
+
+[node name="Legs" type="Sprite3D" parent="Hari/StartleRig/Root"]
+position = Vector3(0, 0.875, 0)
+pixel_size = 0.0025289017
+alpha_cut = 2
+texture = ExtResource("22_legs")
+
+[node name="Waist" type="Node3D" parent="Hari/StartleRig/Root"]
+position = Vector3(-0.0354046, 0.8092486, 0)
+
+[node name="Torso" type="Sprite3D" parent="Hari/StartleRig/Root/Waist"]
+position = Vector3(0.0354046, 0.0657514, 0.002)
+pixel_size = 0.0025289017
+alpha_cut = 2
+texture = ExtResource("23_torso")
+
+[node name="Animator" type="AnimationPlayer" parent="Hari"]
+root_node = NodePath("..")
+libraries = {
+&"": ExtResource("24_clips")
+}
 
 [node name="FootstepScuffs" type="Node3D" parent="."]
 script = ExtResource("18_scuff")
