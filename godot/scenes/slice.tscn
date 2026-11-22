@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/hari/startled_legs.png" id="22_legs"]
 [ext_resource type="Texture2D" path="res://assets/art/hari/startled_torso.png" id="23_torso"]
 [ext_resource type="AnimationLibrary" path="res://animations/hari_clips.tres" id="24_clips"]
+[ext_resource type="Script" path="res://scenes/hari_anim_state.gd" id="25_animstate"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.11, 0.1, 0.31, 1)
@@ -296,6 +297,9 @@ root_node = NodePath("..")
 libraries = {
 &"": ExtResource("24_clips")
 }
+
+[node name="AnimState" type="Node" parent="Hari"]
+script = ExtResource("25_animstate")
 
 [node name="FootstepScuffs" type="Node3D" parent="."]
 script = ExtResource("18_scuff")
