@@ -25,9 +25,9 @@ const FLINCH_KEYS := [
 	[18, 0.04, 1.02, 0.96, 8.0],                 ## Recovery begins
 	[36, 0.0, 1.0, 1.0, 0.0],
 ]
-## Key transitions (Godot easing exponents), so spacing follows the phase: accelerate into Active (> 1 eases in),
-## near-even through Active, settle through Recovery (< 1 eases out).
-const FLINCH_TRANSITIONS := [2.0, 1.0, 0.5, 1.0]
+## Key transitions (Godot easing exponents; < 1 eases out, fastest at the key): snap out of the start key (TUNING
+## r1: 2.0 eased in and swung through the peak like a pendulum), near-even through Active, settle through Recovery.
+const FLINCH_TRANSITIONS := [0.4, 1.0, 0.5, 1.0]
 
 func _init() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))

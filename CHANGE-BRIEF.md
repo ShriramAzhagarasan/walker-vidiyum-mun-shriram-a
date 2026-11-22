@@ -400,3 +400,12 @@ The gap from the last frame key to animation length equals one normal frame inte
 My cutout rig is constructed from project-owned artwork, not imported as a skeletal animation. Its loop mode lives on the Godot `Animation` resources: WALK uses `LOOP_LINEAR` and STARTLED uses `LOOP_NONE`.
 
 Instead of checking an imported animation library, I will verify a clean checkout with an empty `.godot` cache, regenerate the derived artwork, run the Godot import, and read back the node hierarchy, animation resources, tracks and loop modes.
+
+---
+
+## Revision 2, 2026-11-22 (Startled flinch tuning r1, approved by Shriram; the text above is unchanged)
+- **§D motion keys, transitions** (not stated in Part D; Claude had chosen them in the bake tool): the start key on
+  frame 0 eases **out** (transition 0.4, fastest at frame 0) instead of in (2.0). Active (1.0) and Recovery (0.5) are
+  unchanged, as are the key frames 0/6/18/36, their values and the 36-frame length. Reason: Shriram in play, "the
+  flinch felt like a pendulum, he flinched back and then came forward … a bit unnatural and robotic". Record:
+  TUNING.md, A7 r0–r1. Verdict pending at the time of this revision.

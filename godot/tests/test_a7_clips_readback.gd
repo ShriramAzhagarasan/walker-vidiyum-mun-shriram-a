@@ -16,6 +16,8 @@ const FLINCH_LENGTH := 36
 ## Part D motion keys: [frame, jolt (character heights), scale x, scale y, waist lean (degrees backward)].
 const FLINCH_KEYS := [[0, 0.0, 1.0, 1.0, 0.0], [6, 0.05, 1.04, 0.93, 11.0], [18, 0.04, 1.02, 0.96, 8.0], [36, 0.0, 1.0, 1.0, 0.0]]
 const HEIGHT_M := 1.75
+## Key transitions on the three flinch tracks (TUNING r1: the start key snaps out, 0.4, instead of easing in, 2.0).
+const FLINCH_TRANSITIONS := [0.4, 1.0, 0.5, 1.0]
 ## Every clip name the adapter (hari_anim_state.gd) requests.
 const REQUESTED := [&"walk_right", &"walk_left", &"startled", &"hidden"]
 
@@ -157,6 +159,7 @@ func _startled(clip: Animation, hari: Node3D) -> void:
 			var want: Vector3 = tracks[path].call(row)
 			var got: Vector3 = clip.track_get_key_value(t, k)
 			check("startled: %s value on frame %d is %s" % [path, frame, want], got.is_equal_approx(want), got)
+			check("startled: %s transition on frame %d is %.1f" % [path, frame, FLINCH_TRANSITIONS[k]], is_equal_approx(clip.track_get_key_transition(t, k), FLINCH_TRANSITIONS[k]), clip.track_get_key_transition(t, k))
 	# Two parts that move independently (Part D): the waist turns the torso, the root moves both.
 	var legs := hari.get_node_or_null("StartleRig/Root/Legs") as Sprite3D
 	var torso := hari.get_node_or_null("StartleRig/Root/Waist/Torso") as Sprite3D

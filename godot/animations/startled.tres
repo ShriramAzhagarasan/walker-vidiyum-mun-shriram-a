@@ -34,7 +34,7 @@ tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.6, 1.2),
-"transitions": PackedFloat32Array(2, 1, 0.5, 1),
+"transitions": PackedFloat32Array(0.4, 1, 0.5, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 0.0875, 0), Vector3(0, 0.07, 0), Vector3(0, 0, 0)]
 }
@@ -46,7 +46,7 @@ tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.6, 1.2),
-"transitions": PackedFloat32Array(2, 1, 0.5, 1),
+"transitions": PackedFloat32Array(0.4, 1, 0.5, 1),
 "update": 0,
 "values": [Vector3(1, 1, 1), Vector3(1.04, 0.93, 1), Vector3(1.02, 0.96, 1), Vector3(1, 1, 1)]
 }
@@ -58,7 +58,7 @@ tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.6, 1.2),
-"transitions": PackedFloat32Array(2, 1, 0.5, 1),
+"transitions": PackedFloat32Array(0.4, 1, 0.5, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 0, 0.19198622), Vector3(0, 0, 0.13962634), Vector3(0, 0, 0)]
 }
