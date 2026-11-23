@@ -1,0 +1,1116 @@
+{
+ "schema_version": 1,
+ "teaching_contract": "code-then-result-v1",
+ "game": {
+  "project": "godot/",
+  "build_id": "4297580a4abd4b211d4c570742fa84c360b65b7c532b785958cc2f370be9e7e7",
+  "git": "b50089b"
+ },
+ "files": [
+  {
+   "path": "animations/hari_clips.tres",
+   "sha256": "0a46724280aab02bedc9d12727204670f569cc8c3c452d1bd4dd01af4acac247",
+   "role": "Hari/Animator's library (baked)",
+   "component_ids": [
+    "walk",
+    "flinch"
+   ]
+  },
+  {
+   "path": "animations/hidden.tres",
+   "sha256": "28c4b4155ce8dfe4e257ab648392955effcabf2cba3bd82ddef54e04ef312551",
+   "role": "clip for every state the clips don't cover",
+   "component_ids": [
+    "state"
+   ]
+  },
+  {
+   "path": "animations/startled.tres",
+   "sha256": "17f8847a64cf8bb8dd2abfa926c9c32c2b7620689f0c6cd0cbe6d4da8d9cb505",
+   "role": "rig clip, one-shot (baked)",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "animations/walk_left.tres",
+   "sha256": "16f03554628c1bf9c9737e031ddfb04c818de2b02f840985eaa049910b8e40c8",
+   "role": "sprite clip, facing left (baked)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "animations/walk_right.tres",
+   "sha256": "0eed1269bf901a4ee53dcd54d721a6e6e81cb1244dadcf5c0b2c4295cb744d06",
+   "role": "sprite clip, facing right (baked)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/startled.png",
+   "sha256": "ce6bae9413ed803499cc8c55e951e75af17965abf5db7197411b91299b4865df",
+   "role": "the rig parts' source art (A2)",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "assets/art/hari/startled.png.import",
+   "sha256": "09f303a57d9b43e007f427545e57f3337551b54d005d4151574fe38a5b9ac4c4",
+   "role": "the rig parts' source art (A2)",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "assets/art/hari/startled_legs.png",
+   "sha256": "8613ccb2b890ae53f322eb0ad6a701a76f0f53bb6725e1ac7cd09dec720e561a",
+   "role": "rig part: legs (cut by scripts/split_hari_startled.py)",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "assets/art/hari/startled_legs.png.import",
+   "sha256": "b87f915e89f2cc97d50bb2af1d4cbfc18a19fa21a045d821dab53e1b1c7ededd",
+   "role": "rig part: legs (cut by scripts/split_hari_startled.py)",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "assets/art/hari/startled_torso.png",
+   "sha256": "710f440ba80ee1489a05459fcd8798245b3cfd399462dfed887a645a849cb032",
+   "role": "rig part: torso (cut by scripts/split_hari_startled.py)",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "assets/art/hari/startled_torso.png.import",
+   "sha256": "c47997c7af510c9773dd6eaef46eb7a19c6943f7b1eb10b41a802cf3e60e49dd",
+   "role": "rig part: torso (cut by scripts/split_hari_startled.py)",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_1.png",
+   "sha256": "6bd79a799d2e0f0eeb120c97a7dd1071aad8bb396cc04c61a9d30c315ad612c8",
+   "role": "the sheet's source frames, Hari's FLUX.2 [klein] art (A2)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_1.png.import",
+   "sha256": "2375c00e48bba3c49b801f8ec303d16c8eebf8b9761b9c70fecc53d7e9488e4e",
+   "role": "the sheet's source frames, Hari's FLUX.2 [klein] art (A2)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_2.png",
+   "sha256": "89683a4794d85e8e2ce8badd04ca110197e8adc9cac644c27fe2fb2b82ca2759",
+   "role": "the sheet's source frames, Hari's FLUX.2 [klein] art (A2)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_2.png.import",
+   "sha256": "78adf96facfb839fb305e2477faf0117661f29001e776ed7bbe5bb8755ecdf6e",
+   "role": "the sheet's source frames, Hari's FLUX.2 [klein] art (A2)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_3.png",
+   "sha256": "ebb8933b1c5beb345256853e50512168fc21128e30cd13e4935b629d413d85c9",
+   "role": "the sheet's source frames, Hari's FLUX.2 [klein] art (A2)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_3.png.import",
+   "sha256": "3635446d3102a73ad4b30fc599b5f1ea597e8fed83f84a3b3c949d14b1533c7e",
+   "role": "the sheet's source frames, Hari's FLUX.2 [klein] art (A2)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_4.png",
+   "sha256": "89683a4794d85e8e2ce8badd04ca110197e8adc9cac644c27fe2fb2b82ca2759",
+   "role": "the sheet's source frames, Hari's FLUX.2 [klein] art (A2)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_4.png.import",
+   "sha256": "e89a57299c357e6d4c67e7e0316a9fe325a4fa4a459f779e89d7eb59ee4623a2",
+   "role": "the sheet's source frames, Hari's FLUX.2 [klein] art (A2)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_sheet.png",
+   "sha256": "688d2d89a9a0203d1416c26703a923f4ffbf0db539f2d42e82f4d4ad8c8d8ee8",
+   "role": "the 4 x 1 walk sheet (packed by scripts/pack_hari_walk.py)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "assets/art/hari/walk_sheet.png.import",
+   "sha256": "b908d4b5f0dd292c3d64426eb0ec82f44d8054bb2a3225fdbce4471a9a71dfc2",
+   "role": "the 4 x 1 walk sheet (packed by scripts/pack_hari_walk.py)",
+   "component_ids": [
+    "walk"
+   ]
+  },
+  {
+   "path": "autoload/story.gd",
+   "sha256": "f12fd0ebcfad715e09d9b280cb4f4e57e0e06542ed42a81ca4f77c0210bd5c59",
+   "role": "shown state, hari_state_changed, flash timer on the process tick",
+   "component_ids": [
+    "state"
+   ]
+  },
+  {
+   "path": "previews/hari_anim_preview.gd",
+   "sha256": "a724f4420df4e61d91854c49797453d812c3ff692ecb4c48827df7bbf309787b",
+   "role": "FIXTURE preview for the frame strips",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "previews/hari_anim_preview.tscn",
+   "sha256": "f5627d45709b72df38ce9f380f5ed3161b65ba9ddfb823b1f68476560710116b",
+   "role": "FIXTURE preview for the frame strips",
+   "component_ids": [
+    "flinch"
+   ]
+  },
+  {
+   "path": "scenes/hari.gd",
+   "sha256": "d21076a5e2b1c0cf8a9781555235be6524c06b6ec4eb251a1cb72e265f6eb01f",
+   "role": "hides the legacy Sprite in WALK/STARTLED; mirrors StartleRig",
+   "component_ids": [
+    "state"
+   ]
+  },
+  {
+   "path": "scenes/hari_anim_state.gd",
+   "sha256": "8a2c453f142f658892d80888d84bf7f3de705f7f45faf1cd815fd12ac7022a01",
+   "role": "the adapter: only play() caller, speed_scale",
+   "component_ids": [
+    "state"
+   ]
+  },
+  {
+   "path": "scenes/slice.gd",
+   "sha256": "978889ef20cd409fe694784e462087f468da69b6de5deddea9b0411be205f39e",
+   "role": "modulate tint of Hari's sprites (second, non-keyed writer)",
+   "component_ids": [
+    "state"
+   ]
+  },
+  {
+   "path": "scenes/slice.tscn",
+   "sha256": "4140e06765f3926a94cc5f16ee9df282e089b898c24444ad97d6f57befdc6de3",
+   "role": "Hari/WalkSheet, StartleRig, Animator, AnimState nodes",
+   "component_ids": [
+    "state",
+    "walk",
+    "flinch"
+   ]
+  },
+  {
+   "path": "tests/harness.gd",
+   "sha256": "42be05afeb492c321c99324e8ffd509187dd2dcac64b6e720f70f5b05d53e4bf",
+   "role": "test base class: keys via Input.parse_input_event, steps(n)",
+   "component_ids": [
+    "tests"
+   ]
+  },
+  {
+   "path": "tests/test_a7_clips_readback.gd",
+   "sha256": "252583359dfd380e433fe34f12b23a83a53e04744dc4e6112be9f2b48209641c",
+   "role": "read-back of every clip (track_problems)",
+   "component_ids": [
+    "tests"
+   ]
+  },
+  {
+   "path": "tests/test_a7_pins.gd",
+   "sha256": "b7905bb58e21e7dcbb7f0896e591bd906feab169e9c00ad1371af4ba420e1cb2",
+   "role": "behaviour pins before and after A7",
+   "component_ids": [
+    "tests"
+   ]
+  },
+  {
+   "path": "tests/test_a7_state.gd",
+   "sha256": "ca611f5dc31c2cc853665d7b680fe46efc66237b28a54e9284ec9b7508494d1d",
+   "role": "state table, authority and edges",
+   "component_ids": [
+    "tests"
+   ]
+  },
+  {
+   "path": "tools/bake_hari_clips.gd",
+   "sha256": "648fa55341a77748024ec0f61c95ec4ecc6295efd2e8ead1d4ef2aeb6f10e9f9",
+   "role": "bakes every clip from the brief's tables",
+   "component_ids": [
+    "flinch",
+    "walk"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "walk",
+   "explanation": "The sprite clip (loops): Hari/WalkSheet, a Sprite3D on walk_sheet.png (4 x 1 cells of 286 x 692, packed by scripts/pack_hari_walk.py from walk_1..4.png, Hari's FLUX.2 [klein] art from A2); clips walk_right / walk_left baked by tools/bake_hari_clips.gd: 5.2381 fps, step 0.19091 s, LOOP_LINEAR, discrete frame keys 0-3, flip_h per facing, continuous bob; the library hari_clips.tres on Hari/Animator in slice.tscn.",
+   "beat_ids": [
+    "B02",
+    "B10",
+    "B11"
+   ],
+   "files": [
+    "animations/hari_clips.tres",
+    "animations/walk_left.tres",
+    "animations/walk_right.tres",
+    "assets/art/hari/walk_1.png",
+    "assets/art/hari/walk_1.png.import",
+    "assets/art/hari/walk_2.png",
+    "assets/art/hari/walk_2.png.import",
+    "assets/art/hari/walk_3.png",
+    "assets/art/hari/walk_3.png.import",
+    "assets/art/hari/walk_4.png",
+    "assets/art/hari/walk_4.png.import",
+    "assets/art/hari/walk_sheet.png",
+    "assets/art/hari/walk_sheet.png.import",
+    "scenes/slice.tscn",
+    "tools/bake_hari_clips.gd"
+   ]
+  },
+  {
+   "id": "flinch",
+   "explanation": "The rig clip (commits): StartleRig/Root with flat Sprite3D parts Legs and Waist/Torso (startled_legs.png / startled_torso.png cut by scripts/split_hari_startled.py); clip startled baked from CHANGE-BRIEF Part D by tools/bake_hari_clips.gd: 36 frames at 30 fps, LOOP_NONE, keys on frames 0/6/18/36, transitions 0.4/1/0.5/1 after tuning r1; the FIXTURE preview previews/hari_anim_preview.* that Shriram captured the strips from.",
+   "beat_ids": [
+    "B02",
+    "B08",
+    "B09",
+    "B14",
+    "B15"
+   ],
+   "files": [
+    "animations/hari_clips.tres",
+    "animations/startled.tres",
+    "assets/art/hari/startled.png",
+    "assets/art/hari/startled.png.import",
+    "assets/art/hari/startled_legs.png",
+    "assets/art/hari/startled_legs.png.import",
+    "assets/art/hari/startled_torso.png",
+    "assets/art/hari/startled_torso.png.import",
+    "previews/hari_anim_preview.gd",
+    "previews/hari_anim_preview.tscn",
+    "scenes/slice.tscn",
+    "tools/bake_hari_clips.gd"
+   ]
+  },
+  {
+   "id": "state",
+   "explanation": "State machine, authority and clocks: Story (autoload/story.gd) owns the shown state and the 1.2 s flash timer on the process tick; scenes/hari_anim_state.gd (Hari/AnimState) is the only play() caller and sets speed_scale; hari.gd hides its legacy Sprite in WALK/STARTLED and mirrors StartleRig; slice.gd tints the sprites' modulate (a second, non-keyed writer); clip 'hidden' for every other state.",
+   "beat_ids": [
+    "B05",
+    "B06",
+    "B07",
+    "B12",
+    "B13"
+   ],
+   "files": [
+    "animations/hidden.tres",
+    "autoload/story.gd",
+    "scenes/hari.gd",
+    "scenes/hari_anim_state.gd",
+    "scenes/slice.gd",
+    "scenes/slice.tscn"
+   ]
+  },
+  {
+   "id": "tests",
+   "explanation": "The A7 tests: test_a7_clips_readback.gd (track_problems, key times, loop modes, seams; 147 checks), test_a7_state.gd (state table, authority, edges in each phase; 102), test_a7_pins.gd (19 pins before and after), all on the harness base class; the three mutations and the empty-cache run.",
+   "beat_ids": [
+    "B03",
+    "B04",
+    "B16"
+   ],
+   "files": [
+    "tests/harness.gd",
+    "tests/test_a7_clips_readback.gd",
+    "tests/test_a7_pins.gd",
+    "tests/test_a7_state.gd"
+   ]
+  }
+ ],
+ "excerpts": [
+  {
+   "beat_id": "B03",
+   "path": "tests/test_a7_clips_readback.gd",
+   "start_line": 48,
+   "end_line": 55,
+   "text": "\t\t\t\tAnimation.TYPE_BLEND_SHAPE:\n\t\t\t\t\tvar mesh := node as MeshInstance3D\n\t\t\t\t\tif mesh == null or mesh.find_blend_shape_by_name(sub) == -1:\n\t\t\t\t\t\tproblems.append(\"%s track %d: no blend shape %s on %s\" % [clip_name, t, sub, node.name])\n\t\t\t\t_:\n\t\t\t\t\tif not (sub in node):\n\t\t\t\t\t\tproblems.append(\"%s track %d: %s has no property %s\" % [clip_name, t, node.name, sub])\n\treturn problems"
+  },
+  {
+   "beat_id": "B06",
+   "path": "autoload/story.gd",
+   "start_line": 45,
+   "end_line": 54,
+   "text": "func _process(delta: float) -> void:\n\tif _whiteout_in >= 0.0:\n\t\t_whiteout_in -= delta\n\t\tif _whiteout_in < 0.0:\n\t\t\tset_hari_state(\"WHITEOUT\")\n\tif not _flashes.is_empty():\n\t\t_flashes[0][1] -= delta\n\t\tif _flashes[0][1] <= 0.0:\n\t\t\t_flashes.pop_front()\n\t\t\t_refresh_state()"
+  },
+  {
+   "beat_id": "B08",
+   "path": "tools/bake_hari_clips.gd",
+   "start_line": 18,
+   "end_line": 27,
+   "text": "const FLINCH_FPS := 30.0\nconst FLINCH_LENGTH := 36                        ## frames; = STARTLED's 1.2 s flash (story.gd:17)\nconst HEIGHT_M := 1.75\n## Part D motion keys: [frame, jolt (character heights), scale x, scale y, waist lean (degrees backward)].\nconst FLINCH_KEYS := [\n\t[0, 0.0, 1.0, 1.0, 0.0],\n\t[6, 0.05, 1.04, 0.93, 11.0],                 ## Active begins: peak jolt and lean\n\t[18, 0.04, 1.02, 0.96, 8.0],                 ## Recovery begins\n\t[36, 0.0, 1.0, 1.0, 0.0],\n]"
+  },
+  {
+   "beat_id": "B10",
+   "path": "animations/walk_right.tres",
+   "start_line": 4,
+   "end_line": 17,
+   "text": "length = 0.7636363636363634\nloop_mode = 1\nstep = 0.19090909\ntracks/0/type = \"value\"\ntracks/0/imported = false\ntracks/0/enabled = true\ntracks/0/path = NodePath(\"WalkSheet:frame\")\ntracks/0/interp = 1\ntracks/0/loop_wrap = true\ntracks/0/keys = {\n\"times\": PackedFloat32Array(0, 0.19090909, 0.38181818, 0.57272726),\n\"transitions\": PackedFloat32Array(1, 1, 1, 1),\n\"update\": 1,\n\"values\": [0, 1, 2, 3]"
+  },
+  {
+   "beat_id": "B12",
+   "path": "scenes/hari_anim_state.gd",
+   "start_line": 16,
+   "end_line": 26,
+   "text": "func _on_state(state: String) -> void:\n\tmatch state:\n\t\t\"WALK\":\n\t\t\t_play_walk(fmod(hari._travel, CYCLE_M) / Spec.WALK_SPEED)   # Part C start phase: same frame as _travel\n\t\t\"STARTLED\":\n\t\t\tanimator.speed_scale = 1.0\n\t\t\tanimator.play(&\"startled\")\n\t\t\tanimator.seek(0.0, true)             # from frame 0 even if a startled clip was already loaded\n\t\t_:\n\t\t\tanimator.speed_scale = 1.0\n\t\t\tanimator.play(&\"hidden\")"
+  },
+  {
+   "beat_id": "B14",
+   "path": "animations/startled.tres",
+   "start_line": 29,
+   "end_line": 40,
+   "text": "tracks/2/type = \"value\"\ntracks/2/imported = false\ntracks/2/enabled = true\ntracks/2/path = NodePath(\"StartleRig/Root:position\")\ntracks/2/interp = 1\ntracks/2/loop_wrap = true\ntracks/2/keys = {\n\"times\": PackedFloat32Array(0, 0.2, 0.6, 1.2),\n\"transitions\": PackedFloat32Array(0.4, 1, 0.5, 1),\n\"update\": 0,\n\"values\": [Vector3(0, 0, 0), Vector3(0, 0.0875, 0), Vector3(0, 0.07, 0), Vector3(0, 0, 0)]\n}"
+  }
+ ],
+ "exclusions": [
+  {
+   "path": ".DS_Store",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "MATERIALS.md",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/.gitkeep",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/beach_backdrop.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/beach_backdrop.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/fire_glow.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/fire_glow.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/marble.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/marble.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/suv.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/suv.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/villa.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/env/villa.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/.gitkeep",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/idle.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/idle.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/keys.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/keys.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/notes.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/notes.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/overhear.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/overhear.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/phone.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/phone.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/relief.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/relief.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/talk.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/talk.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/walk.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/walk.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/whiteout.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/hari/whiteout.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/intro/intro_1.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/intro/intro_1.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/intro/intro_2.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/intro/intro_2.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/intro/intro_3.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/intro/intro_3.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/intro/intro_4.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/intro/intro_4.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/.gitkeep",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/advay.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/advay.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/krishna.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/krishna.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/manikandan.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/manikandan.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/manikandan_phone.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/npc/manikandan_phone.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/art/ui/.gitkeep",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/music/.gitkeep",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/music/gaana_loop.ogg",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/music/gaana_loop.ogg.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/music/party_loop.ogg",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/music/party_loop.ogg.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/.gitkeep",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/clue_saved.ogg",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/clue_saved.ogg.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/dawn_crash.ogg",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/dawn_crash.ogg.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/keys_exchanged.ogg",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/keys_exchanged.ogg.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/phone_buzz.ogg",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/phone_buzz.ogg.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/safe_dawn.ogg",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/audio/sfx/safe_dawn.ogg.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/models/fence_segment.glb",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/models/fence_segment.glb.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/models/rock_shrine.glb",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/models/rock_shrine.glb.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/models/suv.glb",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/models/suv.glb.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/hint_strip_3x1.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/hint_strip_3x1.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/ATTRIBUTION.md",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/marble_01_diff_2k.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/marble_01_diff_2k.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/marble_01_nor_dx_2k.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/marble_01_nor_dx_2k.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/marble_01_nor_gl_2k.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/marble_01_nor_gl_2k.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/marble_01_rough_2k.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "assets/textures/marble_01/marble_01_rough_2k.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "autoload/controls.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "autoload/loop_state.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "autoload/sound_bank.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "data/dialogue.json",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "default_bus_layout.tres",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "effects/effects_debug_keys.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "effects/footstep_scuff.tscn",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "effects/footstep_scuff_trigger.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "effects/moth.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "effects/moth.png.import",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "effects/moth.tres",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "effects/string_light_moths.tscn",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "effects/string_light_moths_controller.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "logic/hari_spec.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "logic/input_setup.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "logic/story_data.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "materials/hint_a_source_color.tres",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "materials/hint_b_no_hint.tres",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "materials/marble_dry.tres",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "materials/marble_wet.tres",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "materials/night_skip.tres",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "previews/footstep_scuff_preview.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "previews/footstep_scuff_preview.tscn",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "previews/string_light_moths_preview.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "previews/string_light_moths_preview.tscn",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "project.godot",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/a3_showcase.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/a3_showcase.tscn",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/art3d.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/billboard_art.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/blob_shadow.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/camera_rig.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/deck_dressing.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/environment_fill.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/fallback_prop.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/hint_experiment.tscn",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/intro.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/intro.tscn",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/scratch_standard.tscn",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "scenes/textured_surface.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "shaders/deck_marble.gdshader",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "shaders/hint_experiment.gdshader",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "shaders/night_skip.gdshader",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "shaders/particles_generated.gdshader",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "shaders/standard_generated.gdshader",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/a3_measure.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/capture_a3.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/check_a3_assets.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/check_a3_selftest.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/cost_effects.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/data/a3_brief.json",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/data/curl/.gdignore",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/data/curl/floor_tiles_06_nor_dx_2k.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/data/curl/floor_tiles_06_nor_gl_2k.png",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/normal_map_check.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_assets_present.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_audio_mix.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_footstep_scuff_config.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_footstep_scuff_trigger.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_loop_logic.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_materials.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_night_skip.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_slice_smoke.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_sound_triggers.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_string_light_moths_config.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tests/test_string_light_moths_controller.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tools/capture_a5.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tools/capture_intro.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tools/capture_shots.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tools/moth_texture.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tools/write_hint_strip.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "tools/write_moth_texture.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "ui/dialogue_panel.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "ui/hud.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "ui/night_skip_driver.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "ui/notes_toast.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "ui/screen_cards.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "ui/status_bar.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  },
+  {
+   "path": "ui/whiteout.gd",
+   "reason": "Earlier-assignment file (A2 runtime, art, audio, UI; A3; A5 shaders and materials; A6 particles; earlier tests), unchanged by A7 except where listed in a component; explained in the earlier films."
+  }
+ ],
+ "code_result_pairs": [
+  {
+   "code_beat": "B03",
+   "result_beat": "B04",
+   "observation": "Recorded mutation 1 (logs/a7-mutations/subname.*): Waist:rotation spelt rotaton; only track_problems fails; the track still passes 'is a value track'; exit 1; no engine line names it.",
+   "media": {
+    "path": "media/B04.mp4",
+    "sha256": "2c47613fab274001f24eed59c2d7a7f13a0f5250bbe78b662cd53c12966e5cbd"
+   }
+  },
+  {
+   "code_beat": "B06",
+   "result_beat": "B07",
+   "observation": "Shriram's FIXTURE frame log (clip frame 0 on capture frames 10 and 11), the state test's [71, 71] clip/flash end, and this film's capture rows across a pause.",
+   "media": {
+    "path": "media/B07.mp4",
+    "sha256": "c88f3c61db7541300fde8efdeebaf348552ae89d06321d6aa5097a1f57eb34fc"
+   }
+  },
+  {
+   "code_beat": "B08",
+   "result_beat": "B09",
+   "observation": "CHANGE-BRIEF Part D table and keys beside startled.tres key times (0, 0.2, 0.6, 1.2) and the read-back lines; the two committed rig parts; Shriram's r0 FIXTURE strip at the phase boundaries.",
+   "media": {
+    "path": "media/B09.mp4",
+    "sha256": "763a72c038fbe314cc9c83b6fabdad30e7bd81bfacd27d6dc4d1718591af262d"
+   }
+  },
+  {
+   "code_beat": "B10",
+   "result_beat": "B11",
+   "observation": "The committed sheet with the film's cell lines (4 x 1, 286 x 692), then the SCRIPTED INPUT capture: walk_right with D held, walk_left with A held.",
+   "media": {
+    "path": "media/B11.mp4",
+    "sha256": "3f6da23aefbef719e7a6b24f83edae796a5d8a2c97d11bee5d3a7b835d637bd4"
+   }
+  },
+  {
+   "code_beat": "B12",
+   "result_beat": "B13",
+   "observation": "SCRIPTED INPUT capture of the real slice: loop 2 by script call, E/P in startup, E/P in active, E/D/P in recovery; the flinch freezes on pause and holds its end pose; per-frame log rows.",
+   "media": {
+    "path": "media/B13.mp4",
+    "sha256": "e6e1a6840207d2e01e090c0f059bd38fae02d16b4083de3369a16a1907455426"
+   }
+  },
+  {
+   "code_beat": "B14",
+   "result_beat": "B15",
+   "observation": "Shriram's FIXTURE comparison strip r0/r1, Claude's prediction and the r0/r1 log values (82 % at clip frame 3), the overruled hop reading and Shriram's verdict.",
+   "media": {
+    "path": "media/B15.mp4",
+    "sha256": "0228d96b9b40f38a73047653310657ca549230a761a0c1ab213da894cf0e627b"
+   }
+  }
+ ]
+}

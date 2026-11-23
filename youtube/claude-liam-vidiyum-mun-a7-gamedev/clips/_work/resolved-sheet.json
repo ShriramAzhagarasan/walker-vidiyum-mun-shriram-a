@@ -1,0 +1,1852 @@
+{
+  "metadata": {
+    "title": "Vidiyum Mun, Walk and Flinch",
+    "slug": "claude-liam-vidiyum-mun-a7-gamedev",
+    "topic": "WALKER · GODOT GAMEDEV · A7 ANIMATION",
+    "kind": "godot-gamedev",
+    "mode": "walker",
+    "brand": "claude-liam",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "16:9",
+    "fit": "crop",
+    "captions": false,
+    "channel": "@NikBearBrown",
+    "channel_title": "@NikBearBrown",
+    "folderLabel": "@NikBearBrown",
+    "greeting": "Vanakkam, Liam",
+    "greeting_note": "hello lexicon: Vanakkam (Tamil), fits the Chennai setting.",
+    "persona": "Liam (in for Bear)",
+    "in_for_bear": true,
+    "audience": "CSYE 7270 reviewers and makers building their first Godot animation clips",
+    "source_revision": "b50089b",
+    "game": {
+      "name": "walker-vidiyum-mun-shriram-a",
+      "build_id": "4297580a4abd4b211d4c570742fa84c360b65b7c532b785958cc2f370be9e7e7",
+      "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+      "renderer": "Forward+ (Metal)",
+      "git": "b50089b"
+    },
+    "fps": 30
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "role_note": "Walker B00. Illustrative reconstruction of the ask (labelled), never a transcript.",
+      "narration_text": "Vanakkam, this is Liam, in for Bear. The prompt on screen is a reconstruction, not a transcript. Assignment seven for Vidiyum Mun: two animations, what drives them, and how they were checked.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.05",
+            "event": "composer; greeting"
+          },
+          {
+            "at": "0.15",
+            "event": "topic: ILLUSTRATIVE RECONSTRUCTION"
+          },
+          {
+            "at": "0.25",
+            "event": "the Walker ask types"
+          },
+          {
+            "at": "0.7",
+            "event": "three result lines"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Vanakkam, Liam",
+            "topic": "ILLUSTRATIVE RECONSTRUCTION · NOT A TRANSCRIPT",
+            "segment": "Vidiyum Mun · A7",
+            "command": "Please use Walker to convert my game design document about Vidiyum Mun, a time-loop mystery at a beach party on ECR, Chennai, into two animations for Hari: a looping walk cycle from his own sprite sheet, and a one-shot startled flinch on a cutout rig. Add read-back tests, state tests and a frame strip.",
+            "runningText": "reading CHANGE-BRIEF.md and godot/…",
+            "folderLabel": "@NikBearBrown",
+            "modelLabel": "Claude",
+            "effortLabel": "High",
+            "output": [
+              "walk_right · walk_left · startled · read-back 147/147.",
+              "state, authority and edges 102/102 · pins 19/19.",
+              "Three mutations: each exit 1."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-23T00:19:58.435394+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B00.wav",
+      "actual_duration_s": 11.233333333333333,
+      "speech_duration_s": 10.901,
+      "render_duration_s": 11.233333333333333
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "lead_silence_s": 0.6,
+      "role_note": "Hesitant writer; single-word correction 'repeats' -> 'commits'.",
+      "narration_text": "Two clips for Hari. A walk cycle that loops for as long as he walks, and a startled flinch that plays once and commits. Then four questions, the tests that read the clips back, and what only eyes could judge.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.08",
+            "event": "lines one and two type"
+          },
+          {
+            "at": "0.5",
+            "event": "'repeats' struck; 'commits' typed"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "contextTitle": "What this film shows",
+            "text": "Two clips for Hari.\nA walk that loops.\nA flinch that repeats.",
+            "triggerWords": "repeats",
+            "replacementWords": "commits",
+            "fontSize": 84,
+            "lineSpacing": 2.6,
+            "align": "center",
+            "seed": "vidiyum-a7",
+            "mistakeRate": 2,
+            "hesitateWithin": 0,
+            "hesitateBetween": 1,
+            "charMs": 8,
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#FAF9F5",
+            "durationSeconds": 12.233333333333333,
+            "cues": []
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-11-23T00:20:32.721903+00:00"
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Hesitant-writer bookend."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B01.wav",
+      "actual_duration_s": 12.233333333333333,
+      "speech_duration_s": 11.328,
+      "render_duration_s": 12.233333333333333
+    },
+    {
+      "beat_id": "B02",
+      "act": "SETUP",
+      "role_note": "Game, both clips, routes, loop vs commit, the commits that built them (CHANGE-BRIEF A.1, A.2).",
+      "narration_text": "Vidiyum Mun is a 3D narrative walker in Godot four point seven point two: a time loop at a beach party in Chennai. Clip one, a sprite clip: four cells of Hari's own art on a Sprite 3D called Walk Sheet, looping while he walks. Clip two, a cutout rig: two flat parts, legs and torso, that flinch once at the start of every loop from loop two, complete their one point two seconds, and hold the last pose.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.05",
+            "event": "spec excerpt"
+          },
+          {
+            "at": "0.3",
+            "event": "sprite clip"
+          },
+          {
+            "at": "0.6",
+            "event": "rig clip"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "One game, two clips",
+            "section": "CHANGE-BRIEF.md lines 116, 119, 127, 130 (verbatim) · git b50089b",
+            "excerpt": "116: - **Object:** `Hari/WalkSheet`, a `Sprite3D`.\n119: - **Behavior:** Loops while WALK is shown, stops when Hari changes state.\n\n127: - **Object:** `Hari/StartleRig`.\n130: - **Behavior:** Plays once on entry, completes its 1.2-second action, and holds its ending pose until the shown state changes.",
+            "source": "",
+            "status": "SPEC · Shriram's brief, written before the first setup prompt",
+            "visualLabel": "Two clips, two routes",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Game",
+                "text": "Vidiyum Mun · Godot 4.7.2 · Forward+ · 3D narrative walker"
+              },
+              {
+                "label": "Sprite clip · loops",
+                "text": "Hari/WalkSheet · walk_right / walk_left · LOOP_LINEAR"
+              },
+              {
+                "label": "Rig clip · commits",
+                "text": "StartleRig/Root: Legs + Waist/Torso · startled · LOOP_NONE"
+              },
+              {
+                "label": "Commits",
+                "text": "clips 121cee1 · wiring a5a6d2a · r1 b50089b"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.1,
+                "card": 0
+              },
+              {
+                "frac": 0.3,
+                "card": 1
+              },
+              {
+                "frac": 0.6,
+                "card": 2
+              },
+              {
+                "frac": 0.88,
+                "card": 3
+              }
+            ],
+            "cues": [
+              {
+                "card": 0,
+                "at": 2.09
+              },
+              {
+                "card": 1,
+                "at": 6.26
+              },
+              {
+                "card": 2,
+                "at": 12.52
+              },
+              {
+                "card": 3,
+                "at": 18.36
+              }
+            ],
+            "durationSeconds": 20.866666666666667
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-11-23T00:15:17.528581+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B02.wav",
+      "actual_duration_s": 20.866666666666667,
+      "speech_duration_s": 20.565,
+      "render_duration_s": 20.866666666666667
+    },
+    {
+      "beat_id": "B03",
+      "act": "CODE",
+      "role_note": "Q1: what a clip is; track_problems resolves each track's subname. Paired result B04 (subname mutation).",
+      "narration_text": "Question one: what is a clip? A list of tracks, each a path to a node and a property, with keys in time. Name a property that doesn't exist, and Godot plays nothing on that track, without an error. So the read-back test walks every track, finds its node, and for a property track asks one thing: is the subname a property of that node? If not, it's a problem.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.45",
+            "event": "line highlight: a property track"
+          },
+          {
+            "at": "0.65",
+            "event": "line highlight: does the node have it?"
+          },
+          {
+            "at": "0.85",
+            "event": "line highlight: a problem"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Question 1 · What a clip is",
+            "project": "Vidiyum Mun",
+            "path": "godot/tests/test_a7_clips_readback.gd",
+            "source": "Godot editor reconstruction · godot/tests/test_a7_clips_readback.gd lines 48–55 · git b50089b",
+            "code": "\t\t\t\tAnimation.TYPE_BLEND_SHAPE:\n\t\t\t\t\tvar mesh := node as MeshInstance3D\n\t\t\t\t\tif mesh == null or mesh.find_blend_shape_by_name(sub) == -1:\n\t\t\t\t\t\tproblems.append(\"%s track %d: no blend shape %s on %s\" % [clip_name, t, sub, node.name])\n\t\t\t\t_:\n\t\t\t\t\tif not (sub in node):\n\t\t\t\t\t\tproblems.append(\"%s track %d: %s has no property %s\" % [clip_name, t, node.name, sub])\n\treturn problems",
+            "startLine": 48,
+            "codeFontSize": 28,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "a track",
+                "value": "node path : property"
+              },
+              {
+                "label": "missing property",
+                "value": "plays nothing, no error"
+              },
+              {
+                "label": "this test",
+                "value": "sub in node?"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.45,
+                "line": 52,
+                "label": "a property track"
+              },
+              {
+                "frac": 0.65,
+                "line": 53,
+                "label": "does the node have it?"
+              },
+              {
+                "frac": 0.85,
+                "line": 54,
+                "label": "a problem"
+              }
+            ],
+            "cues": [
+              {
+                "line": 52,
+                "label": "a property track",
+                "at": 8.28
+              },
+              {
+                "line": 53,
+                "label": "does the node have it?",
+                "at": 11.96
+              },
+              {
+                "line": 54,
+                "label": "a problem",
+                "at": 15.64
+              }
+            ],
+            "output": [
+              "Godot editor reconstruction · git b50089b"
+            ],
+            "durationSeconds": 18.4
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-11-23T00:07:34.686467+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B03.wav",
+      "actual_duration_s": 18.4,
+      "speech_duration_s": 18.091,
+      "render_duration_s": 18.4
+    },
+    {
+      "beat_id": "B04",
+      "act": "RESULT",
+      "role_note": "Result of B03: the recorded subname mutation (diff, FAIL lines, exit 1); grep shows no engine message.",
+      "narration_text": "Claude broke it on purpose, in a separate worktree: rotation, spelt rotaton, in the startled clip. No engine message: every line that names rotaton is the test's own. Even the check that it is a value track passed. Only track problems caught it: Waist has no property rotaton. Exit one.",
+      "shot": {
+        "type": "GAMEPLAY",
+        "class": "SHOW",
+        "source": "own",
+        "treatment": "none",
+        "label": "HEADLESS LOG · recorded test output, lines verbatim · not engine footage",
+        "segments": [
+          {
+            "kind": "still",
+            "src": "evidence/terminal_subname.png",
+            "w": 1,
+            "label": "HEADLESS LOG · recorded test output, lines verbatim · not engine footage · logs/a7-mutations/subname.*"
+          }
+        ],
+        "evidence_media": "media/B04.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "diff, FAIL lines, exit 1"
+          }
+        ],
+        "note": "Recorded mutation output, verbatim."
+      },
+      "qc": {
+        "contrast_regions": [
+          {
+            "label": "caption band (film label)",
+            "box": [
+              0.074,
+              0.905,
+              0.62,
+              0.955
+            ]
+          }
+        ],
+        "contrast_reason": "Real captures, Shriram's fixture strips and recorded logs reframed inside title-safe; the film's essential text is the caption band. Text inside the evidence is inspected by eye in _qc frame samples."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B04.wav",
+      "actual_duration_s": 16.8,
+      "speech_duration_s": 16.277,
+      "render_duration_s": 16.8,
+      "hold_s": 0.0
+    },
+    {
+      "beat_id": "B05",
+      "act": "QUESTION",
+      "role_note": "Q2: one authority (CLAUDE.md table, verbatim), the removed swap, hari.gd hiding Sprite, slice.gd tint as a second writer.",
+      "narration_text": "Question two: one authority. Exactly one script writes each animated property. The Animator writes Walk Sheet's frame, flip and bob, and the rig's root and waist. The adapter is the only caller of play. Hari's script keeps the old sprite, and hides it during walk and startled. With two writers, two presentations fight, which is why the old distance-driven texture swap was removed. One honest exception: slice dot g d tints the new sprites' modulate for the lamp light, a second writer of a property no clip keys.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.05",
+            "event": "table rows"
+          },
+          {
+            "at": "0.82",
+            "event": "the modulate exception"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Question 2 · One authority",
+            "section": "CLAUDE.md lines 81, 87, 83 · hari.gd:85 (verbatim) · git b50089b",
+            "excerpt": "81: | `Hari/WalkSheet` `frame`, `flip_h`, `visible`, `position:y` (bob) | `Hari/Animator` via `walk_right`/`walk_left`/`startled`/`hidden` |\n87: | Clip selection and `AnimationPlayer.speed_scale` | `Hari/AnimState` (the only `play()` caller) |\n83: | `modulate` of `Sprite`, `WalkSheet`, `Legs`, `Torso` (night/lamp tint, never keyed) | `slice.gd` `_tint_characters` (`slice.gd:202-213`) |\nhari.gd:85: sprite.visible = not state in ANIMATED_STATES",
+            "source": "",
+            "status": "RULE · CLAUDE.md, reviewed by Claude",
+            "visualLabel": "Who writes what",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Hari/Animator",
+                "text": "WalkSheet frame, flip_h, visible, bob · Root, Waist"
+              },
+              {
+                "label": "Hari/AnimState",
+                "text": "the only play() caller · speed_scale"
+              },
+              {
+                "label": "hari.gd",
+                "text": "legacy Sprite, hidden in WALK/STARTLED · old distance swap removed (CHANGE-BRIEF.md:388)"
+              },
+              {
+                "label": "slice.gd (second writer)",
+                "text": "modulate tint, never keyed"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.15,
+                "card": 0
+              },
+              {
+                "frac": 0.3,
+                "card": 1
+              },
+              {
+                "frac": 0.42,
+                "card": 2
+              },
+              {
+                "frac": 0.82,
+                "card": 3
+              }
+            ],
+            "cues": [
+              {
+                "card": 0,
+                "at": 4.43
+              },
+              {
+                "card": 1,
+                "at": 8.86
+              },
+              {
+                "card": 2,
+                "at": 12.4
+              },
+              {
+                "card": 3,
+                "at": 24.22
+              }
+            ],
+            "durationSeconds": 29.533333333333335
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-11-23T00:09:06.175185+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B05.wav",
+      "actual_duration_s": 29.533333333333335,
+      "speech_duration_s": 29.221,
+      "render_duration_s": 29.533333333333335
+    },
+    {
+      "beat_id": "B06",
+      "act": "CODE",
+      "role_note": "Q3: two clocks. Story's flash timer in _process (story.gd:45-54). Paired result B07.",
+      "narration_text": "Question three: two clocks. Story's flash timer counts down by delta in underscore process, the process tick, and pops the flash when it reaches zero. The Animator advances on the process tick too, its default mode, which the read-back pins. Movement runs on the sixty hertz physics tick, and the game reads no gameplay fact from a clip.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.15",
+            "event": "line highlight: process tick"
+          },
+          {
+            "at": "0.4",
+            "event": "line highlight: counts down by delta"
+          },
+          {
+            "at": "0.6",
+            "event": "line highlight: flash ends"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Question 3 · Two clocks",
+            "project": "Vidiyum Mun",
+            "path": "godot/autoload/story.gd",
+            "source": "Godot editor reconstruction · godot/autoload/story.gd lines 45–54 · git b50089b",
+            "code": "func _process(delta: float) -> void:\n\tif _whiteout_in >= 0.0:\n\t\t_whiteout_in -= delta\n\t\tif _whiteout_in < 0.0:\n\t\t\tset_hari_state(\"WHITEOUT\")\n\tif not _flashes.is_empty():\n\t\t_flashes[0][1] -= delta\n\t\tif _flashes[0][1] <= 0.0:\n\t\t\t_flashes.pop_front()\n\t\t\t_refresh_state()",
+            "startLine": 45,
+            "codeFontSize": 30,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "flash timer",
+                "value": "process tick"
+              },
+              {
+                "label": "Animator",
+                "value": "process tick (PROCESS_IDLE)"
+              },
+              {
+                "label": "movement",
+                "value": "physics tick, 60 Hz"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.15,
+                "line": 45,
+                "label": "process tick"
+              },
+              {
+                "frac": 0.4,
+                "line": 51,
+                "label": "counts down by delta"
+              },
+              {
+                "frac": 0.6,
+                "line": 53,
+                "label": "flash ends"
+              }
+            ],
+            "cues": [
+              {
+                "line": 45,
+                "label": "process tick",
+                "at": 2.76
+              },
+              {
+                "line": 51,
+                "label": "counts down by delta",
+                "at": 7.36
+              },
+              {
+                "line": 53,
+                "label": "flash ends",
+                "at": 11.04
+              }
+            ],
+            "output": [
+              "Godot editor reconstruction · git b50089b"
+            ],
+            "durationSeconds": 18.4
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-11-23T00:10:07.031436+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B06.wav",
+      "actual_duration_s": 18.4,
+      "speech_duration_s": 18.091,
+      "render_duration_s": 18.4
+    },
+    {
+      "beat_id": "B07",
+      "act": "RESULT",
+      "role_note": "Result of B06: r0 frame log (one-frame hold at 10-11), the state test's end alignment, this film's pause rows.",
+      "narration_text": "Measured. In Shriram's fixture run, the log shows clip frame zero on both log frames ten and eleven: Story's signal and the Animator are one process frame apart, a thirtieth of a second at thirty. The state test asserts that the clip and the flash end within one frame, and both ended on frame seventy-one. And in this film's capture, the frame that pauses lets Story tick once more than the clip; the frame that unpauses evens them again.",
+      "shot": {
+        "type": "GAMEPLAY",
+        "class": "SHOW",
+        "source": "own",
+        "treatment": "none",
+        "label": "HEADLESS LOG · recorded test output, lines verbatim · not engine footage",
+        "segments": [
+          {
+            "kind": "still",
+            "src": "evidence/terminal_clocks.png",
+            "w": 1,
+            "label": "HEADLESS LOG · recorded test output, lines verbatim · not engine footage · logs/startled_r0_frames.log (Movie Maker run) · test_a7_state · this film's capture log"
+          }
+        ],
+        "evidence_media": "media/B07.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "frame log, state test, pause rows"
+          }
+        ],
+        "note": "Recorded logs, verbatim lines (capture rows: columns selected)."
+      },
+      "qc": {
+        "contrast_regions": [
+          {
+            "label": "caption band (film label)",
+            "box": [
+              0.074,
+              0.905,
+              0.62,
+              0.955
+            ]
+          }
+        ],
+        "contrast_reason": "Real captures, Shriram's fixture strips and recorded logs reframed inside title-safe; the film's essential text is the caption band. Text inside the evidence is inspected by eye in _qc frame samples."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B07.wav",
+      "actual_duration_s": 22.633333333333333,
+      "speech_duration_s": 22.123,
+      "render_duration_s": 22.633333333333333,
+      "hold_s": 0.0
+    },
+    {
+      "beat_id": "B08",
+      "act": "CODE",
+      "role_note": "Q4: feel in frames. The bake tool's constants copy Part D's table. Paired result B09.",
+      "narration_text": "Question four: designing feel in frames. Shriram's brief counts the flinch at thirty frames a second: startup, frames zero to five; active, six to seventeen; recovery, eighteen to thirty-five. The bake tool copies its keys. Frame six: the peak, a jolt of five hundredths of his height, and an eleven degree lean back. Frame eighteen: recovery begins. Thirty-six frames in all, the STARTLED flash's one point two seconds.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.12",
+            "event": "line highlight: 30 fps"
+          },
+          {
+            "at": "0.45",
+            "event": "line highlight: frame 6: peak"
+          },
+          {
+            "at": "0.65",
+            "event": "line highlight: frame 18: recovery"
+          },
+          {
+            "at": "0.85",
+            "event": "line highlight: 36 frames"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Question 4 · Feel in frames",
+            "project": "Vidiyum Mun",
+            "path": "godot/tools/bake_hari_clips.gd",
+            "source": "Godot editor reconstruction · godot/tools/bake_hari_clips.gd lines 18–27 · git b50089b",
+            "code": "const FLINCH_FPS := 30.0\nconst FLINCH_LENGTH := 36                        ## frames; = STARTLED's 1.2 s flash (story.gd:17)\nconst HEIGHT_M := 1.75\n## Part D motion keys: [frame, jolt (character heights), scale x, scale y, waist lean (degrees backward)].\nconst FLINCH_KEYS := [\n\t[0, 0.0, 1.0, 1.0, 0.0],\n\t[6, 0.05, 1.04, 0.93, 11.0],                 ## Active begins: peak jolt and lean\n\t[18, 0.04, 1.02, 0.96, 8.0],                 ## Recovery begins\n\t[36, 0.0, 1.0, 1.0, 0.0],\n]",
+            "startLine": 18,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "rate",
+                "value": "30 fps · 36 frames = 1.2 s"
+              },
+              {
+                "label": "peak (frame 6)",
+                "value": "jolt 0.05 h · lean 11°"
+              },
+              {
+                "label": "recovery (18)",
+                "value": "jolt 0.04 h · lean 8°"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.12,
+                "line": 18,
+                "label": "30 fps"
+              },
+              {
+                "frac": 0.45,
+                "line": 24,
+                "label": "frame 6: peak"
+              },
+              {
+                "frac": 0.65,
+                "line": 25,
+                "label": "frame 18: recovery"
+              },
+              {
+                "frac": 0.85,
+                "line": 19,
+                "label": "36 frames"
+              }
+            ],
+            "cues": [
+              {
+                "line": 18,
+                "label": "30 fps",
+                "at": 2.59
+              },
+              {
+                "line": 24,
+                "label": "frame 6: peak",
+                "at": 9.72
+              },
+              {
+                "line": 25,
+                "label": "frame 18: recovery",
+                "at": 14.04
+              },
+              {
+                "line": 19,
+                "label": "36 frames",
+                "at": 18.36
+              }
+            ],
+            "output": [
+              "Godot editor reconstruction · git b50089b"
+            ],
+            "durationSeconds": 21.6
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-11-23T00:27:05.514550+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B08.wav",
+      "actual_duration_s": 21.6,
+      "speech_duration_s": 21.269,
+      "render_duration_s": 21.6
+    },
+    {
+      "beat_id": "B09",
+      "act": "RESULT",
+      "role_note": "Result of B08: phase table beside the baked key times and read-back; the rig's two parts; r0 strip at phase boundaries.",
+      "narration_text": "Side by side: the brief's phase table, the key times as baked, zero, point two, point six and one point two seconds, and the read-back, each key on its frame. The rig is two flat parts, cut from Hari's startled art at the shirt hem by a committed script. Then Shriram's fixture strip at each phase boundary, clip frames zero, three, six, twelve, eighteen, twenty-seven, thirty-five and thirty-six, recaptured after the first strip's labels proved one frame off. The counts are design targets, not measurements: the reference clip could not be measured, and isn't shown.",
+      "shot": {
+        "type": "GAMEPLAY",
+        "class": "SHOW",
+        "source": "own",
+        "treatment": "none",
+        "label": "FIXTURE · godot/previews/hari_anim_preview.tscn over the real slice · Movie Maker 30 fps · captured by Shriram",
+        "segments": [
+          {
+            "kind": "still",
+            "src": "evidence/table_phase.png",
+            "w": 0.9,
+            "label": "CHANGE-BRIEF.md Part D, Shriram's table · lines verbatim"
+          },
+          {
+            "kind": "still",
+            "src": "evidence/table_keys.png",
+            "w": 0.7,
+            "label": "godot/animations/startled.tres · logs/test_a7_clips_readback_60fps.log · lines verbatim"
+          },
+          {
+            "kind": "still",
+            "src": "evidence/rig_parts.png",
+            "w": 0.8,
+            "label": "FILM ANNOTATION (Claude) over the committed PNGs · startled_legs.png, startled_torso.png (scripts/split_hari_startled.py)"
+          },
+          {
+            "kind": "still",
+            "src": "evidence/strip_r1b_boundaries.png",
+            "w": 1.2,
+            "label": "FIXTURE · godot/previews/hari_anim_preview.tscn over the real slice · Movie Maker 30 fps · captured by Shriram · r1b, commit 24dd0d5 · tiles labelled from logs/startled_r1b_frames.log"
+          }
+        ],
+        "evidence_media": "media/B09.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "table vs key times"
+          },
+          {
+            "at": "0.45",
+            "event": "rig parts"
+          },
+          {
+            "at": "0.6",
+            "event": "r0 strip"
+          }
+        ],
+        "note": "Verbatim brief rows, resource line and log lines; the committed parts; Shriram's fixture strip."
+      },
+      "qc": {
+        "contrast_regions": [
+          {
+            "label": "caption band (film label)",
+            "box": [
+              0.074,
+              0.905,
+              0.62,
+              0.955
+            ]
+          }
+        ],
+        "contrast_reason": "Real captures, Shriram's fixture strips and recorded logs reframed inside title-safe; the film's essential text is the caption band. Text inside the evidence is inspected by eye in _qc frame samples."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B09.wav",
+      "actual_duration_s": 31.466666666666665,
+      "speech_duration_s": 30.949,
+      "render_duration_s": 31.466666666666665,
+      "hold_s": 0.0
+    },
+    {
+      "beat_id": "B10",
+      "act": "CODE",
+      "role_note": "The sheet's frame track: walk_right.tres (baked). Paired result B11 (sheet slicing + walk in play).",
+      "narration_text": "Now the sprite clip itself, as the bake tool wrote it. Length point seven six four seconds. Loop mode one, linear: it wraps. Step: one frame period, point one nine one seconds. Track zero keys Walk Sheet's frame, with update one, discrete, so each cell holds until the next key. Four keys: cells zero, one, two, three.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.12",
+            "event": "line highlight: length"
+          },
+          {
+            "at": "0.25",
+            "event": "line highlight: loops"
+          },
+          {
+            "at": "0.38",
+            "event": "line highlight: one frame period"
+          },
+          {
+            "at": "0.55",
+            "event": "line highlight: WalkSheet:frame"
+          },
+          {
+            "at": "0.72",
+            "event": "line highlight: discrete"
+          },
+          {
+            "at": "0.88",
+            "event": "line highlight: cells 0–3"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "The frame track that reads the sheet",
+            "project": "Vidiyum Mun",
+            "path": "godot/animations/walk_right.tres",
+            "source": "Godot editor reconstruction · godot/animations/walk_right.tres lines 4–17 · git b50089b",
+            "code": "length = 0.7636363636363634\nloop_mode = 1\nstep = 0.19090909\ntracks/0/type = \"value\"\ntracks/0/imported = false\ntracks/0/enabled = true\ntracks/0/path = NodePath(\"WalkSheet:frame\")\ntracks/0/interp = 1\ntracks/0/loop_wrap = true\ntracks/0/keys = {\n\"times\": PackedFloat32Array(0, 0.19090909, 0.38181818, 0.57272726),\n\"transitions\": PackedFloat32Array(1, 1, 1, 1),\n\"update\": 1,\n\"values\": [0, 1, 2, 3]",
+            "startLine": 4,
+            "codeFontSize": 23,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "loop_mode 1",
+                "value": "LOOP_LINEAR"
+              },
+              {
+                "label": "update 1",
+                "value": "UPDATE_DISCRETE"
+              },
+              {
+                "label": "keys",
+                "value": "cells 0–3, every 0.19091 s"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.12,
+                "line": 4,
+                "label": "length"
+              },
+              {
+                "frac": 0.25,
+                "line": 5,
+                "label": "loops"
+              },
+              {
+                "frac": 0.38,
+                "line": 6,
+                "label": "one frame period"
+              },
+              {
+                "frac": 0.55,
+                "line": 10,
+                "label": "WalkSheet:frame"
+              },
+              {
+                "frac": 0.72,
+                "line": 16,
+                "label": "discrete"
+              },
+              {
+                "frac": 0.88,
+                "line": 17,
+                "label": "cells 0–3"
+              }
+            ],
+            "cues": [
+              {
+                "line": 4,
+                "label": "length",
+                "at": 2.11
+              },
+              {
+                "line": 5,
+                "label": "loops",
+                "at": 4.39
+              },
+              {
+                "line": 6,
+                "label": "one frame period",
+                "at": 6.68
+              },
+              {
+                "line": 10,
+                "label": "WalkSheet:frame",
+                "at": 9.66
+              },
+              {
+                "line": 16,
+                "label": "discrete",
+                "at": 12.65
+              },
+              {
+                "line": 17,
+                "label": "cells 0–3",
+                "at": 15.46
+              }
+            ],
+            "output": [
+              "Godot editor reconstruction · git b50089b"
+            ],
+            "durationSeconds": 17.566666666666666
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-11-23T00:28:02.793929+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B10.wav",
+      "actual_duration_s": 17.566666666666666,
+      "speech_duration_s": 17.259,
+      "render_duration_s": 17.566666666666666
+    },
+    {
+      "beat_id": "B11",
+      "act": "RESULT",
+      "role_note": "Result of B10: the sheet and its 4x1 slicing (annotated), then the walk in real play (SCRIPTED INPUT).",
+      "narration_text": "The sheet: walk one to four, Hari's own FLUX two Klein art from assignment two, packed by a committed script into four cells of two eighty-six by six ninety-two pixels. Contact, passing, contact, passing. In real play, with D and then A held through input events, the cells advance with his steps, and the clip's speed follows his speed. Turning left switches to walk left at the same position, with flip h keyed in that clip. And Shriram's fixture frames across one cycle: cells zero, one, two, three, then zero after the wrap.",
+      "shot": {
+        "type": "GAMEPLAY",
+        "class": "SHOW",
+        "source": "own",
+        "treatment": "none",
+        "label": "SCRIPTED INPUT · real slice.tscn, keys sent as input events · Movie Maker 30 fps · current build",
+        "segments": [
+          {
+            "kind": "still",
+            "src": "evidence/sheet_sliced.png",
+            "w": 1,
+            "label": "FILM ANNOTATION (Claude) over the committed PNG · godot/assets/art/hari/walk_sheet.png · 1144 × 692, hframes 4, vframes 1"
+          },
+          {
+            "kind": "clip",
+            "src": "capture/a7_play.avi",
+            "start_frame": 30,
+            "end_frame": 108,
+            "speed": 0.5,
+            "label": "SCRIPTED INPUT · real slice.tscn, keys sent as input events · Movie Maker 30 fps · current build · D held: walk_right · HALF SPEED"
+          },
+          {
+            "kind": "clip",
+            "src": "capture/a7_play.avi",
+            "start_frame": 108,
+            "end_frame": 160,
+            "speed": 1.0,
+            "label": "SCRIPTED INPUT · real slice.tscn, keys sent as input events · Movie Maker 30 fps · current build · A held: walk_left, flip_h keyed · real time"
+          },
+          {
+            "kind": "still",
+            "src": "evidence/walk_cycle_relabelled.png",
+            "w": 0.6,
+            "label": "FIXTURE · godot/previews/hari_anim_preview.tscn over the real slice · Movie Maker 30 fps · captured by Shriram · walk · captures/walk/r0/ · tiles labelled from logs/walk_r0_frames.log"
+          }
+        ],
+        "evidence_media": "media/B11.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "sheet sliced 4 x 1"
+          },
+          {
+            "at": "0.35",
+            "event": "D held: walk_right"
+          },
+          {
+            "at": "0.75",
+            "event": "A held: walk_left"
+          }
+        ],
+        "note": "Annotated sheet, the scripted capture, then Shriram's walk FIXTURE frames."
+      },
+      "qc": {
+        "contrast_regions": [
+          {
+            "label": "caption band (film label)",
+            "box": [
+              0.074,
+              0.905,
+              0.62,
+              0.955
+            ]
+          }
+        ],
+        "contrast_reason": "Real captures, Shriram's fixture strips and recorded logs reframed inside title-safe; the film's essential text is the caption band. Text inside the evidence is inspected by eye in _qc frame samples."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B11.wav",
+      "actual_duration_s": 29.933333333333334,
+      "speech_duration_s": 29.413,
+      "render_duration_s": 29.933333333333334,
+      "hold_s": 0.0
+    },
+    {
+      "beat_id": "B12",
+      "act": "CODE",
+      "role_note": "The adapter: listens to Story.hari_state_changed; WALK / STARTLED / hidden. Paired result B13.",
+      "narration_text": "The state machine stays in Story. This adapter only listens. On hari state changed: walk plays walk right or walk left, seeked to the phase Hari's walked distance already implies. Startled plays the flinch from frame zero. Every other state plays hidden, and the old sprite returns. A state that doesn't change emits nothing, so nothing restarts.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.1",
+            "event": "line highlight: on hari_state_changed"
+          },
+          {
+            "at": "0.3",
+            "event": "line highlight: walk, in phase"
+          },
+          {
+            "at": "0.55",
+            "event": "line highlight: startled"
+          },
+          {
+            "at": "0.65",
+            "event": "line highlight: from frame 0"
+          },
+          {
+            "at": "0.8",
+            "event": "line highlight: every other state"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "The state machine plays the clips",
+            "project": "Vidiyum Mun",
+            "path": "godot/scenes/hari_anim_state.gd",
+            "source": "Godot editor reconstruction · godot/scenes/hari_anim_state.gd lines 16–26 · git b50089b",
+            "code": "func _on_state(state: String) -> void:\n\tmatch state:\n\t\t\"WALK\":\n\t\t\t_play_walk(fmod(hari._travel, CYCLE_M) / Spec.WALK_SPEED)   # Part C start phase: same frame as _travel\n\t\t\"STARTLED\":\n\t\t\tanimator.speed_scale = 1.0\n\t\t\tanimator.play(&\"startled\")\n\t\t\tanimator.seek(0.0, true)             # from frame 0 even if a startled clip was already loaded\n\t\t_:\n\t\t\tanimator.speed_scale = 1.0\n\t\t\tanimator.play(&\"hidden\")",
+            "startLine": 16,
+            "codeFontSize": 25,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "connected (line 13) to",
+                "value": "Story.hari_state_changed"
+              },
+              {
+                "label": "writes",
+                "value": "play(), seek(), speed_scale"
+              },
+              {
+                "label": "never writes",
+                "value": "game state"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.1,
+                "line": 16,
+                "label": "on hari_state_changed"
+              },
+              {
+                "frac": 0.3,
+                "line": 19,
+                "label": "walk, in phase"
+              },
+              {
+                "frac": 0.55,
+                "line": 22,
+                "label": "startled"
+              },
+              {
+                "frac": 0.65,
+                "line": 23,
+                "label": "from frame 0"
+              },
+              {
+                "frac": 0.8,
+                "line": 26,
+                "label": "every other state"
+              }
+            ],
+            "cues": [
+              {
+                "line": 16,
+                "label": "on hari_state_changed",
+                "at": 1.89
+              },
+              {
+                "line": 19,
+                "label": "walk, in phase",
+                "at": 5.66
+              },
+              {
+                "line": 22,
+                "label": "startled",
+                "at": 10.38
+              },
+              {
+                "line": 23,
+                "label": "from frame 0",
+                "at": 12.26
+              },
+              {
+                "line": 26,
+                "label": "every other state",
+                "at": 15.09
+              }
+            ],
+            "output": [
+              "Godot editor reconstruction · git b50089b"
+            ],
+            "durationSeconds": 18.866666666666667
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-11-23T00:29:03.878291+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B12.wav",
+      "actual_duration_s": 18.866666666666667,
+      "speech_duration_s": 18.539,
+      "render_duration_s": 18.866666666666667
+    },
+    {
+      "beat_id": "B13",
+      "act": "RESULT",
+      "role_note": "Result of B12: SCRIPTED INPUT capture, interrupts in startup / active / recovery (evidence/a7_play_frames.txt).",
+      "narration_text": "Real play, scripted input. Loop two is started by a script call, as a crash does. Run one, facing left, in startup: E advances Amma's line under the flash, and P freezes the flinch on clip frame four. Run two, facing right, in active: E, then P freezes frame fourteen. Run three, in recovery: E, then D held, and Hari doesn't move; P freezes frame thirty-two. Each time the flinch plays through once, and holds its last pose until the dialogue moves on.",
+      "shot": {
+        "type": "GAMEPLAY",
+        "class": "SHOW",
+        "source": "own",
+        "treatment": "none",
+        "label": "SCRIPTED INPUT · real slice.tscn, keys sent as input events · Movie Maker 30 fps · current build",
+        "segments": [
+          {
+            "kind": "clip",
+            "src": "capture/a7_play.avi",
+            "start_frame": 172,
+            "end_frame": 240,
+            "speed": 0.5,
+            "label": "SCRIPTED INPUT · real slice.tscn, keys sent as input events · Movie Maker 30 fps · current build · run 1, STARTUP: E on clip frame 2, P freezes clip frame 4 · HALF SPEED"
+          },
+          {
+            "kind": "clip",
+            "src": "capture/a7_play.avi",
+            "start_frame": 301,
+            "end_frame": 372,
+            "speed": 0.5,
+            "label": "SCRIPTED INPUT · real slice.tscn, keys sent as input events · Movie Maker 30 fps · current build · run 2, ACTIVE: E on clip frame 10, P freezes clip frame 14 · HALF SPEED"
+          },
+          {
+            "kind": "clip",
+            "src": "capture/a7_play.avi",
+            "start_frame": 420,
+            "end_frame": 500,
+            "speed": 0.5,
+            "label": "SCRIPTED INPUT · real slice.tscn, keys sent as input events · Movie Maker 30 fps · current build · run 3, RECOVERY: E, D held (locked), P freezes clip frame 32 · HALF SPEED"
+          },
+          {
+            "kind": "still",
+            "src": "evidence/terminal_runs.png",
+            "w": 1,
+            "label": "evidence/a7_play_frames.txt · this film's per-frame log · rows verbatim, columns selected"
+          }
+        ],
+        "evidence_media": "media/B13.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "run 1 startup"
+          },
+          {
+            "at": "0.3",
+            "event": "run 2 active"
+          },
+          {
+            "at": "0.55",
+            "event": "run 3 recovery"
+          },
+          {
+            "at": "0.85",
+            "event": "frame log"
+          }
+        ],
+        "note": "Scripted capture at half speed, then the per-frame log rows."
+      },
+      "qc": {
+        "contrast_regions": [
+          {
+            "label": "caption band (film label)",
+            "box": [
+              0.074,
+              0.905,
+              0.62,
+              0.955
+            ]
+          }
+        ],
+        "contrast_reason": "Real captures, Shriram's fixture strips and recorded logs reframed inside title-safe; the film's essential text is the caption band. Text inside the evidence is inspected by eye in _qc frame samples."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B13.wav",
+      "actual_duration_s": 27.333333333333332,
+      "speech_duration_s": 26.831,
+      "render_duration_s": 27.333333333333332,
+      "hold_s": 0.0
+    },
+    {
+      "beat_id": "B14",
+      "act": "CODE",
+      "role_note": "Tuning r1: the start key's transition, as baked in startled.tres. Paired result B15.",
+      "narration_text": "One tuning change. Shriram, in play: the flinch felt like a pendulum. Claude traced it to its own choice in the bake tool, not the brief's: the start key eased in, transition two. Revision one makes it zero point four, fastest on frame zero. Here's the baked Root position track: transitions zero point four, one, zero point five, one.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.3",
+            "event": "line highlight: Root position"
+          },
+          {
+            "at": "0.55",
+            "event": "line highlight: key times"
+          },
+          {
+            "at": "0.75",
+            "event": "line highlight: 0.4 at frame 0"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Revision r1: snap out of frame 0",
+            "project": "Vidiyum Mun",
+            "path": "godot/animations/startled.tres",
+            "source": "Godot editor reconstruction · godot/animations/startled.tres lines 29–40 · git b50089b",
+            "code": "tracks/2/type = \"value\"\ntracks/2/imported = false\ntracks/2/enabled = true\ntracks/2/path = NodePath(\"StartleRig/Root:position\")\ntracks/2/interp = 1\ntracks/2/loop_wrap = true\ntracks/2/keys = {\n\"times\": PackedFloat32Array(0, 0.2, 0.6, 1.2),\n\"transitions\": PackedFloat32Array(0.4, 1, 0.5, 1),\n\"update\": 0,\n\"values\": [Vector3(0, 0, 0), Vector3(0, 0.0875, 0), Vector3(0, 0.07, 0), Vector3(0, 0, 0)]\n}",
+            "startLine": 29,
+            "codeFontSize": 26,
+            "inspectorLabel": "Source notes — not Inspector values",
+            "notes": [
+              {
+                "label": "start key",
+                "value": "transition 2.0 → 0.4"
+              },
+              {
+                "label": "unchanged",
+                "value": "keys 0/6/18/36, values"
+              },
+              {
+                "label": "approved",
+                "value": "Shriram: \"Approve 0.4\""
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.3,
+                "line": 32,
+                "label": "Root position"
+              },
+              {
+                "frac": 0.55,
+                "line": 36,
+                "label": "key times"
+              },
+              {
+                "frac": 0.75,
+                "line": 37,
+                "label": "0.4 at frame 0"
+              }
+            ],
+            "cues": [
+              {
+                "line": 32,
+                "label": "Root position",
+                "at": 5.57
+              },
+              {
+                "line": 36,
+                "label": "key times",
+                "at": 10.21
+              },
+              {
+                "line": 37,
+                "label": "0.4 at frame 0",
+                "at": 13.93
+              }
+            ],
+            "output": [
+              "Godot editor reconstruction · git b50089b"
+            ],
+            "durationSeconds": 18.566666666666666
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-11-23T00:14:13.027574+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B14.wav",
+      "actual_duration_s": 18.566666666666666,
+      "speech_duration_s": 18.261,
+      "render_duration_s": 18.566666666666666
+    },
+    {
+      "beat_id": "B15",
+      "act": "RESULT",
+      "role_note": "Result of B14: r0 vs r1 compare strip (FIXTURE), Claude's prediction vs the r1 log, Shriram's verdict.",
+      "narration_text": "Claude predicted eighty-two percent of the way to the peak at clip frame three, against twenty-five in r zero. The r one log read eighty-two: seven point two centimetres and nine point one degrees. In Shriram's frames at clip four, r one already leans and lifts; from clip seven on, the two match. Claude's r zero reading had also flagged the nine centimetre hop. Shriram kept it. Shriram's verdict: now I feel this is much more natural way of startling. Kept.",
+      "shot": {
+        "type": "GAMEPLAY",
+        "class": "SHOW",
+        "source": "own",
+        "treatment": "none",
+        "label": "FIXTURE · godot/previews/hari_anim_preview.tscn over the real slice · Movie Maker 30 fps · captured by Shriram",
+        "segments": [
+          {
+            "kind": "still",
+            "src": "evidence/compare_r0_r1_relabelled.png",
+            "w": 1.1,
+            "label": "FIXTURE · godot/previews/hari_anim_preview.tscn over the real slice · Movie Maker 30 fps · captured by Shriram · r0 top / r1 bottom · tiles relabelled from the r0 / r1 logs"
+          },
+          {
+            "kind": "still",
+            "src": "evidence/table_tuning.png",
+            "w": 1,
+            "label": "TUNING.md · logs/startled_r0_frames.log · logs/startled_r1_frames.log · lines verbatim"
+          },
+          {
+            "kind": "still",
+            "src": "evidence/table_verdict.png",
+            "w": 0.8,
+            "label": "TEST-REPORT.md · TUNING.md · lines verbatim"
+          }
+        ],
+        "evidence_media": "media/B15.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "r0 / r1 strip"
+          },
+          {
+            "at": "0.5",
+            "event": "prediction, log, verdict"
+          }
+        ],
+        "note": "Shriram's fixture comparison strip, then verbatim TUNING.md lines and log lines."
+      },
+      "qc": {
+        "contrast_regions": [
+          {
+            "label": "caption band (film label)",
+            "box": [
+              0.074,
+              0.905,
+              0.62,
+              0.955
+            ]
+          }
+        ],
+        "contrast_reason": "Real captures, Shriram's fixture strips and recorded logs reframed inside title-safe; the film's essential text is the caption band. Text inside the evidence is inspected by eye in _qc frame samples."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B15.wav",
+      "actual_duration_s": 27.2,
+      "speech_duration_s": 26.682,
+      "render_duration_s": 27.2,
+      "hold_s": 0.0
+    },
+    {
+      "beat_id": "B16",
+      "act": "PROOF",
+      "role_note": "What the read-backs proved; the three mutations and the empty-cache run; what no headless run shows.",
+      "narration_text": "What the tests proved. Read-back: one forty-seven of one forty-seven. State, authority and edges: one oh two of one oh two. The pins: nineteen of nineteen on the code before assignment seven, and nineteen after. Re-run for this film, the same counts. Three mutations each exited one: the misspelt subname, walk right set to no loop, and a frame key past the sheet's last cell. An empty-cache import passed, after one aborted attempt. And no headless run draws a frame: whether the motion reads took strips and Shriram's eyes.",
+      "shot": {
+        "type": "GAMEPLAY",
+        "class": "SHOW",
+        "source": "own",
+        "treatment": "none",
+        "label": "HEADLESS LOG · recorded test output, lines verbatim · not engine footage",
+        "segments": [
+          {
+            "kind": "still",
+            "src": "evidence/terminal_counts.png",
+            "w": 1,
+            "label": "HEADLESS LOG · recorded test output, lines verbatim · not engine footage · logs/ and this film's re-run (evidence/rerun/)"
+          },
+          {
+            "kind": "still",
+            "src": "evidence/terminal_mutations.png",
+            "w": 1.1,
+            "label": "HEADLESS LOG · recorded test output, lines verbatim · not engine footage · logs/a7-mutations/SUMMARY.txt · CLAUDE.md"
+          }
+        ],
+        "evidence_media": "media/B16.mp4",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "counts"
+          },
+          {
+            "at": "0.45",
+            "event": "mutations"
+          },
+          {
+            "at": "0.85",
+            "event": "headless limit"
+          }
+        ],
+        "note": "Recorded output, verbatim."
+      },
+      "qc": {
+        "contrast_regions": [
+          {
+            "label": "caption band (film label)",
+            "box": [
+              0.074,
+              0.905,
+              0.62,
+              0.955
+            ]
+          }
+        ],
+        "contrast_reason": "Real captures, Shriram's fixture strips and recorded logs reframed inside title-safe; the film's essential text is the caption band. Text inside the evidence is inspected by eye in _qc frame samples."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B16.wav",
+      "actual_duration_s": 30.3,
+      "speech_duration_s": 29.775,
+      "render_duration_s": 30.3,
+      "hold_s": 0.0
+    },
+    {
+      "beat_id": "B17",
+      "act": "LIMITS",
+      "role_note": "Agent mistakes caught (FRICTIONAL, TEST-REPORT, mutations SUMMARY); the strip reading Shriram overruled.",
+      "narration_text": "What went wrong, and how it was caught. The step one agent stopped at its turn limit, after forty-one turns and four permission denials. Its draft named the node wrongly, said the clips were editor-authored, and called Animated Sprite 3D a Godot three name. Claude's review fixed them. Claude's own: the first cutout put the right slipper's tip in the torso; two pin values were estimates, corrected to observed ones; the state test read the flash timer before the P tap; and one empty-cache import aborted, then passed on a re-run.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.05",
+            "event": "mistakes"
+          },
+          {
+            "at": "0.92",
+            "event": "overruled reading"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "What the agents got wrong",
+            "section": "Quoted verbatim from FRICTIONAL.md, TEST-REPORT.md and logs/a7-mutations/SUMMARY.txt · git b50089b",
+            "excerpt": "FRICTIONAL.md:447: - **Step 1, interrupted session.** `prompts/a7/prompt-1.txt` ran as a scoped `claude -p` with re…\nFRICTIONAL.md:459: - The first torso/legs split put the tip of the right slipper in the torso, because a …\nTEST-REPORT.md:721: - **One fix while writing:** the first draft read the flash timer before the P tap, which it…\nTEST-REPORT.md:781: - Shriram kept the hop, overruling that part of Claude's reading.",
+            "source": "",
+            "status": "REVIEW · each fix came from a review, a preview, a failing run or Shriram's eyes",
+            "visualLabel": "Caught, and by what",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Step 1 agent",
+                "text": "max turns: wrong node name, 'editor-authored', AnimatedSprite3D"
+              },
+              {
+                "label": "Claude",
+                "text": "slipper tip in the torso · two estimated pins · timer read too early"
+              },
+              {
+                "label": "Mutation 4",
+                "text": "first --import aborted; re-run passed"
+              },
+              {
+                "label": "Overruled",
+                "text": "Claude flagged the ~9 cm hop; Shriram kept it"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.12,
+                "card": 0
+              },
+              {
+                "frac": 0.45,
+                "card": 1
+              },
+              {
+                "frac": 0.8,
+                "card": 2
+              },
+              {
+                "frac": 0.92,
+                "card": 3
+              }
+            ],
+            "cues": [
+              {
+                "card": 0,
+                "at": 3.57
+              },
+              {
+                "card": 1,
+                "at": 13.38
+              },
+              {
+                "card": 2,
+                "at": 23.79
+              },
+              {
+                "card": 3,
+                "at": 27.35
+              }
+            ],
+            "durationSeconds": 29.733333333333334
+          },
+          "rendered": {
+            "out": "media/B17.mp4",
+            "at": "2026-11-23T00:43:30.960528+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B17.wav",
+      "actual_duration_s": 29.733333333333334,
+      "speech_duration_s": 29.413,
+      "render_duration_s": 29.733333333333334
+    },
+    {
+      "beat_id": "B18",
+      "act": "CREDITS",
+      "role_note": "Who did what; the sheet's source and licence; the revision shown.",
+      "narration_text": "Who did what. Shriram chose both clips, wrote the brief's parts A to L with ChatGPT's help, approved the edits E one to E five, captured every strip, and gave every verdict. Claude wrote section zero, reviewed CLAUDE dot M D, and built the art scripts, the bake tool, the clips, the adapter, every test, the preview and the mutations. The sheet is Hari's own FLUX two Klein four B art, Apache two point oh, packed by a committed script. Game source revision B five oh oh eight nine B.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.05",
+            "event": "Shriram"
+          },
+          {
+            "at": "0.45",
+            "event": "Claude Code"
+          },
+          {
+            "at": "0.8",
+            "event": "sheet, revision"
+          }
+        ],
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Who did what",
+            "section": "Quoted verbatim from CHANGE-BRIEF.md and SOURCES.md · game source git b50089b",
+            "excerpt": "CHANGE-BRIEF.md:4: …In Shriram's words: \"Parts A–L drafted with ChatGPT assistance, subject to my…\nSOURCES.md:181: - **Hari's walk sheet and startled cutout parts:** derived by committed scripts from Hari's ex…\nSOURCES.md:9: | FLUX.2 [klein] 4B (Black Forest Labs) … | Apache 2.0 |",
+            "source": "",
+            "status": "CREDITS · source revision b50089b",
+            "visualLabel": "Who did what in A7",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Shriram (ChatGPT helped draft Parts A–L)",
+                "text": "both clips; brief A–L; approved E1–E5; captured every strip; every verdict"
+              },
+              {
+                "label": "Claude Code",
+                "text": "brief §0; the rules-file review; art scripts, bake tool, clips, adapter, tests, preview, mutations; this film"
+              },
+              {
+                "label": "Sheet · revision",
+                "text": "Hari's FLUX.2 [klein] 4B art (Apache 2.0) · git b50089b"
+              }
+            ],
+            "cue_fracs": [
+              {
+                "frac": 0.05,
+                "card": 0
+              },
+              {
+                "frac": 0.45,
+                "card": 1
+              },
+              {
+                "frac": 0.8,
+                "card": 2
+              }
+            ],
+            "cues": [
+              {
+                "card": 0,
+                "at": 1.38
+              },
+              {
+                "card": 1,
+                "at": 12.44
+              },
+              {
+                "card": 2,
+                "at": 22.11
+              }
+            ],
+            "durationSeconds": 27.633333333333333
+          },
+          "rendered": {
+            "out": "media/B18.mp4",
+            "at": "2026-11-23T01:16:43.796944+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B18.wav",
+      "actual_duration_s": 27.633333333333333,
+      "speech_duration_s": 27.322,
+      "render_duration_s": 27.633333333333333
+    },
+    {
+      "beat_id": "B19",
+      "act": "VERDICT",
+      "lead_silence_s": 0.4,
+      "role_note": "Verdict: checked / uncertain / next.",
+      "narration_text": "Let's recap with Claude. Checked: both clips' structure, every state edge, pause, and the two clocks to within a frame. Uncertain: the reason for flat rig parts, that a billboard ignores its parent's rotation, is engine maths seen only in strips; the phase counts are design targets; and the walk was judged only by Shriram's eyes, who saw Hari drift at one point in the walk preview, not in play. That stays open. Next: film a side-on startle, measure it, and retime the phase table from it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.1",
+            "event": "verdict card"
+          },
+          {
+            "at": "0.25",
+            "event": "checked"
+          },
+          {
+            "at": "0.45",
+            "event": "uncertain"
+          },
+          {
+            "at": "0.85",
+            "event": "next"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "Vidiyum Mun A7 animation, git b50089b.",
+            "brandLabel": "@NikBearBrown",
+            "artifactLines": [
+              "Checked: read-back 147, states and edges 102, pins 19, pause, two clocks.",
+              "Uncertain: billboard maths seen only in strips; phase counts are targets.",
+              "Open: a drift Shriram saw once in the walk preview, not in play.",
+              "Next: measure a side-on startle and retime the phase table."
+            ]
+          },
+          "rendered": {
+            "out": "media/B19.mp4",
+            "at": "2026-11-23T00:45:06.544757+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B19.wav",
+      "actual_duration_s": 27.3,
+      "speech_duration_s": 26.597,
+      "render_duration_s": 27.3
+    },
+    {
+      "beat_id": "B20",
+      "act": "HANDOFF",
+      "role_note": "Your Turn: prompt read aloud; one bounded change + prediction; signs off.",
+      "narration_text": "Your turn. Pick one action in your game, and write its phase table in frames before any key exists. Ask Claude to bake the clip from that table, with a test that reads every track back. Then misspell one property, and predict the exit code. Liam, in for Bear.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.05",
+            "event": "'Your turn.'"
+          },
+          {
+            "at": "0.1",
+            "event": "prompt types"
+          },
+          {
+            "at": "0.75",
+            "event": "result lines"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "WALKER · GODOT GAMEDEV · A7 ANIMATION",
+            "segment": "Your One Action",
+            "command": "Here is my phase table for one action, in frames at 30 fps. Bake the clip from it with a tool script, and write a headless read-back test that checks every track resolves to a real property and every key lands on its frame. I predict a misspelt property will fail it with exit 1.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@NikBearBrown",
+            "modelLabel": "Claude",
+            "effortLabel": "High",
+            "output": [
+              "You write the table, in frames.",
+              "Claude bakes the clip + test.",
+              "Misspell one property: it must fail."
+            ],
+            "animateTyping": true
+          },
+          "rendered": {
+            "out": "media/B20.mp4",
+            "at": "2026-11-23T00:23:25.212876+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B20.wav",
+      "actual_duration_s": 14.1,
+      "speech_duration_s": 13.781,
+      "render_duration_s": 14.1
+    },
+    {
+      "beat_id": "B21",
+      "act": "OUTRO",
+      "kind": "outro_voice",
+      "tail_hold_s": 1.0,
+      "role_note": "OUTRO-LOCK: ClaudeTitleOutro, exact title, @NikBearBrown, slug-seeded mascot; spoken, no jingle.",
+      "narration_text": "Vidiyum Mun, Walk and Flinch. At Nik Bear Brown.",
+      "shot": {
+        "type": "GRAPHIC",
+        "class": "SHOW",
+        "source": "remotion",
+        "show": [
+          {
+            "at": "0.0",
+            "event": "title card"
+          },
+          {
+            "at": "0.3",
+            "event": "@NikBearBrown + mascot"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Vidiyum Mun, Walk and Flinch",
+            "slug": "claude-liam-vidiyum-mun-a7-gamedev"
+          },
+          "rendered": {
+            "out": "media/B21.mp4",
+            "at": "2026-11-23T00:23:44.443383+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/conformed/B21.wav",
+      "actual_duration_s": 4.9,
+      "speech_duration_s": 3.584,
+      "render_duration_s": 4.9
+    }
+  ]
+}
