@@ -270,7 +270,11 @@ play on Hari in `godot/scenes/slice.tscn`, through one `AnimationPlayer`, `Hari/
     WALK.
   - The billboard reasoning behind E1/E2 is from Godot's billboard maths, confirmed only by eye in the strips.
   - Headless tests prove structure and state, not how the motion reads.
-- **Film:** *(filled in when the film is done)*
+- **Film:** https://northeastern-my.sharepoint.com/:v:/g/personal/azhagarasan_s_northeastern_edu/IQCGnfG962lCSaHwK2UGfPhcAQaULybvzCL8MO5gN5KHsKY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=X9ZNu8 · `claude-liam-vidiyum-mun-a7-gamedev.mp4`, 3840×2160, 30 fps, 7:57 (476.6 s), SHA-256 `901652b310224c3e4b643e805be4d2042e436d650bba0b5855b5e0c1f6a21b4b`. Game-source revision shown: `b50089b`. Brutalist `godot-gamedev` with the walker
+  modifier and Kokoro "Liam" narration, built by a Claude subagent. Shriram approved the GATE T override for B11 and B13,
+  whose flags are all inside game footage (`_qc/GATE-T-OVERRIDE.md`). Records are in
+  `youtube/claude-liam-vidiyum-mun-a7-gamedev/` (no media). Known flaws: the shared component labels CLAUDE.md quotes
+  "GDD · DOCUMENT EXCERPT"; loop 2 in the scripted capture is started by a script call (labelled).
 
 ## Docs
 [CONCEPT](CONCEPT.md) · [STORYBOARD](STORYBOARD.md) · [CHARACTER-SHEET](CHARACTER-SHEET.md) · [CHANGE-BRIEF](CHANGE-BRIEF.md) (A6; the earlier briefs are in [design/briefs/](design/briefs/)) · [TUNING](TUNING.md) · [DIALOGUE](DIALOGUE.md) · [ASSET-LOG](ASSET-LOG.md) · [SOURCES](SOURCES.md) · [FRICTIONAL](FRICTIONAL.md) · [TEST-REPORT](TEST-REPORT.md) · [MATERIALS](godot/MATERIALS.md) · [LANGUAGE-NOTES](LANGUAGE-NOTES.md) · my original story and decisions: [design/input/](design/input/)

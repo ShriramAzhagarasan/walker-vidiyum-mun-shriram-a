@@ -44,8 +44,8 @@
   - **Sheet:** written by code, with the script committed (`scripts/pack_hari_walk.py`). The original frames
     `walk_1..4.png` are committed beside it.
   - **No downloaded art.** The YouTube reference clip was only viewed, never committed or shown.
-- **Final film URL and filename:** *(added when the film is uploaded)*
-- **Final film SHA-256:** *(added when the film is uploaded)*
+- **Final film URL and filename:** https://northeastern-my.sharepoint.com/:v:/g/personal/azhagarasan_s_northeastern_edu/IQCGnfG962lCSaHwK2UGfPhcAQaULybvzCL8MO5gN5KHsKY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=X9ZNu8 · `claude-liam-vidiyum-mun-a7-gamedev.mp4`, 3840×2160, 30 fps, 7:57 (476.6 s)
+- **Final film SHA-256:** `901652b310224c3e4b643e805be4d2042e436d650bba0b5855b5e0c1f6a21b4b`
 - **Summary of my work:**
   - **The brief:** I chose both clips and wrote CHANGE-BRIEF.md Parts A–L (the clips, sheet, cycle spec, phase table,
     state machine, clocks, authority, boundaries, evidence split, strip plan, predicted failures and the seven
