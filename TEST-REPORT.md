@@ -789,5 +789,8 @@ All 19 runs pass: the 16 earlier ones at their baseline counts (70, 10, 86, 36, 
 SHADER ERROR or Failed loading resource. The film's own re-run of the three A7 tests (headless) gave the same counts
 (`youtube/claude-liam-vidiyum-mun-a7-gamedev/evidence/rerun/`).
 
-## A7.10 Fresh clone of tag `a7`
-*(Added after the tag is pushed.)*
+## A7.10 Fresh clone (Claude, 2026-11-22 ~22:12) [AUTO]
+A fresh `git clone` of commit `9ffc53a` (game source `b50089b`, identical to the tag's: later commits change only docs)
+into a new folder: `--import` exit 0 with no errors, then all 19 runs in their stated modes. The same counts as A7.9,
+and 0 logs with SCRIPT ERROR, SHADER ERROR or Failed loading resource. After the push, the tag is cloned from GitHub
+again and its game source is diffed against `b50089b` (the result is in the Canvas note).

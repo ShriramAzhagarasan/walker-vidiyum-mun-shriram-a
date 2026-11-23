@@ -484,6 +484,18 @@ Even with Vulkan, individual frame times varied more than the small cost I was t
   - The billboard reasoning is confirmed only by eye in the strips.
   - The walk bob no longer scales with speed, and the turn squash isn't shown during WALK.
 
+## 2026-11-22 ~18:45–22:05: the film (AI-recorded)
+
+- A Claude subagent built the Brutalist `godot-gamedev` film (22 beats) from the repo at `b50089b`, with its own
+  SCRIPTED INPUT captures. It made no git writes.
+- Claude sent it two corrections mid-build: the PNG numbering (file N is log frame N + 1), and Shriram's open walk-drift
+  observation, which the film states as open rather than claiming "no drift".
+- GATE T failed on B11 and B13, with every flag inside game footage. The agent stopped without overriding. Claude
+  checked the marked images and asked Shriram, who answered "Approve override" (`_qc/GATE-T-OVERRIDE.md`).
+- The 4K export, `claude-liam-vidiyum-mun-a7-gamedev.mp4` (476.6 s, SHA-256 `901652b3…`), compiled with every other gate.
+- Homebrew's `python3` had been upgraded mid-day to 3.15 without the film's packages. The agent ran every step with a
+  python3.13 shim, so GATE T wasn't silently skipped for "missing deps".
+
 ## 2026-11-22: A7 reflection (Shriram's; initial draft Shriram's, formatting with ChatGPT's help)
 
 *Placed unchanged. Shriram: "chatgpt helped me with formatting but the inital draft was mine" (SOURCES.md).*
