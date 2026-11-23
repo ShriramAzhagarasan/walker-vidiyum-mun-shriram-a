@@ -782,3 +782,12 @@ Prediction, both strips, Claude's comparison and Shriram's verdict ("much more n
 - Shriram's own observation, the pendulum, drove r1, which changed the startup.
 - Shriram's first two verdicts ("exactly as expected", "perfect") came before that observation.
 
+
+## A7.9 Final run (Claude, 2026-11-22 ~22:08, `logs/a7-final/SUMMARY.txt`) [AUTO]
+All 19 runs pass: the 16 earlier ones at their baseline counts (70, 10, 86, 36, 13, 31, 17, 33 ×3, 156, 11, 128, 19,
+255, 63), plus pins 19/19, read-back 147/147 and state, authority and edges 102/102. No log contains SCRIPT ERROR,
+SHADER ERROR or Failed loading resource. The film's own re-run of the three A7 tests (headless) gave the same counts
+(`youtube/claude-liam-vidiyum-mun-a7-gamedev/evidence/rerun/`).
+
+## A7.10 Fresh clone of tag `a7`
+*(Added after the tag is pushed.)*
