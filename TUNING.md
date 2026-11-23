@@ -246,3 +246,9 @@ final r1 strip at the exact boundaries is `captures/startled/r1b/` (files 10, 13
   labelled "clip 3", see the correction above) already shows most of the lean and lift, where r0 is still nearly
   upright; clip frames 7 and 19 look the same in both.
 - **Shriram's verdict in play:** "now i feel this is much more natural way of startling, when he's shocked". **Kept.**
+- **Final strip at the exact boundaries:** `captures/startled/r1b/` (files 9, 10, 13, 16, 22, 28, 37, 45, 46 = the
+  trigger and clip frames 0, 3, 6, 12, 18, 27, 35, 36; `strip_FIXTURE.png`), log `logs/startled_r1b_frames.log`,
+  recaptured by Shriram with the kept r1 clip. The log matches every Part D key and the r1 transitions (clip 3: 0.0720
+  m, 9.1°). Claude's reading (a claim): neutral at 0; already lifted and leaning at 3; peak lean at 6 (Active); still
+  back at 12; easing at 18 (Recovery); nearly neutral at 27; neutral and held at 35–36.
+

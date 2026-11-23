@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 30 FPS...
+frame 1 | state PHONE | clip hidden @ 0.0000 s (clip frame 0.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 2 | state PHONE | clip hidden @ 0.0000 s (clip frame 0.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 3 | state PHONE | clip hidden @ 0.0333 s (clip frame 0.2) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 4 | state PHONE | clip hidden @ 0.0333 s (clip frame 0.2) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 5 | state PHONE | clip hidden @ 0.0333 s (clip frame 0.2) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 6 | state PHONE | clip hidden @ 0.0333 s (clip frame 0.2) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 7 | state PHONE | clip hidden @ 0.0333 s (clip frame 0.2) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 8 | state PHONE | clip hidden @ 0.0333 s (clip frame 0.2) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 9 | state PHONE | clip hidden @ 0.0333 s (clip frame 0.2) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 10 | state STARTLED | clip startled @ 0.0000 s (clip frame 0.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 11 | state STARTLED | clip startled @ 0.0000 s (clip frame 0.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 12 | state STARTLED | clip startled @ 0.0333 s (clip frame 1.0) | sheet frame 0 | root y 0.0320 sy 0.974 | waist 4.0 deg | x 7.50
+frame 13 | state STARTLED | clip startled @ 0.0667 s (clip frame 2.0) | sheet frame 0 | root y 0.0557 sy 0.955 | waist 7.0 deg | x 7.50
+frame 14 | state STARTLED | clip startled @ 0.1000 s (clip frame 3.0) | sheet frame 0 | root y 0.0720 sy 0.942 | waist 9.1 deg | x 7.50
+frame 15 | state STARTLED | clip startled @ 0.1333 s (clip frame 4.0) | sheet frame 0 | root y 0.0819 sy 0.934 | waist 10.3 deg | x 7.50
+frame 16 | state STARTLED | clip startled @ 0.1667 s (clip frame 5.0) | sheet frame 0 | root y 0.0865 sy 0.931 | waist 10.9 deg | x 7.50
+frame 17 | state STARTLED | clip startled @ 0.2000 s (clip frame 6.0) | sheet frame 0 | root y 0.0875 sy 0.930 | waist 11.0 deg | x 7.50
+frame 18 | state STARTLED | clip startled @ 0.2333 s (clip frame 7.0) | sheet frame 0 | root y 0.0860 sy 0.933 | waist 10.7 deg | x 7.50
+frame 19 | state STARTLED | clip startled @ 0.2667 s (clip frame 8.0) | sheet frame 0 | root y 0.0846 sy 0.935 | waist 10.5 deg | x 7.50
+frame 20 | state STARTLED | clip startled @ 0.3000 s (clip frame 9.0) | sheet frame 0 | root y 0.0831 sy 0.938 | waist 10.3 deg | x 7.50
+frame 21 | state STARTLED | clip startled @ 0.3333 s (clip frame 10.0) | sheet frame 0 | root y 0.0817 sy 0.940 | waist 10.0 deg | x 7.50
+frame 22 | state STARTLED | clip startled @ 0.3667 s (clip frame 11.0) | sheet frame 0 | root y 0.0802 sy 0.942 | waist 9.8 deg | x 7.50
+frame 23 | state STARTLED | clip startled @ 0.4000 s (clip frame 12.0) | sheet frame 0 | root y 0.0787 sy 0.945 | waist 9.5 deg | x 7.50
+frame 24 | state STARTLED | clip startled @ 0.4333 s (clip frame 13.0) | sheet frame 0 | root y 0.0773 sy 0.947 | waist 9.2 deg | x 7.50
+frame 25 | state STARTLED | clip startled @ 0.4667 s (clip frame 14.0) | sheet frame 0 | root y 0.0758 sy 0.950 | waist 9.0 deg | x 7.50
+frame 26 | state STARTLED | clip startled @ 0.5000 s (clip frame 15.0) | sheet frame 0 | root y 0.0744 sy 0.952 | waist 8.7 deg | x 7.50
+frame 27 | state STARTLED | clip startled @ 0.5333 s (clip frame 16.0) | sheet frame 0 | root y 0.0729 sy 0.955 | waist 8.5 deg | x 7.50
+frame 28 | state STARTLED | clip startled @ 0.5667 s (clip frame 17.0) | sheet frame 0 | root y 0.0715 sy 0.957 | waist 8.3 deg | x 7.50
+frame 29 | state STARTLED | clip startled @ 0.6000 s (clip frame 18.0) | sheet frame 0 | root y 0.0700 sy 0.960 | waist 8.0 deg | x 7.50
+frame 30 | state STARTLED | clip startled @ 0.6333 s (clip frame 19.0) | sheet frame 0 | root y 0.0624 sy 0.964 | waist 7.1 deg | x 7.50
+frame 31 | state STARTLED | clip startled @ 0.6667 s (clip frame 20.0) | sheet frame 0 | root y 0.0553 sy 0.968 | waist 6.3 deg | x 7.50
+frame 32 | state STARTLED | clip startled @ 0.7000 s (clip frame 21.0) | sheet frame 0 | root y 0.0486 sy 0.972 | waist 5.6 deg | x 7.50
+frame 33 | state STARTLED | clip startled @ 0.7333 s (clip frame 22.0) | sheet frame 0 | root y 0.0423 sy 0.976 | waist 4.8 deg | x 7.50
+frame 34 | state STARTLED | clip startled @ 0.7667 s (clip frame 23.0) | sheet frame 0 | root y 0.0365 sy 0.979 | waist 4.2 deg | x 7.50
+frame 35 | state STARTLED | clip startled @ 0.8000 s (clip frame 24.0) | sheet frame 0 | root y 0.0311 sy 0.982 | waist 3.6 deg | x 7.50
+frame 36 | state STARTLED | clip startled @ 0.8333 s (clip frame 25.0) | sheet frame 0 | root y 0.0261 sy 0.985 | waist 3.0 deg | x 7.50
+frame 37 | state STARTLED | clip startled @ 0.8667 s (clip frame 26.0) | sheet frame 0 | root y 0.0216 sy 0.988 | waist 2.5 deg | x 7.50
+frame 38 | state STARTLED | clip startled @ 0.9000 s (clip frame 27.0) | sheet frame 0 | root y 0.0175 sy 0.990 | waist 2.0 deg | x 7.50
+frame 39 | state STARTLED | clip startled @ 0.9333 s (clip frame 28.0) | sheet frame 0 | root y 0.0138 sy 0.992 | waist 1.6 deg | x 7.50
+frame 40 | state STARTLED | clip startled @ 0.9667 s (clip frame 29.0) | sheet frame 0 | root y 0.0106 sy 0.994 | waist 1.2 deg | x 7.50
+frame 41 | state STARTLED | clip startled @ 1.0000 s (clip frame 30.0) | sheet frame 0 | root y 0.0078 sy 0.996 | waist 0.9 deg | x 7.50
+frame 42 | state STARTLED | clip startled @ 1.0333 s (clip frame 31.0) | sheet frame 0 | root y 0.0054 sy 0.997 | waist 0.6 deg | x 7.50
+frame 43 | state STARTLED | clip startled @ 1.0667 s (clip frame 32.0) | sheet frame 0 | root y 0.0035 sy 0.998 | waist 0.4 deg | x 7.50
+frame 44 | state STARTLED | clip startled @ 1.1000 s (clip frame 33.0) | sheet frame 0 | root y 0.0019 sy 0.999 | waist 0.2 deg | x 7.50
+frame 45 | state STARTLED | clip startled @ 1.1333 s (clip frame 34.0) | sheet frame 0 | root y 0.0009 sy 1.000 | waist 0.1 deg | x 7.50
+frame 46 | state STARTLED | clip startled @ 1.1667 s (clip frame 35.0) | sheet frame 0 | root y 0.0002 sy 1.000 | waist 0.0 deg | x 7.50
+frame 47 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 48 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 49 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 50 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 51 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 52 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 53 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 54 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 55 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 56 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 57 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 58 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 59 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+frame 60 | state STARTLED | clip startled @ 1.2000 s (clip frame 36.0) | sheet frame 0 | root y 0.0000 sy 1.000 | waist 0.0 deg | x 7.50
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/captures/startled/r1b/frame.png
+60 frames at 30 FPS (movie length: 00:00:02:00), recorded in 00:00:18 (11% of real-time speed).
+CPU render time: 0.02 seconds (average: 0.27 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 16.02 seconds (average: 266.96 ms/frame)
+--------------------------------------------------------------------------------

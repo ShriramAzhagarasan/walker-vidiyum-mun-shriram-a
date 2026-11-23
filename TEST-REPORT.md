@@ -755,6 +755,12 @@ Prediction, both strips, Claude's comparison and Shriram's verdict ("much more n
     moves. The same preview headless stays WALK on every frame, and the state test and play didn't show it. It's most
     likely the window's focus change releasing the action the preview injects with `Input.action_press`; not proven.
     Those frames aren't used.
+  - **Registration (HUMAN CHECK, Shriram, 2026-11-22):** "i feel hari drifts at one point, this didn't occur while
+    playing the game but in this clip it occurred when i tested out". Claude's reading: the only point in this
+    capture where Hari's image and his movement disagree is the windowed IDLE blip (log frames 15–21). There the old
+    standing image shows while he keeps moving about 0.1 m, which reads as a slide. In the cells of the full-speed
+    cycle Claude sees no drift. Which point Shriram meant wasn't confirmed. Recorded as open: a drift seen in the
+    fixture clip, not in play.
 
 ## A7.8 Human checks (Shriram, real game and preview, 2026-11-22) [HUMAN]
 | Check | Shriram's words |
