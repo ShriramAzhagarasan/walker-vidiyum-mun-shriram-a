@@ -741,6 +741,21 @@ mutation was applied (A7.5). The fresh-clone check of the tag is in A7.10.
 observation-driven revision, r1: the start key's transition 2.0 → 0.4 after Shriram's "felt like a pendulum".
 Prediction, both strips, Claude's comparison and Shriram's verdict ("much more natural", kept) are in TUNING.md.
 
+- **PNG numbering:** Movie Maker's file `frameN.png` shows log frame N + 1. Claude first labelled the kept startled
+  files one frame early. Corrected in TUNING.md (A7 correction note) and in the strip images. The r0 files kept show
+  clip frames 0, 1, 4, 7, 13, 19, 28 and 36, so not the exact boundaries 6 and 18; `captures/startled/r1b/` (the kept
+  r1 clip) has the exact boundaries.
+- **Walk cycle strip (FIXTURE, Shriram, `-- walk`, 70 frames):** `captures/walk/r0/cycle_strip_FIXTURE.png`
+  (files 46/52/58/64/69 = log 47/53/59/65/70) and `logs/walk_r0_frames.log`.
+  - At full speed the cells run 0→1→2→3 for 5–6 capture frames each (30 / 5.2381 = 5.73), and wrap 3→0 at log frame 70
+    with no repeated cell.
+  - Claude's reading (a claim): contact, passing, contact, passing, contact. The body holds the same offset from the
+    centre line in every cell, within ~10 px of camera follow. The A6 dust lands on each contact.
+  - **Capture artifact:** in this windowed run the shown state drops to IDLE for log frames 15–21 while Hari still
+    moves. The same preview headless stays WALK on every frame, and the state test and play didn't show it. It's most
+    likely the window's focus change releasing the action the preview injects with `Input.action_press`; not proven.
+    Those frames aren't used.
+
 ## A7.8 Human checks (Shriram, real game and preview, 2026-11-22) [HUMAN]
 | Check | Shriram's words |
 |---|---|

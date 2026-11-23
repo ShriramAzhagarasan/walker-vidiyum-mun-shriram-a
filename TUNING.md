@@ -192,13 +192,23 @@ two-winged shapes in clusters around all three spans (`evidence/a6/effect-b-tuni
 # Assignment 7 — the startled flinch (cutout rig, `startled` clip)
 
 Strips are fixture captures of `godot/previews/hari_anim_preview.tscn` (the real slice, HUD hidden; loop 2 starts on
-capture frame 10, so clip frame k is capture frame 11 + k; the one-frame hold at 10–11 is the callback-order lag
+log frame 10, so clip frame k is log frame 11 + k; the one-frame hold at log frames 10–11 is the callback-order lag
 CHANGE-BRIEF Part F predicts). Movie Maker, 30 fps, Forward+, Apple M1 Pro, started by Shriram. Only the trigger and
 phase-boundary frames are kept (`captures/startled/r<N>/`), with the preview's per-frame log in `logs/`.
 
+**Correction (Claude, 2026-11-22 ~19:10).** Movie Maker's file `frameN.png` shows **log frame N + 1** (a 60-frame run
+writes files 0–59), as A6 already recorded above ("frame 10" is `frame00000009.png`). Claude first labelled the PNGs
+as if file N were log frame N, so the files kept for r0 and r1 show clip frames **one later** than first labelled:
+file 10 + k is clip frame k. The kept files 9, 10, 11, 14, 17, 23, 29, 38, 46, 47 show clip frames 0 (the trigger
+frame), 0, 1, 4, 7, 13, 19, 28, 36, 36 (held). The phase boundaries 6 and 18 themselves weren't kept in r0. The strip
+images were relabelled. Every number quoted from the logs below was right, because the logs are per log frame. The
+final r1 strip at the exact boundaries is `captures/startled/r1b/` (files 10, 13, 16, 22, 28, 37, 45, 46 = clip frames
+0, 3, 6, 12, 18, 27, 35, 36).
+
 ## 2026-11-22 — r0 (as built from the brief)
 
-- **Strip:** `captures/startled/r0/` (frames 9–11, 14, 17, 23, 29, 38, 46, 47; `strip_FIXTURE.png`), log
+- **Strip:** `captures/startled/r0/` (files 9–11, 14, 17, 23, 29, 38, 46, 47 = clip frames 0, 0, 1, 4, 7, 13, 19, 28,
+  36, 36; `strip_FIXTURE.png`), log
   `logs/startled_r0_frames.log`. Commit `874d180`.
 - **Shriram's first verdict (preview, before Claude read anything):** "it works exactly as expected".
 - **Shriram in play, after watching both facings:** "everything is perfect and exactly the way it should be, i tried
@@ -222,16 +232,17 @@ phase-boundary frames are kept (`captures/startled/r<N>/`), with the preview's p
   Root scale and Waist rotation tracks) 2.0 → **0.4** (eases out: fastest at frame 0). Key frames 0/6/18/36, their
   values, the 36-frame length and the other transitions are unchanged. Made in `godot/tools/bake_hari_clips.gd`
   (`FLINCH_TRANSITIONS`), re-baked; the read-back now pins the transitions. CHANGE-BRIEF Revision 2.
-- **Claude's prediction, before the capture:** clip frame 3 (png 14) ≈ 82 % of the way to the peak (jolt ≈ 0.072 m,
-  lean ≈ 9°) against 25 % in r0; clip frame 1 (png 12) ≈ 37 % (r0 ≈ 3 %); frames 6–36 (png 17 on) identical to r0. In
+- **Claude's prediction, before the capture:** clip frame 3 (first labelled "png 14"; it is file 13) ≈ 82 % of the way to the peak (jolt ≈ 0.072 m,
+  lean ≈ 9°) against 25 % in r0; clip frame 1 (file 11) ≈ 37 % (r0 ≈ 3 %); frames 6–36 (file 16 on) identical to r0. In
   play: a snap back that settles into the held pose instead of a swing through it. If the pendulum feel comes from the
   recovery rather than the startup, this won't remove it.
-- **Strip:** `captures/startled/r1/` (frames 9–14, 17, 23, 29, 38, 46, 47; `strip_FIXTURE.png`;
-  `compare_r0_r1_FIXTURE.png`, r0 on top, r1 below, clip frames 0/1/3/6/18), log `logs/startled_r1_frames.log`.
+- **Strip:** `captures/startled/r1/` (files 9–14, 17, 23, 29, 38, 46, 47 = clip frames 0, 0–4, 7, 13, 19, 28, 36, 36;
+  `strip_FIXTURE.png`; `compare_r0_r1_FIXTURE.png`, r0 on top, r1 below, files 10/11/14/17/29 = clip frames
+  0/1/4/7/19), log `logs/startled_r1_frames.log`.
   Captured by Shriram, Movie Maker 30 fps.
 - **Claude's comparison with the prediction (a claim):** as predicted. The r1 log reads jolt 0.0320 m / lean 4.0° at
   clip frame 1 (37 %) and 0.0720 m / 9.1° at clip frame 3 (82 %), against 0.0219 m / 2.8° at frame 3 in r0. Frames 6,
-  12, 18, 27, 35 and 36 log the same values as r0. In the comparison strip, r1 at clip frame 3 already shows most of
-  the lean and lift, where r0 is still nearly upright; frames 6 and 18 look the same in both. (r0's frame 12 wasn't
-  kept, so that slot is empty.)
+  12, 18, 27, 35 and 36 log the same values as r0. In the comparison strip, r1 at clip frame 4 (file 14; first
+  labelled "clip 3", see the correction above) already shows most of the lean and lift, where r0 is still nearly
+  upright; clip frames 7 and 19 look the same in both.
 - **Shriram's verdict in play:** "now i feel this is much more natural way of startling, when he's shocked". **Kept.**
