@@ -1,6 +1,7 @@
 # walker-vidiyum-mun-shriram-a: Vidiyum Mun (விடியும் முன், "Before Dawn")
 
-**CSYE 7270 Fall 2026 · current submission: Assignment 7, Doing Animation with Claude and Godot (tag `a7`; see
+**CSYE 7270 Fall 2026 · current submission: Assignment 8, Final Project Pitch Film (tag `a8`; see [pitch/](pitch/README.md)).
+Before it: Assignment 7, Doing Animation with Claude and Godot (tag `a7`; see
 ["Assignment 7"](#assignment-7-two-animations-tag-a7)). The game began in Assignment 2 (art, sound and music);
 Assignment 3 added Blender models, Assignment 5 shaders and materials, Assignment 6 particle effects.**
 **Student:** Shriram Alagarasan · **Engine:** Godot 4.7.2.stable.official (macOS) · **Renderer:** Forward+

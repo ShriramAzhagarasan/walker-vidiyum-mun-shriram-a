@@ -1,0 +1,9 @@
+# Rendered media and work files stay out of git (the film is linked from README.md).
+mp3/
+exports/
+mp4/
+work/
+*.mp4
+*.avi
+*.wav
+*.mp3

@@ -1,0 +1,154 @@
+{
+  "metadata": {
+    "title": "Vidiyum Mun: Final Project Pitch",
+    "slug": "shriram-vidiyum-mun-a8-pitch",
+    "kind": "pitch",
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "voice_note": "Kokoro am_onyx, local. The narration speaks as Shriram, in the first person.",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "resolution": "3840x2160",
+    "game": {
+      "name": "walker-vidiyum-mun-shriram-a",
+      "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+      "renderer": "Forward+ (Metal), macOS",
+      "pitch_written_at": "32ad249 (tag a7)"
+    },
+    "label_rule": "Every beat carries an on-screen label: REAL CAPTURE (with how it was driven and its revision) or CONSTRUCTED (a drawn card for something that does not exist yet)."
+  },
+  "beats": [
+    {
+      "beat_id": "B01",
+      "question": "1. What is it?",
+      "narration_text": "Vidiyum Mun, Before Dawn, is a time-loop mystery set at the last party on a fenced private beach in Chennai. My final project will be one finished level of it: a desktop build that opens on the title screen and ends on the end card, plus a test report a stranger can rerun. What you're watching is real play from my repository, driven by scripted input.",
+      "visual": {
+        "kind": "real_capture",
+        "source": "youtube/claude-liam-walker-vidiyum-mun-shriram-a-gamedev/capture/run-01.mp4",
+        "label": "REAL CAPTURE · scripted input · revision 13f772c (Assignment 2)"
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 19.71
+    },
+    {
+      "beat_id": "B02",
+      "question": "Exists versus will exist",
+      "narration_text": "Here is the honest split. These things already exist, each at a tag: the deck, Hari in ten states, a two-loop story with sound and music, shaders at a5, particles at a6, animation at a7, and seventeen test suites that pass from a fresh clone. These don't exist yet: an exported build that runs without Godot, a measured performance pass, and the polish that turns a slice into a finished level.",
+      "visual": {
+        "kind": "constructed",
+        "card": "two columns: EXISTS (with tags) | WILL EXIST",
+        "label": "CONSTRUCTED · summary card"
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 20.82
+    },
+    {
+      "beat_id": "B03",
+      "question": "2. Why would anyone care?",
+      "narration_text": "Why would anyone care? In most time-loop games you are the hero. Here you are a broke engineering student at a rich family's party, and the only thing that changes the night is paying attention to the people the party ignores: the driver, the watchman, the village across the fence. Each loop, you keep only what you learned.",
+      "visual": {
+        "kind": "real_capture",
+        "source": "youtube/claude-liam-vidiyum-mun-a6-gamedev/capture/walk_effects.avi",
+        "label": "REAL CAPTURE · scripted input · revision 52fa183 (Assignment 6)"
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 16.43
+    },
+    {
+      "beat_id": "B04",
+      "question": "3. What makes it different?",
+      "narration_text": "I have played Outer Wilds and Twelve Minutes. Like Outer Wilds, knowledge is the only thing you keep. But Outer Wilds spreads its loop across a solar system, and Twelve Minutes stays inside one apartment. My loop happens on one deck, where the whole puzzle is about people. And it's set on Chennai's East Coast Road, with Tanglish dialogue and gaana music, which neither of them has. Whether a stranger can follow one loop in a single short session is a target I'll time, not a result.",
+      "visual": {
+        "kind": "constructed",
+        "card": "comparison: Outer Wilds | Twelve Minutes | Vidiyum Mun (the place the loop happens, what you keep, the setting)",
+        "label": "CONSTRUCTED · comparison card (no footage of other games)"
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 26.79
+    },
+    {
+      "beat_id": "B05",
+      "question": "4. Who opens it, and the first sixty seconds",
+      "narration_text": "Who opens it? I'm aiming at generalist roles, and the reader is a hiring manager at a small studio. In the first sixty seconds they will open the build, press Enter on the title screen, skip the intro with Escape, and be walking Hari on the deck at eight PM, with the controls on screen so they don't have to read anything first. Today that path only works from the Godot editor.",
+      "visual": {
+        "kind": "constructed",
+        "card": "first-minute timeline: 0 s open build · 5 s title, Enter · 10 s Esc skips intro · 15 s walking at 8 PM",
+        "label": "CONSTRUCTED · proposed first minute (no export exists yet)"
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 19.43
+    },
+    {
+      "beat_id": "B06",
+      "question": "5. What does it prove?",
+      "narration_text": "What does it prove? The course skills, each with evidence you can check. Shaders and materials, at tag a5. Particle effects, at a6. Animation and state, at a7: a walk cycle tied to Hari's speed and a cutout-rig flinch. And the verification habits: pinned behaviour tests and headless checks that pass from a fresh clone, plus the human check they can't replace. In A7 my own play test changed the flinch timing, and that change is logged.",
+      "visual": {
+        "kind": "real_capture",
+        "source": "youtube/claude-liam-vidiyum-mun-a7-gamedev/capture/a7_play.avi",
+        "label": "REAL CAPTURE · scripted input · revision b50089b (Assignment 7)"
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 22.61
+    },
+    {
+      "beat_id": "B07",
+      "question": "5. What does it prove? (continued: profiling, glow)",
+      "narration_text": "Profiling is the weak spot. A6 compared the particles' frame cost with them on and off, but I have not profiled the whole level. The final project will, and it will name the machine: my M1 Pro laptop. A reviewer could fairly conclude that I can build and verify the systems. Whether I can finish and ship a level is what this project has to show.",
+      "visual": {
+        "kind": "real_capture",
+        "source": "youtube/claude-liam-vidiyum-mun-a5-gamedev/capture/glow_motion.avi",
+        "label": "REAL CAPTURE · scripted input · revision bb2c156 (Assignment 5)"
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 18.5
+    },
+    {
+      "beat_id": "B08",
+      "question": "6. In, out, first",
+      "narration_text": "What's in: one level, the deck, two loops, from the title screen to the end card. What's out: there's no save system and no second location. The whole night happens on one deck. What comes first: a macOS export of the slice as it is today. I'll know it ran when someone other than me opens that build on their own Mac and reaches the end card, and the test suites pass on the same commit.",
+      "visual": {
+        "kind": "constructed",
+        "card": "three boxes: IN · OUT · FIRST",
+        "label": "CONSTRUCTED · scope card"
+      },
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 19.63
+    },
+    {
+      "beat_id": "B09",
+      "question": "7. What could sink it?",
+      "narration_text": "What could sink it? The build itself. Everything is made on Forward Plus, and a web export runs only the Compatibility renderer, so my shaders and particles might not survive a browser. That's why the target is desktop, not web. The risk that's left: the export templates aren't installed yet, and an unsigned Mac app gets blocked the first time a stranger opens it. So the export comes first, and I'll test it on a second machine before I say it works.",
+      "visual": {
+        "kind": "constructed",
+        "card": "risk card: Forward+ vs Compatibility · unsigned macOS app · plan",
+        "label": "CONSTRUCTED · risk card"
+      },
+      "audio_file": "mp3/beat-B09.mp3",
+      "actual_duration_s": 21.63
+    },
+    {
+      "beat_id": "B10",
+      "question": "8. Why this project?",
+      "narration_text": "Why this project? It's a mix. Some of it is showing what I can already do, and each of those skills is backed by a tag and a test report: shaders at a5, particles at a6, animation and state at a7. Some of it is new to me: finishing a level end to end, exporting a build, and profiling on a real GPU. I don't know yet how long the export and polish will take. I'll find out by doing the export first and logging it in FRICTIONAL.",
+      "visual": {
+        "kind": "real_capture",
+        "source": "captures/startled/r1b (frame strip PNGs) and captures/walk/r0",
+        "label": "REAL CAPTURE · frame strips of the A7 preview scene, not play · commit 24dd0d5"
+      },
+      "audio_file": "mp3/beat-B10.mp3",
+      "actual_duration_s": 20.93
+    },
+    {
+      "beat_id": "B11",
+      "question": "Close",
+      "narration_text": "So: one deck, one night, two loops, and a build a stranger can play within a minute. Everything you saw running is real, from the revisions on screen. Everything else is a plan.",
+      "visual": {
+        "kind": "constructed",
+        "card": "title card: Vidiyum Mun · final project pitch · Shriram Alagarasan · repo and tag a8",
+        "label": "CONSTRUCTED · end card"
+      },
+      "audio_file": "mp3/beat-B11.mp3",
+      "actual_duration_s": 9.79
+    }
+  ]
+}
