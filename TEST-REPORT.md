@@ -872,7 +872,9 @@ loop 2? Do the boundaries hold, i.e. Hari's movement, the animations and the sou
 changed.)*
 
 ## A9.9 Tryout [HUMAN]
-See `teach/TRYOUT-RECORD.md`. *(Shriram: who, when, which exercise, where they got stuck, their words, the change.)*
+*(Shriram's statement, placed verbatim on 2026-12-12:)* No learner tryout was observed or recorded before the
+submission deadline. Therefore, all claims about the tutorial's effectiveness are predictions rather than findings
+supported by actual learner feedback.
 
 ## A9.10 Inspect-and-revise cycle
 *(Filled from an actual observation: a check message the learner misread, or a decision the debug view showed was

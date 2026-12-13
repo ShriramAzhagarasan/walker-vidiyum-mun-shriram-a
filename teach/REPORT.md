@@ -80,6 +80,10 @@ per frame (Part H2).
 
 ## 3. Predicted learner challenges against what happened
 
+*(Shriram's statement, placed verbatim on 2026-12-12:)* No learner tryout was observed or recorded before the
+submission deadline. Therefore, all claims about the tutorial's effectiveness are predictions rather than findings
+supported by actual learner feedback.
+
 | Predicted (Part F, Shriram) | Tryout (TRYOUT-RECORD.md) | Fresh-clone walkthrough |
 |---|---|---|
 | 1. Confusing preconditions with effects and changing the world state before an action executes. | *(after the tryout)* | *(after the walkthrough)* |
