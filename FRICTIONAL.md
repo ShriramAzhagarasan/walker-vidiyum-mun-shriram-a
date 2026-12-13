@@ -550,3 +550,19 @@ My biggest takeaway from this assignment is that passing tests doesn't automatic
   revision. The film's own label then hid the panel's last lines, so the label moved too.
 - **Still open:** the E2 hint line nearly gives the answer away. Whether that helps or hurts a learner is for the
   tryout to show.
+
+## 2026-12-12: A9 reflection (Shriram's; placed verbatim)
+
+### 2026-12-12: Choosing GOAP (Human reflection)
+
+I chose GOAP because I wanted Advay's behaviour to communicate his personality rather than simply follow a timer. The A8 feedback made me reconsider how gameplay mechanics could contribute to the story. I particularly liked the idea of Advay discovering Manikandan's loyalty through refusal instead of automatically knowing everything about the world.
+
+### 2026-12-12: Testing and implementation (Human reflection)
+
+One thing I learned from this assignment is that passing tests does not necessarily mean the player experience is good. The debug overlay passed its automated checks but still covered important information on the screen. Moving it made the planning process easier to understand without interfering with the story.
+
+### 2026-12-12: Tutorial and limitations (Human reflection)
+
+I wanted the tutorial to introduce GOAP gradually instead of overwhelming someone with the entire planner. However, the E2 starter comment may provide too much guidance, which could reduce the value of the exercise.
+
+Due to time constraints, no learner tryout was completed and recorded before submission. Although the automated checks verify the exercises technically, I cannot confirm how effective the tutorial is for a real learner. This is something I would prioritise if I had more time.
