@@ -1,0 +1,260 @@
+{
+ "metadata": {
+  "title": "Teaching GOAP with Advay — Vidiyum Mun, Assignment 9",
+  "slug": "shriram-vidiyum-mun-a9-goap",
+  "kind": "explainer",
+  "engine": "kokoro",
+  "voice": "am_onyx",
+  "voice_note": "Kokoro am_onyx, local. A narrator, not Shriram's voice; lines marked 'Shriram wrote' or 'in Shriram's words' quote CHANGE-BRIEF.md Parts A-C.",
+  "aspect_ratio": "16:9",
+  "fps": 30,
+  "resolution": "3840x2160",
+  "game": {
+   "name": "walker-vidiyum-mun-shriram-a",
+   "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+   "renderer": "Forward+ (Metal), macOS"
+  },
+  "label_rule": "Every beat carries an on-screen label: SCRIPTED-INPUT CAPTURE (real game, scripted keys and test hooks, with revision), CODE (lines read from the file at render time, with revision) or CONSTRUCTED (a drawn card)."
+ },
+ "beats": [
+  {
+   "beat_id": "B00",
+   "question": "Walker opening",
+   "narration_text": "This is Vidiyum Mun, a time-loop game about one night on a beach deck near Chennai. For Assignment 9, Shriram taught one game-AI technique, goal-oriented action planning, by putting it inside one character: Advay. Before this, Advay was a timer. At 1:40 AM he took the keys, every loop, no matter what. Now he wants something, plans for it, and changes his plan when the world refuses him. This film explains the idea, shows it running in the game with the debug view on, and then hands you an exercise to try.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-B00.mp3",
+   "actual_duration_s": 29.28
+  },
+  {
+   "beat_id": "E01",
+   "question": "EXPLAIN · What GOAP is",
+   "narration_text": "Goal-oriented action planning, or GOAP. In Shriram's words: each action has preconditions, effects and a cost, and the AI finds the cheapest valid sequence of actions to achieve its goal. Advay has five actions. Walk to car. Take keys from car. Demand keys from Mani, which needs him at the car, the keys with Mani, and Mani not loyal, and costs two. Drive, which needs the keys. And sulk on deck, his fallback. The planner searches world states, cheapest first, until one of them satisfies the goal.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-E01.mp3",
+   "actual_duration_s": 28.5
+  },
+  {
+   "beat_id": "E02",
+   "question": "EXPLAIN · Why games use it",
+   "narration_text": "Why games use it. Jeff Orkin's paper and talk, Three States and a Plan: The A.I. of F.E.A.R., from the Game Developers Conference in 2006, describes how the soldiers in F.E.A.R. chose their actions with a planner, on top of a state machine of only three states. Unlike a timer, or a state machine with every transition written by hand, a planner lets a character adapt when the world changes. Godot has no planner built in, so this one is written from scratch.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-E02.mp3",
+   "actual_duration_s": 27.3
+  },
+  {
+   "beat_id": "E03",
+   "question": "EXPLAIN · Why Advay",
+   "narration_text": "Why Advay. Shriram wrote: I want Advay's behaviour to be driven by his ego. After being humiliated by Selvam at midnight, he wants to prove that nobody can control him. Driving away is his way of reclaiming control. If Manikandan refuses to give him the keys, Advay retreats to the deck to save face. So Advay plans at midnight, the moment of the humiliation, and acts at 1:40.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-E03.mp3",
+   "actual_duration_s": 20.39
+  },
+  {
+   "beat_id": "E04",
+   "question": "EXPLAIN · The learner and the objectives",
+   "narration_text": "The learner, in Shriram's words: someone who has basic programming experience and understands functions, conditions and data structures, with a basic understanding of graph search, but no need for experience implementing A star, and no prior knowledge of GOAP, GDScript or Godot's process tick. After the tutorial, the learner can implement a planner that selects the lowest-cost valid action sequence; define an action using preconditions and effects; trigger replanning when a relevant world-state fact changes; and display and inspect an NPC's planning decisions using a debug overlay.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-E04.mp3",
+   "actual_duration_s": 32.72
+  },
+  {
+   "beat_id": "S01",
+   "question": "SHOW · Loop 1: the midnight plan",
+   "narration_text": "Now the game. This is a scripted-input capture of the real slice, with the debug view on. That's F9. At eight PM Advay has no plan yet. The script jumps the clock to midnight, and the timeline runs the new, silent midnight event. Advay plans from what he believes: walk to the car, demand the keys from Manikandan, drive. Total cost four. Taking the keys from the car would be cheaper, but in this game the keys are in Manikandan's charge, so that route isn't open.",
+   "visual": {
+    "kind": "capture",
+    "from_event": "F9 (debug view on)",
+    "to_event": "test_advance_to(1:37 AM)"
+   },
+   "audio_file": "mp3/beat-S01.mp3",
+   "actual_duration_s": 22.91
+  },
+  {
+   "beat_id": "S02",
+   "question": "SHOW · Loop 1: 1:40 and dawn",
+   "narration_text": "At 1:40 the whole plan runs inside a single clock event. He walks to the car, demands the keys, Manikandan hands them over, and Advay commits to driving. The overlay ticks off every step. The crash itself still waits for dawn, and then the loop resets.",
+   "visual": {
+    "kind": "capture",
+    "from_event": "test_advance_to(1:37 AM)",
+    "to_event": "test_setup(2, both clues)"
+   },
+   "audio_file": "mp3/beat-S02.mp3",
+   "actual_duration_s": 14.38
+  },
+  {
+   "beat_id": "S03",
+   "question": "SHOW · Key lines: cheapest first",
+   "narration_text": "Here is what makes the search cheapest-first. Each pass takes the node with the lowest total cost off the open list, and ties go to the node pushed first, so the same world always gives the same plan. A new state is skipped if it was already reached as cheaply. That visited check is what the first exercise asks the learner to write.",
+   "visual": {
+    "kind": "code",
+    "file": "godot/ai/goap_planner.gd",
+    "lines": [
+     14,
+     33
+    ]
+   },
+   "audio_file": "mp3/beat-S03.mp3",
+   "actual_duration_s": 17.88
+  },
+  {
+   "beat_id": "S04",
+   "question": "SHOW · Loop 2: Hari's promise",
+   "narration_text": "Loop two. Hari has both clues and asks Manikandan about Selvam, so Manikandan promises to hold the keys. Watch the overlay: Advay's plan hasn't changed. He didn't hear that conversation. To him, keys in Manikandan's hand are still keys with Mani.",
+   "visual": {
+    "kind": "capture",
+    "from_event": "test_setup(2, both clues)",
+    "to_event": "test_advance_to(1:39 AM)"
+   },
+   "audio_file": "mp3/beat-S04.mp3",
+   "actual_duration_s": 14.57
+  },
+  {
+   "beat_id": "S05",
+   "question": "SHOW · Key lines: the refusal",
+   "narration_text": "This is the action, and the branch that makes him learn. Demand keys from Mani needs Mani not loyal. When Advay actually asks and Manikandan refuses, his belief changes, the refusal signal fires exactly as it did before this assignment, and he replans.",
+   "visual": {
+    "kind": "code",
+    "file": "godot/ai/advay_ai.gd",
+    "lines": [
+     21,
+     21
+    ],
+    "file2": "godot/ai/advay_ai.gd",
+    "lines2": [
+     84,
+     100
+    ]
+   },
+   "audio_file": "mp3/beat-S05.mp3",
+   "actual_duration_s": 14.68
+  },
+  {
+   "beat_id": "S06",
+   "question": "SHOW · Loop 2: refused, replan, sulk",
+   "narration_text": "At 1:40 he demands the keys. Anna, keys. Boss's orders. Whatever, bro. His plan is invalidated, the reason is recorded, and no plan reaches drive off any more, so he falls back to his second goal: save face. Sulk on deck, cost one. He turns away from the car sooner, and dawn is safe.",
+   "visual": {
+    "kind": "capture",
+    "from_event": "test_advance_to(1:39 AM)",
+    "to_event": "END"
+   },
+   "audio_file": "mp3/beat-S06.mp3",
+   "actual_duration_s": 16.19
+  },
+  {
+   "beat_id": "S07",
+   "question": "SHOW · Key lines: same clock event",
+   "narration_text": "And this is why the old tests still pass. The midnight event plans, and the 1:40 event acts, synchronously, inside one clock step, so a test that reads the keys on the very next line sees the answer. A pin test written before the change records Advay's signals in order: eleven of eleven, before and after. The rule tests pass twenty of twenty, and the debug view test nine of nine.",
+   "visual": {
+    "kind": "code",
+    "file": "godot/autoload/loop_state.gd",
+    "lines": [
+     169,
+     175
+    ],
+    "file2": "godot/autoload/loop_state.gd",
+    "lines2": [
+     186,
+     189
+    ]
+   },
+   "audio_file": "mp3/beat-S07.mp3",
+   "actual_duration_s": 19.95
+  },
+  {
+   "beat_id": "S08",
+   "question": "SHOW · The price",
+   "narration_text": "The price. Shriram's budget was half a millisecond per agent per frame, for up to four agents, two milliseconds in total, at sixty frames per second. Advay does no work per frame: he decides only on clock events. Across three fresh runs on an M1 Pro, the worst decision step in the real game peaked at 0.22 milliseconds, and four agents deciding in the same frame peaked at 0.60 milliseconds in total. Other runs shared the machine, so these are upper bounds.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-S08.mp3",
+   "actual_duration_s": 28.77
+  },
+  {
+   "beat_id": "TRY",
+   "question": "TRY · Exercise 2 on the starter",
+   "narration_text": "Try it. Exercise two, on the starter project. The action DemandKeysFromMani ships empty: no preconditions, no effects. Run its check, and it fails. Advay has no plan, and at one forty the keys are still in the car. The check prints the brief's message and a hint. The fix is three facts before, two facts after. Before: Advay is at the car, the keys are with Manikandan, and Manikandan is not loyal. After: Advay has the keys, Manikandan doesn't. Run it again: nine checks, all pass. Your challenge, from the repository: give Krishna a goal of his own, and see whether his plan and Advay's collide.",
+   "visual": {
+    "kind": "terminal",
+    "files": [
+     "teach/logs/starter_check_e2_action_60fps.log",
+     "teach/logs/starter_plus_e2_fix_check_e2_action_60fps.log"
+    ],
+    "tail": 9,
+    "label": "REAL OUTPUT · starter, then the starter with the E2 fix applied (by Claude, scratch copy) · run-test.sh logs"
+   },
+   "audio_file": "mp3/beat-TRY.mp3",
+   "actual_duration_s": 33.08
+  },
+  {
+   "beat_id": "C01",
+   "question": "What the checks prove",
+   "narration_text": "What the checks prove: through the real loop and a pinned clock, Advay reaches the same outcomes as before, plans at midnight, replans when he is refused, decides the same way every time, and the debug view shows the decision the tests assert. What they don't prove: whether a learner understood GOAP, and whether a player reads Advay's ego in what he does. Those are human checks.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-C01.mp3",
+   "actual_duration_s": 18.52
+  },
+  {
+   "beat_id": "TRYOUT",
+   "question": "TRYOUT · PLACEHOLDER",
+   "narration_text": "Tryout placeholder. This beat will say who tried the starter, which exercise, where they got stuck, and what changed in the tutorial because of it.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-TRYOUT.mp3",
+   "actual_duration_s": 8.19
+  },
+  {
+   "beat_id": "C02",
+   "question": "Next step · who did what · revision",
+   "narration_text": "One next step: give a second character a goal of their own, so two plans can collide on the same night. Who did what: Shriram chose the technique and wrote the brief, parts A to H, with ChatGPT's help, including Advay's motive, the objectives, the exercises and the predictions, and Shriram writes the tutorial. Claude wrote the project facts, the planner, the tests, the teaching projects and this film. The revision shown is on screen.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-C02.mp3",
+   "actual_duration_s": 21.21
+  },
+  {
+   "beat_id": "V01",
+   "question": "Verdict",
+   "narration_text": "Verdict. Advay used to be a timer. Now he is a character who wants something, and when the world says no, you can watch him change his mind.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-V01.mp3",
+   "actual_duration_s": 7.96
+  },
+  {
+   "beat_id": "Y01",
+   "question": "Your turn",
+   "narration_text": "Your turn. Clone the repository, open the starter project in teach slash starter, run the first check, and watch it fail. Then make it pass.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-Y01.mp3",
+   "actual_duration_s": 8.28
+  },
+  {
+   "beat_id": "O01",
+   "question": "Outro",
+   "narration_text": "Thanks for watching.",
+   "visual": {
+    "kind": "constructed"
+   },
+   "audio_file": "mp3/beat-O01.mp3",
+   "actual_duration_s": 1.39
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "revision": "f7188a3",
+  "labels": {
+    "B00": "CONSTRUCTED \u00b7 drawn card",
+    "E01": "CONSTRUCTED \u00b7 drawn card",
+    "E02": "CONSTRUCTED \u00b7 drawn card",
+    "E03": "CONSTRUCTED \u00b7 drawn card",
+    "E04": "CONSTRUCTED \u00b7 drawn card",
+    "S01_frames": [
+      34,
+      365
+    ],
+    "S01": "SCRIPTED-INPUT CAPTURE \u00b7 real slice, F9 on \u00b7 keys + test hooks \u00b7 revision f7188a3 \u00b7 last frame held 11.9 s",
+    "S02_frames": [
+      365,
+      785
+    ],
+    "S02": "SCRIPTED-INPUT CAPTURE \u00b7 real slice, F9 on \u00b7 keys + test hooks \u00b7 revision f7188a3 \u00b7 last frame held 0.4 s",
+    "S03": "CODE \u00b7 read from the file at render \u00b7 revision f7188a3",
+    "S04_frames": [
+      785,
+      1147
+    ],
+    "S04": "SCRIPTED-INPUT CAPTURE \u00b7 real slice, F9 on \u00b7 keys + test hooks \u00b7 revision f7188a3 \u00b7 last frame held 2.5 s",
+    "S05": "CODE \u00b7 read from the file at render \u00b7 revision f7188a3",
+    "S06_frames": [
+      1147,
+      1581
+    ],
+    "S06": "SCRIPTED-INPUT CAPTURE \u00b7 real slice, F9 on \u00b7 keys + test hooks \u00b7 revision f7188a3 \u00b7 last frame held 1.7 s",
+    "S07": "CODE \u00b7 read from the file at render \u00b7 revision f7188a3",
+    "S08": "CONSTRUCTED \u00b7 drawn card",
+    "TRY": "REAL OUTPUT \u00b7 starter, then the starter with the E2 fix applied (by Claude, scratch copy) \u00b7 run-test.sh logs",
+    "C01": "CONSTRUCTED \u00b7 drawn card",
+    "TRYOUT": "CONSTRUCTED \u00b7 drawn card",
+    "C02": "CONSTRUCTED \u00b7 drawn card",
+    "V01": "CONSTRUCTED \u00b7 drawn card",
+    "Y01": "CONSTRUCTED \u00b7 drawn card",
+    "O01": "CONSTRUCTED \u00b7 drawn card"
+  },
+  "durations_s": {
+    "B00": 29.28,
+    "E01": 28.5,
+    "E02": 27.3,
+    "E03": 20.39,
+    "E04": 32.72,
+    "S01": 22.91,
+    "S02": 14.38,
+    "S03": 17.88,
+    "S04": 14.57,
+    "S05": 14.68,
+    "S06": 16.19,
+    "S07": 19.95,
+    "S08": 28.77,
+    "TRY": 33.08,
+    "C01": 18.52,
+    "TRYOUT": 8.19,
+    "C02": 21.21,
+    "V01": 7.96,
+    "Y01": 8.28,
+    "O01": 1.39
+  },
+  "total_s": 386.15
+}

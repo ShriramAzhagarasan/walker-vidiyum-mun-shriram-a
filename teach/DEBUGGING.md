@@ -60,5 +60,31 @@ checks) are labelled as such.*
 - **What revealed it:** `get_tree().paused` was true on the slice's first frames.
 - **Fix for capture scripts:** detect `paused` and tap P to unpause. Don't use Esc to skip the intro in a driver.
 
+## 7. The capture driver read the overlay before the scene had made it
+- **Where:** the A9 film's capture script (`youtube/shriram-vidiyum-mun-a9-goap/tools/capture_a9_goap.gd`), written
+  by a Claude agent.
+- **Check output:** `SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'` at
+  `capture_a9_goap.gd:119`. Movie Maker then kept recording a stalled coroutine, producing a 1.7 GB AVI, and never
+  quit.
+- **Fix:** nodes added in a scene's `_ready()` (the slice adds the overlay there) don't exist yet in a SceneTree
+  script's `_initialize()`. Wait a few frames, look the node up, and quit if it's null. Dry-run a driver headless
+  first: it takes 6 s, and a failed windowed recording can take minutes.
+
+## 8. The refusal landed in the wrong part of the recording: the clock kept running
+- **Where:** the same capture driver, caught by its headless dry run.
+- **Observation:** at 1×, the clock reached 1:40 during a 150-frame wait after `ask_about_selvam()` (the log showed
+  clock 1548.84 at the next call). So Advay's refusal happened in the shot meant for Hari's promise.
+- **Fix:** hold the clock (`LoopState.test_hold_clock = true`) whenever a script places events, and release it only
+  where time should pass. The same applies to tests: `test_advance_to` is exact, but waiting for frames is not.
+
+## 9. The debug view covered the game's own clock and captions [inspect and revise]
+- **Where:** the game's F9 view, seen on the film's QC sheet (`youtube/shriram-vidiyum-mun-a9-goap/gates/qc-sheet.png`).
+- **Observation:**
+  - The panel sat top-left, over the clock HUD and Advay's 1:40 caption ("Advay: Whatever, bro.").
+  - Its cost read "4.0", where the brief says 4.
+  - The headless overlay test passed throughout: it reads the label's text, not where the label is.
+- **Fix:** anchor the panel bottom-left and let it grow upward, and print costs as integers (commit `f7188a3`). A
+  passing text check doesn't prove a debug view is usable; look at it.
+
 ## From the tryout and the fresh-clone walkthrough
 *(Added after they happen, with the learner's actual check output. Nothing is added here that didn't happen.)*
