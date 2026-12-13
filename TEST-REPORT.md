@@ -859,7 +859,9 @@ Logs are in `teach/logs/`, and the main session re-ran all 8. The test files are
 | E3 `check_e3_replan.gd` | 10/10 PASS | 5 failed: "E3.1 the hook updates Advay's belief (mani_loyal = true)" |
 | E4 `check_e4_overlay.gd` | 10/10 PASS | 6 failed: "E4.2 F9 shows it   false" |
 
-The starter shows 0 script errors in all four. Each failure prints the brief's message (Part E) and one hint line.
+The starter shows 0 script errors in all four. E1–E3 print the brief's message (Part E) and one hint line after the
+verdict. **E4 doesn't:** its `[FAIL]` lines and verdict print, but the message and hint don't (found on 2026-12-12 by
+running the tutorial's commands; `teach/DEBUGGING.md` entry 10; cause not found).
 
 ## A9.7 In play [HUMAN]
 *(Shriram: loop 1 and loop 2, several times. Does Advay walk to the car, demand, and get refused and retreat in
