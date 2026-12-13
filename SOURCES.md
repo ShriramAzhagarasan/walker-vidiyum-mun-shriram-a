@@ -192,5 +192,15 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
 - **Claude Code (Claude Opus 5.5, Northeastern access):** wrote §0 of the brief (project facts). It drafted D.2 and D.3
   from Shriram's D.1, G and H; Shriram approved both on 2026-12-12. It also added the notes marked as Claude's in the
   brief.
+- **teach/TUTORIAL.md:** written by Shriram with ChatGPT's help (Shriram, 2026-12-12: "chatgpt helped with the
+  tutorial"). Claude reviewed it against the starter by running every command and checking each file, line number,
+  key and link. Claude suggested three factual corrections, and Shriram made them in the second version: the starter's
+  clock is `World._process()`, not `LoopState._process()`; the real clone URL; and the E4 failure message isn't
+  printed (DEBUGGING entry 10). Claude also pointed out that Diagram 2 implied Advay sees Manikandan's loyalty change;
+  Shriram redrew it. Claude wrote none of the tutorial's text.
+- **Claude Code, the build:** the game's planner and wiring (`godot/ai/`, `loop_state.gd`, the F9 overlay), the tests
+  and cost script, the starter and solution projects with their checks, DEBUGGING.md (from real failures), the drafts
+  of REPORT §2 and TEST-REPORT A9.1–A9.6, and the film (beat sheet, narration script, capture driver and render; a
+  Claude agent and the main session). The narration voice is Kokoro (`am_onyx`), run locally.
 - **Source cited for the technique:** Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers
   Conference 2006.
