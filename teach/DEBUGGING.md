@@ -86,5 +86,15 @@ checks) are labelled as such.*
 - **Fix:** anchor the panel bottom-left and let it grow upward, and print costs as integers (commit `f7188a3`). A
   passing text check doesn't prove a debug view is usable; look at it.
 
+## 10. The E4 check fails on the starter but never prints its teaching message
+- **Where:** Claude's review of TUTORIAL.md on 2026-12-12, running the tutorial's E4 command on `teach/starter`.
+- **Check output:** the ten `[PASS]`/`[FAIL]` lines and `check_e4_overlay.gd: 10 checks, 6 failed -> FAIL`, then
+  nothing. E1–E3 print their message after that line; E4 doesn't print "Debug overlay does not reflect the current
+  planning state." or its hint.
+- **What revealed it:** a debug print in a scratch copy of the harness showed `failures > 0` as `true`, but
+  `failure_message != ""` printed as a `GDScriptFunctionState` object instead of `true`/`false`, so the `if` that
+  prints the message is skipped. The cause isn't found yet. The check still fails on assertions, with 0 script errors.
+- **Workaround for a learner:** read the `[FAIL]` lines. Each one names what the overlay is missing.
+
 ## From the tryout and the fresh-clone walkthrough
 *(Added after they happen, with the learner's actual check output. Nothing is added here that didn't happen.)*
