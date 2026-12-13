@@ -794,3 +794,84 @@ A fresh `git clone` of commit `9ffc53a` (game source `b50089b`, identical to the
 into a new folder: `--import` exit 0 with no errors, then all 19 runs in their stated modes. The same counts as A7.9,
 and 0 logs with SCRIPT ERROR, SHADER ERROR or Failed loading resource. After the push, the tag is cloned from GitHub
 again and its game source is diffed against `b50089b` (the result is in the Canvas note).
+
+---
+
+# Assignment 9: GOAP for Advay
+
+Godot 4.7.2.stable.official.ed1daf0bf · Forward+ (Metal) · macOS 26 (Darwin 25.6.0) · Apple M1 Pro · all runs through
+the course `scripts/run-test.sh`. [AUTO] = headless run by Claude; [HUMAN] = Shriram, in play.
+
+## A9.1 Baseline, before and after [AUTO]
+- **Before** (`197963e`, `logs/a9-baseline/SUMMARY.txt`): 19/19 runs pass. The counts are 70, 10, 86 (realtime),
+  36 (realtime), 13 (realtime), 31, 17, 33 at 30, 60 and 144 fps, 156, 11, 128, 19, 255, 63, 19, 147 and 102.
+- **After** (`608a01b` code, `logs/a9-after/SUMMARY.txt`): the same 19 runs give identical counts, exit codes and
+  rates. There are 0 `SCRIPT ERROR` / `SHADER ERROR` / `Failed loading resource` hits, and `project.godot` and
+  `default_bus_layout.tres` are unchanged.
+
+## A9.2 Pins written before the change [AUTO]
+`test_a9_pins.gd` records Advay's signals in order through the real timeline:
+- loop 1 at 1:40: `advay_arrived true`, `keys_exchanged car->advay`, `clue_saved KNOW_KEYS`, then a crash at dawn;
+- loop 2 at 1:40: `advay_arrived false` only, keys staying with Manikandan, then a safe dawn;
+- midnight emits nothing.
+
+It passed 11/11 on the unchanged code (`ff3c0c6`, `logs/a9/pins_before_change_60fps.log`) and still passes 11/11 with
+the planner deciding.
+
+## A9.3 Technique behaviour, D.3 rules [AUTO, 60 fps]
+`test_a9_goap.gd`: 20/20 pass. Each scenario uses `LoopState.test_setup` and `test_advance_to`, and no test calls the
+planner directly.
+
+| Rule | Assertion | Result |
+|---|---|---|
+| R1 plans at midnight | No plan at 11:59 PM; goal `drive_off` at 12:00 AM | PASS |
+| R2 loop 1 | Plan WalkToCar > DemandKeysFromMani > Drive, cost 4. On the line after 1:40: keys with Advay, departure committed, plan done, no replan. Crash at dawn | PASS |
+| R3 loop 2 | Midnight plan unchanged after Hari's ask (Advay can't see the promise). At 1:40: refused, replan to `save_face` [SulkOnDeck] cost 1, reason "Manikandan refused…", keys stay with Manikandan, sulk carried out in the same event. Safe dawn | PASS |
+| R4 determinism | 5 fresh loop-2 runs give identical decision histories | PASS |
+| R5 replan on a world change | A visible change that breaks the plan triggers a replan; the new plan uses the new fact | PASS |
+| Midnight is silent | `test_sound_triggers.gd` 86/86 unchanged (A9.1) | PASS |
+
+## A9.4 Debug view [AUTO] + [HUMAN]
+- **[AUTO]** `test_a9_overlay.gd`: 9/9 pass in the real slice scene.
+  - The view is hidden by default, and F9, sent through `Input`, shows it.
+  - Its text gives the goal, all 3 steps, cost 4, the active step and the midnight reason.
+  - After loop 2's refusal, it shows "Save face", SulkOnDeck and "Manikandan refused".
+  - A second F9 hides it.
+- **[HUMAN] Toggled in play** *(Shriram: does it show the decision the tests assert?)*:
+
+## A9.5 Price [AUTO]
+`cost_goap.gd`, 3 runs in fresh processes at 60 fps, logs in `logs/a9/cost_goap_run{1,2,3}.log`. Other headless runs
+were going at the same time, so the figures are an upper bound.
+- **Real game, worst decision step,** max: 0.217, 0.158 and 0.191 ms. This is loop 2's midnight plan plus the 1:40
+  demand, refusal, replan and sulk in one clock step.
+- **4 agents deciding in one frame,** total max: 0.512, 0.557 and 0.601 ms, about 0.15 ms per agent.
+- **F9 text rebuild,** mean: 0.003 ms.
+- **Against the budget** (D.4: 0.5 ms per agent, 2 ms for 4 agents, at 60 fps): within it. On frames without a
+  decision, the AI does no work.
+
+## A9.6 Exercise checks [AUTO, 60 fps]
+Logs are in `teach/logs/`, and the main session re-ran all 8. The test files are identical in both projects.
+
+| Check | Solution | Starter (first failing assertion) |
+|---|---|---|
+| E1 `check_e1_planner.gd` | 7/7 PASS | 2 failed: "E1.2 fewer steps is not cheaper … [WalkToCar, Hotwire] cost 6.0" |
+| E2 `check_e2_action.gd` | 9/9 PASS | 4 failed: "E2.3 loop 1, the line after 1:40: Advay holds the keys   car" |
+| E3 `check_e3_replan.gd` | 10/10 PASS | 5 failed: "E3.1 the hook updates Advay's belief (mani_loyal = true)" |
+| E4 `check_e4_overlay.gd` | 10/10 PASS | 6 failed: "E4.2 F9 shows it   false" |
+
+The starter shows 0 script errors in all four. Each failure prints the brief's message (Part E) and one hint line.
+
+## A9.7 In play [HUMAN]
+*(Shriram: loop 1 and loop 2, several times. Does Advay walk to the car, demand, and get refused and retreat in
+loop 2? Do the boundaries hold, i.e. Hari's movement, the animations and the sounds?)*
+
+## A9.8 Fresh-clone walkthrough [HUMAN]
+*(Shriram: follow TUTORIAL.md's first exercise from a fresh clone, exactly as written; where it broke and what you
+changed.)*
+
+## A9.9 Tryout [HUMAN]
+See `teach/TRYOUT-RECORD.md`. *(Shriram: who, when, which exercise, where they got stuck, their words, the change.)*
+
+## A9.10 Inspect-and-revise cycle
+*(Filled from an actual observation: a check message the learner misread, or a decision the debug view showed was
+wrong.)*

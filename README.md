@@ -1,7 +1,8 @@
 # walker-vidiyum-mun-shriram-a: Vidiyum Mun (விடியும் முன், "Before Dawn")
 
-**CSYE 7270 Fall 2026 · current submission: Assignment 8, Final Project Pitch Film (tag `a8`; see [pitch/](pitch/README.md)).
-Before it: Assignment 7, Doing Animation with Claude and Godot (tag `a7`; see
+**CSYE 7270 Fall 2026 · current submission: Assignment 9, Teach One Game-AI Technique: GOAP for Advay (tag `a9`; see
+["Assignment 9"](#assignment-9-teaching-goap-with-advay-tag-a9) and [teach/](teach/)). Before it: Assignment 8, Final
+Project Pitch Film (tag `a8`; see [pitch/](pitch/README.md)), and Assignment 7, Doing Animation with Claude and Godot (tag `a7`; see
 ["Assignment 7"](#assignment-7-two-animations-tag-a7)). The game began in Assignment 2 (art, sound and music);
 Assignment 3 added Blender models, Assignment 5 shaders and materials, Assignment 6 particle effects.**
 **Student:** Shriram Alagarasan · **Engine:** Godot 4.7.2.stable.official (macOS) · **Renderer:** Forward+
@@ -33,6 +34,7 @@ An **empty Godot 4.7.2 project**. GDScript conventions and the headless test pat
 | **Enter / Esc** | Title: start the intro / skip the intro |
 | **F10** (debug builds) | Vsync on/off, for the A6 FPS comparison only (no project-setting change). On a Mac: **fn+F10** |
 | **F11** (debug builds) | Both A6 particle effects off/on, for the A6 price comparison. On a Mac: **fn+F11** |
+| **F9** | A9 debug view on/off: Advay's goal, plan (with cost), active step and last replan reason. On a Mac: **fn+F9** |
 
 ## What the slice demonstrates
 - **Hari in 10 states**, one static generated image per state (idle, walk, talk, phone, notes, overhear, startled, keys, white-out, relief). He faces the way he walks (the image flips at runtime). Collision is a 0.28 × 1.70 m capsule.
@@ -225,6 +227,30 @@ Claude's prediction and Shriram's verdict, is in [TUNING.md](TUNING.md).
       not the submitted film.
     - Revision 2 changes only B24. Its narration and stills add Shriram's Vulkan GPU measurement (TEST-REPORT A6.6b) to
       the Metal result. Shriram approved this change.
+
+## Assignment 9: teaching GOAP with Advay (tag `a9`)
+
+- **What changed:** Advay was a 1:40 AM timer. Now he plans with goal-oriented action planning (Orkin, GDC 2006).
+- **Goal:** drive off at dawn, to prove nobody controls him after Selvam humiliated him at midnight. The fallback goal
+  is to save face on the deck.
+- **When he decides:** he plans at midnight. At 1:40 he walks to the car and demands the keys from Manikandan. If
+  Manikandan has promised Hari (loop 2, "Ask about Selvam"), Advay is refused, learns, replans, and sulks off to the
+  deck. Everything happens inside the 1:40 clock event, so every earlier test passes unchanged.
+- **The brief:** [CHANGE-BRIEF.md](CHANGE-BRIEF.md), with Shriram's Parts A–H and Claude's §0, D.2 and D.3.
+- **Code:** `godot/ai/` (planner, actions, Advay's agent), wired into `LoopState`; the F9 view is `godot/ui/goap_debug_overlay.gd`.
+- **Teaching projects:** [teach/](teach/) contains [TUTORIAL.md](teach/TUTORIAL.md) (Shriram's),
+  [DEBUGGING.md](teach/DEBUGGING.md), [REPORT.md](teach/REPORT.md) and [TRYOUT-RECORD.md](teach/TRYOUT-RECORD.md).
+  `teach/starter/` and `teach/solution/` each open on their own. Run the four checks against both:
+  ```bash
+  for c in check_e1_planner check_e2_action check_e3_replan check_e4_overlay; do
+    GODOT_PROJECT=teach/solution scripts/run-test.sh $c.gd 60   # PASS
+    GODOT_PROJECT=teach/starter  scripts/run-test.sh $c.gd 60   # FAIL, on an assertion, with a teaching message
+  done
+  ```
+- **Tests:** `test_a9_pins.gd` (written before the change), `test_a9_goap.gd` and `test_a9_overlay.gd`. The cost
+  script is `cost_goap.gd`. Results are in [TEST-REPORT.md](TEST-REPORT.md) (A9).
+- **Known limitations:** [teach/REPORT.md](teach/REPORT.md) §2, "Limits".
+- **Film:** *(link, file name and SHA-256 added after rendering)*
 
 ## Assignment 7: two animations (tag `a7`)
 
