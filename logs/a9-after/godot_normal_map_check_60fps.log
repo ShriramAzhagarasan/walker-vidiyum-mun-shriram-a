@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28101838283> Story:<Node#28890367446> SoundBank:<Node#29242688984>
+[PASS] decoded floor_tiles_06_nor_gl_2k.png   ():<Image#-9223372004726405614>
+floor_tiles_06_nor_gl_2k.png   as OpenGL 0.162   as DirectX 1.838
+[PASS] decoded floor_tiles_06_nor_dx_2k.png   ():<Image#-9223372004659296749>
+floor_tiles_06_nor_dx_2k.png   as OpenGL 1.838   as DirectX 0.162
+[PASS] decoded marble_01_nor_gl_2k.png   ():<Image#-9223372004592187886>
+marble_01_nor_gl_2k.png   as OpenGL 0.637   as DirectX 1.363
+[PASS] decoded marble_01_nor_dx_2k.png   ():<Image#-9223372004525079021>
+marble_01_nor_dx_2k.png   as OpenGL 1.363   as DirectX 0.637
+[PASS] calibration: GL file is low read as OpenGL   0.162
+[PASS] calibration: GL file is high read as DirectX   1.838
+[PASS] calibration: DX file is high read as OpenGL   1.838
+[PASS] calibration: DX file is low read as DirectX   0.162
+[PASS] marble_01 nor_gl reads lower as OpenGL than as DirectX   0.637 < 1.363
+[PASS] test script ran to completion   true
+
+normal_map_check.gd: 11 checks, 0 failed -> PASS
