@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] setup: World autoload, main.tscn, AdvayAgent and DebugOverlay found   [World:<Node#26960987593>, AdvayAgent:<Node#30568089060>, DebugOverlay:<CanvasLayer#30584866277>]
+[PASS] E2.1 loop 1 midnight plan is WalkToCar > DemandKeysFromMani > Drive   ["WalkToCar", "DemandKeysFromMani", "Drive"]
+[PASS] E2.2 loop 1 plan costs 4   4.0
+[PASS] E2.3 loop 1, the line after 1:40: Advay holds the keys   advay
+[PASS] E2.4 loop 1 dawn: crash   crash
+[PASS] E2.5 believing Manikandan is loyal, Advay never plans DemandKeysFromMani   ["SulkOnDeck"]
+[PASS] E2.6 Hari can ask about Selvam in loop 2 before 1:40   { "keys_holder": "manikandan", "mani_loyal": true, "departure_committed": false }
+[PASS] E2.7 loop 2, the line after 1:40: keys stay with Manikandan   manikandan
+[PASS] check script ran to completion   true
+
+check_e2_action.gd: 9 checks, 0 failed -> PASS
