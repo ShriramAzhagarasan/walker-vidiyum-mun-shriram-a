@@ -180,3 +180,17 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
   Part D), and no frame of it is in the repository or the film.
 - **Hari's walk sheet and startled cutout parts:** derived by committed scripts from Hari's existing FLUX.2 [klein] art
   (A2 rules; ASSET-LOG.md, rows above). No new generated or downloaded art.
+
+## Assignment 9 (teach one game-AI technique: GOAP for Advay)
+
+- **ChatGPT (same app model as A5–A7; the exact version wasn't noted):** Shriram wrote CHANGE-BRIEF.md Parts A–H
+  (except D.2 and D.3, below) with ChatGPT's help (Shriram, 2026-12-12, answering "Yes, ChatGPT helped" to "Did ChatGPT
+  draft or reword any of A–H?"; no parts were excluded). Part A's reference ended in a ChatGPT citation label
+  ("GDC Vault+1"), which Claude removed when placing it. Shriram chose the technique, Advay's motive, the domain edit
+  (SulkOnDeck), the budget, the exercises and the predictions. Shriram also made two design decisions from options
+  Claude worded after its fact check (brief D.1).
+- **Claude Code (Claude Opus 5.5, Northeastern access):** wrote §0 of the brief (project facts). It drafted D.2 and D.3
+  from Shriram's D.1, G and H; Shriram approved both on 2026-12-12. It also added the notes marked as Claude's in the
+  brief.
+- **Source cited for the technique:** Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers
+  Conference 2006.

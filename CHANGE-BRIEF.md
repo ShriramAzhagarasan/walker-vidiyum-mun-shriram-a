@@ -1,413 +1,267 @@
-# Change brief: Assignment 7, two animations (A7)
+# Change brief: Assignment 9, teach one game-AI technique (A9): goal-oriented action planning for Advay
 
-*Revision 1, 2026-11-21, committed before the first setup prompt.*
-*Authorship: Parts A–L are Shriram's. In Shriram's words: "Parts A–L drafted with ChatGPT assistance, subject to my
-review and approval. Claude prepared §0 and the section headings. I will record ChatGPT's assistance in `SOURCES.md`."
-Shriram pasted them in the chat on 2026-11-22, and Claude placed them unchanged except for:
-- four edits Shriram approved after Claude's engine check, marked **[E1]–[E5]** in the text: E1, flat rig parts; E2,
-  facing through two walk clips and `StartleRig.scale.x`; E3, the adapter node as the authority; E4, the flash ends at
-  frame 36; E5, the Part G row for `StartleRig` means `Root` and its children;
-- two choices Shriram made from options Claude laid out (the step bob and the walk's start phase, end of Part C);
-- Part D's reference status, replaced with wording Claude proposed and Shriram chose.
+*Revision 1, 2026-12-11, committed before the first build prompt.*
+*Authorship: Shriram chose the technique (GOAP for Advay) from options Claude laid out. Parts A–H are Shriram's,
+written with ChatGPT's help (SOURCES.md, Assignment 9) and placed by Claude as noted under each part. Claude wrote §0
+(project facts, each checked in the files), the headings and the notes marked as Claude's. Claude drafted D.2 and D.3
+from Shriram's D.1, G and H, and Shriram approved them before this commit. Claude chose no objective, rule, exercise,
+prediction or budget. Later changes go in dated revisions at the bottom; this text is not rewritten.*
 
-Shriram also chose the two clips (Hari's walk cycle as the sprite loop, a STARTLED flinch as the cutout-rig action)
-from options Claude laid out. Claude wrote §0 (project facts, each checked in the files or in the engine) and the
-headings, and chose no value, rule, prediction or frame count. Later changes go in dated revisions at the bottom; this
-text is not rewritten.*
-
-The A6 brief is at tag `a6` and archived in `design/briefs/CHANGE-BRIEF-A6.md`; earlier briefs are in `design/briefs/`.
+The A7 brief is at tag `a7` and archived in `design/briefs/CHANGE-BRIEF-A7.md`; earlier briefs are in `design/briefs/`.
 
 ---
 
-## 0. Project facts (Claude, checked 2026-11-21)
+## 0. Project facts (Claude, checked 2026-12-11 at `1861179`)
 
-**Engine.** Godot 4.7.2.stable.official.ed1daf0bf, Forward+ (`godot/project.godot:38`), viewport 1280×720
-(`project.godot:31-32`). Physics runs at the default 60 ticks/s (no `physics_ticks_per_second` in `project.godot`;
-read back as 60) with `physics/common/physics_interpolation=true` (`project.godot:43`). Both clips play in the 3D
-game scene `res://scenes/slice.tscn`. Today there is no `AnimationPlayer`, `AnimationTree` or `Skeleton3D` anywhere in
-`godot/`.
+**Engine and loop.**
+- Godot 4.7.2.stable.official.ed1daf0bf, Forward+ (`godot/project.godot`); physics at the default 60 ticks/s.
+- `LoopState` (autoload, `godot/autoload/loop_state.gd`) owns the phase, the clock, the keys and knowledge:
+  - The night runs 8:00 PM to 5:55 AM in `NIGHT_REAL_SECONDS = 180` real seconds at 1×, ×8 while T is held
+    (`:21-25`).
+  - The clock advances in `LoopState._process`, the process tick, and stops while a dialogue is open (`:52-58`).
+  - Timeline events fire inside `_set_clock()` in order (`:164-175`).
+- `Story` (autoload) owns Hari's shown state and the dialogue (A7's authority table); it is not involved in Advay today.
 
-**The player's state machine.** `Story` (autoload, `godot/autoload/story.gd`) owns Hari's shown state:
-- `STATES` = IDLE, WALK, TALK, PHONE, NOTES, OVERHEAR, STARTLED, KEYS, WHITEOUT, RELIEF (`story.gd:16`).
-- `hari_state` is a held base state with an optional queued "flash" shown on top (`story.gd:25,122-131`).
-  `hari_state_changed(state)` is emitted only when the shown state changes (`story.gd:127-131`).
-- Flash lengths: `FLASH_SECONDS = {NOTES: 1.5, STARTLED: 1.2, KEYS: 1.5}` (`story.gd:17`). The flash timer counts down
-  with `delta` in `Story._process`, the process tick (`story.gd:45-56`). Story is pausable (it sets no `process_mode`).
-- WALK/IDLE come from `set_moving()` (`story.gd:58-60`), which Hari calls every physics tick (`hari.gd:62`).
-- Movement is locked during dialogue, during any flash, and outside NIGHT (`story.gd:62-63`).
+**How Advay decides today: he doesn't.** Advay is a timer event.
+- At `ADVAY_TIME` = 1:40 AM (`loop_state.gd:27`), `_set_clock()` sets `flags.ADVAY_DONE` and calls `_advay_arrives()`
+  (`:166-168`).
+- `_advay_arrives()` (`:177-185`): if `flags.KEYS_SAFE`, he is refused (`advay_arrived(false)`); otherwise
+  `keys_holder` becomes `"advay"`, `advay_arrived(true)` and `keys_exchanged` are emitted, and Hari learns `KNOW_KEYS`.
+- At `DAWN_TIME` = 5:50 AM, `_dawn()` (`:187-194`) checks one flag: `KEYS_SAFE` → `SAFE_DAWN`, otherwise `CRASH`.
+- `KEYS_SAFE` is set only by `ask_about_selvam()` (`:134-143`), available in loop ≥ 2 with both clues and before
+  1:40 (`:129-132`).
+- Presentation: `slice.gd` shows Advay only after 1:40 (`advay_present()`, `loop_state.gd:101-102`), places him at
+  the car on `advay_arrived` and shows the caption `advay_takes_keys` or `advay_refused` (`slice.gd:120-122`,
+  `dialogue.json:247-282`), then walks him between `ADVAY_AT_CAR` and `ADVAY_ON_DECK` (`slice.gd:17-18,140-143`).
+- Krishna and Manikandan stand in place. Manikandan's conversation is chosen by `manikandan_topic()` (`:107-119`).
+- There is no randomness anywhere in Advay's path.
 
-**When STARTLED shows.** On every loop from loop 2 on (`story.gd:176-183`):
-1. `flash_state("STARTLED")` queues a 1.2 s flash. The shown state becomes STARTLED and the signal fires once.
-2. `start_conversation("amma_call_repeat")` opens. Its first three lines, D8, D8b and D8c, also set the base state to
-   STARTLED (`godot/data/dialogue.json:42,49,56`).
-3. So the shown state stays STARTLED from the loop start until the flash has ended **and** D8c has been advanced past.
-   The signal doesn't fire again when the flash ends, because base and shown are both STARTLED.
-4. E advances a line no sooner than `MIN_LINE_SECONDS = 0.15` s after it shows (`story.gd:19,134`). While the flash
-   is up, advancing lines doesn't change the shown state, because the flash is on top. Moving is locked throughout.
-5. A new loop starts 4 s after a crash (`loop_state.gd:60-63`). Hari is teleported to `HARI_START = (7.5, 0, 1.0)`
-   (`godot/scenes/slice.gd:16,101-103`), which is under the string lights: the lit stretch of the deck.
+**Tests that pin Advay's behaviour today** (all must keep passing unchanged):
+- `test_loop_logic.gd:18-20`: after `ls.test_advance_to(ls.ADVAY_TIME)`, on the very next line,
+  `keys_holder == "advay"`, `KNOW_KEYS` is learned, and `manikandan_topic() == "mani_after_advay"`.
+- `test_loop_logic.gd:26`: without `KEYS_SAFE`, 5:50 → crash. `:35-40`: with `KEYS_SAFE`, 1:40 → keys stay with
+  Manikandan and dawn is safe.
+- `test_sound_triggers.gd:84-86,131-132`: the same two outcomes, with exact per-event sound counts
+  (`keys_exchanged` = 2 over the scripted two-loop run).
+- **Consequence:** whatever decides for Advay must reach the same outcome *within the same clock event*: the tests
+  read the result on the line after `test_advance_to(ADVAY_TIME)`, with no frames in between.
 
-**Hari's sprite today.** `Hari` is a `CharacterBody3D` (`slice.tscn:239`, start `position = (7.5, 0, 1)`) with:
-- a `Sprite` child of type `Sprite3D` (`slice.tscn:246`), script `godot/scenes/billboard_art.gd`
-  (`extends Sprite3D`, fixed-Y billboard, unshaded, `pixel_size = height_m / texture height`, `:1-35`);
-- a `StateLabel` (`Label3D`, `slice.tscn:253`).
+**The story the code leaves out** (`design/input/STORY-BIBLE-v1.md` §6–7: Shriram's story; the bible marks Advay's
+details as drafted by Claude in A2, "name: Shriram; details Claude"):
+- Advay, Vastav's cousin: "Wants: to be the big man at the party. His flaw: ego. After the village boys make him look
+  small at midnight, he cannot let it go." (`:63-66`)
+- The night's chain (`:88-97`): 10:30 PM argument with Vastav → midnight bottles, Selvam humiliates him → 1:40 he
+  takes the keys from Manikandan and sends him to sleep → 4:45 rockets, the fire, Krishna burned → 5:30 he grabs
+  Krishna "to the hospital", drunk, on ECR → the crash. "One chain, not three tragedies."
+- The slice plays only the 1:40 and dawn links of that chain, so Advay's motive never reaches the player. The A8
+  review (instructor): "the game lives or dies on the story … Make the characters and what is at stake compelling
+  enough that the player wants to do another loop."
 
-**Writers to `Hari/Sprite` today: only `hari.gd`.**
-- The texture, through `set_art()`: the distance-driven walk swap (`hari.gd:72-73`) and the per-state image
-  (`hari.gd:83-88`, connected at `:39`).
-- `position.y` (step bob, `hari.gd:76`).
-- `flip_h` (facing, `hari.gd:80`).
-- `scale` (idle breath and turn squash, `hari.gd:81`).
+**Input and debug keys.**
+- Actions are defined in code (`godot/logic/input_setup.gd:4-17`); there is no AI debug action yet.
+- Debug-only F10 (vsync) and F11 (A6 particles) exist (README "Controls").
+- Observed 2026-11-25 (scripted run, not yet checked by hand): the Esc that skips the intro can also pause the first
+  frame of the slice.
 
-The rest of `hari.gd` is movement (`_physics_process`, `hari.gd:42-63`), which is out of scope.
+**Is GOAP built into Godot?** No. Godot 4.7.2 has no planner, behaviour tree or utility system. `AStarGrid2D` /
+`AStar3D` search graphs of points, not world states, so the planner is written from scratch.
 
-**Walk today.**
-- One frame per `STRIDE_M = 0.42` m of travel: `frame = int(_travel / STRIDE_M) % 4` (`hari.gd:11,72`), over
-  `walk_1..4.png`.
-- At `WALK_SPEED = 2.2` m/s (`godot/logic/hari_spec.gd:7`), a 4-frame cycle is 1.68 m = 0.764 s, i.e. 5.24 frames/s.
-- The bob is lowest (foot contact) at `_travel / STRIDE_M = 2k + 0.5`, the middle of frames 1 and 3 (`hari.gd:74-75`).
-- **A6 dependency:** the A6 footstep scuff reads `hari._travel` with its own `STRIDE_M = 0.42`
-  (`godot/effects/footstep_scuff_trigger.gd:3,9-21`). As long as `_travel` is unchanged, the scuff is unchanged.
+**Source to cite.** Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers Conference 2006
+(paper and talk). Any other claim about a shipped game's AI is labelled as our own reading unless a source is cited.
 
-**The walk frames (the sheet's source).** All are FLUX.2 [klein] 4B reference edits made under A2's rules, recorded in
-`ASSET-LOG.md:25,31,180` and `SOURCES.md:20`.
-- `walk_1.png` is byte-identical to `walk.png`: a contact pose, 282×692 px.
-- `walk_3.png` is a second contact pose, 286×692 px.
-- `walk_2.png` and `walk_4.png` are both byte-identical to `idle.png`: the passing pose, 252×692 px.
-- Every frame was "padded, centred on legs, feet 4 px above bottom" (`ASSET-LOG.md:25,31,180`).
-- The widths differ, so a sheet needs a uniform cell at least 286 px wide, with each frame centred in it.
-- The raw FLUX outputs aren't in git; the committed PNGs are the originals.
-
-**Other art and sprite facts.**
-- `startled.png` is 296×692 px.
-- In 4.7.2, `Sprite3D` has `hframes`, `vframes`, `frame` and `frame_coords` (read back).
-- `billboard_art.gd:33` takes `pixel_size` from the whole texture's height. That's correct for a one-row sheet and
-  wrong when `vframes > 1`.
-
-**Input and tests.**
-- `Controls` polls actions in `_process` with `Input.is_action_just_pressed` and `Input.get_vector`
-  (`godot/autoload/controls.gd:11-41`).
-- Interact is E or Space, pause is Esc or P (`godot/logic/input_setup.gd:9,13`).
-- The test harness injects keys with `Input.parse_input_event` (`godot/tests/harness.gd:47-53`). `steps(n)` waits for
-  n pairs of physics frame and process frame (`harness.gd:42-45`).
-
-**Animation API in 4.7.2** (read back headless on this machine):
-- `Animation.step` defaults to 0.0333333 (1/30 s) and `length` to 1.0.
-- `loop_mode` defaults to `LOOP_NONE` (0); `LOOP_LINEAR` = 1 and `LOOP_PINGPONG` = 2. There is **no** boolean `loop`
-  property on `Animation`.
-- `UPDATE_CONTINUOUS` = 0, `UPDATE_DISCRETE` = 1, `UPDATE_CAPTURE` = 2.
-- `AnimationPlayer.callback_mode_process` defaults to `ANIMATION_CALLBACK_MODE_PROCESS_IDLE` (the process tick);
-  `ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS` is the physics tick.
-- `AnimationPlayer` has `speed_scale`, `current_animation`, `root_node` and `autoplay`, and no `playback_speed`.
-
-**Background.**
-- The deck at night: the darkest stretch is the gate end (x < 5). The lightest is under the string lights, between
-  x ≈ 4 and 21 (`godot/scenes/slice.gd:208`).
-- STARTLED always begins at `HARI_START`, x = 7.5, in the lit stretch. The walk can be seen anywhere on the deck.
+**Test wrapper.** `scripts/run-test.sh` is now the course's A9 version, which takes the project from `GODOT_PROJECT`
+(default `godot`) and names logs `logs/<project>_<test>_<rate>.log`. Baseline: `logs/a9-baseline/SUMMARY.txt`.
 
 ---
 
-## Part A — The two clips
+## Part A — The technique
+*(Shriram's text, placed 2026-12-12 unchanged except one removal: "GDC Vault+1" after the reference, a citation label
+left over from ChatGPT.)*
 
-### A.1 — Walk cycle (sprite, loops)
+GOAP (Goal-Oriented Action Planning) is a way of making NPCs decide what to do based on what they want to achieve. Each
+action has preconditions, effects and a cost. The AI finds the cheapest valid sequence of actions to achieve its goal.
 
-The walk cycle communicates Hari's movement through alternating foot-contact and passing poses. It should make his steps feel connected to how quickly he moves, rather than looking like an animation running independently.
+Unlike a timer or a traditional state machine with predefined transitions, GOAP allows an NPC to adapt its decisions
+when the world changes without hardcoding every possible situation.
 
-- **Object:** `Hari/WalkSheet`, a `Sprite3D`.
-- **Route:** Four-frame sprite sheet animated by `AnimationPlayer`. **[E2: two clips, `walk_right` and `walk_left`, identical except that each keys `flip_h` (false / true) beside the frame.]**
-- **Authority:** **[E3: the presentation adapter `Hari/AnimState` (`godot/scenes/hari_anim_state.gd`), reading]** `Story.hari_state_changed`, with movement speed read from Hari.
-- **Behavior:** Loops while WALK is shown, stops when Hari changes state.
+I want Advay's behaviour to be driven by his ego. After being humiliated by Selvam at midnight, he wants to prove that
+nobody can control him. Driving away is his way of reclaiming control. If Manikandan refuses to give him the keys,
+Advay retreats to the deck to save face.
 
-I chose a sprite sheet because the existing artwork already provides four usable frames. It avoids creating unnecessary geometry for ordinary walking.
+This makes his personality visible through his actions rather than just through the story.
 
-### A.2 — Startled flinch (cutout rig, commits)
+Reference: Jeff Orkin, Three States and a Plan: The A.I. of F.E.A.R., GDC 2006.
 
-The flinch communicates Hari's sudden reaction at the beginning of a repeated loop. I want a quick upward jolt, a backward lean, and a slower recovery. It should look involuntary rather than like a deliberate movement.
+## Part B — The learner
+*(Shriram's text, placed 2026-12-12 unchanged.)*
 
-- **Object:** `Hari/StartleRig`.
-- **Route:** A cutout rig with separate legs and torso.
-- **Authority:** **[E3: the presentation adapter `Hari/AnimState`, reading]** `Story.hari_state_changed("STARTLED")`.
-- **Behavior:** Plays once on entry, completes its 1.2-second action, and holds its ending pose until the shown state changes.
+My intended learner is someone who has basic programming experience and understands functions, conditions and data
+structures. They should have a basic understanding of graph search but do not need experience implementing A*.
 
-The cutout route allows the upper body to move independently of the legs, which a single flat sprite cannot demonstrate.
+The tutorial assumes no prior knowledge of GOAP, GDScript or Godot's process tick.
 
-## Part B — The sheet
+*Open (Shriram): confirm your friend's actual programming language, Godot experience and graph-search knowledge here.*
 
-**Source:** The existing `walk_1.png`, `walk_2.png`, `walk_3.png`, and `walk_4.png`, originally created using FLUX.2 [klein] 4B reference edits for A2.
+## Part C — Learning objectives
+*(Shriram's four objectives, placed 2026-12-12 unchanged, in the order given. Claude copied the Exercise and Check
+columns from Part E, matching each objective to the exercise with the same number.)*
 
-**Author and rights:** My project artwork, created with AI assistance under the A2 asset rules. The model and provenance are recorded in `ASSET-LOG.md` and `SOURCES.md`. Checked against the project records dated November 21, 2026.
-
-| Setting | Value |
-|---|---|
-| Cell size | 286 × 692 px |
-| Grid | 4 horizontal × 1 vertical |
-| Output dimensions | 1144 × 692 px |
-| `hframes` | 4 |
-| `vframes` | 1 |
-| Frame order | walk_1, walk_2, walk_3, walk_4 |
-| Horizontal offsets | 2, 17, 0, 17 px |
-
-I will retain the four committed PNGs as source assets. A committed `scripts/pack_hari_walk.py` script will generate the new sheet beside the source artwork, centering each frame within its cell without resizing it.
-
-The one-row layout preserves the existing billboard sizing behavior, because the sheet's height stays at 692 pixels. The frame sequence is contact, passing, contact, passing.
-
-## Part C — Cycle spec, walk
-
-- **Frames:** 4.
-- **Base rate:** \(2.2 / 0.42 = 5.2381\) frames/s.
-- **Frame interval:** approximately 0.19091 seconds.
-- **Cycle duration:** approximately 0.76364 seconds.
-- **Loop mode:** `Animation.LOOP_LINEAR`.
-- **Frame-track update mode:** `Animation.UPDATE_DISCRETE`.
-- **Animation.step:** approximately 0.19091 seconds.
-
-The frame keys are placed at 0.00000, 0.19091, 0.38182 and 0.57273 seconds. The final frame remains visible until the animation ends at 0.76364 seconds.
-
-The gap between the last key and the loop boundary is one frame interval. No extra first-frame key is placed at the end.
-
-**Speed decision:** The cycle follows Hari's movement speed.
-
-While WALK is active:
-
-`speed_scale = horizontal_speed / 2.2`
-
-This makes the animation run at its baseline rate when Hari moves at 2.2 m/s. The adapter resets `speed_scale` to 1.0 before STARTLED or other non-walk animations.
-
-This should reduce foot sliding while preserving the existing `_travel` calculation used by the A6 footstep scuff.
-
-*(Added 2026-11-22 before commit, Shriram's choices from options Claude laid out:)*
-- **Step bob.** Each walk clip also keys a bob on `WalkSheet:position:y`. It's a continuous track that reproduces
-  `hari.gd`'s bob (`BOB_M = 0.035` m, `hari.gd:12,74-76`): lowest in the middle of the contact frames (0.5 and 2.5
-  intervals), highest in the middle of the passing frames (1.5 and 3.5 intervals), half-way at 0 and at length. Its
-  seam rule is the continuous-track rule: the value at 0 equals the value at length.
-- **Start phase.** On entering WALK, the adapter seeks the walk clip to `fmod(_travel, 1.68) / 2.2` s. The frame shown
-  is then the frame today's `int(_travel / 0.42) % 4` would show, so the A6 scuffs stay on the contact frames. The
-  adapter reads `_travel`; it never writes it.
-
-## Part D — Phase table, startled flinch
-
-**Reference plan:** I will use a side-on, 30 fps recording of my own startled movement, counting from the first visible recoil to the recovered stance.
-
-**Reference status:** *(Replaced 2026-11-22 before commit, Shriram's choice of the wording Claude proposed:)*
-I tried a found clip (https://www.youtube.com/watch?v=-VEN64Wzg5U, ViralHog, 30 fps). It is a top-down doorbell view.
-The reaction onset (head turn, about frame 300) to hand-at-chest (about frame 318) is about 18 frames, but there is
-no side-on lean and the recovery leaves the shot, so it could not be measured. The counts below are design targets,
-not measurements; the frame strip and play will test them. (The clip is not committed or shown; only its link is
-cited. The frame numbers are Claude's reading of contact sheets.)
-
-**Animation frame rate:** 30 fps.
-
-**Animation.step:** `1.0 / 30.0` seconds.
-
-**Total duration:** 36 frames = 1.2 seconds.
-
-| Phase | Frames (begins on) | What the player may do | What the game reads |
+| # | After the tutorial, the learner can … | Exercise | Check |
 |---|---|---|---|
-| Startup | 0–5 (frame 0) | No movement; E may advance dialogue under the flash | STARTLED remains shown; flash timer counts down |
-| Active | 6–17 (frame 6) | Same restrictions | STARTLED remains shown; movement stays locked |
-| Recovery | 18–35 (frame 18) | E may advance dialogue; movement stays locked while blocked by Story | **[E4: The flash ends at frame 36 (1.2 s), when the clip ends;]** the base dialogue state can keep STARTLED shown |
+| C1 | implement a planner that selects the lowest-cost valid action sequence. | E1 Planner search | Cheapest valid plan is selected |
+| C2 | define an action using preconditions and effects. | E2 Action definition | Keys are acquired only when Manikandan is not loyal |
+| C3 | trigger replanning when a relevant world-state fact changes. | E3 Replanning | Changing loyalty invalidates the existing plan |
+| C4 | display and inspect an NPC's planning decisions using a debug overlay. | E4 Debug overlay | F9 toggles the overlay and displays the correct planning state |
 
-### Rig hierarchy
+## Part D — Implementation specification
 
-```text
-Hari
-└── StartleRig
-    └── Root (Node3D, feet pivot)
-        ├── Legs (Sprite3D)
-        └── Waist (Node3D)
-            └── Torso (Sprite3D)
-```
+### D.1 Observable rules
+*(Shriram's text, placed 2026-12-12 unchanged; the tables and lists were tab-separated lines and are now Markdown.)*
 
-**[E1: `Legs` and `Torso` are flat `Sprite3D`s with billboard disabled, facing +z. A billboarded sprite ignores its
-parent's rotation, so the Waist's rotation would move the torso without tilting it. At loop start (x = 7.5) the camera
-is the "deck" preset, straight in front of Hari along +z (`godot/scenes/camera_rig.gd:7`).]**
+I accept the proposed domain with one addition: SulkOnDeck as an explicit fallback action.
 
-A committed `scripts/split_hari_startled.py` script will split my existing `startled.png` into upper and lower images at the waist. The script will preserve their alignment, scale, and transparency.
+| Action | Preconditions | Effects | Cost |
+|---|---|---|---|
+| WalkToCar | None | At car | 1 |
+| TakeKeysFromCar | At car, keys in car | Has keys | 1 |
+| DemandKeysFromMani | At car, keys with Mani, Mani not loyal | Has keys | 2 |
+| Drive | Has keys | Departure committed | 1 |
+| SulkOnDeck | None | Saved face | 1 |
 
-**Motion keys (proposed):**
+The key acquisition actions must also update the previous ownership of the keys.
 
-| Frame | Root position / scale | Waist rotation |
-|---|---|---|
-| 0 | Original position, scale 1.0 | 0° |
-| 6 | Upward jolt of 0.05 character heights, Y scale 0.93 | 11° backward |
-| 18 | Height 0.04 character heights, Y scale 0.96 | 8° backward |
-| 36 | Original position, scale 1.0 | 0° |
+Advay initially plans after his humiliation at midnight and replans whenever a relevant fact changes. His key
+acquisition decision and its effects must complete within the 1:40 AM clock event. Driving is committed at that point,
+but the actual departure and crash remain at dawn.
 
-The Root also expands slightly in X, reaching 1.04 at frame 6 and 1.02 at frame 18. Transform values interpolate smoothly between keys.
+**Loop 1**
+1. Walk to car
+2. Demand keys
+3. Commit to driving
+4. Crash at dawn
 
-The legs and torso move together during the jolt, while the torso also rotates independently around the waist. This makes it a two-part rig rather than a single sliding image.
+Total action cost: 4
 
-After frame 36, the rig holds the recovered geometry. Hari still displays the startled artwork if Story's shown state remains STARTLED. The animation does not change Story's state or shorten the dialogue.
+**Loop 2 (KEYS_SAFE)**
+1. Evaluate world state
+2. Demand unavailable
+3. Fallback: sulk
+4. Safe dawn
 
-## Part E — State machine
+Fallback action cost: 1
 
-`Story` remains the only owner of Hari's gameplay state. The animation adapter only presents what Story reports.
+The player sees Advay approach the car, demand the keys or retreat in frustration. F9 displays his current goal, plan,
+active step and last replanning reason.
 
-| Shown state | Presentation |
+**Shriram's decisions on two conflicts from Claude's fact check (2026-12-12; Shriram chose, Claude worded the
+options).** These take precedence over the lists above where they differ.
+1. **Where the keys are.** The code starts every loop with `keys_holder = "car"` (`loop_state.gd:41`), and Advay's
+   1:40 line asks Manikandan for them (`dialogue.json` D4a). Decision: the planner reads `"car"` as *keys with Mani*
+   (he is the driver, and the keys are in his car). The loop-1 plan (Walk → Demand → Drive, cost 4) stands.
+   TakeKeysFromCar appears only in Exercise 1's fixture, as the competing route. `keys_holder` and its values are
+   unchanged.
+2. **What Advay knows.** Decision: Advay plans from what he believes, and he doesn't know that Manikandan is loyal
+   until he asks. In loop 2, at 1:40, he demands the keys and is refused (`dialogue.json` D7a–c). He learns that
+   Manikandan is loyal, his plan is invalidated, and he replans to SulkOnDeck. All of this happens within the 1:40
+   clock event, and dawn is safe. Loop 2 therefore reads: Walk to car → Demand → refused → replan → sulk → safe dawn.
+
+*Claude's note on the code (fact, not a rule):* no timeline event exists at midnight today. The events in
+`loop_state.gd:26-30` are at 1:20, 1:40, 3:00, 4:45 and 5:50. Planning "after his humiliation at midnight" therefore
+needs a new 12:00 AM event in `_set_clock()` that emits no sound or caption, so the existing per-event sound counts
+hold. `test_advance_to(ADVAY_TIME)` passes midnight first, so Advay's plan exists before the 1:40 event runs.
+
+### D.2 Boundaries
+*(Drafted by Claude on 2026-12-12 from Shriram's D.1 and G and the project's standing rules in CLAUDE.md; approved by
+Shriram on 2026-12-12.)*
+
+- All 19 existing baseline test runs (`logs/a9-baseline/SUMMARY.txt`) stay unchanged and pass (Part G).
+- `keys_holder` and its values (`car` / `manikandan` / `advay`) stay as they are. The 1:40 and dawn outcomes in §0
+  hold. `advay_arrived` and `keys_exchanged` are emitted as today, with the same per-event counts.
+- The `dialogue.json` lines D4a–c (`advay_takes_keys`) and D7a–c (`advay_refused`) stay unchanged.
+- The following stay untouched:
+  - Hari's movement, collision and input;
+  - `Story`'s state machine;
+  - the A7 authority table and its nodes (`WalkSheet`, `StartleRig`, `Animator`, `AnimState`).
+- `git diff --stat godot/shaders/` stays empty. A5 materials and A6 particle scenes stay untouched.
+- `scripts/run-test.sh` stays unchanged, as do the renderer, display, physics and autoload settings in
+  `project.godot`.
+- No randomness is added. The debug overlay is off by default, and F10 and F11 keep their current jobs.
+
+### D.3 Evidence split
+*(Drafted by Claude on 2026-12-12 from Shriram's D.1, G and H; approved by Shriram on 2026-12-12.)*
+
+| Rule | Headless test or my eyes, and how |
 |---|---|
-| WALK | Play looping `walk` **[E2: `walk_right` or `walk_left`, by Hari's facing]** |
-| STARTLED | Play one-shot `startled` |
-| IDLE | Show existing Sprite |
-| TALK, PHONE, NOTES, OVERHEAR, KEYS, WHITEOUT, RELIEF | Show existing per-state Sprite artwork |
+| Loop 1: plan Walk → Demand → Drive, cost 4, keys to Advay | Headless test. Read on the line after `test_advance_to(ADVAY_TIME)`. |
+| Loop 2: demand refused → replan → SulkOnDeck inside the 1:40 event; keys stay with Manikandan; safe dawn | Headless test, same pattern, then advance to dawn. |
+| Advay plans at midnight | Headless test. A plan exists at 12:00 AM and none at 11:59 PM. |
+| Each replan records its reason | Headless test. Read the recorded reason after each fact change. |
+| Equal-cost plans resolve the same way every time | Headless test. Run the same scenario N times in fresh loops and compare the action lists. |
+| The midnight event adds no sound | Headless test. The existing `test_sound_triggers.gd` counts hold unchanged. |
+| F9 overlay: hidden by default, toggles, shows goal, plan, step and reason | Headless test. Send the key through `harness.gd` and read the label's `visible` and text. |
+| Budget: at most 0.5 ms per agent per frame with 4 agents (D.4) | Headless cost script using A6's method (`cost_effects.gd`). |
+| Advay approaches, demands and retreats, and reads as ego-driven | My eyes. Windowed play of loops 1 and 2, and the film capture. |
+| The overlay is readable at 4K | My eyes. The film capture. |
 
-The adapter responds to `Story.hari_state_changed` rather than inventing another gameplay state machine.
+### D.4 Budget
+*(Shriram's text, placed 2026-12-12 unchanged.)*
 
-A transition into WALK starts the cycle. A transition into STARTLED stops the walk and starts the flinch from the beginning. A transition into any legacy state hides the new animation objects and returns presentation to the existing Sprite.
+- Current agents: 1
+- Maximum supported agents: 4
+- CPU budget per agent per frame: 0.5 ms
+- Combined AI budget: 2 ms
+- Target frame rate: 60 FPS
 
-The adapter must not restart STARTLED when the flash timer expires if the shown state is still STARTLED because of dialogue.
+Planning should happen when needed rather than every frame. This is a proposed budget, not a measured result.
 
-**Interrupt rules:** During STARTLED, movement and ordinary state changes remain governed by Story. E may advance dialogue underneath without interrupting the clip. Pause freezes playback and the Story flash timer. A repeated request that does not produce a new shown-state transition must not restart the clip.
+## Part E — Exercise plan
+*(Shriram's text, placed 2026-12-12 unchanged; the failure messages, given as a separate list, are placed in the last
+column.)*
 
-## Part F — Two clocks
+| Exercise | Starter provides | Learner writes | Check asserts | Failure message for a typical wrong answer |
+|---|---|---|---|---|
+| 1. Planner search | World-state structure, search skeleton and basic action definitions | Lowest-cost search with visited-state tracking | Cheapest valid plan is selected | "Planner did not select the lowest-cost valid action sequence." |
+| 2. Action definition | Empty DemandKeysFromMani definition | Preconditions and effects | Keys are acquired only when Manikandan is not loyal | "Advay acquired the keys despite Manikandan being loyal, or failed to acquire available keys." |
+| 3. Replanning | World-state update hook | Plan invalidation, replanning and fallback selection | Changing loyalty invalidates the existing plan | "Advay continued using an invalid plan after the world state changed." |
+| 4. Debug overlay | UI container and F9 input binding | Planning information display and visibility logic | F9 toggles the overlay and displays the correct planning state | "Debug overlay does not reflect the current planning state." |
 
-The shared `Hari/Animator` uses:
+All checks run through the actual game loop using the pinned clock. The first exercise can use a controlled action-data
+fixture with competing valid routes to verify cost selection. Each check must fail on the unfinished starter and pass on
+the completed solution.
 
-`AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE`
+## Part F — Predicted learner challenges (at least three)
+*(Shriram's text, placed 2026-12-12 unchanged.)*
 
-Both clips therefore advance on the process tick.
+1. Confusing preconditions with effects and changing the world state before an action executes.
+2. Choosing the shortest plan by action count instead of total cost.
+3. Treating an unreachable goal as an error instead of selecting a fallback goal.
 
-The STARTLED flash timer also advances in `Story._process`, so the committing animation and its gameplay timer use the same kind of tick.
+## Part G — Predicted implementation failures (at least three, each with the check that would catch it)
+*(Shriram's text, placed 2026-12-12 unchanged; the table was tab-separated.)*
 
-Movement and velocity updates occur on the physics tick at 60 Hz, or approximately 0.01667 seconds per tick.
-
-A state signal and animation update may still be observed one process frame apart because of callback ordering. At 30 fps, that is up to approximately 0.03333 seconds; at 60 fps, 0.01667 seconds; at 144 fps, 0.00694 seconds.
-
-Using the same process clock avoids cumulative drift between the STARTLED timer and animation. Tests should still check their boundary alignment.
-
-## Part G — One authority
-
-| Animated node or property | Sole writer |
+| Potential breakage | Check |
 |---|---|
-| `Hari/WalkSheet` frame, visibility, transforms | `Hari/Animator` |
-| `Hari/StartleRig` visibility and keyed transforms | `Hari/Animator` |
-| Existing `Hari/Sprite` artwork, scale, facing, bob and visibility | `hari.gd` |
-| Story gameplay state and flash timer | `Story` |
-| Animation selection and `speed_scale` | New presentation adapter |
+| Advay takes an additional frame to complete his decision. | Assert key ownership immediately after advancing to 1:40 AM. |
+| Equal-cost plans produce inconsistent results. | Repeat identical scenarios and verify deterministic action ordering. |
+| The debug overlay appears during normal gameplay. | Verify that it is hidden by default and toggles correctly with F9. |
 
-Only the presentation adapter calls `Animator.play()`.
+All 19 existing baseline test runs must remain unchanged and pass.
 
-`hari.gd` stops performing its old distance-driven sprite swap. During WALK and STARTLED, it hides the old Sprite but retains ownership of its existing properties.
+## Part H — Short answers
+*(Shriram's answers, placed 2026-12-12 unchanged under the brief's questions. Shriram's message gave each question a
+shorter title.)*
 
-**[E2: Facing. A billboarded sprite also discards the sign of its parent's scale, so a mirrored pivot can't flip
-`WalkSheet`. `WalkSheet:flip_h` is keyed in `walk_right` (false) and `walk_left` (true), so `Hari/Animator` stays its
-only writer. The adapter picks the clip by Hari's facing; when facing flips mid-walk, it switches clips at the same
-playback position. `StartleRig`'s parts are flat (E1), so they mirror through `StartleRig.scale.x = -1`, written only
-by `hari.gd`, the facing owner. `Hari/Animator` keys `Root`, `Waist` and their children, never `StartleRig` itself.]**
-**[E5: so the table's "`Hari/StartleRig` visibility and keyed transforms" row means `Root` (where visibility is keyed)
-and its children.]**
-
-No other script should directly change the WalkSheet's animation frame or the rig's keyed transforms.
-
-## Part H — Boundaries
-
-This change is presentation-only.
-
-I will preserve movement and collision behavior, `WALK_SPEED`, `_travel`, `STRIDE_M`, Story transitions, dialogue timing, input bindings, pause rules and the existing A6 footstep scuff behavior.
-
-I will not change the 1.2-second STARTLED flash or move its timer into the animation system.
-
-The older per-state Sprite artwork must continue working for all states outside WALK and STARTLED.
-
-The A5 shader files, existing particle effects and unrelated scenes remain untouched.
-
-Generated sprite and cutout assets must be reproducible from committed scripts and the committed original images.
-
-## Part I — Evidence split
-
-| Rule | Read-back / pin / strip / my eyes, and how |
-|---|---|
-| Sheet dimensions and frame order | Read-back of the generated image and Sprite3D properties |
-| Walk loop and seam | Animation key read-back plus frame strip across the wrap |
-| Speed matching | Pin at zero, half and full movement speed; inspect walking |
-| STARTLED phase timing | Read-back of keys; 30 fps strip at phase boundaries |
-| Rig has two independently moving parts | Read-back of node hierarchy and transform tracks; visual inspection |
-| STARTLED is not restarted by E | State pin test with repeated dialogue input |
-| Pause freezes the animation and timer | Pin timer and playback position before, during and after pause |
-| Footstep scuff unchanged | State test plus comparison in the running game |
-| Facing and artwork alignment | Visual inspection in both directions |
-| Readability under different lighting | My eyes, using the dark and lit deck stretches |
-
-Headless tests establish property values and state behavior. Rendered strips and direct inspection establish visual quality.
-
-## Part J — Frame strip
-
-The main STARTLED strip will use Hari's loop-start position, x = 7.5, under the string lights.
-
-**Trigger frame:** The first process frame on which STARTLED becomes the shown state.
-
-At 30 fps, capture:
-
-| Frame | Expected visual |
-|---|---|
-| 0 | Starting startled pose |
-| 3 | Upward recoil developing |
-| 6 | Peak jolt and backward lean |
-| 12 | Upper body still leaning back |
-| 18 | Recovery begins |
-| 27 | Mostly recovered |
-| 35 | Almost neutral |
-| 36 | Recovered pose held if STARTLED remains shown |
-
-For WALK, capture one complete cycle and the first frame of the next cycle. Check the contact/passing sequence, the wrap interval and the feet.
-
-I will inspect walking in both the dark gate-end stretch and the brighter string-light area.
-
-The first visual pass must also confirm that the cutout seam is invisible and neither character representation unexpectedly overlaps the other.
-
-## Part K — Predicted failures
-
-| Predicted problem | Check that should catch it |
-|---|---|
-| Unequal original widths cause a shifted or cropped walk frame | Generated-sheet dimension read-back and four-frame strip |
-| Duplicate frame or incorrect timing causes a hitch at the loop seam | Strip across the final-to-first-frame transition |
-| Continuous frame interpolation causes unexpected sprite changes | Track update-mode read-back and frame-by-frame capture |
-| STARTLED restarts when dialogue advances or the flash expires | State pin across E inputs and flash expiration |
-| Animation progresses while Story is paused | Compare flash time and animation position throughout pause |
-| Torso and legs separate visibly at the waist | Frame strips at maximum lean and maximum squash |
-| Walk animation and A6 footstep scuff become misaligned | Gameplay capture and `_travel`/scuff regression test |
-| Facing reverses the wrong image or the lean direction | Left/right visual comparison |
-
-I expect the seam and waist alignment to be the most important visual checks because the source images were not originally prepared as cutout rig pieces.
-
-## Part L — Seven short answers
-
-**1. Which route does each clip use?**
-
-WALK uses the sprite-sheet route. Its read-back checks the frame count, sheet layout, discrete track, loop mode and seam timing. STARTLED uses the cutout-rig route, whose read-back additionally checks the hierarchy, separate transform tracks and pose keys.
-
-**2. What happens with continuous frame updates?**
-
-The integer sprite frame can be evaluated through interpolation rather than being held unchanged between keys. This can produce early or unintended frame changes. A discrete track holds each image until its next key.
-
-**3. What is `Animation.step`?**
-
-WALK uses approximately 0.19091 seconds to match its frame spacing. STARTLED uses 1/30 second for measured frame boundaries. Leaving the default 1/30-second editor grid for WALK could cause newly inserted keys to snap away from the intended stride intervals. Existing stored key times must be checked explicitly.
-
-**4. Who owns each animated node?**
-
-`Hari/Animator` owns the WalkSheet and StartleRig animation properties. The presentation adapter selects clips. `hari.gd` still owns the original Sprite. The old distance-based texture swap is removed to prevent conflicting presentation systems.
-
-**5. Which clocks are used?**
-
-Both animations advance on the idle process tick. Story's STARTLED timer also runs on the process tick. Movement is read from the 60 Hz physics tick. The process-tick boundary disagreement may reach one process frame, approximately 0.0333 seconds at 30 fps.
-
-**6. What is the loop seam rule?**
-
-The gap from the last frame key to animation length equals one normal frame interval. There must be no duplicate first-frame key at the end. Otherwise, a contact pose can appear to pause at the wrap instead of cycling naturally.
-
-**7. What about imported rigs and loop settings?**
-
-My cutout rig is constructed from project-owned artwork, not imported as a skeletal animation. Its loop mode lives on the Godot `Animation` resources: WALK uses `LOOP_LINEAR` and STARTLED uses `LOOP_NONE`.
-
-Instead of checking an imported animation library, I will verify a clean checkout with an empty `.godot` cache, regenerate the derived artwork, run the Godot import, and read back the node hierarchy, animation resources, tracks and loop modes.
-
----
-
-## Revision 2, 2026-11-22 (Startled flinch tuning r1, approved by Shriram; the text above is unchanged)
-- **§D motion keys, transitions** (not stated in Part D; Claude had chosen them in the bake tool): the start key on
-  frame 0 eases **out** (transition 0.4, fastest at frame 0) instead of in (2.0). Active (1.0) and Recovery (0.5) are
-  unchanged, as are the key frames 0/6/18/36, their values and the 36-frame length. Reason: Shriram in play, "the
-  flinch felt like a pendulum, he flinched back and then came forward … a bit unnatural and robotic". Record:
-  TUNING.md, A7 r0–r1. Verdict pending at the time of this revision.
-- *(Added 2026-11-22 after the r1 strip and play:)* Shriram's verdict: "now i feel this is much more natural way of
-  startling, when he's shocked". Kept.
+1. **Is the technique built into Godot? If so, what will the tutorial show underneath?**
+   No. The planner, action definitions, goal selection and replanning logic must be implemented manually.
+2. **On which clock does the AI decide, and what does that cost at your agent count?**
+   LoopState._process() because Advay's decisions depend on the existing game clock. The 1:40 AM decision must execute
+   synchronously within the clock event.
+   *Cost (Claude's cross-reference, approved by Shriram on 2026-12-12): see D.4. The budget is 0.5 ms per agent and
+   4 agents, 2 ms in total, at 60 fps; Advay plans only when needed.*
+3. **What makes the behaviour deterministic enough to test?**
+   Advay's planning uses no randomness, equal-cost plans use consistent action ordering, and tests control the clock
+   using test_advance_to.
+4. **Which objectives can a headless check verify, and which can only a real learner show?**
+   Automated tests can verify the functional outcomes of all four learning objectives. However, only the friend's
+   tryout can demonstrate whether the learner genuinely understands GOAP, can explain why a plan was chosen and can
+   independently apply the concepts to another NPC.
