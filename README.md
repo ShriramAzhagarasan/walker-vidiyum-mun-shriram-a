@@ -250,7 +250,10 @@ Claude's prediction and Shriram's verdict, is in [TUNING.md](TUNING.md).
 - **Tests:** `test_a9_pins.gd` (written before the change), `test_a9_goap.gd` and `test_a9_overlay.gd`. The cost
   script is `cost_goap.gd`. Results are in [TEST-REPORT.md](TEST-REPORT.md) (A9).
 - **Known limitations:** [teach/REPORT.md](teach/REPORT.md) §2, "Limits".
-- **Film:** *(link, file name and SHA-256 added after rendering)*
+- **Film (Explain → Show → Try):** [shriram-vidiyum-mun-a9-goap.mp4](https://northeastern-my.sharepoint.com/:v:/g/personal/azhagarasan_s_northeastern_edu/IQC69HOM5nvfQZZPwQWLMa73AT8FkNGOeNXlH5N9kVMZF6s?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=rwRMrr)
+  (Northeastern OneDrive), 3840×2160, 30 fps, 6:26, SHA-256
+  `d243c36c590a913803aaffcf67354bbd14549c55bf52c7dfd7a04dc14600befe`. It was captured at `f7188a3`. The tryout segment is
+  a placeholder, because no tryout happened (teach/REPORT.md §3). Records: [youtube/shriram-vidiyum-mun-a9-goap/](youtube/shriram-vidiyum-mun-a9-goap/).
 
 ## Assignment 7: two animations (tag `a7`)
 
