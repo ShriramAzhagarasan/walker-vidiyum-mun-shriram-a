@@ -17,6 +17,7 @@ const HARI_START := Vector3(7.5, 0, 1.0)
 const ADVAY_AT_CAR := Vector3(6.5, 0, -0.5)        # beside Manikandan, not in front of him (seen overlapping in shot p05)
 const ADVAY_ON_DECK := Vector3(17.0, 0, -0.6)        # far side of the deck, not through Hari (playtest 2 screenshot)
 const ADVAY_LEAVES_CAR_AFTER := 12.0       ## game minutes after 1:40
+const ADVAY_SULK_LEAVES_AFTER := 4.0       ## A9: refused, he retreats to the deck sooner (game minutes)
 const KEYS_MOVE_SECONDS := 0.6
 const CRASH_FLASH_SECONDS := 1.4
 const CRASH_WHITE_SECONDS := 1.2
@@ -63,6 +64,7 @@ func _ready() -> void:
 	for npc in [manikandan, advay, krishna]:
 		npc.add_child(preload("res://scenes/blob_shadow.gd").new())
 	add_child(preload("res://scenes/environment_fill.gd").new())       # plinth, sand, compound wall (no void past the deck)
+	add_child(preload("res://ui/goap_debug_overlay.gd").new())         # A9: F9 shows Advay's goal, plan, step, last replan
 	LoopState.loop_started.connect(_on_loop_started)
 	LoopState.phone_buzz.connect(cards.show_phone)                       # visual twin: incoming-call card
 	LoopState.clue_saved.connect(_on_clue_saved)
@@ -139,7 +141,9 @@ func _update_npcs(delta: float) -> void:
 	manikandan_sprite.set_art("res://assets/art/npc/manikandan_phone.png" if on_phone else "res://assets/art/npc/manikandan.png", "phone" if on_phone else "")
 	advay.visible = LoopState.advay_present()
 	if advay.visible:
-		var leave: bool = LoopState.clock_minutes >= LoopState.ADVAY_TIME + ADVAY_LEAVES_CAR_AFTER
+		# A9: refused and sulking, he turns away from the car sooner (reads the planner, never writes it).
+		var after: float = ADVAY_SULK_LEAVES_AFTER if LoopState.advay_ai.sulking() else ADVAY_LEAVES_CAR_AFTER
+		var leave: bool = LoopState.clock_minutes >= LoopState.ADVAY_TIME + after
 		advay.position = advay.position.move_toward(ADVAY_ON_DECK if leave else ADVAY_AT_CAR, 1.4 * delta)
 
 func _update_keys_icon(delta: float) -> void:

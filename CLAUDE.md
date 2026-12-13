@@ -46,6 +46,15 @@ scripts/run-test.sh test_string_light_moths_controller.gd 60  # A6 63/63
 scripts/run-test.sh test_a7_pins.gd 60                        # A7 pins (Step 2)
 scripts/run-test.sh test_a7_clips_readback.gd 60              # A7 read-back, both clips
 scripts/run-test.sh test_a7_state.gd 60 300                   # A7 state table, authority, edges
+scripts/run-test.sh test_a9_pins.gd 60                        # A9 pins: Advay's 1:40/dawn signals (written before the change)
+scripts/run-test.sh test_a9_goap.gd 60                        # A9 rules R1-R5 (CHANGE-BRIEF D.3)
+scripts/run-test.sh test_a9_overlay.gd 60                     # A9 F9 debug view in the slice
+scripts/run-test.sh cost_goap.gd 60                           # A9 cost vs D.4 budget; run 3x in fresh processes
+# A9 teaching projects: every check must PASS on the solution and FAIL ON AN ASSERTION on the starter
+for c in check_e1_planner check_e2_action check_e3_replan check_e4_overlay; do
+  GODOT_PROJECT=teach/solution scripts/run-test.sh $c.gd 60
+  GODOT_PROJECT=teach/starter  scripts/run-test.sh $c.gd 60
+done
 ```
 
 A7 tests use the wrapper, base class `godot/tests/harness.gd` (keys via `Input.parse_input_event`, `:47-53`;
@@ -59,11 +68,26 @@ never add `--rendering-driver`.
 - `value_track_get_update_mode` applies only to value tracks (on a position track it errors and answers 0).
 - Frame strips come from a windowed Movie Maker run, which I start (`godot/previews/hari_anim_preview.tscn`).
 
+### A9: GOAP for Advay (where it lives)
+- `godot/ai/goap_action.gd`, `goap_planner.gd` (uniform-cost forward search; ties go to action order),
+  `advay_ai.gd` (beliefs, goals, plan, replan, act). Owned by `LoopState.advay_ai`; no new autoload.
+- `LoopState._set_clock()`: new silent midnight event (`ADVAY_PLAN_TIME`, flag `ADVAY_PLANNED`) plans; the 1:40
+  event calls `advay_ai.act(self)`, which calls back `advay_takes_keys()` / `advay_refused()`: the only places the
+  keys move or Advay's signals fire, in the same order as before (`test_a9_pins.gd`). `_dawn()` reads
+  `advay_ai.departure_committed`.
+- `godot/ui/goap_debug_overlay.gd`, added by `slice.gd`: F9 (`debug_ai`, registered by the overlay) shows goal,
+  plan, step and last replan. Presentation reads the planner, never writes it.
+- `teach/starter/`, `teach/solution/`: standalone greybox projects with the four exercise checks.
+
 ## Current change
 
 @CHANGE-BRIEF.md
 
 ## Ownership
+
+**A9:** `teach/TUTORIAL.md` prose, the learning objectives, the exercise designs, predictions, tryout record and
+reflections are Shriram's; an agent never writes or edits tutorial prose. The agent may write `teach/DEBUGGING.md`
+only from failures that actually happened, and the starter must never contain solution code.
 
 Files in `godot/shaders/` are hand-written by Shriram: an agent never creates, edits or rewrites any `.gdshader`
 (A5's, the hint experiment's, A6's `particles_generated.gdshader`). Agent sessions leave

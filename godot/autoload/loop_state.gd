@@ -24,6 +24,7 @@ const NIGHT_REAL_SECONDS := 180.0         ## real seconds for the whole night at
 const FAST_FORWARD := 8.0                 ## hold T
 const MINUTES_PER_SECOND := (NIGHT_END - NIGHT_START) / NIGHT_REAL_SECONDS
 const OVERHEAR_START := 25 * 60 + 20      ## 1:20 AM, Manikandan calls Selvam
+const ADVAY_PLAN_TIME := 24 * 60           ## midnight: Selvam has just humiliated Advay; he plans (A9, silent)
 const ADVAY_TIME := 25 * 60 + 40          ## 1:40 AM, Advay comes for the keys
 const MUSIC_THIN_START := 27 * 60         ## 3:00 AM, party music starts thinning
 const FIRE_GLOW_TIME := 28 * 60 + 45      ## 4:45 AM
@@ -39,6 +40,7 @@ var flags := {}                           ## reset every loop
 var clock_minutes := float(NIGHT_START)
 var phase := Phase.NIGHT
 var keys_holder := "car"                  ## car / manikandan / advay
+var advay_ai := preload("res://ai/advay_ai.gd").new()   ## A9: Advay's GOAP planner, driven by this timeline
 var talking := false                      ## set by Story while a dialogue is open: freezes the clock
 var fast_forward := false                 ## set by Controls while T is held
 var running := false
@@ -48,6 +50,7 @@ var _sequence_time := 0.0
 func _ready() -> void:
 	_clear_knowledge()
 	_reset_loop_flags()
+	advay_ai.reset()
 
 func _process(delta: float) -> void:
 	if not running:
@@ -81,6 +84,7 @@ func start_loop(index: int) -> void:
 	clock_minutes = NIGHT_START
 	phase = Phase.NIGHT
 	keys_holder = "car"
+	advay_ai.reset()
 	talking = false
 	_sequence_time = 0.0
 	running = true
@@ -139,6 +143,7 @@ func ask_about_selvam() -> bool:
 	keys_holder = "manikandan"
 	keys_exchanged.emit(from, keys_holder)
 	_save_note("KEYS_WITH_MANI")
+	advay_ai.on_world_changed(keys_holder, "keys moved %s -> manikandan" % from, clock_minutes)
 	return true
 
 # --- test-only API ----------------------------------------------------------------
@@ -163,6 +168,10 @@ func test_setup(index: int, known: Dictionary) -> void:
 
 func _set_clock(minutes: float) -> void:
 	clock_minutes = minf(minutes, NIGHT_END)
+	if clock_minutes >= ADVAY_PLAN_TIME and not flags.ADVAY_PLANNED:
+		flags.ADVAY_PLANNED = true
+		advay_ai.observe(keys_holder)
+		advay_ai.replan("midnight: Selvam made him look small; he wants control back", ADVAY_PLAN_TIME)
 	if clock_minutes >= ADVAY_TIME and not flags.ADVAY_DONE:
 		flags.ADVAY_DONE = true
 		_advay_arrives()
@@ -174,10 +183,18 @@ func _set_clock(minutes: float) -> void:
 		clock_minutes = DAWN_TIME
 		_dawn()
 
+## 1:40 AM: Advay carries out his plan now, inside this clock event (A9 D.1). The planner decides; the three
+## callbacks below are the only places the keys move or Advay's signals fire, exactly as before A9.
 func _advay_arrives() -> void:
-	if flags.KEYS_SAFE:
-		advay_arrived.emit(false)
-		return
+	advay_ai.act(self, ADVAY_TIME)
+
+func manikandan_refuses() -> bool:
+	return flags.KEYS_SAFE
+
+func advay_refused() -> void:
+	advay_arrived.emit(false)
+
+func advay_takes_keys() -> void:
 	var from := keys_holder
 	keys_holder = "advay"
 	advay_arrived.emit(true)
@@ -186,7 +203,7 @@ func _advay_arrives() -> void:
 
 func _dawn() -> void:
 	_sequence_time = 0.0
-	if flags.KEYS_SAFE:
+	if not advay_ai.departure_committed:      # he committed to driving at 1:40 only if he got the keys
 		phase = Phase.SAFE_DAWN
 		safe_dawn.emit()
 	else:
@@ -213,4 +230,4 @@ func _clear_knowledge() -> void:
 	notes.clear()
 
 func _reset_loop_flags() -> void:
-	flags = {"KEYS_SAFE": false, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false}
+	flags = {"KEYS_SAFE": false, "ADVAY_PLANNED": false, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false}
