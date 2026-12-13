@@ -515,3 +515,38 @@ For testing, the 16 existing suites and 19 behavior pins stayed unchanged. The n
 One thing I couldn't properly verify was the flinch reference. The video I found had a top-down doorbell camera angle, so I couldn't reliably measure the movement from it. I kept the 6-frame startup, 12-frame active phase, and 18-frame recovery as design targets instead of claiming they were measured. The billboard behavior was also checked visually rather than fully proven, and the walk bob no longer scales with speed.
 
 My biggest takeaway from this assignment is that passing tests doesn't automatically mean the animation looks good. The tests helped me confirm the timing, state behavior, and boundaries, but I only noticed the robotic movement by watching Hari in the actual game. I also learned to question Claude's implementation choices instead of assuming they are correct just because the code runs. For the next improvement, I would use a better side-view reference to measure the flinch and revisit how the walk bob responds to different movement speeds.
+
+---
+
+# Assignment 9: teaching GOAP with Advay
+
+## 2026-12-11 – 2026-12-12 ~19:30: choosing the technique, the brief (AI-recorded)
+- **Shriram's choices:** GOAP for Advay, from options Claude laid out, as the answer to the A8 review ("the game lives
+  or dies on the story"); and a programmer friend as the tryout learner.
+- **The brief:** Claude wrote §0 from the code. Shriram wrote Parts A–H with ChatGPT's help (SOURCES.md).
+- **Two conflicts the fact check found before any code:**
+  - The game starts every loop with the keys in the car, which would make Advay's plan cost 3, not 4.
+  - The existing refusal scene has Advay *ask* Manikandan, but a planner that reads `KEYS_SAFE` would never ask.
+  
+  Shriram decided both (D.1). The decision that Advay plans from beliefs and learns by being refused is what made
+  the replan visible to the player.
+- **Drafted by Claude, approved by Shriram:** D.2, D.3 and H2's cost note. The brief was committed at `6cbc5a4`,
+  before any build step.
+
+## 2026-12-12 ~20:00–21:15: build (AI-recorded)
+- **The schedule:** about 4 hours were left. Claude ran the game build in the main session and gave the teaching
+  projects and the film to two parallel agents.
+- **Not done:** CLAUDE.md was updated directly, not by a separate `claude -p` session.
+- **Pins:** `test_a9_pins.gd` was written and passing (11/11) on the unchanged code before the planner went in
+  (`ff3c0c6`). After the change, all 19 earlier runs gave exactly the baseline counts (`logs/a9-after`).
+- **Teaching projects:** Claude re-ran all 8 runs itself rather than trust the agent's summary. The solution passes
+  4/4; the starter fails 4/4, each on an assertion. It also reproduced a deliberate wrong answer
+  (DEBUGGING.md entry 3) before quoting it.
+
+## 2026-12-12 ~21:20–21:35: the inspect-and-revise cycle (AI-recorded)
+- **The observation:** the film's QC sheet showed the F9 panel covering the game's clock and Advay's 1:40 caption,
+  and printing "cost 4.0". The overlay test had passed throughout, because it reads the text, not the layout.
+- **The change:** the panel moved to the bottom-left with integer costs (`f7188a3`). The film was re-captured at that
+  revision. The film's own label then hid the panel's last lines, so the label moved too.
+- **Still open:** the E2 hint line nearly gives the answer away. Whether that helps or hurts a learner is for the
+  tryout to show.
