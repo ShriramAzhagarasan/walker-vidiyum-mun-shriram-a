@@ -118,7 +118,7 @@ func debug_text() -> String:
 	for i in plan.size():
 		var marker := "▶ " if i == step else ("✓ " if i < step else "  ")
 		steps.append(marker + plan[i].name)
-	return "ADVAY · GOAP   [F9]\nGoal:  %s\nPlan (cost %s):\n%s\nStep:  %s\nLast replan (%s): %s" % [
+	return "ADVAY · GOAP   [F9]\nGoal:  %s\nPlan (cost %d):\n%s\nStep:  %s\nLast replan (%s): %s" % [
 		goal.label, plan_cost(), "\n".join(steps) if not steps.is_empty() else "  (goal already met)",
 		"%d/%d %s" % [step + 1, plan.size(), plan[step].name] if step < plan.size() else "done",
 		_clock_text(last_replan_clock), last_replan_reason]

@@ -23,12 +23,15 @@ func _ready() -> void:
 	box.set_border_width_all(2)
 	box.set_content_margin_all(14)
 	panel.add_theme_stylebox_override("panel", box)
-	panel.position = Vector2(16, 16)
 	label = Label.new()
 	label.add_theme_font_size_override("font_size", 17)
 	label.add_theme_color_override("font_color", Color(1.0, 0.93, 0.8))
 	panel.add_child(label)
 	add_child(panel)
+	# Bottom-left, growing upward: the top-left holds the clock HUD and the dialogue captions, which the
+	# first placement covered (seen on the A9 film's QC sheet; TEST-REPORT A9.10).
+	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 16)
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
