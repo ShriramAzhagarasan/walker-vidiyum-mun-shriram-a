@@ -16,7 +16,9 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("quit") and ls.is_ended():
 		get_tree().quit()
 		return
-	if Input.is_action_just_pressed("pause") and not ls.is_ended():
+	# A10 run 3b: pause only while a night is running (in the slice). The title has no pause menu,
+	# so Esc or P on the title must leave the tree un-paused (HANDOFF gate after run 3, finding 2).
+	if Input.is_action_just_pressed("pause") and ls.running and not ls.is_ended():
 		ls.set_paused(not get_tree().paused)
 	if Input.is_action_just_pressed("mute_music"):
 		sound.toggle_bus_mute("Music")

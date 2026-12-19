@@ -3,32 +3,177 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
-## Gate after run 3 (main session, 2026-12-19); run 3 hit --max-turns, so this replaces its handoff
+## Gate after run 3b (main session, 2026-12-19)
 
-- **Result event:** a single `error_max_turns` (61 turns, 1,083 s). Denials were `ls` commands joined with `;` or
-  `echo`. HANDOFF.md wasn't rewritten. Excerpt: `evidence/a10/sessions/session-3-excerpt.md`.
-- **What run 3 finished:**
-  - **The Esc-clears-save regression test, failing first.** The excerpt records "Esc deleted the save (status:
-    missing, 0 bytes)". The fix in `intro.gd` makes Esc on the title do nothing; in the panels or outro it still skips.
-  - **`godot/tests/audit_goap_continue.gd`:** the straight run vs continue (b), field by field at 8 PM, midnight, the
-    line after 1:40, and dawn. 0 mismatches.
-  - **`godot/tests/test_a10_goap_continue.gd`:** 71 checks pinning that equality.
-- **Rerun on the working tree** (`logs/run3-partial`): all suites pass. `test_a10_menus` 55/55, `test_a10_goap_continue`
-  71/71, `test_a10_save` 122/122, and the audit ran (0 mismatches for (b)).
-- **Not done by run 3:** audit scenarios (c), a saved file missing a clue, and (d), Continue after Quit to title
-  mid-night.
-- **Found by the gate, for run 3b:**
-  1. **A dropped phone note, CHANGE-BRIEF Revision 2.** The audit table shows `notes` after the ask holds
-     `KEYS_WITH_MANI`, but `progress_store.gd` only allows two ids and silently drops it on save. Continuing after loop
-     2 loses Hari's "keys with Mani" note. Scenario (b) compares only up to a point where the note doesn't exist, so the
-     audit missed it. Add a scenario (e) that continues from the file written after the ask or at the safe dawn and
-     compares `notes`. See it mismatch first, then fix the store per Revision 2, with a regression test.
-  2. **Esc on the title pauses the whole tree.** `controls.gd:19` toggles pause whenever the night hasn't ended,
-     including on the title, where no pause menu exists. So the title freezes, the music is ducked, and the buttons stop
-     responding until Esc is pressed again. Run 3's test hid this with `paused = false` ("not part of this finding").
-     Fix it so pause toggles only while a night is running in the slice. Replace that cleanup line with an assertion
-     that Esc on the title leaves `paused` false, and see it fail first.
-  3. Audit scenarios (c) and (d) from the run 3 prompt.
+- **Result event:** `success`, 68 turns, 767 s. One denial, a `sed -n` read. Excerpt:
+  `evidence/a10/sessions/session-3b-excerpt.md`.
+- **Import:** exited 0. It generated `audit_goap_continue.gd.uid` and `test_a10_goap_continue.gd.uid`, committed.
+- **Rerun** (`logs/run3-gate`): 37 runs, overall PASS. `test_a10_save` 132/132, `test_a10_goap_continue` 75/75,
+  `test_a10_menus` 56/56. The audit reports 0 mismatches across (b) and (e), and prints (c) and (d).
+- **Real save folder:** untouched. `logs/` kept its modified time and there is no `progress.json`.
+- **Correction of the main session's own note:** the "Gate after run 3" note below says scenarios (c) and (d) weren't
+  done. That was wrong. They are in run 3's commit `3c2ab3f` (19 matching lines in the file), and run 3b says so
+  correctly.
+
+## Run 3 — GOAP in the finished game (runs 3 and 3b, 2026-12-19)
+
+Implements CHANGE-BRIEF Part H run 3 and its gate findings: the audit for §1 decision 4 / Part F prediction 1, the
+regression test that pins the straight-vs-continue equality, the three gate findings on top of run 3's own work, and
+CHANGE-BRIEF Revision 2 (a note the previous Part C draft missed). Run 3 itself (one `claude -p` session) hit
+`--max-turns` after writing the audit, the base test, and the Esc-clears-save fix in `intro.gd`; it did not rewrite
+HANDOFF. Run 3b (this session) picked up the three items the main-session gate found after run 3 and did them
+test-first. No game code was touched beyond progress_store.gd and controls.gd.
+
+**Files changed by run 3** (already in the working tree at run 3b start; from the `3c2ab3f` commit):
+- `godot/scenes/intro.gd`: Esc on the title is a no-op (no auto-start, no save clear). In panels/outro Esc still
+  skips to the slice. Regression test in `test_a10_menus.gd` (`_title_esc_does_not_clear_save`, seen failing first
+  with "Esc deleted the save (status: missing, 0 bytes)" before the fix).
+- `godot/tests/audit_goap_continue.gd`: evidence-only `SceneTree` script driving the real LoopState through `test_setup`,
+  `test_advance_to`, `finish_overhearing`, `ask_about_selvam`, `start_loop` and `continue_saved`, with scenarios (a)
+  straight, (b) continue-from-loop-1-save, (c) saved loop 2 with KNOW_KEYS missing, (d) past-midnight quit-to-title then
+  continue. Fields compared at 8 PM, midnight, the line after 1:40, and dawn; 0 mismatches between (a) and (b).
+- `godot/tests/test_a10_goap_continue.gd`: 71 checks pinning the straight-vs-continue equality for every GOAP and
+  LoopState field, the loop-2 signal order, no-double-fire, and the real `progress.json` never being touched.
+- `scripts/run-all-tests.sh`: picks up `godot/tests/audit_*.gd` the same way it picks up `test_a10_*.gd`.
+
+**Files changed by run 3b:**
+- `godot/logic/progress_store.gd`: CHANGE-BRIEF Revision 2. A new `NOTE_IDS` constant adds `KEYS_WITH_MANI` to the
+  set of ids allowed in `notes`. `_notes_array` filters against `NOTE_IDS` (not `CLUE_IDS`), and `_validate_v1`
+  checks notes against `NOTE_IDS` too. `knowledge` is unchanged (still exactly `KNOW_SELVAM` and `KNOW_KEYS`), the
+  version stays 1, and every other Part C rule stands (atomic write, newer locks, corrupt renamed).
+  Failing lines seen first (before the fix):
+  - `test_a10_save.gd`:
+    - `[FAIL] notes-km: notes round-trip includes KEYS_WITH_MANI   ["KNOW_SELVAM", "KNOW_KEYS"]`
+    - `[FAIL] notes-km: hand-crafted file with KEYS_WITH_MANI is ok   corrupt`
+    - `[FAIL] km-hook: file notes include KEYS_WITH_MANI   []`
+  - `test_a10_goap_continue.gd`:
+    - `[FAIL] rev2: reloaded notes include KEYS_WITH_MANI   []`
+- `godot/autoload/controls.gd`: the pause action now requires `ls.running` in addition to `not ls.is_ended()`, so Esc
+  or P on the title (where no pause menu lives) leaves the tree un-paused. Slice pause unchanged — `begin_slice()` /
+  `start_new_night()` / `continue_saved()` set `running = true` before the slice can receive input, and `Quit to title`
+  sets it back to false. Failing line seen first:
+  - `test_a10_menus.gd`: `[FAIL] esc/title: Esc on title did not pause the tree (no pause menu on title)   true`
+- `godot/tests/audit_goap_continue.gd`: new scenario (e) added below (c)/(d). `_play_continue_e()` plays a straight
+  loop 1 to crash, bridges to loop 2, fires the ask (which triggers `_save_progress()`), then simulates a relaunch
+  and calls `continue_saved()`. The audit compares the in-memory `notes` after continue to the straight run's
+  in-memory `notes` at the same moment. Before the Revision 2 fix: 1 mismatch ("notes after reload match straight
+  notes != `["KNOW_SELVAM", "KNOW_KEYS"]` | `["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]`"). After the fix: 0
+  mismatches. Scenarios (c) and (d) were committed by run 3 and still read correctly; (c) prints `ask_about_selvam()
+  return = false` and the loop-2 signal list; (d) asserts `(d) state matches fresh continue(b) == true`.
+- `godot/tests/test_a10_save.gd`: two new sub-tests (10 checks total). `_notes_keys_with_mani_round_trip` saves a dict
+  with `notes` holding all three ids, reloads, checks that `status == "ok"` and the reloaded notes array equals the
+  input. It also writes a hand-crafted file containing only `KEYS_WITH_MANI` and checks that it loads as `ok`.
+  `_save_after_ask_keeps_keys_with_mani` points `LoopState.progress` at an injected path, calls `test_setup(2, ...)`
+  then `ask_about_selvam()`, and checks that the file the hook wrote has `KEYS_WITH_MANI` in notes. No existing
+  assertion is weakened — the earlier "unknown_clue_in_notes" corrupt variant still uses `"UNKNOWN"`, which is still
+  rejected; no existing test asserted that `KEYS_WITH_MANI` is invalid, so nothing is edited.
+- `godot/tests/test_a10_goap_continue.gd`: `_notes_keys_with_mani_round_trip()` added (4 new checks). It calls
+  `test_setup(2, {both clues})`, advances to 1:30, calls `ask_about_selvam()` (fires the save), then simulates a
+  relaunch (`_reset_state(PATH)`), calls `continue_saved()` and checks `ls.notes.has("KEYS_WITH_MANI")`. The 71 run-3
+  checks still pass; the suite is now 75.
+- `godot/tests/test_a10_menus.gd`: `_title_esc_does_not_clear_save` now ends with `check("esc/title: Esc on title did
+  not pause the tree (no pause menu on title)", not paused, paused)` instead of the `paused = false` cleanup line.
+  No other assertion is changed.
+
+**Tests to rerun** (one command; the runner itself is unchanged):
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+# single test or audit (runner picks up godot/tests/test_a10_*.gd and godot/tests/audit_*.gd):
+./scripts/run-all-tests.sh logs/<run-name> audit_goap_continue.gd
+```
+
+**Real results** (`logs/run3b-after/SUMMARY.txt`, ~3 min 30 s): 36 runs, overall **PASS**. Every game suite passes
+with its expected check count: `test_a10_menus` 56/56, `test_a10_save` 132/132, `test_a10_goap_continue` 75/75, and
+`audit_goap_continue` reports `0 mismatches across straight-vs-continue(b)/(e)`. The 4 solution checks pass and the
+4 starter checks fail on assertions. Error-grep hits (excluding starter logs): 0.
+
+```
+godot          60        test_assets_present.gd                     exit=0  test_assets_present.gd: 70 checks, 0 failed -> PASS
+godot          60        test_audio_mix.gd                          exit=0  test_audio_mix.gd: 10 checks, 0 failed -> PASS
+godot          realtime  test_sound_triggers.gd                     exit=0  test_sound_triggers.gd: 86 checks, 0 failed -> PASS
+godot          realtime  test_loop_logic.gd                         exit=0  test_loop_logic.gd: 36 checks, 0 failed -> PASS
+godot          realtime  test_slice_smoke.gd                        exit=0  test_slice_smoke.gd: 13 checks, 0 failed -> PASS
+godot          60        check_a3_assets.gd                         exit=0  check_a3_assets.gd: 31 checks, 0 failed -> PASS
+godot          60        check_a3_selftest.gd                       exit=0  check_a3_selftest.gd: 17 checks, 0 failed -> PASS
+godot          30        test_night_skip.gd                         exit=0  test_night_skip.gd: 33 checks, 0 failed -> PASS
+godot          60        test_night_skip.gd                         exit=0  test_night_skip.gd: 33 checks, 0 failed -> PASS
+godot          144       test_night_skip.gd                         exit=0  test_night_skip.gd: 33 checks, 0 failed -> PASS
+godot          60        test_materials.gd                          exit=0  test_materials.gd: 156 checks, 0 failed -> PASS
+godot          60        normal_map_check.gd                        exit=0  normal_map_check.gd: 11 checks, 0 failed -> PASS
+godot          60        test_footstep_scuff_config.gd              exit=0  test_footstep_scuff_config.gd: 128 checks, 0 failed -> PASS
+godot          60        test_footstep_scuff_trigger.gd             exit=0  test_footstep_scuff_trigger.gd: 19 checks, 0 failed -> PASS
+godot          60        test_string_light_moths_config.gd          exit=0  test_string_light_moths_config.gd: 255 checks, 0 failed -> PASS
+godot          60        test_string_light_moths_controller.gd      exit=0  test_string_light_moths_controller.gd: 63 checks, 0 failed -> PASS
+godot          60        test_a7_pins.gd                            exit=0  test_a7_pins.gd: 19 checks, 0 failed -> PASS
+godot          60        test_a7_clips_readback.gd                  exit=0  test_a7_clips_readback.gd: 147 checks, 0 failed -> PASS
+godot          60        test_a7_state.gd                           exit=0  test_a7_state.gd: 102 checks, 0 failed -> PASS
+godot          60        test_a9_pins.gd                            exit=0  test_a9_pins.gd: 11 checks, 0 failed -> PASS
+godot          60        test_a9_goap.gd                            exit=0  test_a9_goap.gd: 20 checks, 0 failed -> PASS
+godot          60        test_a9_overlay.gd                         exit=0  test_a9_overlay.gd: 9 checks, 0 failed -> PASS
+godot          60        test_a10_goap_continue.gd                  exit=0  test_a10_goap_continue.gd: 75 checks, 0 failed -> PASS
+godot          60        test_a10_menus.gd                          exit=0  test_a10_menus.gd: 56 checks, 0 failed -> PASS
+godot          60        test_a10_save.gd                           exit=0  test_a10_save.gd: 132 checks, 0 failed -> PASS
+godot          60        audit_goap_continue.gd                     exit=0  RESULT: audit_goap_continue.gd: 0 mismatches across straight-vs-continue(b)/(e)
+solution       60        check_e1_planner.gd                        exit=0  check_e1_planner.gd: 7 checks, 0 failed -> PASS
+starter        60        check_e1_planner.gd                        exit=1  check_e1_planner.gd: 7 checks, 2 failed -> FAIL
+solution       60        check_e2_action.gd                         exit=0  check_e2_action.gd: 9 checks, 0 failed -> PASS
+starter        60        check_e2_action.gd                         exit=1  check_e2_action.gd: 9 checks, 4 failed -> FAIL
+solution       60        check_e3_replan.gd                         exit=0  check_e3_replan.gd: 10 checks, 0 failed -> PASS
+starter        60        check_e3_replan.gd                         exit=1  check_e3_replan.gd: 10 checks, 5 failed -> FAIL
+solution       60        check_e4_overlay.gd                        exit=0  check_e4_overlay.gd: 10 checks, 0 failed -> PASS
+starter        60        check_e4_overlay.gd                        exit=1  check_e4_overlay.gd: 10 checks, 6 failed -> FAIL
+error-grep hits (excluding starter logs): 0
+overall: PASS
+```
+
+**Audit finding (one sentence):** when a night is continued from a save written during the ask or at the safe dawn
+of loop 2, Advay's beliefs, plan, goal, step, `departure_committed`, the keys, the loop-2 signal order and the dawn
+outcome all match a straight-through run — and, now that the store allows `KEYS_WITH_MANI` in `notes` (Revision 2),
+Hari's "keys with Mani" phone note also survives the round trip.
+
+**Audit summary table** (every scenario's one-line verdict, from
+`logs/run3b-after/godot_audit_goap_continue_60fps.log`):
+
+| Scenario | What it does | Finding |
+|---|---|---|
+| (b) continue from loop-1's crash save | save hooks fired during loop 1, relaunch, `continue_saved()` | 0 mismatches vs straight at 8 PM, midnight, 1:40, dawn, including the loop-2 signal list `[keys_exchanged car->manikandan, clue_saved KEYS_WITH_MANI, advay_arrived false, safe_dawn]` |
+| (c) saved loop 2 with KNOW_KEYS missing | hand-crafted file, `continue_saved()`, loop 2 with ask | `ask_about_selvam()` returns false (needs both clues); Advay takes the keys at 1:40; dawn crashes. Signals `[advay_arrived true, keys_exchanged car->advay, clue_saved KNOW_KEYS, dawn_crash]`. |
+| (d) past-midnight quit-to-title then continue | continue, advance to 1:00 (Advay planned), simulate quit, continue again | `(d) state matches fresh continue(b) == true` at every moment. |
+| (e) save written during loop 2 (after the ask) | run-3b scenario; relaunch from the save the ask hook wrote; compare `notes` | After Revision 2 fix: notes round-trip `["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]`. Before the fix, the file dropped `KEYS_WITH_MANI` silently. |
+
+**Other ERROR lines in the logs:**
+- `ERROR: N resources still in use at exit (run with --verbose for details).` and the matching
+  `ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.` —
+  Godot's own shutdown-cleanup noise on the headless dummy renderer. Present in every A10 run (including Run 0,
+  before any A10 code existed); not grepped by `run-test.sh`.
+- `ERROR: Parse JSON failed. Error at line 0: ...` (two lines) — emitted by `JSON.parse_string` on the two
+  deliberately-malformed inputs (`"garbage not json"` / `"not json at all"`) in `test_a10_save.gd`'s corrupt-variant
+  table. Expected.
+
+**What run 4 may rely on (public API only):**
+- `progress_store.gd` accepts `KEYS_WITH_MANI` in `notes` (Revision 2); `knowledge` is unchanged. The save version
+  stays `1` — no migration is needed because no file with this note can have been written before the fix (the old
+  store dropped it on save).
+- `LoopState.continue_saved()`, `LoopState.continuable_loop()`, `LoopState.can_continue()`,
+  `LoopState.continuable_completed()`, `LoopState.refresh_progress()` behave exactly as described in the run 2
+  handoff; no change in this run.
+- `controls.gd` toggles pause only while `LoopState.running` is true. So export tests that launch into the title and
+  press Esc see the title, not the pause overlay. Nothing about the pause menu changes: the slice sets
+  `running = true`, Esc or P paints the pause menu, Resume / Restart / Quit to title work as before.
+- The audit script `godot/tests/audit_goap_continue.gd` is evidence (exit 0); it never asserts and never fails the
+  suite. Rerun it after an export to capture a fresh table.
+
+**What is unverified in this run:**
+- The exported build (`.pck` and `.app`) has not been produced or launched; nothing about the export preset,
+  dialogue inclusion or Gatekeeper is probed (that is run 4).
+- `~/Library/Application Support/Godot/app_userdata/Vidiyum Mun/progress.json` was not created at any point: the
+  runner sets `HOME=../scratch-home`, so every save goes under the scratch folder. The `test_a10_goap_continue`
+  suite also asserts `user://progress.json` never appears inside the scratch `user://` from the test session.
+- Headless draws nothing: the visuals listed under "What is unverified" in the run 2 handoff (title focus ring,
+  Continue text, pause overlay, controls hint) remain unverified until a human playtest. The pause-menu
+  accessibility names are asserted; VoiceOver readout isn't observable here.
+- `test_sound_triggers.gd` is a wall-clock suite and may occasionally need a rerun (A2 limitation; not touched this
+  run).
 
 ## Gate after runs 2 and 2b (main session, 2026-12-19)
 

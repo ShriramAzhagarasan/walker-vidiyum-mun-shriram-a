@@ -1,0 +1,149 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+=== audit_goap_continue: GOAP state, straight vs continue (CHANGE-BRIEF §1 decision 4) ===
+Save paths under user://a10_test/audit_goap_continue/; real user://progress.json never touched.
+
+--- (b) save file after loop-1 crash transition: {"completed":false,"knowledge":{"KNOW_KEYS":true,"KNOW_SELVAM":true},"loop":2,"notes":["KNOW_SELVAM","KNOW_KEYS"],"version":1} ---
+--- straight vs continue(b): per-field comparison at 4 moments -----------------------
+
+[8 PM (loop 2 start)]
+  loop_index                       == | 2                                                            | 2                                                           
+  clock                            == | 1200                                                         | 1200                                                        
+  phase_name                       == | NIGHT                                                        | NIGHT                                                       
+  keys_holder                      == | car                                                          | car                                                         
+  flags                            == | { "KEYS_SAFE": false, "ADVAY_PLANNED": false, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false } | { "KEYS_SAFE": false, "ADVAY_PLANNED": false, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+  knowledge                        == | { "KNOW_SELVAM": true, "KNOW_KEYS": true }                   | { "KNOW_SELVAM": true, "KNOW_KEYS": true }                  
+  notes                            == | ["KNOW_SELVAM", "KNOW_KEYS"]                                 | ["KNOW_SELVAM", "KNOW_KEYS"]                                
+  completed                        == | false                                                        | false                                                       
+  beliefs                          == | { "at_car": false, "keys_in_car": false, "keys_with_mani": false, "mani_loyal": false, "has_keys": false } | { "at_car": false, "keys_in_car": false, "keys_with_mani": false, "mani_loyal": false, "has_keys": false }
+  goal_id                          == |                                                              |                                                             
+  plan_names                       == | []                                                           | []                                                          
+  plan_cost                        == | 0.0                                                          | 0.0                                                         
+  step                             == | 0                                                            | 0                                                           
+  departure_committed              == | false                                                        | false                                                       
+  replans                          == | 0                                                            | 0                                                           
+  last_replan_reason               == |                                                              |                                                             
+  f9_text                          == | ADVAY · GOAP   [F9]
+Goal:  none yet (he plans at midnight, after Selvam humiliates him) | ADVAY · GOAP   [F9]
+Goal:  none yet (he plans at midnight, after Selvam humiliates him)
+
+[midnight (after Advay planned)]
+  loop_index                       == | 2                                                            | 2                                                           
+  clock                            == | 1440                                                         | 1440                                                        
+  phase_name                       == | NIGHT                                                        | NIGHT                                                       
+  keys_holder                      == | car                                                          | car                                                         
+  flags                            == | { "KEYS_SAFE": false, "ADVAY_PLANNED": true, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false } | { "KEYS_SAFE": false, "ADVAY_PLANNED": true, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+  knowledge                        == | { "KNOW_SELVAM": true, "KNOW_KEYS": true }                   | { "KNOW_SELVAM": true, "KNOW_KEYS": true }                  
+  notes                            == | ["KNOW_SELVAM", "KNOW_KEYS"]                                 | ["KNOW_SELVAM", "KNOW_KEYS"]                                
+  completed                        == | false                                                        | false                                                       
+  beliefs                          == | { "at_car": false, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": false, "has_keys": false } | { "at_car": false, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": false, "has_keys": false }
+  goal_id                          == | drive_off                                                    | drive_off                                                   
+  plan_names                       == | ["WalkToCar", "DemandKeysFromMani", "Drive"]                 | ["WalkToCar", "DemandKeysFromMani", "Drive"]                
+  plan_cost                        == | 4.0                                                          | 4.0                                                         
+  step                             == | 0                                                            | 0                                                           
+  departure_committed              == | false                                                        | false                                                       
+  replans                          == | 1                                                            | 1                                                           
+  last_replan_reason               == | midnight: Selvam made him look small; he wants control back  | midnight: Selvam made him look small; he wants control back 
+  f9_text                          == | ADVAY · GOAP   [F9]
+Goal:  Drive off at dawn (prove nobody controls him)
+Plan (cost 4):
+▶ WalkToCar
+  DemandKeysFromM... | ADVAY · GOAP   [F9]
+Goal:  Drive off at dawn (prove nobody controls him)
+Plan (cost 4):
+▶ WalkToCar
+  DemandKeysFromM...
+
+[line after 1:40]
+  loop_index                       == | 2                                                            | 2                                                           
+  clock                            == | 1540                                                         | 1540                                                        
+  phase_name                       == | NIGHT                                                        | NIGHT                                                       
+  keys_holder                      == | manikandan                                                   | manikandan                                                  
+  flags                            == | { "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": true, "FIRE_GLOW_DONE": false, "DAWN_DONE": false } | { "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": true, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+  knowledge                        == | { "KNOW_SELVAM": true, "KNOW_KEYS": true }                   | { "KNOW_SELVAM": true, "KNOW_KEYS": true }                  
+  notes                            == | ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]               | ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]              
+  completed                        == | false                                                        | false                                                       
+  beliefs                          == | { "at_car": true, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "has_keys": false, "saved_face": ... | { "at_car": true, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "has_keys": false, "saved_face": ...
+  goal_id                          == | save_face                                                    | save_face                                                   
+  plan_names                       == | ["SulkOnDeck"]                                               | ["SulkOnDeck"]                                              
+  plan_cost                        == | 1.0                                                          | 1.0                                                         
+  step                             == | 1                                                            | 1                                                           
+  departure_committed              == | false                                                        | false                                                       
+  replans                          == | 2                                                            | 2                                                           
+  last_replan_reason               == | Manikandan refused: he is keeping the keys for Hari          | Manikandan refused: he is keeping the keys for Hari         
+  f9_text                          == | ADVAY · GOAP   [F9]
+Goal:  Save face (retreat to the deck)
+Plan (cost 1):
+✓ SulkOnDeck
+Step:  done
+Last replan (1:40 ... | ADVAY · GOAP   [F9]
+Goal:  Save face (retreat to the deck)
+Plan (cost 1):
+✓ SulkOnDeck
+Step:  done
+Last replan (1:40 ...
+
+[dawn]
+  loop_index                       == | 2                                                            | 2                                                           
+  clock                            == | 1790                                                         | 1790                                                        
+  phase_name                       == | SAFE_DAWN                                                    | SAFE_DAWN                                                   
+  keys_holder                      == | manikandan                                                   | manikandan                                                  
+  flags                            == | { "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": true, "FIRE_GLOW_DONE": true, "DAWN_DONE": true } | { "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": true, "FIRE_GLOW_DONE": true, "DAWN_DONE": true }
+  knowledge                        == | { "KNOW_SELVAM": true, "KNOW_KEYS": true }                   | { "KNOW_SELVAM": true, "KNOW_KEYS": true }                  
+  notes                            == | ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]               | ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]              
+  completed                        == | true                                                         | true                                                        
+  beliefs                          == | { "at_car": true, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "has_keys": false, "saved_face": ... | { "at_car": true, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "has_keys": false, "saved_face": ...
+  goal_id                          == | save_face                                                    | save_face                                                   
+  plan_names                       == | ["SulkOnDeck"]                                               | ["SulkOnDeck"]                                              
+  plan_cost                        == | 1.0                                                          | 1.0                                                         
+  step                             == | 1                                                            | 1                                                           
+  departure_committed              == | false                                                        | false                                                       
+  replans                          == | 2                                                            | 2                                                           
+  last_replan_reason               == | Manikandan refused: he is keeping the keys for Hari          | Manikandan refused: he is keeping the keys for Hari         
+  f9_text                          == | ADVAY · GOAP   [F9]
+Goal:  Save face (retreat to the deck)
+Plan (cost 1):
+✓ SulkOnDeck
+Step:  done
+Last replan (1:40 ... | ADVAY · GOAP   [F9]
+Goal:  Save face (retreat to the deck)
+Plan (cost 1):
+✓ SulkOnDeck
+Step:  done
+Last replan (1:40 ...
+
+--- loop-2 signal order (expect identical lists, no duplicates) ----------------------
+  straight: ["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"]
+  continue: ["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"]
+  loop-2 signal list straight==continue == | ["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"] | ["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"]
+
+--- (c) continue from saved loop 2 with KNOW_KEYS missing ----------------------------
+    ask_about_selvam() requires both clues; expected return false.
+  [8 PM (loop 2 start)] loop=2 clock=1200 phase=NIGHT keys=car goal= plan=[] dep=false
+  [midnight (after Advay planned)] loop=2 clock=1440 phase=NIGHT keys=car goal=drive_off plan=["WalkToCar", "DemandKeysFromMani", "Drive"] dep=false
+  [line after 1:40] loop=2 clock=1540 phase=NIGHT keys=advay goal=drive_off plan=["WalkToCar", "DemandKeysFromMani", "Drive"] dep=true
+  [dawn] loop=2 clock=1790 phase=CRASH keys=advay goal=drive_off plan=["WalkToCar", "DemandKeysFromMani", "Drive"] dep=true
+  (c) ask_about_selvam() return = false
+  (c) signals during loop 2: ["advay_arrived true", "keys_exchanged car->advay", "clue_saved KNOW_KEYS", "dawn_crash"]
+
+--- (d) past-midnight quit-to-title, then continue -----------------------------------
+    before quit: Advay had planned at midnight; after continue, state must match a fresh continue.
+  [8 PM (loop 2 start)] loop=2 clock=1200 phase=NIGHT keys=car goal= plan=[] dep=false
+  [midnight (after Advay planned)] loop=2 clock=1440 phase=NIGHT keys=car goal=drive_off plan=["WalkToCar", "DemandKeysFromMani", "Drive"] dep=false
+  [line after 1:40] loop=2 clock=1540 phase=NIGHT keys=manikandan goal=save_face plan=["SulkOnDeck"] dep=false
+  [dawn] loop=2 clock=1790 phase=SAFE_DAWN keys=manikandan goal=save_face plan=["SulkOnDeck"] dep=false
+  (d) signals during loop 2 after continue: ["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"]
+  (d) state matches fresh continue(b) == | true                                                         | true                                                        
+
+--- (e) save written during loop 2 (after the ask) round-trips notes --------------
+    straight loop-2 notes after the ask: ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]
+    file on disk after the ask:          {"completed":false,"knowledge":{"KNOW_KEYS":true,"KNOW_SELVAM":true},"loop":2,"notes":["KNOW_SELVAM","KNOW_KEYS","KEYS_WITH_MANI"],"version":1}
+    continue_saved status after reload:  ok
+    in-memory notes after continue:      ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]
+  (e) notes after reload match straight notes == | ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]               | ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]              
+
+RESULT: audit_goap_continue.gd: 0 mismatches across straight-vs-continue(b)/(e)
+WARNING: 110 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 14 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -52,6 +52,10 @@ func run() -> bool:
 	check("real progress.json never created by this suite",
 		not FileAccess.file_exists("user://progress.json"),
 		FileAccess.file_exists("user://progress.json"))
+
+	# --- CHANGE-BRIEF Revision 2: a save written during the ask must round-trip the note ----
+	await _notes_keys_with_mani_round_trip()
+
 	_cleanup()
 	return true
 
@@ -98,6 +102,27 @@ func _play_loop_2() -> Array:
 	_recording = false
 	snaps.append(events.duplicate())              # index 4: event list
 	return snaps
+
+# --- Revision 2 regression: continue after the ask keeps the KEYS_WITH_MANI phone note ------
+
+func _notes_keys_with_mani_round_trip() -> void:
+	# CHANGE-BRIEF Revision 2: the save hook that fires inside ask_about_selvam() must persist
+	# KEYS_WITH_MANI, so a player who continues after the ask (or after the safe dawn) still has
+	# Hari's "keys with Mani" note.
+	_wipe()
+	_reset_state(PATH)
+	ls.test_setup(2, {"KNOW_SELVAM": true, "KNOW_KEYS": true})
+	ls.test_advance_to(25 * 60 + 30)
+	var asked: bool = ls.ask_about_selvam()
+	check("rev2: ask_about_selvam succeeded", asked, asked)
+	check("rev2: in-memory notes include KEYS_WITH_MANI after the ask",
+		ls.notes.has("KEYS_WITH_MANI"), ls.notes)
+	_reset_state(PATH)
+	var ok: bool = ls.continue_saved()
+	check("rev2: continue_saved ok after the save-at-ask", ok, ls.progress.last_status)
+	check("rev2: reloaded notes include KEYS_WITH_MANI",
+		ls.notes.has("KEYS_WITH_MANI"), ls.notes)
+	_wipe()
 
 # --- helpers -----------------------------------------------------------------------------
 

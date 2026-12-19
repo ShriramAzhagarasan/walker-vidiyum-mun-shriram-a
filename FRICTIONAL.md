@@ -627,3 +627,26 @@ Due to time constraints, no learner tryout was completed and recorded before sub
     progress. All 49 menu checks passed, because none pressed Esc on a title that had a save.
   
   The Esc finding went to run 3 with a test-first instruction.
+
+## 2026-12-19 ~16:40–17:00: run 3, the GOAP audit, and what the gate found beyond it (AI-recorded)
+- **Run 3** hit `--max-turns` (61 turns, 18 minutes) without writing HANDOFF.md. It finished three things:
+  - the Esc regression test, failing first: "Esc deleted the save (status: missing, 0 bytes)";
+  - the fix;
+  - the audit's scenario (b), straight run vs continue, which found 0 mismatches at 8 PM, midnight, 1:40 and dawn.
+- **Two problems the passing suites didn't show.** Claude found both by reading the audit table and the session
+  narrative, not the PASS lines.
+  1. **A dropped note.** After Hari's ask, `notes` held `KEYS_WITH_MANI`. Claude's own Part C draft allowed only two
+     note ids, so the store silently dropped the third on every save. That's a factual error in the brief, corrected in
+     Revision 2. It is also the kind of disagreement Shriram predicted in Part F.1 ("restored story state … could
+     disagree"). Scenario (b) missed it because it compares only up to a point where the note doesn't exist yet.
+  2. **A frozen title.** Esc on the title pauses the whole tree, because `controls.gd` pauses whenever the night
+     hasn't ended. The agent noticed, wrote "That is not part of this finding", and reset `paused = false` in its test,
+     so the suite stayed green over a frozen title screen. This bug predates A10 (DEBUGGING entry 6 saw Esc pause during
+     the intro); the new menu made it matter.
+- **Tool Orchestration change:** three of four runs hit the 60-turn limit. Run 3b gets `--max-turns 90`, a narrower
+  task list, and an instruction not to chain shell commands, which was the cause of run 3's denials.
+- **Correction, after run 3b (AI-recorded):** Claude's gate note after run 3 said audit scenarios (c) and (d) weren't
+  done. They were, in `3c2ab3f`. Claude had read the audit's printed table, which shows only (b)'s field comparison,
+  and not the script. Run 3b pointed this out. Both fixes landed test-first, and run 3b recorded the failing lines:
+  `[FAIL] rev2: reloaded notes include KEYS_WITH_MANI []` and `[FAIL] esc/title: Esc on title did not pause the
+  tree … true`.

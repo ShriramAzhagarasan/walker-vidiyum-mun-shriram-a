@@ -197,12 +197,12 @@ func _title_esc_does_not_clear_save() -> void:
 	reloaded.path = p
 	var r := reloaded.load_progress()
 	check("esc/save: reloaded save still at loop 3", r.status == "ok" and int(r.data.loop) == 3, r)
+	# A10 run 3b (HANDOFF gate after run 3, finding 2): Esc on the title must not pause the tree.
+	# KEY_ESCAPE is bound to the "pause" action (input_setup.gd:13), but the title has no pause
+	# menu, so controls.gd must leave the tree un-paused while no night is running.
+	check("esc/title: Esc on title did not pause the tree (no pause menu on title)", not paused, paused)
 	intro.queue_free()
 	await steps(2)
-	# KEY_ESCAPE is also bound to the "pause" action (input_setup.gd:13), so controls.gd toggled
-	# the tree's paused flag independently of intro.gd. That is not part of this finding; clear it
-	# here so the downstream pause suite starts from the normal un-paused tree.
-	paused = false
 	ls.progress = Store.new()
 	_wipe(p)
 

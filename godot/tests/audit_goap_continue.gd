@@ -19,6 +19,7 @@ const ROOT := "user://a10_test/audit_goap_continue"
 const PATH_B := "user://a10_test/audit_goap_continue/b_progress.json"
 const PATH_C := "user://a10_test/audit_goap_continue/c_progress.json"
 const PATH_D := "user://a10_test/audit_goap_continue/d_progress.json"
+const PATH_E := "user://a10_test/audit_goap_continue/e_progress.json"
 const MOMENTS := ["8 PM (loop 2 start)", "midnight (after Advay planned)", "line after 1:40", "dawn"]
 
 var ls: Node
@@ -51,6 +52,7 @@ func _run_audit() -> void:
 	var cont_b := await _play_continue_b()
 	var cont_c := await _play_continue_c()
 	var cont_d := await _play_continue_d()
+	var cont_e := await _play_continue_e()
 
 	# --- straight vs continue(b) full table ---------------------------------------------------
 	print("--- straight vs continue(b): per-field comparison at 4 moments -----------------------")
@@ -95,8 +97,20 @@ func _run_audit() -> void:
 	_print_row("(d) state matches fresh continue(b)", d_match, true)
 	print("")
 
+	# --- scenario (e): save during loop 2 (after the ask) must survive a reload ---------------
+	# Reload the file that the game wrote after ask_about_selvam(), and compare the resulting
+	# `notes` to the in-memory notes the straight run had at the same moment (8 PM of loop 2
+	# after the ask has already fired). The store's _notes_array filter is the only difference.
+	print("--- (e) save written during loop 2 (after the ask) round-trips notes --------------")
+	print("    straight loop-2 notes after the ask: %s" % str(cont_e.straight_notes_after_ask))
+	print("    file on disk after the ask:          %s" % cont_e.file_contents_after_ask)
+	print("    continue_saved status after reload:  %s" % cont_e.continue_status)
+	print("    in-memory notes after continue:      %s" % str(cont_e.notes_after_continue))
+	_print_row("(e) notes after reload match straight notes", cont_e.notes_after_continue, cont_e.straight_notes_after_ask)
+	print("")
+
 	_cleanup_files()
-	print("RESULT: audit_goap_continue.gd: %d mismatches across straight-vs-continue(b)" % mismatches)
+	print("RESULT: audit_goap_continue.gd: %d mismatches across straight-vs-continue(b)/(e)" % mismatches)
 	quit(0)
 
 # --- play scenarios ----------------------------------------------------------------------
@@ -168,6 +182,41 @@ func _play_continue_d() -> Dictionary:
 	if not ok2:
 		push_error("audit (d): continue_saved(2) returned false; status=%s" % ls.progress.last_status)
 	return await _play_loop_2(true, false)
+
+## (e) Save written during loop 2 after ask_about_selvam() must round-trip `notes` across a reload
+## (CHANGE-BRIEF Revision 2). Straight run: play loop 1 through to crash then loop 2 to the ask;
+## capture the in-memory notes. Continue: reload the file the game wrote and compare.
+func _play_continue_e() -> Dictionary:
+	_reset_state("")
+	ls.test_setup(1, {})
+	ls.test_advance_to(ls.OVERHEAR_START + 2)
+	ls.finish_overhearing()
+	ls.test_advance_to(ls.ADVAY_TIME)
+	ls.test_advance_to(ls.DAWN_TIME)
+	ls.start_loop(ls.loop_index + 1)                 # straight: bridge to loop 2, no disk
+	ls.test_advance_to(25 * 60 + 30)
+	ls.ask_about_selvam()
+	var straight_notes: Array = ls.notes.duplicate()
+
+	_reset_state(PATH_E)
+	_wipe_at(PATH_E)
+	ls.test_setup(1, {})                             # all save hooks go to disk from here
+	ls.test_advance_to(ls.OVERHEAR_START + 2)
+	ls.finish_overhearing()
+	ls.test_advance_to(ls.ADVAY_TIME)
+	ls.test_advance_to(ls.DAWN_TIME)
+	ls.start_loop(ls.loop_index + 1)
+	ls.test_advance_to(25 * 60 + 30)
+	ls.ask_about_selvam()                            # writes the save that scenario (e) reads
+	var file_contents := FileAccess.get_file_as_string(PATH_E)
+	_reset_state(PATH_E)
+	var ok: bool = ls.continue_saved()
+	return {
+		"straight_notes_after_ask": straight_notes,
+		"file_contents_after_ask": file_contents,
+		"continue_status": ls.progress.last_status if ok else "failed:" + ls.progress.last_status,
+		"notes_after_continue": ls.notes.duplicate(),
+	}
 
 ## Play loop 2 from the current 8 PM state, taking snapshots at the 4 moments. If `ask` is true,
 ## Hari asks about Selvam before 1:40; otherwise no ask. Records every signal while active.
@@ -277,7 +326,7 @@ func _wipe_at(path: String) -> void:
 			DirAccess.remove_absolute(p)
 
 func _cleanup_files() -> void:
-	for p in [PATH_B, PATH_C, PATH_D]:
+	for p in [PATH_B, PATH_C, PATH_D, PATH_E]:
 		_wipe_at(p)
 	if DirAccess.dir_exists_absolute(ROOT):
 		DirAccess.remove_absolute(ROOT)

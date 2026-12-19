@@ -49,6 +49,8 @@ func run() -> bool:
 	await _loopstate_continue_api()
 	await _save_hooks_write_on_events()
 	await _empty_default_path_writes_nothing()
+	await _notes_keys_with_mani_round_trip()
+	await _save_after_ask_keeps_keys_with_mani()
 
 	# Final cleanup: remove the whole a10_test dir (every sub-test wiped its own path too).
 	_cleanup_root()
@@ -307,6 +309,51 @@ func _empty_default_path_writes_nothing() -> void:
 	check("empty: user://progress.json was NOT created", not FileAccess.file_exists("user://progress.json"), "")
 	check("empty: user://progress.json.tmp was NOT created", not FileAccess.file_exists("user://progress.json.tmp"), "")
 	DirAccess.remove_absolute(sentinel_dir)
+
+# --- Revision 2 regression: notes may hold KEYS_WITH_MANI ---------------------------
+
+func _notes_keys_with_mani_round_trip() -> void:
+	# CHANGE-BRIEF Revision 2: notes is an array of distinct phone-note ids: KNOW_SELVAM,
+	# KNOW_KEYS, KEYS_WITH_MANI. A file holding all three must load as "ok", and both the saved
+	# notes and the reloaded notes must contain KEYS_WITH_MANI.
+	var p := _sub("notes_keys_with_mani")
+	var data := {"loop": 2, "knowledge": {"KNOW_SELVAM": true, "KNOW_KEYS": true}, "notes": ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"], "completed": false}
+	var store: Object = _fresh(p)
+	var status: String = store.save(data)
+	check("notes-km: save ok", status == "ok", status)
+	var reloaded: Object = _fresh(p)
+	var r: Dictionary = reloaded.load_progress()
+	check("notes-km: status ok", r.status == "ok", r.status)
+	check("notes-km: notes round-trip includes KEYS_WITH_MANI",
+		r.data.notes == ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"], r.data.notes)
+	# A hand-crafted file with KEYS_WITH_MANI loads ok too.
+	_wipe(p)
+	_write(p, JSON.stringify({"version": 1, "loop": 2, "knowledge": {"KNOW_SELVAM": true, "KNOW_KEYS": true}, "notes": ["KEYS_WITH_MANI"], "completed": false}))
+	var reloaded2: Object = _fresh(p)
+	var r2: Dictionary = reloaded2.load_progress()
+	check("notes-km: hand-crafted file with KEYS_WITH_MANI is ok", r2.status == "ok", r2.status)
+	var r2_notes: Array = r2.data.get("notes", []) if typeof(r2.data) == TYPE_DICTIONARY else []
+	check("notes-km: hand-crafted notes preserved", r2_notes == ["KEYS_WITH_MANI"], r2_notes)
+	_wipe(p)
+
+func _save_after_ask_keeps_keys_with_mani() -> void:
+	# The save hook that fires inside ask_about_selvam() must preserve the KEYS_WITH_MANI note on
+	# disk. Before Revision 2 the store silently dropped it; a player who continued after the ask
+	# would therefore lose Hari's "keys with Mani" phone note.
+	var p := _sub("km_save_hook")
+	ls.progress = Store.new()
+	ls.progress.path = p
+	ls.test_setup(2, {"KNOW_SELVAM": true, "KNOW_KEYS": true})
+	check("km-hook: in-memory notes empty after test_setup", ls.notes == [], ls.notes)
+	ls.test_advance_to(25 * 60 + 30)
+	var asked: bool = ls.ask_about_selvam()
+	check("km-hook: ask_about_selvam succeeded", asked, asked)
+	check("km-hook: in-memory notes include KEYS_WITH_MANI", ls.notes.has("KEYS_WITH_MANI"), ls.notes)
+	var r: Dictionary = _load(p)
+	check("km-hook: file status ok", r.status == "ok", r.status)
+	check("km-hook: file notes include KEYS_WITH_MANI", r.data.notes.has("KEYS_WITH_MANI"), r.data.notes)
+	ls.progress = Store.new()
+	_wipe(p)
 
 # --- helpers -----------------------------------------------------------------------
 

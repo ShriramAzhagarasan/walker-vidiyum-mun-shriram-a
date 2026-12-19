@@ -9,6 +9,9 @@ extends RefCounted
 
 const VERSION := 1
 const CLUE_IDS := ["KNOW_SELVAM", "KNOW_KEYS"]
+## CHANGE-BRIEF Revision 2: notes may hold the two knowledge-clue ids plus KEYS_WITH_MANI, the
+## phone note that `ask_about_selvam()` writes when Manikandan agrees to hold the keys.
+const NOTE_IDS := ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]
 const LOOP_MIN := 1
 const LOOP_MAX := 99
 
@@ -161,7 +164,7 @@ func _validate_v1(obj: Dictionary) -> Dictionary:
 		push_warning("progress: missing or wrong-type notes"); return {}
 	var val_notes: Array = []
 	for n in obj["notes"]:
-		if typeof(n) != TYPE_STRING or not (n in CLUE_IDS):
+		if typeof(n) != TYPE_STRING or not (n in NOTE_IDS):
 			push_warning("progress: unknown clue in notes: %s" % str(n)); return {}
 		if n in val_notes:
 			push_warning("progress: duplicate clue id in notes: %s" % n); return {}
@@ -181,6 +184,6 @@ func _notes_array(src: Variant) -> Array:
 	if typeof(src) != TYPE_ARRAY:
 		return out
 	for n in src:
-		if typeof(n) == TYPE_STRING and n in CLUE_IDS and not (n in out):
+		if typeof(n) == TYPE_STRING and n in NOTE_IDS and not (n in out):
 			out.append(n)
 	return out
