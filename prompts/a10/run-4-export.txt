@@ -20,6 +20,11 @@ Task: the export preset, CHANGE-BRIEF.md Part D and Part H run 4.
   the export pass. If dialogue.json or audio is missing from the pack, fix only the preset's filters and re-export.
 - Your allowed tools include the two export commands above and unzip -l; if a needed command is denied, report it.
 
+Command rules for this session: run tests only with ./scripts/run-all-tests.sh (it sets the scratch HOME; never call
+run-test.sh directly); run the exports exactly as written above (they need your real HOME, where the templates are);
+list the pack with unzip -l; don't chain commands with ; or && or pipes, and don't use cd. If a command is denied,
+report it rather than trying variants.
+
 What must not change: every existing test and expected value; all game code, scenes and resources; scripts/run-test.sh;
 project.godot renderer, display, physics and autoloads (if the export adds editor-written keys to project.godot,
 report them and do not keep unrelated changes); any .gdshader.
