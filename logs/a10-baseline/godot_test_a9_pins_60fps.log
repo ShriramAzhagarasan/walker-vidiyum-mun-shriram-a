@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28101838283> Story:<Node#28890367446> SoundBank:<Node#29242688984>
+[PASS] midnight emits nothing today (a new midnight event must stay silent)   []
+[PASS] keys in the car before 1:40   car
+[PASS] L1 1:40 signals, in order, on the very next line   ["advay_arrived true", "keys_exchanged car->advay", "clue_saved KNOW_KEYS"]
+[PASS] L1 1:40 keys with Advay, KNOW_KEYS learned   advay { "KNOW_SELVAM": false, "KNOW_KEYS": true }
+[PASS] L1 dawn: crash only   ["dawn_crash"]
+[PASS] L2 ask about Selvam succeeds   { "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+[PASS] L2 ask: keys car->manikandan   ["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI"]
+[PASS] L2 1:40 signals: refused only, keys stay   ["advay_arrived false"] manikandan
+[PASS] L2 dawn: safe only   ["safe_dawn"]
+[PASS] test script ran to completion   true
+
+test_a9_pins.gd: 11 checks, 0 failed -> PASS
+WARNING: 38 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 14 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] setup: World autoload, main.tscn, AdvayAgent and DebugOverlay found   [World:<Node#27262977482>, AdvayAgent:<Node#30685529572>, DebugOverlay:<CanvasLayer#30702306789>]
+[FAIL] E1.1 equal length: picks WalkToCar > TakeKeysFromCar > Drive (cost 3) over the bribe (cost 4)   ["WalkToCar", "BribeValet", "Drive"] cost 4.0
+[FAIL] E1.2 fewer steps is not cheaper: 3 steps (cost 3) beat Walk > Hotwire (2 steps, cost 6)   ["WalkToCar", "Hotwire"] cost 6.0
+[PASS] E1.3 five identical nights give one identical plan   ["[\"WalkToCar\", \"BribeValet\", \"Drive\"]"]
+[PASS] E1.4 equal-cost tie resolves by action order (TakeSpareKeys is listed first)   ["WalkToCar", "TakeSpareKeys", "Drive"]
+[PASS] E1.5 unreachable goal: empty plan, no crash   []
+[PASS] check script ran to completion   true
+
+check_e1_planner.gd: 7 checks, 2 failed -> FAIL
+
+Planner did not select the lowest-cost valid action sequence.
+Hint: keep the open list ordered by total cost so far (add each action's cost), not by number of steps, and skip states you have already expanded.
