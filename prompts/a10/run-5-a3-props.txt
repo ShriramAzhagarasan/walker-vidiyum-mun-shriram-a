@@ -1,0 +1,43 @@
+Read CLAUDE.md first, then CHANGE-BRIEF.md (Revision 3 at the bottom), HANDOFF.md, design/briefs/CHANGE-BRIEF-A2-A3.md
+(sections A3-1, A3-2, A3-3 and its revisions), and every file this task touches: godot/scenes/slice.tscn,
+godot/scenes/slice.gd, godot/scenes/fallback_prop.gd (the SUV node's script), godot/scenes/billboard_art.gd,
+godot/scenes/environment_fill.gd, godot/scenes/a3_showcase.gd (how the .glb files are loaded and oriented there),
+godot/tests/check_a3_assets.gd, godot/tests/data/a3_brief.json, godot/tests/harness.gd. Run every test HANDOFF.md lists
+with ./scripts/run-all-tests.sh logs/run5-before; if any fails, stop and report.
+
+Task: CHANGE-BRIEF Revision 3, build run 5. Put the three A3 Blender models into the night slice where the A3 brief
+says. The plan is approved in the brief, so implement it now:
+- SUV: show godot/assets/models/suv.glb at the existing SUV node (position (2.4, 0, -2.2)) instead of A2's flat SUV
+  card. Front faces +X (headlights are at +X). Keep the SUV node, its Headlights child (the dawn white-out), the
+  Deck/Bounds/Suv collider and every position slice.gd reads (suv.position) unchanged. Hide or drop only the flat
+  card's visual. If the .glb is missing, the existing fallback must still show something (the A2 card) rather than
+  nothing.
+- Rock shrine and fence: the beach is the +Z side past the railing (deck edge z = 4.1). The sand is at y = -3.0
+  (environment_fill.gd), and the painted beach backdrop is at z = 16. Place a row of fence_segment panels "along the
+  beach edge, repeated end to end" (panel width 2.40 m, so x = start + i * 2.40) on the sand, and the rock shrine "on
+  the beach past the railing, near the fence line", on the sand, facing the deck. Pick positions visible from the
+  railing zone's camera framing (read camera_rig.gd zone presets). Write the chosen positions, and why, in HANDOFF.md.
+  Models sit on the sand by their origin (base at y = 0 in model space), not floating.
+- Do it in code (a small new script, e.g. godot/scenes/a3_props.gd, added by slice.gd like the other set dressing)
+  rather than hand-editing slice.tscn, unless a scene edit is clearly smaller. Don't modify the .glb files or their
+  .import settings.
+- godot/tests/test_a10_props.gd (extends harness.gd, frame counts): loads slice.tscn and checks that the SUV model,
+  at least 6 fence panels and 1 shrine exist in the slice as instances of the three .glb scenes; each model's node
+  scale is (1,1,1); each one's lowest mesh point is at the floor it stands on (SUV y = 0 ± 0.02, shrine and fence
+  y = -3.0 ± 0.02), measured from the mesh AABB, not a collider; the SUV is centred on the SUV collider's x/z within
+  0.05 m; the flat SUV card is not visible; Headlights still exists under SUV. Read only scene state.
+
+What must not change: every existing test and expected value (check_a3_assets, test_slice_smoke, the A5/A6/A7/A9/A10
+suites); Hari's movement, collision and input; Story; the A7 authority table and its nodes; godot/ai/; the save,
+menus and export preset; A5 shaders and materials; A6 particle scenes; the string lights in deck_dressing.gd;
+scripts/run-test.sh; project.godot; dialogue.json; any .gdshader.
+
+Command rules: run tests only with ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+test_a10_props.gd); don't chain commands with ; or && or pipes; don't use cd; if a command is denied, report it.
+
+Finish with ./scripts/run-all-tests.sh logs/run5-after. Then put a new section "Run 5 — A3 props in the slice" at the
+top of HANDOFF.md, keeping the older sections: files changed, the chosen positions and why, exact commands, real
+results, what the main session must look at (a headless run draws nothing: how the props look under the night lights,
+whether the painted shrine and fence in the backdrop now look doubled), and what is unverified. A run is clean only if
+every test exits 0 and no log has "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource". Use Godot 4.7.2 API.
+Do not open a Godot window. Do not commit.

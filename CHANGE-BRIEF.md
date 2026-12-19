@@ -282,3 +282,27 @@ also have been rejected as corrupt.
   written before the fix, because the store dropped it; so no migration is needed.
 
 Shriram is shown this revision before tag `a10`.
+
+---
+
+## Revision 3 — 2026-12-19 (Claude; found while writing GDD.md, before the films)
+
+**Finding:** the three A3 Blender models (`godot/assets/models/suv.glb`, `rock_shrine.glb`, `fence_segment.glb`) appear
+only in `scenes/a3_showcase.tscn`. The night slice still shows A2's flat SUV card (`slice.tscn` node `SUV`,
+`art_path = suv.png`), and the shrine and fence exist only as paint in the beach backdrop (`art3d.gd:133-160`).
+
+**Why that's a gap:** A10 requires the finished build to contain the A3 Blender assets "working together" with the
+other layers. And the A3 brief, approved by Shriram (`design/briefs/CHANGE-BRIEF-A2-A3.md` A3-1 to A3-3), already
+said where each goes:
+- the SUV "replaces A2's flat SUV card … at the existing `SUV` node in `slice.tscn`";
+- the shrine goes "on the beach past the railing, near the fence line";
+- the fence goes "along the beach edge, repeated end to end".
+
+**Change (build run 5, before export and films are redone):** place the three models in the slice exactly as the
+A3 brief says.
+- The SUV's collider, headlights and the phone-anchor position stay where they are.
+- The models aren't edited, and the A3 checks stay unchanged.
+- The run adds a test for the placement. What it looks like is a human check.
+- The export, profile and cost runs are repeated on the new revision, because the scene changed.
+
+Shriram is shown this revision before tag `a10`.
