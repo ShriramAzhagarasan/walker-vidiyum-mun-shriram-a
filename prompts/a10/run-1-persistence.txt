@@ -1,0 +1,41 @@
+Read CLAUDE.md first, then README.md, design/GAME-BIBLE.md (the GDD), CHANGE-BRIEF.md, HANDOFF.md,
+godot/project.godot, and every script and test this task touches (at least godot/autoload/loop_state.gd,
+godot/scenes/intro.gd, godot/scenes/slice.gd, godot/tests/harness.gd, godot/tests/test_loop_logic.gd).
+Run every test HANDOFF.md lists, with the single command it gives (./scripts/run-all-tests.sh logs/run1-before);
+if any fails, stop and report.
+
+Task: persistence, exactly as CHANGE-BRIEF.md Part C says (run 1 of Part H). The plan is already approved by
+Shriram in the brief, so implement it now, without waiting:
+- godot/logic/progress_store.gd (RefCounted): an injectable `path` that defaults to "" (empty path = never reads
+  or writes); load() returning a status in {ok, missing, corrupt, newer, unwritable} and, only on ok, the
+  validated data; save(data). Rules: read `version` before any other field and never write over a file whose
+  version is newer (disable saving for the session); validate the whole file before anything changes live state;
+  warn (push_warning plus a status the UI can show) and stay playable on every failure; write `progress.json.tmp`,
+  then DirAccess.rename_absolute over `progress.json`; rename a corrupt file to `progress.corrupt.json` before
+  the next save.
+- LoopState owns it (`var progress := preload("res://logic/progress_store.gd").new()`), like advay_ai: no new
+  autoload, no project.godot change. Save on loop start, on clue_saved and at the safe dawn (completed: true).
+  Add the smallest public API the title needs next run: whether a save can be continued (and its loop), start a
+  new night (clears progress), continue (loop, knowledge and notes restored, the night starts at 8 PM).
+- Only the real game sets the real path (`user://progress.json`), once, from the title scene
+  (godot/scenes/intro.gd). Until run 2 adds buttons, the title's existing start keeps today's behaviour, a new night.
+  The slice must not wipe a save just because it loaded: a script or test that loads slice.tscn directly saves
+  nothing (empty path).
+- godot/tests/test_a10_save.gd (extends harness.gd, frame counts only): round trip; missing; corrupt (not JSON,
+  not an object, missing version, version not an int, loop out of range, unknown clue, wrong types); newer
+  (version 2: status newer, the file's bytes unchanged after a save attempt and after a new night); unwritable
+  (a path whose parent directory can't exist); no .tmp left after a good save; a failed write leaves the old file
+  intact; the default empty path writes nothing during a full scripted loop with a crash and a clue. Each test uses
+  its own path under user://a10_test/ and deletes it at the end. Read only the observable state Part B names.
+
+What must not change: every existing test and its expected values; Hari's movement, collision and input; Story's
+state machine; the A7 authority table and its nodes; godot/ai/ (Advay's planner); A5 shaders and materials; A6
+particle scenes; scripts/run-test.sh; project.godot renderer, display, physics and autoloads; dialogue.json. Do not
+touch any .gdshader. Do not build anything for runs 2-4 (menus, audit, export).
+
+After implementing, run ./scripts/run-all-tests.sh logs/run1-after (it runs every suite with HOME redirected to a
+scratch folder and picks up test_a10_*.gd), paste the real SUMMARY.txt, and rewrite HANDOFF.md with: files changed,
+the exact test command and its real results, what run 2 may rely on (the API names), and what is unverified. A run
+is clean only if every test exits 0 and its log has no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource"
+lines; list any other "ERROR:" line and say what it means. Use Godot 4.7.2 API; if you are unsure something exists,
+say so instead of guessing. Do not open a Godot window. Do not commit.

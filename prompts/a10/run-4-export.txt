@@ -1,0 +1,32 @@
+Read CLAUDE.md first, then README.md, CHANGE-BRIEF.md (Part D), HANDOFF.md, godot/project.godot, and every script
+this task touches (at least godot/logic/story_data.gd, godot/autoload/sound_bank.gd, godot/ui/screen_cards.gd,
+godot/scenes/intro.gd). Run every test HANDOFF.md lists, with the single command it gives
+(./scripts/run-all-tests.sh logs/run4-before); if any fails, stop and report.
+
+Task: the export preset, CHANGE-BRIEF.md Part D and Part H run 4.
+- Write godot/export_presets.cfg with one preset named "macOS" for the macos platform (Godot 4.7.2 format; if you are
+  unsure of a key's name, say so and leave it at its default rather than guessing): Apple silicon (arm64)
+  architecture, codesign mode ad-hoc (no Apple ID, no credentials), export_filter all_resources, an include filter
+  that ships data/*.json (dialogue.json is read with FileAccess, CHANGE-BRIEF §0), an exclude filter for tests/*,
+  previews/*, tools/*, audit/* and *.md, and export_path ../build/macos/Vidiyum Mun.zip. No credentials anywhere;
+  .godot/export_credentials.cfg must not be created in the repo or must stay ignored (.godot/ is ignored).
+- Make the output folders (mkdir -p build/macos build/pack) and run, from the repository root:
+    godot --headless --path godot --export-pack "macOS" ../build/pack/game.zip
+  then list the pack (it is a zip: report every top-level folder and count of files, and grep it for tests/,
+  previews/, tools/, audit/, .md files, and data/dialogue.json). Report what ships that should not and what must ship.
+- Then run the release export and keep its full output, whatever happens:
+    godot --headless --path godot --export-release "macOS" "../build/macos/Vidiyum Mun.zip"
+- Do not launch the exported app (the main session and Shriram do that windowed), and do not change game code to make
+  the export pass. If dialogue.json or audio is missing from the pack, fix only the preset's filters and re-export.
+- Your allowed tools include the two export commands above and unzip -l; if a needed command is denied, report it.
+
+What must not change: every existing test and expected value; all game code, scenes and resources; scripts/run-test.sh;
+project.godot renderer, display, physics and autoloads (if the export adds editor-written keys to project.godot,
+report them and do not keep unrelated changes); any .gdshader.
+
+After it, run ./scripts/run-all-tests.sh logs/run4-after, paste the real SUMMARY.txt, the pack listing summary and
+the release export's output, and rewrite HANDOFF.md with: files changed, exact commands, real results, the
+build/macos and build/pack file names with sizes, what the main session must verify by launching the app, and what is
+unverified. A run is clean only if every test exits 0 and its log has no "SCRIPT ERROR", "SHADER ERROR" or "Failed
+loading resource" lines; list any other "ERROR:" line and say what it means. Use Godot 4.7.2 API. Do not open a Godot
+window. Do not commit.

@@ -1,0 +1,42 @@
+Read CLAUDE.md first, then README.md, design/GAME-BIBLE.md (the GDD), CHANGE-BRIEF.md, HANDOFF.md,
+godot/project.godot, and every script and test this task touches (at least godot/ai/advay_ai.gd,
+godot/ai/goap_planner.gd, godot/autoload/loop_state.gd, godot/logic/progress_store.gd, godot/scenes/slice.gd,
+godot/scenes/intro.gd, godot/tests/test_a9_pins.gd, godot/tests/test_a9_goap.gd, godot/tests/harness.gd). Run every
+test HANDOFF.md lists, with the single command it gives (./scripts/run-all-tests.sh logs/run3-before); if any fails,
+stop and report.
+
+Task: GOAP in the finished game, CHANGE-BRIEF.md Part H run 3. Write an audit, in the style of Module 14's audit/
+scripts, for Shriram's predicted gap (§1 decision 4, Part F prediction 1): when a night starts from saved loop
+progress (Continue) instead of a fresh launch, do Advay's beliefs, plan, goal, step, departure_committed, the keys
+and the dawn outcome match what a player who played straight through would get? The audit is evidence, not a
+pass/fail test: it prints a table of what it measured.
+- godot/audit/audit_goap_continue.gd (extends SceneTree, runs headless through ./scripts/run-test.sh with
+  GODOT_PROJECT=godot; put it where run-test.sh can reach it: run-test.sh runs res://tests/<file>, so add a thin
+  godot/tests/audit_goap_continue.gd that runs the audit, or explain the path you chose). Compare, field by field,
+  at 8 PM, midnight, the line after 1:40, and dawn:
+  (a) a straight run: loop 1 to crash, loop 2 with the ask, through dawn, in one process;
+  (b) a continue run: save written after loop 1 (and also the file written at 1:40 by the KNOW_KEYS clue), a fresh
+      LoopState state (simulate a relaunch: reset everything a relaunch resets), Continue, then loop 2 as in (a);
+  (c) a continue run where the saved file says loop 2 but knowledge is missing one clue;
+  (d) Continue in the middle of a session that already planned (the night already past midnight when Continue is
+      pressed from the pause menu's Quit to title, then Continue).
+  Also measure: does Continue start at 8 PM with no flags set; does any timeline event fire twice; is the F9 text the
+  same as in the straight run at each point.
+  Use an injected save path under user://a10_test/; never the real one.
+- Print every row (field, straight, continue, same?) and a final count of mismatches. Save the output as the log.
+- If the audit finds a mismatch, fix only that, in the smallest place, then add a regression test to
+  godot/tests/test_a10_goap_continue.gd that fails without the fix and passes with it (state in HANDOFF.md that you
+  saw it fail first, with the line). If the audit finds no mismatch, say so plainly, and still add
+  test_a10_goap_continue.gd pinning the straight-vs-continue equality at the four points (a)-(b).
+- Do not weaken or edit any existing test or expected value. Do not change the planner's rules, costs or actions.
+
+What must not change: every existing test and expected value; Advay's actions, costs and goals; the 1:40 emission
+order (test_a9_pins.gd); Hari's movement, collision and input; Story; the A7 authority table; A5/A6 files;
+scripts/run-test.sh; project.godot renderer, display, physics and autoloads; dialogue.json; any .gdshader.
+
+After implementing, run ./scripts/run-all-tests.sh logs/run3-after, run the audit through ./scripts/run-test.sh,
+paste the real SUMMARY.txt and the audit table, and rewrite HANDOFF.md with: files changed, exact commands, real
+results, the audit's finding in one sentence, what run 4 may rely on, and what is unverified. A run is clean only if
+every test exits 0 and its log has no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines; list any
+other "ERROR:" line and say what it means. Use Godot 4.7.2 API; if unsure something exists, say so. Do not open a
+Godot window. Do not commit.

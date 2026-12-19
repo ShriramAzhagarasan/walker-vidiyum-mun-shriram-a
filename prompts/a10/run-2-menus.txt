@@ -1,0 +1,42 @@
+Read CLAUDE.md first, then README.md, design/GAME-BIBLE.md (the GDD), CHANGE-BRIEF.md, HANDOFF.md,
+godot/project.godot, and every script and test this task touches (at least godot/scenes/intro.gd,
+godot/ui/screen_cards.gd, godot/autoload/controls.gd, godot/autoload/loop_state.gd, godot/logic/progress_store.gd,
+godot/logic/input_setup.gd, godot/scenes/slice.gd, godot/tests/harness.gd). Run every test HANDOFF.md lists, with
+the single command it gives (./scripts/run-all-tests.sh logs/run2-before); if any fails, stop and report.
+
+Task: the front door, CHANGE-BRIEF.md §1 decision 3 and Part H run 2. The plan is approved in the brief, so
+implement it now:
+- Title menu, in the existing title phase of godot/scenes/intro.gd (keep the motion comic and its look): real
+  Button controls "New night", "Continue" and "Quit", in a VBoxContainer, keyboard-only usable (Up/Down/Tab,
+  Enter/Space to press). Focus is set in code when the title appears (grab_focus.call_deferred()): on Continue
+  if a save can be continued, else on New night. Continue is hidden when there is no continuable save; its text
+  names the loop ("Continue — night 2"), and after completed it reads "Replay from the last night". Show the
+  store's warning text (corrupt / newer / unwritable) on the title as a Label when there is one. New night plays
+  the motion comic as today, then starts a new night through the run-1 API; Continue skips the comic and continues.
+  Quit calls get_tree().quit(). Every Button has accessibility_name (and accessibility_description where the text
+  alone is unclear).
+- On-screen controls in the first minute (the A8 pitch's promise): a Label on the title listing the play keys,
+  read from the same names input_setup.gd uses. Keep it short.
+- Pause menu: replace the drawn PAUSED overlay (screen_cards.gd draw_string lines for paused) with a Control-based
+  pause menu that runs while paused (process_mode ALWAYS): Buttons "Resume", "Restart night", "Quit to title",
+  focus on Resume when it opens, Esc/P still toggles. Restart night restarts the current loop at 8 PM; Quit to title
+  unpauses and changes scene to intro.tscn. Each Button has accessibility_name. Keep the music/sfx/fast-forward key
+  hint as a Label in the menu.
+- godot/tests/test_a10_menus.gd (extends harness.gd, frame counts, keys through Input.parse_input_event only):
+  title focus with and without a continuable save (use an injected save path under user://a10_test/, never the
+  real one); keyboard Down/Enter presses the right button; every Button's accessibility_name is non-empty; pause
+  opens with Esc, focus on Resume, Enter resumes, get_tree().paused false; Restart night resets the clock to 8 PM and
+  keeps loop_index; Quit to title changes the current scene to intro.tscn. Read only the state Part B names.
+
+What must not change: every existing test and its expected values (test_slice_smoke, test_night_skip and others
+that pause or skip the intro must still pass unchanged); Hari's movement, collision and input actions; Story's state
+machine; the A7 authority table and its nodes; godot/ai/; A5 shaders and materials; A6 particle scenes;
+scripts/run-test.sh; project.godot renderer, display, physics and autoloads; dialogue.json; F9/F10/F11 debug keys.
+Do not touch any .gdshader. Do not build anything for runs 3-4 (audit, export).
+
+After implementing, run ./scripts/run-all-tests.sh logs/run2-after, paste the real SUMMARY.txt, and rewrite
+HANDOFF.md with: files changed, the exact test command and its real results, what run 3 may rely on, and what is
+unverified (a headless run draws nothing: say what a human must look at). A run is clean only if every test exits 0
+and its log has no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines; list any other "ERROR:" line
+and say what it means. Use Godot 4.7.2 API; if you are unsure something exists, say so instead of guessing. Do not
+open a Godot window. Do not commit.
