@@ -1,0 +1,43 @@
+Vidiyum Mun (walker-vidiyum-mun-shriram-a): licences
+
+This repository mixes Shriram Alagarasan's own contributions with third-party engines, tools, models and assets.
+Only Shriram's own contributions are licensed here. Everything else keeps its own licence or terms, listed per
+item in SOURCES.md.
+
+1. CODE: MIT License
+
+Copyright (c) 2026 Shriram Alagarasan
+
+Applies to the source code written for this repository: the GDScript, scenes, shaders, tests, scripts and tools
+(godot/, scripts/, tools/, teach/ and the film tools under youtube/ and pitch/).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+2. WRITING AND DESIGN: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Shriram Alagarasan
+
+Applies to the story, dialogue (godot/data/dialogue.json), design documents and Markdown documentation, and to
+teach/TUTORIAL.md (as teach/LICENSE already states). Licence text: https://creativecommons.org/licenses/by/4.0/
+
+3. NOT COVERED BY THIS LICENCE
+
+- Generated art, sound and music: each keeps the terms of the model that made it (for example, the Stability AI
+  Community License for Stable Audio Open output), as listed in SOURCES.md.
+- Third-party assets (textures, fonts and others): their own licences, listed in SOURCES.md.
+- Godot Engine and its export templates: MIT, Godot Engine contributors.
+- Borrowed patterns: the GDScript conventions and headless test pattern came from Shriram's Assignment 1 repository,
+  which was based on nikbearbrown/walker-jumpman. That repository carries no licence file, so nothing from it is
+  relicensed here; only Shriram's own additions are licensed above.
+- The Walker prompt in prompts/walker/zelda-gdd.md: MIT, from nikbearbrown/walker.

@@ -26,7 +26,9 @@ func _process(_delta: float) -> void:
 		return
 	ls.fast_forward = Input.is_action_pressed("fast_forward")
 	if ls.is_ended() and Input.is_action_just_pressed("restart"):
-		ls.begin_slice()
+		# A10 run 2: R on the end card is an explicit "new night" that clears the save and
+		# starts loop 1. Documented in HANDOFF.md.
+		ls.start_new_night()
 		return
 	if Input.is_action_just_pressed("choice_up"):
 		story.move_choice(-1)

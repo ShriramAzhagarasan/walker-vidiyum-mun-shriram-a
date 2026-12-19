@@ -566,3 +566,64 @@ One thing I learned from this assignment is that passing tests does not necessar
 I wanted the tutorial to introduce GOAP gradually instead of overwhelming someone with the entire planner. However, the E2 starter comment may provide too much guidance, which could reduce the value of the exercise.
 
 Due to time constraints, no learner tryout was completed and recorded before submission. Although the automated checks verify the exercises technically, I cannot confirm how effective the tutorial is for a real learner. This is something I would prioritise if I had more time.
+
+# Assignment 10: final project, from brief to export
+
+## 2026-12-19 ~14:55–15:10: the brief before any build (AI-recorded)
+- **Shriram's four decisions,** chosen from options Claude worded: save loop progress; export a macOS build on
+  Forward+ with templates; build both a title and a pause menu; and audit "continuing from a save" as the gap.
+- **Shriram's written parts:** Parts A, D (expected state), E (ledger predictions), F (four predictions) and G (six
+  failure cases), paraphrased with ChatGPT's help (SOURCES.md). Shriram approved B, C and H as drafted by Claude.
+- **What the fact check found before the brief was written:**
+  - `dialogue.json` is read with `FileAccess`, so an export ships without it unless the preset includes it.
+  - 13 scripts, including the three GOAP files, had no `.uid`.
+  - Godot writes its own `logs/` into the real `user://` on every run, so a "save folder unchanged" check has to look
+    at the save file itself.
+  - `HOME=` was confirmed to move `user://` on this Mac before any test relied on it.
+- **The brief** was committed at `93e6a8d`, before run 1.
+- **Templates:** downloaded on Shriram's decision. The size matched the assignment's figure to the byte
+  (1,281,349,702). Only `macos.zip` was installed.
+
+## 2026-12-19 ~15:10–15:40: run 0 and run 1, persistence (AI-recorded)
+- **Run 0, the main session:** added `scripts/run-all-tests.sh`, which runs every check with `HOME` redirected. The
+  baseline was 34 runs as expected (`logs/a10-baseline`). The real save folder's `logs/` kept its modified time, which
+  is the first evidence that the redirect isolates the old suites.
+- **Run 1, `claude -p`, scoped tools:** built `progress_store.gd` and `test_a10_save.gd` (122 checks).
+  - The session hit `--max-turns` (61) and was then resumed three times by its own background test runs. The final
+    result event alone would have hidden this; reading all four result events showed it.
+  - The agent saw `test_sound_triggers` (realtime) fail once, then pass on rerun, and recorded it as wall-clock jitter.
+- **The gate:** import, all 35 runs PASS, the real save untouched, and the 13 generated `.uid` files committed.
+- **Review found two problems the tests didn't:**
+  - `slice.gd` still calls `begin_slice()` on load, and `start_loop()` now saves. So once the title sets the real path,
+    launching would write loop 1 over the saved progress.
+  - An unwritable save isn't exposed to the UI.
+  
+  Both were handed to run 2 in HANDOFF.md, not patched in the main session.
+
+## 2026-12-19 ~15:45–16:20: run 2, menus, stopped at max turns (AI-recorded)
+- **What happened:** run 2 ended with `error_max_turns` (61 turns, 810 s) and didn't resume. It left its game-code
+  changes in the working tree, a new `test_a10_menus.gd`, and no new HANDOFF.md.
+- **Why it couldn't test its work:** four permission denials, all attempts to run a test with a `HOME=` prefix
+  (`HOME=... ./scripts/run-test.sh`, `export HOME=...; ...`, `bash -c '...'`). The allow-list Claude wrote matches
+  only commands that *start* with `./scripts/run-test.sh`. So the save-isolation rule written in the brief and the
+  tool scope written for the runs contradicted each other. That was Claude's scoping mistake, not the agent's.
+- **What the gate found:**
+  - `test_a10_menus.gd` didn't parse. It called `get_tree()` and `get_viewport()` from a `SceneTree` script, and the
+    agent never saw that because its runs were denied.
+  - With that file set aside, every existing suite passed on run 2's code (`logs/run2-partial`).
+- **Response:**
+  - `run-all-tests.sh` got a one-test filter, so an allowed command applies the scratch HOME itself.
+  - A follow-up run, 2b, was given the unfinished items: fix the test, check each run-2 requirement against the code,
+    and write HANDOFF.md.
+  - Nothing was patched by hand in the main session.
+
+## 2026-12-19 ~16:20–16:40: run 2b and the gate (AI-recorded)
+- **Run 2b** (`success`, 43 turns, no denials) fixed the unparseable test using the SceneTree's own API and wrote
+  HANDOFF.md. It changed no game code. Result: `test_a10_menus` 49/49, and all 36 runs pass.
+- **The gate review found two things the tests didn't:**
+  - The handoff claimed run 2 *added* `pause_changed` and `set_paused()`, but both predate A10. Claude corrected that
+    in the gate notes.
+  - Esc on the title now calls New night, which **deletes the save**: a natural "back" key silently erases a player's
+    progress. All 49 menu checks passed, because none pressed Esc on a title that had a save.
+  
+  The Esc finding went to run 3 with a test-first instruction.

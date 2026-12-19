@@ -13,10 +13,14 @@ const LOOP_MIN := 1
 const LOOP_MAX := 99
 
 var path: String = ""
-## Last load outcome, in {"missing", "ok", "corrupt", "newer"}. The title reads this for the warning.
+## Last status in {"missing", "ok", "corrupt", "newer", "unwritable"}. Load writes the first
+## four; save writes "unwritable" on failure or "ok" on success. The title reads this for the warning.
 var last_status := "missing"
 ## Set true when load() returned "newer"; blocks every save for the whole session.
 var save_locked := false
+## Sticky: set true the first time save() returns "unwritable" this session, cleared by a good save.
+## The UI shows the unwritable warning while this is true, even once last_status moves on.
+var unwritable_warned := false
 var _corrupt_handled := false
 
 ## Loads the file and returns {"status": String, "data": Dictionary}. `data` is valid only when
@@ -86,6 +90,8 @@ func save(data: Dictionary) -> String:
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		push_warning("progress: cannot open %s (err=%d)" % [tmp, FileAccess.get_open_error()])
+		last_status = "unwritable"
+		unwritable_warned = true
 		return "unwritable"
 	f.store_string(JSON.stringify(obj))
 	f.close()
@@ -94,6 +100,8 @@ func save(data: Dictionary) -> String:
 		push_warning("progress: rename %s -> %s failed (err=%d)" % [tmp, path, err])
 		if FileAccess.file_exists(tmp):
 			DirAccess.remove_absolute(tmp)
+		last_status = "unwritable"
+		unwritable_warned = true
 		return "unwritable"
 	last_status = "ok"
 	return "ok"
@@ -109,6 +117,8 @@ func clear() -> String:
 		var err := DirAccess.remove_absolute(path)
 		if err != OK:
 			push_warning("progress: remove %s failed (err=%d)" % [path, err])
+			last_status = "unwritable"
+			unwritable_warned = true
 			return "unwritable"
 	last_status = "missing"
 	return "ok"

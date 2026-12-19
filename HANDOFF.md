@@ -3,6 +3,161 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after runs 2 and 2b (main session, 2026-12-19)
+
+- **Result events:** run 2 was a single `error_max_turns` (61 turns) with four denials, all for `HOME=`-prefixed test
+  commands. Run 2b ended `success` (43 turns), with no denials. Excerpts are in `evidence/a10/sessions/`.
+- **Import:** exited 0. It generated `test_a10_menus.gd.uid` and `pause_menu.gd.uid`, which are committed.
+- **Rerun:** `logs/run2-gate` gave 36 runs, overall PASS, with `test_a10_menus` 49/49 and `test_a10_save` 122/122.
+- **Real save untouched:** `logs/` kept the same modified time and there is no `progress.json`. The scratch `user://`
+  has no `progress.json` either.
+- **Correction to the run 2 notes below:** `LoopState.pause_changed` and `set_paused()` already existed before A10
+  (`loop_state.gd:16,94`). Run 2 routed the pause toggle and the menu through them; it didn't add them.
+- **For run 3 (found in review, not fixed):** Esc on the title calls `_on_new_night_pressed()` (`intro.gd:70-73`),
+  which **clears the save**. A player with progress who presses Esc, a natural "back" key, loses it without choosing
+  New night, and no test covers it. Esc on the title must not clear or overwrite a continuable save. Keep Esc as "skip
+  the comic" only once New night has been chosen. Add a regression test that fails before the fix.
+
+## Run 2 — menus (2026-12-19, runs 2 and 2b of Part H, on top of Run 1)
+
+Implements CHANGE-BRIEF §1 decision 3 and Part H run 2: the title menu (New night / Continue / Quit) and the pause
+menu (Resume / Restart night / Quit to title), the three Run 1 gate findings, and the A8 pitch's on-screen controls
+hint. Run 2 (one `claude -p` session) made the game-code changes but hit `--max-turns` before `test_a10_menus.gd`
+parsed or `HANDOFF.md` was rewritten. Run 2b (this session) fixed the test and finished the handoff; no game code
+was changed.
+
+**Files changed by run 2 (game code, already in the working tree at run 2b start):**
+- `godot/autoload/loop_state.gd`: new `pause_changed(paused)` signal and `set_paused(bool)` setter — the pause menu
+  and `screen_cards.set_paused` listen to the signal so pause-visible state is a single source of truth.
+  `restart_current_loop()` added for the pause menu's "Restart night" (same `loop_index`, clock back to 8 PM).
+  `continuable_completed()` added so the title can show "Replay from the last night".
+- `godot/scenes/intro.gd`: title phase now carries real `Button` controls (New night / Continue / Quit) in a
+  `VBoxContainer` named `MenuBox`, built in code and `add_child`ed to the Control. Focus is grabbed through
+  `grab_focus.call_deferred()` on Continue (if a continuable save is read) else on New night. Continue is hidden
+  when no save can be continued; its text names the loop ("Continue — night N") or, after `completed`, reads
+  "Replay from the last night". A `WarningLabel` shows the store's corrupt / newer / unwritable text (Part C).
+  A `ControlsLabel` lists the play keys, read from the same action names `input_setup.gd` defines, so the hint
+  stays in sync with the bindings. The motion comic and its look are unchanged: "New night" clears the save (if
+  not locked) and plays the panels; "Continue" calls `LoopState.continue_saved()` and skips straight to the slice;
+  "Quit" calls `get_tree().quit()`. Every Button has `accessibility_name` and `accessibility_description`.
+- `godot/ui/pause_menu.gd` (new): Control-based pause menu, `process_mode = ALWAYS`, hidden until
+  `LoopState.pause_changed(true)` fires, then `visible = true` and `resume_button.grab_focus.call_deferred()`.
+  Three Buttons (Resume / Restart night / Quit to title) with `accessibility_name` and
+  `accessibility_description`, explicit `focus_neighbor_top/bottom`, and a music/sfx/fast-forward/resume hint
+  Label. Added to the slice's `$HUD` by `slice.gd` so no scene edits are required.
+- `godot/ui/screen_cards.gd`: the drawn "PAUSED" overlay is gone (the real pause menu replaces it). `set_paused`
+  still freezes caption processing so lines don't tick while paused; `_draw` no longer paints the overlay.
+- `godot/autoload/controls.gd`: pause toggle now goes through `LoopState.set_paused(...)` (so `pause_changed`
+  fires once); R on the end card calls `LoopState.start_new_night()` — an explicit "new night" that clears the
+  save and starts loop 1 (gate finding 3).
+- `godot/logic/progress_store.gd`: `save()` now sets `last_status = "unwritable"` and a sticky
+  `unwritable_warned = true` on any failure, so the title can show Part C's unwritable warning (gate finding 2).
+- `godot/scenes/slice.gd`: adds the pause menu to `$HUD` and only calls `LoopState.begin_slice()` when
+  `not LoopState.running` — the title's `start_new_night()` or `continue_saved()` already left `running = true`,
+  so `slice.gd` no longer restarts (and overwrites) a night the title just started (gate finding 1).
+
+**Files changed by run 2b:**
+- `godot/tests/test_a10_menus.gd`: the harness extends `SceneTree`, so Node methods `get_tree()` / `get_viewport()`
+  are undefined on `self`. Rewrote the test to use the SceneTree's own API: `root.gui_get_focus_owner()` (root is
+  the `Window` that owns GUI focus), `paused` and `current_scene` as properties on `self`, and
+  `change_scene_to_file(...)` as a SceneTree method. Also `is_equal_approx(ls.clock_minutes, float(ls.NIGHT_START))`
+  to keep the compare in float space (`NIGHT_START` is `int`). No assertion was weakened, deleted or widened.
+- `HANDOFF.md`: this section.
+
+**Tests to rerun** (one command; the runner itself is unchanged):
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+```
+
+**Real results** (`logs/run2b-after/SUMMARY.txt`, ~3 min 20 s): 35 runs, overall **PASS**. Every game suite passes
+with its expected check count, including the new `test_a10_menus` (49 checks). The 4 solution checks pass and the
+4 starter checks fail on assertions. Error-grep hits (SCRIPT/SHADER/Failed-loading, excluding starter logs): 0.
+
+```
+godot          60        test_assets_present.gd                     exit=0  test_assets_present.gd: 70 checks, 0 failed -> PASS
+godot          60        test_audio_mix.gd                          exit=0  test_audio_mix.gd: 10 checks, 0 failed -> PASS
+godot          realtime  test_sound_triggers.gd                     exit=0  test_sound_triggers.gd: 86 checks, 0 failed -> PASS
+godot          realtime  test_loop_logic.gd                         exit=0  test_loop_logic.gd: 36 checks, 0 failed -> PASS
+godot          realtime  test_slice_smoke.gd                        exit=0  test_slice_smoke.gd: 13 checks, 0 failed -> PASS
+godot          60        check_a3_assets.gd                         exit=0  check_a3_assets.gd: 31 checks, 0 failed -> PASS
+godot          60        check_a3_selftest.gd                       exit=0  check_a3_selftest.gd: 17 checks, 0 failed -> PASS
+godot          30        test_night_skip.gd                         exit=0  test_night_skip.gd: 33 checks, 0 failed -> PASS
+godot          60        test_night_skip.gd                         exit=0  test_night_skip.gd: 33 checks, 0 failed -> PASS
+godot          144       test_night_skip.gd                         exit=0  test_night_skip.gd: 33 checks, 0 failed -> PASS
+godot          60        test_materials.gd                          exit=0  test_materials.gd: 156 checks, 0 failed -> PASS
+godot          60        normal_map_check.gd                        exit=0  normal_map_check.gd: 11 checks, 0 failed -> PASS
+godot          60        test_footstep_scuff_config.gd              exit=0  test_footstep_scuff_config.gd: 128 checks, 0 failed -> PASS
+godot          60        test_footstep_scuff_trigger.gd             exit=0  test_footstep_scuff_trigger.gd: 19 checks, 0 failed -> PASS
+godot          60        test_string_light_moths_config.gd          exit=0  test_string_light_moths_config.gd: 255 checks, 0 failed -> PASS
+godot          60        test_string_light_moths_controller.gd      exit=0  test_string_light_moths_controller.gd: 63 checks, 0 failed -> PASS
+godot          60        test_a7_pins.gd                            exit=0  test_a7_pins.gd: 19 checks, 0 failed -> PASS
+godot          60        test_a7_clips_readback.gd                  exit=0  test_a7_clips_readback.gd: 147 checks, 0 failed -> PASS
+godot          60        test_a7_state.gd                           exit=0  test_a7_state.gd: 102 checks, 0 failed -> PASS
+godot          60        test_a9_pins.gd                            exit=0  test_a9_pins.gd: 11 checks, 0 failed -> PASS
+godot          60        test_a9_goap.gd                            exit=0  test_a9_goap.gd: 20 checks, 0 failed -> PASS
+godot          60        test_a9_overlay.gd                         exit=0  test_a9_overlay.gd: 9 checks, 0 failed -> PASS
+godot          60        test_a10_menus.gd                          exit=0  test_a10_menus.gd: 49 checks, 0 failed -> PASS
+godot          60        test_a10_save.gd                           exit=0  test_a10_save.gd: 122 checks, 0 failed -> PASS
+solution       60        check_e1_planner.gd                        exit=0  check_e1_planner.gd: 7 checks, 0 failed -> PASS
+starter        60        check_e1_planner.gd                        exit=1  check_e1_planner.gd: 7 checks, 2 failed -> FAIL
+solution       60        check_e2_action.gd                         exit=0  check_e2_action.gd: 9 checks, 0 failed -> PASS
+starter        60        check_e2_action.gd                         exit=1  check_e2_action.gd: 9 checks, 4 failed -> FAIL
+solution       60        check_e3_replan.gd                         exit=0  check_e3_replan.gd: 10 checks, 0 failed -> PASS
+starter        60        check_e3_replan.gd                         exit=1  check_e3_replan.gd: 10 checks, 5 failed -> FAIL
+solution       60        check_e4_overlay.gd                        exit=0  check_e4_overlay.gd: 10 checks, 0 failed -> PASS
+starter        60        check_e4_overlay.gd                        exit=1  check_e4_overlay.gd: 10 checks, 6 failed -> FAIL
+error-grep hits (excluding starter logs): 0
+overall: PASS
+```
+
+**Other ERROR lines in the logs:**
+- `ERROR: N resources still in use at exit (run with --verbose for details).` and the matching
+  `ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.` —
+  Godot's own shutdown-cleanup noise on the headless dummy renderer. Present in every A10 run (including the Run 0
+  baseline, before any A10 code existed); not grepped by `run-test.sh`.
+- `ERROR: Parse JSON failed. Error at line 0: ...` (two lines) — emitted by `JSON.parse_string` on the two
+  deliberately-malformed inputs (`"garbage"` / `not json`) in `test_a10_save.gd`'s corrupt-variant table. Expected.
+
+**What run 3 may rely on (public API only):**
+- Title menu, all built in code as children of `intro.tscn`'s Control:
+  - `MenuBox` (VBoxContainer): child 0 is the "New night" Button, child 1 "Continue", child 2 "Quit"; every Button
+    has a non-empty `accessibility_name`.
+  - `WarningLabel`: shows "Saved progress couldn't be read, starting fresh.", "Progress was saved by a newer
+    version. Saving is disabled for this session.", or "Progress couldn't be saved." when the corresponding store
+    state holds; hidden otherwise.
+  - `ControlsLabel`: the controls hint listing the play keys (derived from `InputMap`).
+  - Focus is on Continue when visible, else on New night.
+- Pause menu, added in code to `slice.tscn/HUD` by `slice.gd`:
+  - A `Control` whose script is `res://ui/pause_menu.gd`; `VBox` holds [Label "PAUSED", Resume, Restart night,
+    Quit to title, hint Label]. Every Button has `accessibility_name`. Hidden until
+    `LoopState.pause_changed(true)` fires; focus grabs on Resume on open.
+- `LoopState.pause_changed(paused)` — fired by `LoopState.set_paused(bool)`. `screen_cards.set_paused` and
+  `pause_menu._on_pause_changed` are the two listeners today; both get the same truth.
+- `LoopState.restart_current_loop()` — calls `start_loop(loop_index)`: clock back to 8 PM, loop number kept,
+  knowledge kept (only `start_new_night()` / `begin_slice()` clear knowledge).
+- `LoopState.continuable_completed()` — true when the saved file reports `completed: true`; the title uses it to
+  switch Continue's text to "Replay from the last night".
+- `LoopState.progress.unwritable_warned` — sticky bool, true once a `save()` returned "unwritable" this session.
+  Used by the title's warning label.
+- `slice.gd` no longer calls `begin_slice()` when `LoopState.running` is true: the title's choice holds.
+- R on the end card calls `LoopState.start_new_night()` (a new night that clears the save).
+
+**What is unverified (headless run draws nothing — list for a human playtest):**
+- Title visuals: with no save, only "New night" and "Quit" should be visible; focus ring on "New night". With a
+  save, "Continue — night N" appears above "Quit", focus ring on "Continue". With a completed save, the Continue
+  button reads "Replay from the last night". The `WarningLabel` should be visible only for corrupt / newer /
+  unwritable, with the exact Part C wording.
+- Pause visuals: Esc or P opens a dim overlay with "PAUSED" and three buttons. Focus ring on "Resume" at open.
+  Down / Up moves focus; Enter presses. Esc/P toggle back. The music/sfx/fast-forward/resume hint reads correctly.
+- Controls hint on the title lists Walk, Talk, Fast-forward (hold), Pause, Mute music, Mute sfx with the actual
+  key labels (Up, Down, Left, Right, A, D, W, S, E, T, P, Esc, M, N — whatever the InputMap has).
+- Accessibility: keyboard-only navigation works (Tab, arrows, Enter/Space). A VoiceOver reader should announce each
+  button's `accessibility_name` and `accessibility_description`.
+- Full-loop playthrough from Continue: run 3 (audit) is what proves Advay's plan doesn't diverge from a fresh
+  night; no test asserts that yet.
+- Exported build: not touched this run (that is run 4). `godot/export_presets.cfg` does not exist yet.
+- `test_sound_triggers.gd` is a wall-clock suite and may occasionally need a rerun (unchanged A2 limitation).
+
 ## Gate after run 1 (main session, 2026-12-19)
 
 - **Final result events:** the session's first result event was `error_max_turns` (61 turns, 721 s). The session then

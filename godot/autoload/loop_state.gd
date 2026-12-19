@@ -49,6 +49,7 @@ var running := false
 var test_hold_clock := false              ## test-only: stop the clock from moving by itself
 var _sequence_time := 0.0
 var _saved_continue_loop := -1            ## last refresh_progress result; -1 when no continuable save
+var _saved_completed := false             ## last refresh_progress result; title shows "Replay from the last night" when true
 
 func _ready() -> void:
 	_clear_knowledge()
@@ -114,13 +115,25 @@ func continue_saved() -> bool:
 ## whenever the title is re-entered. Sets can_continue() / continuable_loop() for the UI.
 func refresh_progress() -> void:
 	var result := progress.load_progress()
-	_saved_continue_loop = int(result.data.get("loop", -1)) if result.status == "ok" else -1
+	if result.status == "ok":
+		_saved_continue_loop = int(result.data.get("loop", -1))
+		_saved_completed = bool(result.data.get("completed", false))
+	else:
+		_saved_continue_loop = -1
+		_saved_completed = false
 
 func can_continue() -> bool:
 	return _saved_continue_loop > 0
 
 func continuable_loop() -> int:
 	return _saved_continue_loop
+
+func continuable_completed() -> bool:
+	return _saved_completed
+
+## A10 pause menu: "Restart night" restarts the current loop at 8 PM (same loop_index).
+func restart_current_loop() -> void:
+	start_loop(loop_index)
 
 func start_loop(index: int) -> void:
 	loop_index = index

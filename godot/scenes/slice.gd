@@ -65,6 +65,7 @@ func _ready() -> void:
 		npc.add_child(preload("res://scenes/blob_shadow.gd").new())
 	add_child(preload("res://scenes/environment_fill.gd").new())       # plinth, sand, compound wall (no void past the deck)
 	add_child(preload("res://ui/goap_debug_overlay.gd").new())         # A9: F9 shows Advay's goal, plan, step, last replan
+	$HUD.add_child(preload("res://ui/pause_menu.gd").new())            # A10 Part H run 2: Control-based pause menu
 	LoopState.loop_started.connect(_on_loop_started)
 	LoopState.phone_buzz.connect(cards.show_phone)                       # visual twin: incoming-call card
 	LoopState.clue_saved.connect(_on_clue_saved)
@@ -75,7 +76,11 @@ func _ready() -> void:
 	LoopState.slice_ended.connect(cards.show_end_card.bind(true))
 	LoopState.pause_changed.connect(cards.set_paused)
 	Story.dialogue_closed.connect(_on_dialogue_closed)
-	LoopState.begin_slice()
+	# A10 run 2: when the title has already started a night (via start_new_night or continue_saved),
+	# LoopState.running is true and we must not restart loop 1 here (that would overwrite the save).
+	# Tests and direct launches of slice.tscn leave running false, so we still start loop 1 for them.
+	if not LoopState.running:
+		LoopState.begin_slice()
 
 func _process(delta: float) -> void:
 	Story.nearby_target = _nearest_interactable()

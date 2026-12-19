@@ -1,10 +1,13 @@
 extends Control
 ## Title screen + intro "motion comic" (Shriram's request, 2026-10-07): generated stills with slow
-## camera moves and story captions, then a cut to the game at 8 PM. Presentation only: it never
-## touches LoopState; the slice starts its own loop when it loads.
-## Enter / E / Space: start, or next panel.  Esc: skip the intro.  M / N mute as in the game.
+## camera moves and story captions, then a cut to the game at 8 PM. The title now shows the A10
+## run-2 front door: real Buttons (New night / Continue / Quit) with focus set in code and a
+## controls hint listing the play keys. The motion comic itself still plays for "New night"; it is
+## skipped for "Continue".
+## Enter / E / Space: on title, press the focused Button; on a panel, go to the next one.  Esc: skip.
 
 const ScreenCards = preload("res://ui/screen_cards.gd")
+const InputSetup = preload("res://logic/input_setup.gd")
 const SLICE := "res://scenes/slice.tscn"
 const PANEL_SECONDS := 6.5
 const FADE := 0.9
@@ -26,16 +29,25 @@ var _tamil: Font
 var _music: AudioStreamPlayer
 var _sfx: AudioStreamPlayer
 var _leaving := false
+# A10 run 2 — title menu built in code as children of this Control.
+var _menu_box: VBoxContainer
+var _new_night_button: Button
+var _continue_button: Button
+var _quit_button: Button
+var _warning_label: Label
+var _controls_label: Label
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_tamil = ScreenCards.make_tamil_font()
 	for p in PANELS:
 		_textures.append(load(p[0]) if ResourceLoader.exists(p[0]) else null)
-	# A10 Part C: only the real title sets the real save path (once). Other scenes or tests that load
-	# slice.tscn directly keep the store's empty default and so never touch disk.
-	LoopState.progress.path = "user://progress.json"
+	# A10 Part C: only the real title sets the real save path. Tests may inject a path on
+	# LoopState.progress before adding this scene; we respect that and never overwrite it.
+	if LoopState.progress.path.is_empty():
+		LoopState.progress.path = "user://progress.json"
 	LoopState.refresh_progress()
+	_build_menu()
 	_music = _player(MUSIC, "Music", -9.0)
 	_sfx = _player(DAWN_SFX, "SFX", -4.0)
 	if _music.stream is AudioStreamOggVorbis:
@@ -56,19 +68,157 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if k == null or not k.pressed or k.echo:
 		return
 	if k.keycode == KEY_ESCAPE:
-		_go_to_game()
-	elif k.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_E]:
+		# Esc on the title skips the comic and starts a new night (same as pressing New night then skipping).
 		if _phase == "title":
-			_start_panels()
-		elif _phase == "panels":
-			_next_panel()
+			_on_new_night_pressed()
 		else:
 			_go_to_game()
+	elif k.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_E]:
+		# On the title, the focused Button handles Enter/Space via ui_accept; we don't intercept.
+		if _phase == "panels":
+			_next_panel()
+		elif _phase == "outro":
+			_go_to_game()
+
+func _build_menu() -> void:
+	var size_v := get_viewport_rect().size
+	_menu_box = VBoxContainer.new()
+	_menu_box.name = "MenuBox"
+	_menu_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	_menu_box.add_theme_constant_override("separation", 8)
+	_menu_box.position = Vector2(size_v.x * 0.5 - 140.0, size_v.y * 0.56)
+	_menu_box.size = Vector2(280, 150)
+	add_child(_menu_box)
+
+	_new_night_button = _make_button("New night", "Start a new night", "Clears saved progress and plays the opening comic before loop 1 begins.")
+	_continue_button = _make_button("Continue", "Continue the saved night", "Loads the saved loop and starts it at 8 PM. Hidden when no save can be continued.")
+	_quit_button = _make_button("Quit", "Quit the game", "Closes the window and ends the session.")
+	_menu_box.add_child(_new_night_button)
+	_menu_box.add_child(_continue_button)
+	_menu_box.add_child(_quit_button)
+
+	_warning_label = Label.new()
+	_warning_label.name = "WarningLabel"
+	_warning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_warning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_warning_label.add_theme_font_size_override("font_size", 14)
+	_warning_label.modulate = Color(1.0, 0.85, 0.7, 0.95)
+	_warning_label.position = Vector2(size_v.x * 0.5 - 300.0, size_v.y * 0.48)
+	_warning_label.size = Vector2(600, 20)
+	add_child(_warning_label)
+
+	_controls_label = Label.new()
+	_controls_label.name = "ControlsLabel"
+	_controls_label.text = _controls_hint()
+	_controls_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_controls_label.add_theme_font_size_override("font_size", 14)
+	_controls_label.modulate = Color(1, 1, 1, 0.65)
+	_controls_label.position = Vector2(0.0, size_v.y * 0.92)
+	_controls_label.size = Vector2(size_v.x, 20)
+	add_child(_controls_label)
+
+	_new_night_button.pressed.connect(_on_new_night_pressed)
+	_continue_button.pressed.connect(_on_continue_pressed)
+	_quit_button.pressed.connect(_on_quit_pressed)
+
+	_refresh_menu()
+
+func _make_button(text: String, accessible_name: String, accessible_description: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(240, 36)
+	b.accessibility_name = accessible_name
+	b.accessibility_description = accessible_description
+	return b
+
+## Build the hint line from the same action names controls.gd reads, so it stays in sync with the bindings.
+func _controls_hint() -> String:
+	var want := [
+		["Walk", "move_left", "move_up"],
+		["Talk", "interact"],
+		["Fast-forward (hold)", "fast_forward"],
+		["Pause", "pause"],
+		["Mute music", "mute_music"],
+		["Mute sfx", "mute_sfx"],
+	]
+	var parts: Array[String] = []
+	for row in want:
+		var keys: Array[String] = []
+		for i in range(1, row.size()):
+			var action: String = row[i]
+			if not InputMap.has_action(action):
+				continue
+			for ev in InputMap.action_get_events(action):
+				var key_ev := ev as InputEventKey
+				if key_ev == null:
+					continue
+				var label: String = OS.get_keycode_string(key_ev.physical_keycode)
+				if label != "" and not (label in keys):
+					keys.append(label)
+		if not keys.is_empty():
+			parts.append("%s: %s" % [row[0], " / ".join(keys)])
+	return "   ·   ".join(parts)
+
+func _refresh_menu() -> void:
+	# Continue button text and visibility reflect the save file.
+	if LoopState.can_continue():
+		_continue_button.visible = true
+		_continue_button.disabled = false
+		if LoopState.continuable_completed():
+			_continue_button.text = "Replay from the last night"
+			_continue_button.accessibility_name = "Replay from the last night"
+		else:
+			_continue_button.text = "Continue — night %d" % LoopState.continuable_loop()
+			_continue_button.accessibility_name = "Continue — night %d" % LoopState.continuable_loop()
+	else:
+		_continue_button.visible = false
+	# Warning label: Part C outcomes + sticky unwritable warning from a failed save.
+	var status: String = LoopState.progress.last_status
+	var warn := ""
+	if status == "corrupt":
+		warn = "Saved progress couldn't be read, starting fresh."
+	elif status == "newer":
+		warn = "Progress was saved by a newer version. Saving is disabled for this session."
+	elif LoopState.progress.unwritable_warned:
+		warn = "Progress couldn't be saved."
+	_warning_label.text = warn
+	_warning_label.visible = warn != ""
+	# Focus: Continue when it's there, else New night.
+	var target: Button = _continue_button if _continue_button.visible else _new_night_button
+	target.grab_focus.call_deferred()
+
+func _menu_visible(v: bool) -> void:
+	if _menu_box == null:
+		return
+	_menu_box.visible = v
+	_warning_label.visible = v and _warning_label.text != ""
+	_controls_label.visible = v
+
+func _on_new_night_pressed() -> void:
+	# Clear the save upfront so the panels play against a fresh file; slice.gd then starts loop 1.
+	LoopState.progress.clear()
+	_start_panels()
+
+func _on_continue_pressed() -> void:
+	if not LoopState.continue_saved():
+		# Save read as missing / corrupt / newer between refresh and press: refresh and bail out.
+		LoopState.refresh_progress()
+		_refresh_menu()
+		return
+	# Skip the comic: the night is already running; go straight to the slice.
+	_leaving = true
+	_menu_visible(false)
+	_music.stop()
+	get_tree().change_scene_to_file(SLICE)
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
 
 func _start_panels() -> void:
 	_phase = "panels"
 	_index = 0
 	_t = 0.0
+	_menu_visible(false)
 
 func _next_panel() -> void:
 	_index += 1
@@ -99,12 +249,11 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size_v), Color.BLACK)
 	if _phase == "title":
 		_draw_image(_textures[0], 1.04 + 0.02 * sin(_t * 0.3), Vector2(0.5, 0.5), 0.45)
-		var pulse := 0.55 + 0.45 * sin(_t * 2.2)
 		_center(_tamil, "விடியும் முன்", size_v.y * 0.36, 86, Color(1, 0.92, 0.8))
 		_center(_tamil, "VIDIYUM MUN", size_v.y * 0.36 + 70, 34, Color(1, 1, 1, 0.92))
 		_center(_tamil, "Before Dawn", size_v.y * 0.36 + 108, 20, Color(0.85, 0.85, 0.95, 0.85))
-		_center(_tamil, "Press Enter to begin", size_v.y * 0.78, 20, Color(1, 1, 1, pulse))
-		_center(_tamil, "Esc skips the intro  ·  M music  ·  N sound effects", size_v.y * 0.78 + 30, 14, Color(1, 1, 1, 0.55))
+		# The "Press Enter to begin" line and the key hint were replaced by the A10 title menu
+		# (New night / Continue / Quit Buttons and the controls Label beneath them).
 	elif _phase == "panels":
 		var p: Array = PANELS[_index]
 		var k := clampf(_t / PANEL_SECONDS, 0.0, 1.0)

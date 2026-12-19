@@ -99,7 +99,5 @@ func _draw() -> void:
 		draw_string(font, Vector2(0, size.y / 2 - 10), str(card.get("title", "")), HORIZONTAL_ALIGNMENT_CENTER, w, 44, Color(1, 0.93, 0.85, end_alpha))
 		draw_string(tamil_font, Vector2(0, size.y / 2 + 44), str(card.get("tamil", "")), HORIZONTAL_ALIGNMENT_CENTER, w, 30, Color(1, 0.93, 0.85, 0.9 * end_alpha))
 		draw_string(font, Vector2(0, size.y / 2 + 100), str(card.get("hint", "")), HORIZONTAL_ALIGNMENT_CENTER, w, 18, Color(1, 1, 1, 0.7 * end_alpha))
-	if paused:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.02, 0.06, 0.65))
-		draw_string(font, Vector2(0, size.y / 2 - 30), "PAUSED", HORIZONTAL_ALIGNMENT_CENTER, w, 48, Color.WHITE)
-		draw_string(font, Vector2(0, size.y / 2 + 20), "P / Esc  resume      M  music      N  sfx      hold T  fast-forward", HORIZONTAL_ALIGNMENT_CENTER, w, 16, Color(1, 1, 1, 0.75))
+	# A10 run 2: the drawn "PAUSED" overlay was replaced by res://ui/pause_menu.gd (real Buttons with focus).
+	# set_paused is still called to freeze caption processing; the overlay itself is now that Control.

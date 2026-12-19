@@ -30,6 +30,16 @@ pass/fail test: it prints a table of what it measured.
   test_a10_goap_continue.gd pinning the straight-vs-continue equality at the four points (a)-(b).
 - Do not weaken or edit any existing test or expected value. Do not change the planner's rules, costs or actions.
 
+Also fix the one finding under "Gate after runs 2 and 2b" in HANDOFF.md (Esc on the title clears the save): Esc on
+the title must not clear or overwrite a continuable save. Write the regression test in test_a10_menus.gd first,
+see it fail, then fix intro.gd, and say in HANDOFF.md that you saw it fail (with the line).
+
+Run tests ONLY through these forms (a HOME= prefix is not allowed in this session; the runner sets HOME itself):
+  ./scripts/run-all-tests.sh logs/<name> <one_test.gd>     # one test
+  ./scripts/run-all-tests.sh logs/<name>                   # everything
+  ./scripts/run-test.sh audit_goap_continue.gd 60          # the audit (it must use only injected user://a10_test/ paths)
+Keep your turns few: read, write, run, fix, write HANDOFF.md.
+
 What must not change: every existing test and expected value; Advay's actions, costs and goals; the 1:40 emission
 order (test_a9_pins.gd); Hari's movement, collision and input; Story; the A7 authority table; A5/A6 files;
 scripts/run-test.sh; project.godot renderer, display, physics and autoloads; dialogue.json; any .gdshader.
