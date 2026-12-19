@@ -1,0 +1,79 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28588377548> Story:<Node#29393683928> SoundBank:<Node#29746005466>
+[PASS] continue_saved() returned true   ok
+[PASS] 8 PM: loop_index equal in straight and continue   straight=2 | continue=2
+[PASS] 8 PM: clock equal in straight and continue   straight=1200 | continue=1200
+[PASS] 8 PM: phase equal in straight and continue   straight=0 | continue=0
+[PASS] 8 PM: keys_holder equal in straight and continue   straight=car | continue=car
+[PASS] 8 PM: flags equal in straight and continue   straight={ "KEYS_SAFE": false, "ADVAY_PLANNED": false, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false } | continue={ "KEYS_SAFE": false, "ADVAY_PLANNED": false, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+[PASS] 8 PM: knowledge equal in straight and continue   straight={ "KNOW_SELVAM": true, "KNOW_KEYS": true } | continue={ "KNOW_SELVAM": true, "KNOW_KEYS": true }
+[PASS] 8 PM: notes equal in straight and continue   straight=["KNOW_SELVAM", "KNOW_KEYS"] | continue=["KNOW_SELVAM", "KNOW_KEYS"]
+[PASS] 8 PM: completed equal in straight and continue   straight=false | continue=false
+[PASS] 8 PM: beliefs equal in straight and continue   straight={ "at_car": false, "keys_in_car": false, "keys_with_mani": false, "mani_loyal": false, "has_keys": false } | continue={ "at_car": false, "keys_in_car": false, "keys_with_mani": false, "mani_loyal": false, "has_keys": false }
+[PASS] 8 PM: goal_id equal in straight and continue   straight= | continue=
+[PASS] 8 PM: plan_names equal in straight and continue   straight=[] | continue=[]
+[PASS] 8 PM: plan_cost equal in straight and continue   straight=0.0 | continue=0.0
+[PASS] 8 PM: step equal in straight and continue   straight=0 | continue=0
+[PASS] 8 PM: departure_committed equal in straight and continue   straight=false | continue=false
+[PASS] 8 PM: replans equal in straight and continue   straight=0 | continue=0
+[PASS] 8 PM: last_replan_reason equal in straight and continue   straight= | continue=
+[PASS] midnight: loop_index equal in straight and continue   straight=2 | continue=2
+[PASS] midnight: clock equal in straight and continue   straight=1440 | continue=1440
+[PASS] midnight: phase equal in straight and continue   straight=0 | continue=0
+[PASS] midnight: keys_holder equal in straight and continue   straight=car | continue=car
+[PASS] midnight: flags equal in straight and continue   straight={ "KEYS_SAFE": false, "ADVAY_PLANNED": true, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false } | continue={ "KEYS_SAFE": false, "ADVAY_PLANNED": true, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+[PASS] midnight: knowledge equal in straight and continue   straight={ "KNOW_SELVAM": true, "KNOW_KEYS": true } | continue={ "KNOW_SELVAM": true, "KNOW_KEYS": true }
+[PASS] midnight: notes equal in straight and continue   straight=["KNOW_SELVAM", "KNOW_KEYS"] | continue=["KNOW_SELVAM", "KNOW_KEYS"]
+[PASS] midnight: completed equal in straight and continue   straight=false | continue=false
+[PASS] midnight: beliefs equal in straight and continue   straight={ "at_car": false, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": false, "has_keys": false } | continue={ "at_car": false, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": false, "has_keys": false }
+[PASS] midnight: goal_id equal in straight and continue   straight=drive_off | continue=drive_off
+[PASS] midnight: plan_names equal in straight and continue   straight=["WalkToCar", "DemandKeysFromMani", "Drive"] | continue=["WalkToCar", "DemandKeysFromMani", "Drive"]
+[PASS] midnight: plan_cost equal in straight and continue   straight=4.0 | continue=4.0
+[PASS] midnight: step equal in straight and continue   straight=0 | continue=0
+[PASS] midnight: departure_committed equal in straight and continue   straight=false | continue=false
+[PASS] midnight: replans equal in straight and continue   straight=1 | continue=1
+[PASS] midnight: last_replan_reason equal in straight and continue   straight=midnight: Selvam made him look small; he wants control back | continue=midnight: Selvam made him look small; he wants control back
+[PASS] 1:40: loop_index equal in straight and continue   straight=2 | continue=2
+[PASS] 1:40: clock equal in straight and continue   straight=1540 | continue=1540
+[PASS] 1:40: phase equal in straight and continue   straight=0 | continue=0
+[PASS] 1:40: keys_holder equal in straight and continue   straight=manikandan | continue=manikandan
+[PASS] 1:40: flags equal in straight and continue   straight={ "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": true, "FIRE_GLOW_DONE": false, "DAWN_DONE": false } | continue={ "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": true, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+[PASS] 1:40: knowledge equal in straight and continue   straight={ "KNOW_SELVAM": true, "KNOW_KEYS": true } | continue={ "KNOW_SELVAM": true, "KNOW_KEYS": true }
+[PASS] 1:40: notes equal in straight and continue   straight=["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"] | continue=["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]
+[PASS] 1:40: completed equal in straight and continue   straight=false | continue=false
+[PASS] 1:40: beliefs equal in straight and continue   straight={ "at_car": true, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "has_keys": false, "saved_face": true } | continue={ "at_car": true, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "has_keys": false, "saved_face": true }
+[PASS] 1:40: goal_id equal in straight and continue   straight=save_face | continue=save_face
+[PASS] 1:40: plan_names equal in straight and continue   straight=["SulkOnDeck"] | continue=["SulkOnDeck"]
+[PASS] 1:40: plan_cost equal in straight and continue   straight=1.0 | continue=1.0
+[PASS] 1:40: step equal in straight and continue   straight=1 | continue=1
+[PASS] 1:40: departure_committed equal in straight and continue   straight=false | continue=false
+[PASS] 1:40: replans equal in straight and continue   straight=2 | continue=2
+[PASS] 1:40: last_replan_reason equal in straight and continue   straight=Manikandan refused: he is keeping the keys for Hari | continue=Manikandan refused: he is keeping the keys for Hari
+[PASS] dawn: loop_index equal in straight and continue   straight=2 | continue=2
+[PASS] dawn: clock equal in straight and continue   straight=1790 | continue=1790
+[PASS] dawn: phase equal in straight and continue   straight=2 | continue=2
+[PASS] dawn: keys_holder equal in straight and continue   straight=manikandan | continue=manikandan
+[PASS] dawn: flags equal in straight and continue   straight={ "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": true, "FIRE_GLOW_DONE": true, "DAWN_DONE": true } | continue={ "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": true, "FIRE_GLOW_DONE": true, "DAWN_DONE": true }
+[PASS] dawn: knowledge equal in straight and continue   straight={ "KNOW_SELVAM": true, "KNOW_KEYS": true } | continue={ "KNOW_SELVAM": true, "KNOW_KEYS": true }
+[PASS] dawn: notes equal in straight and continue   straight=["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"] | continue=["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]
+[PASS] dawn: completed equal in straight and continue   straight=true | continue=true
+[PASS] dawn: beliefs equal in straight and continue   straight={ "at_car": true, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "has_keys": false, "saved_face": true } | continue={ "at_car": true, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "has_keys": false, "saved_face": true }
+[PASS] dawn: goal_id equal in straight and continue   straight=save_face | continue=save_face
+[PASS] dawn: plan_names equal in straight and continue   straight=["SulkOnDeck"] | continue=["SulkOnDeck"]
+[PASS] dawn: plan_cost equal in straight and continue   straight=1.0 | continue=1.0
+[PASS] dawn: step equal in straight and continue   straight=1 | continue=1
+[PASS] dawn: departure_committed equal in straight and continue   straight=false | continue=false
+[PASS] dawn: replans equal in straight and continue   straight=2 | continue=2
+[PASS] dawn: last_replan_reason equal in straight and continue   straight=Manikandan refused: he is keeping the keys for Hari | continue=Manikandan refused: he is keeping the keys for Hari
+[PASS] loop-2 signal order straight==continue   straight=["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"] continue=["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"]
+[PASS] straight: loop-2 signals are unique (no event fires twice)   ["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"]
+[PASS] continue: loop-2 signals are unique (no event fires twice)   ["keys_exchanged car->manikandan", "clue_saved KEYS_WITH_MANI", "advay_arrived false", "safe_dawn"]
+[PASS] real progress.json never created by this suite   false
+[PASS] test script ran to completion   true
+
+test_a10_goap_continue.gd: 71 checks, 0 failed -> PASS
+WARNING: 72 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 14 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -68,10 +68,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if k == null or not k.pressed or k.echo:
 		return
 	if k.keycode == KEY_ESCAPE:
-		# Esc on the title skips the comic and starts a new night (same as pressing New night then skipping).
-		if _phase == "title":
-			_on_new_night_pressed()
-		else:
+		# A10 run 3: Esc on the title must not clear or overwrite a continuable save (HANDOFF.md
+		# gate finding after runs 2/2b). "Skip" is only valid once a choice has moved past the
+		# title — in panels or outro Esc still skips straight to the slice.
+		if _phase != "title":
 			_go_to_game()
 	elif k.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_E]:
 		# On the title, the focused Button handles Enter/Space via ui_accept; we don't intercept.

@@ -1,0 +1,64 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28588377548> Story:<Node#29393683928> SoundBank:<Node#29746005466>
+[PASS] no save: MenuBox has 3 Buttons   3
+[PASS] no save: button texts   New night/Continue/Quit
+[PASS] no save: Continue button hidden   false
+[PASS] no save: New night and Quit visible   true true
+[PASS] no save: New night has focus (no continuable save)   @Button@9:<Button#36154902047>
+[PASS] with save: 3 Buttons present   3
+[PASS] with save: Continue visible   true
+[PASS] with save: Continue text names the loop   Continue — night 3
+[PASS] with save: Continue has focus (continuable save)   @Button@15:<Button#38956697120>
+[PASS] completed save: Continue reads 'Replay from the last night'   Replay from the last night
+[PASS] title: accessibility_name non-empty for 'New night'   'New night' -> 'Start a new night'
+[PASS] title: accessibility_name non-empty for 'Continue'   'Continue' -> 'Continue the saved night'
+[PASS] title: accessibility_name non-empty for 'Quit'   'Quit' -> 'Quit the game'
+[PASS] before press: phase is 'title'   title
+[PASS] after Enter on New night: phase moved to 'panels'   panels
+[PASS] esc/save: title read a continuable save at loop 3   3
+[PASS] esc/save: phase is 'title' before Esc   title
+[PASS] esc/save: phase stays 'title' after Esc (no auto-start)   title
+[PASS] esc/save: save file still exists   user://a10_test/title_esc_save/progress.json
+[PASS] esc/save: save file bytes unchanged by Esc   before=115 bytes, after=115 bytes
+[PASS] esc/save: reloaded save still at loop 3   { "status": "ok", "data": { "loop": 3, "knowledge": { "KNOW_SELVAM": true, "KNOW_KEYS": false }, "notes": ["KNOW_SELVAM"], "completed": false } }
+[PASS] after start_new_night: running, loop 1   true 1
+[PASS] slice load after start_new_night: still loop 1   1
+[PASS] save file reads loop 1 after slice load   { "status": "ok", "data": { "loop": 1, "knowledge": { "KNOW_SELVAM": false, "KNOW_KEYS": false }, "notes": [], "completed": false } }
+[PASS] continue_saved returned true   true
+[PASS] after continue_saved: loop 2   2
+[PASS] slice load after continue_saved: loop stays 2   2
+[PASS] save file still reads loop 2 (slice didn't overwrite)   { "status": "ok", "data": { "loop": 2, "knowledge": { "KNOW_SELVAM": true, "KNOW_KEYS": false }, "notes": ["KNOW_SELVAM"], "completed": false } }
+[PASS] pause/resume: slice is the current scene   res://scenes/slice.tscn
+[PASS] pause/resume: not paused on load   false
+[PASS] pause/resume: pause_menu added to HUD   @Control@290:<Control#98834581394>
+[PASS] pause/resume: pause_menu hidden initially   false
+[PASS] pause/resume: Esc paused the tree   true
+[PASS] pause/resume: pause_menu visible after pause   true
+[PASS] pause/resume: three Buttons in pause menu   3
+[PASS] pause: accessibility_name non-empty for 'Resume'   'Resume' -> 'Resume the night'
+[PASS] pause: accessibility_name non-empty for 'Restart night'   'Restart night' -> 'Restart the current loop'
+[PASS] pause: accessibility_name non-empty for 'Quit to title'   'Quit to title' -> 'Quit to the title screen'
+[PASS] pause/resume: Resume has focus   @Button@293:<Button#98968799130>
+[PASS] pause/resume: Enter on Resume unpaused the tree   false
+[PASS] pause/resume: pause_menu hidden after Resume   false
+[PASS] pause/restart: pre-pause loop 2, clock past 1:30   2 1530
+[PASS] pause/restart: paused and menu visible   true true
+[PASS] pause/restart: Restart night now has focus   @Button@380:<Button#108783470362>
+[PASS] pause/restart: unpaused after Restart   false
+[PASS] pause/restart: loop_index kept (2)   2
+[PASS] pause/restart: clock back to 8 PM   1200.0
+[PASS] pause/restart: knowledge preserved   { "KNOW_SELVAM": true, "KNOW_KEYS": true }
+[PASS] pause/quit: slice loaded   res://scenes/slice.tscn
+[PASS] pause/quit: paused   true
+[PASS] pause/quit: Quit to title has focus   @Button@467:<Button#119856432850>
+[PASS] pause/quit: current scene is intro.tscn   res://scenes/intro.tscn
+[PASS] pause/quit: tree not paused after Quit to title   false
+[PASS] test script ran to completion   true
+
+test_a10_menus.gd: 55 checks, 0 failed -> PASS
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

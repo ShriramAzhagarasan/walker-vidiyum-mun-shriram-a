@@ -263,3 +263,22 @@ reruns every test through `scripts/run-test.sh` (save-touching ones with `HOME=.
 
 This order puts persistence and the menu first because the audit's gap (continuing from a save) can't be probed
 until Continue exists. No renderer run is needed (Part D).
+
+---
+
+## Revision 2 — 2026-12-19 (Claude; a correction of Claude's own Part C draft, found by the gate after run 3)
+
+Part C said each `notes` entry is "one of those two names" (`KNOW_SELVAM`, `KNOW_KEYS`). That was a factual error in
+Claude's draft. The game saves **three** phone-note ids: the two clues, plus `KEYS_WITH_MANI` when Hari asks about
+Selvam (`loop_state.gd:203`, `dialogue.json:297`). Under the original rule, `progress_store.gd` silently dropped
+`KEYS_WITH_MANI` on every save, so a player who continued after the ask lost that note. A file that contained it would
+also have been rejected as corrupt.
+
+**Corrected rule:**
+- `notes` is an array of distinct ids, each one of the phone-note ids the game can save: `KNOW_SELVAM`, `KNOW_KEYS`,
+  `KEYS_WITH_MANI`.
+- `knowledge` is unchanged: exactly `KNOW_SELVAM` and `KNOW_KEYS`.
+- Everything else in Part C stands, including the version, which stays 1. No file with this note can have been
+  written before the fix, because the store dropped it; so no migration is needed.
+
+Shriram is shown this revision before tag `a10`.

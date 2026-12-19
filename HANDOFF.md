@@ -3,6 +3,33 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 3 (main session, 2026-12-19); run 3 hit --max-turns, so this replaces its handoff
+
+- **Result event:** a single `error_max_turns` (61 turns, 1,083 s). Denials were `ls` commands joined with `;` or
+  `echo`. HANDOFF.md wasn't rewritten. Excerpt: `evidence/a10/sessions/session-3-excerpt.md`.
+- **What run 3 finished:**
+  - **The Esc-clears-save regression test, failing first.** The excerpt records "Esc deleted the save (status:
+    missing, 0 bytes)". The fix in `intro.gd` makes Esc on the title do nothing; in the panels or outro it still skips.
+  - **`godot/tests/audit_goap_continue.gd`:** the straight run vs continue (b), field by field at 8 PM, midnight, the
+    line after 1:40, and dawn. 0 mismatches.
+  - **`godot/tests/test_a10_goap_continue.gd`:** 71 checks pinning that equality.
+- **Rerun on the working tree** (`logs/run3-partial`): all suites pass. `test_a10_menus` 55/55, `test_a10_goap_continue`
+  71/71, `test_a10_save` 122/122, and the audit ran (0 mismatches for (b)).
+- **Not done by run 3:** audit scenarios (c), a saved file missing a clue, and (d), Continue after Quit to title
+  mid-night.
+- **Found by the gate, for run 3b:**
+  1. **A dropped phone note, CHANGE-BRIEF Revision 2.** The audit table shows `notes` after the ask holds
+     `KEYS_WITH_MANI`, but `progress_store.gd` only allows two ids and silently drops it on save. Continuing after loop
+     2 loses Hari's "keys with Mani" note. Scenario (b) compares only up to a point where the note doesn't exist, so the
+     audit missed it. Add a scenario (e) that continues from the file written after the ask or at the safe dawn and
+     compares `notes`. See it mismatch first, then fix the store per Revision 2, with a regression test.
+  2. **Esc on the title pauses the whole tree.** `controls.gd:19` toggles pause whenever the night hasn't ended,
+     including on the title, where no pause menu exists. So the title freezes, the music is ducked, and the buttons stop
+     responding until Esc is pressed again. Run 3's test hid this with `paused = false` ("not part of this finding").
+     Fix it so pause toggles only while a night is running in the slice. Replace that cleanup line with an assertion
+     that Esc on the title leaves `paused` false, and see it fail first.
+  3. Audit scenarios (c) and (d) from the run 3 prompt.
+
 ## Gate after runs 2 and 2b (main session, 2026-12-19)
 
 - **Result events:** run 2 was a single `error_max_turns` (61 turns) with four denials, all for `HOME=`-prefixed test

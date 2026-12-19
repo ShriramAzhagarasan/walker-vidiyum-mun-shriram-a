@@ -63,6 +63,7 @@ func run() -> bool:
 	await _title_completed_save()
 	await _title_accessibility_names()
 	await _title_keyboard_down_enter_presses_new_night()
+	await _title_esc_does_not_clear_save()
 	await _slice_load_after_new_night_keeps_loop_1()
 	await _slice_load_after_continue_keeps_saved_loop()
 	await _pause_focus_and_resume()
@@ -167,6 +168,41 @@ func _title_keyboard_down_enter_presses_new_night() -> void:
 	check("after Enter on New night: phase moved to 'panels'", intro.get("_phase") == "panels", intro.get("_phase"))
 	intro.queue_free()
 	await steps(2)
+	ls.progress = Store.new()
+	_wipe(p)
+
+# --- A10 run 3: Esc on title must not clear a continuable save (HANDOFF gate finding) --------
+
+func _title_esc_does_not_clear_save() -> void:
+	# A player with saved progress presses Esc (a natural "back" key) on the title. The save must
+	# stay on disk and the phase must stay on the title — the player hasn't chosen a button.
+	var p := _sub("title_esc_save")
+	_write(p, JSON.stringify({"version": 1, "loop": 3, "knowledge": {"KNOW_SELVAM": true, "KNOW_KEYS": false}, "notes": ["KNOW_SELVAM"], "completed": false}))
+	var before_bytes := FileAccess.get_file_as_bytes(p)
+	ls.progress = Store.new()
+	ls.progress.path = p
+	ls.refresh_progress()
+	check("esc/save: title read a continuable save at loop 3", ls.can_continue() and ls.continuable_loop() == 3, ls.continuable_loop())
+	var intro: Node = load(INTRO_SCENE).instantiate()
+	root.add_child(intro)
+	await steps(6)
+	check("esc/save: phase is 'title' before Esc", intro.get("_phase") == "title", intro.get("_phase"))
+	await tap(KEY_ESCAPE)
+	await steps(6)
+	check("esc/save: phase stays 'title' after Esc (no auto-start)", intro.get("_phase") == "title", intro.get("_phase"))
+	check("esc/save: save file still exists", FileAccess.file_exists(p), p)
+	var after_bytes := FileAccess.get_file_as_bytes(p) if FileAccess.file_exists(p) else PackedByteArray()
+	check("esc/save: save file bytes unchanged by Esc", before_bytes == after_bytes, "before=%d bytes, after=%d bytes" % [before_bytes.size(), after_bytes.size()])
+	var reloaded := Store.new()
+	reloaded.path = p
+	var r := reloaded.load_progress()
+	check("esc/save: reloaded save still at loop 3", r.status == "ok" and int(r.data.loop) == 3, r)
+	intro.queue_free()
+	await steps(2)
+	# KEY_ESCAPE is also bound to the "pause" action (input_setup.gd:13), so controls.gd toggled
+	# the tree's paused flag independently of intro.gd. That is not part of this finding; clear it
+	# here so the downstream pause suite starts from the normal un-paused tree.
+	paused = false
 	ls.progress = Store.new()
 	_wipe(p)
 

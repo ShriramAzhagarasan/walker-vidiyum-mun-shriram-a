@@ -1,0 +1,37 @@
+Read CLAUDE.md first, then CHANGE-BRIEF.md (including Revision 2 at the bottom), HANDOFF.md (start with "Gate after
+run 3"), prompts/a10/run-3-goap-audit.txt (run 3's task), and these files: godot/tests/audit_goap_continue.gd,
+godot/tests/test_a10_goap_continue.gd, godot/tests/test_a10_menus.gd, godot/logic/progress_store.gd,
+godot/tests/test_a10_save.gd, godot/autoload/controls.gd, godot/autoload/loop_state.gd, godot/scenes/intro.gd,
+godot/tests/harness.gd.
+
+Context: run 3 hit --max-turns. Its work is committed and every suite passes on it. The main session's gate found
+three open items, listed under "Gate after run 3" in HANDOFF.md. Do exactly those three, each test-first:
+1. Audit scenario (e): continue from the file written after Hari asks about Selvam (loop 2) and from the file
+   written at the safe dawn, and compare `notes`, `knowledge`, `completed` and the F9 text with the straight run. Run
+   the audit and see the `notes` mismatch (KEYS_WITH_MANI dropped) in its output. Then fix progress_store.gd per
+   CHANGE-BRIEF Revision 2 (notes may hold KNOW_SELVAM, KNOW_KEYS, KEYS_WITH_MANI; knowledge unchanged). Add
+   regression checks to test_a10_save.gd (a file with KEYS_WITH_MANI in notes loads ok; a save after the ask keeps it)
+   and to test_a10_goap_continue.gd. Do not weaken any existing check; if an existing test_a10_save check asserted
+   that KEYS_WITH_MANI is invalid, change only that check, say so in HANDOFF.md and cite Revision 2.
+2. Esc on the title must not pause the tree. In test_a10_menus.gd, replace the `paused = false` cleanup after
+   the Esc test with an assertion that `paused` is still false after Esc on the title, and see it fail. Then fix
+   controls.gd so the pause toggle acts only while a night is running (the slice), not on the title. The slice's
+   pause and every existing pause test must still pass.
+3. Audit scenarios (c) and (d) as run 3's prompt describes them, added to audit_goap_continue.gd.
+
+Record in HANDOFF.md, for items 1 and 2, the exact failing line you saw before each fix.
+
+Run tests ONLY through these forms (the runner sets HOME to the scratch folder itself; never run run-test.sh
+directly, and don't chain commands with ; or &&):
+  ./scripts/run-all-tests.sh logs/<name> <one_test.gd>
+  ./scripts/run-all-tests.sh logs/<name> audit_goap_continue.gd
+  ./scripts/run-all-tests.sh logs/run3b-after
+
+What must not change: as in run 3's prompt. Advay's planner rules, costs and actions; the 1:40 emission order; every
+existing expected value except as item 1 allows. Do not touch the export (run 4).
+
+Finish with ./scripts/run-all-tests.sh logs/run3b-after. Then rewrite the top of HANDOFF.md as "Run 3 — GOAP in the
+finished game (runs 3 and 3b)", keeping the gate notes below it: files changed, exact commands, real results, the
+audit table's summary for every scenario (b)–(e), its finding in one sentence, what run 4 may rely on, and what is
+unverified. A run is clean only if every test exits 0 and no log has "SCRIPT ERROR", "SHADER ERROR" or "Failed loading
+resource"; list any other "ERROR:" line. Use Godot 4.7.2 API. Do not open a Godot window. Do not commit. Keep turns few.
