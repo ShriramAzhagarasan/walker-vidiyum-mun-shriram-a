@@ -15,6 +15,11 @@ implement it now:
   the motion comic as today, then starts a new night through the run-1 API; Continue skips the comic and continues.
   Quit calls get_tree().quit(). Every Button has accessibility_name (and accessibility_description where the text
   alone is unclear).
+- Fix the three findings under "Gate after run 1" in HANDOFF.md as part of this flow: the slice must not
+  restart (and so overwrite the save of) a night the title already started; expose the unwritable status so the
+  title or the game can warn once; and make R on the end card an explicit choice (a new night that clears the save),
+  stated in HANDOFF.md. Add a test that launching through New night, then Continue, keeps the saved loop (the
+  slice loading must not write loop 1 over it).
 - On-screen controls in the first minute (the A8 pitch's promise): a Label on the title listing the play keys,
   read from the same names input_setup.gd uses. Keep it short.
 - Pause menu: replace the drawn PAUSED overlay (screen_cards.gd draw_string lines for paused) with a Control-based
