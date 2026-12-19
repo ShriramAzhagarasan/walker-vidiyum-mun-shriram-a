@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# scripts/run-all-tests.sh [summary-dir]
+# scripts/run-all-tests.sh [summary-dir] [only-test.gd]
+# With a second argument, runs only that test file (in every project and rate it is listed for), still with the
+# scratch HOME. Agents use this to run one test without needing a HOME= prefix (A10 run 2 was denied that prefix).
 # Runs every documented check through scripts/run-test.sh, in its time mode, with user:// redirected to a scratch
 # HOME (CHANGE-BRIEF A10 Part C: verified on macOS that HOME moves user://). Writes SUMMARY.txt and exits 1 if any
 # run failed or any log has an error-grep hit.
 set -u
 cd "$(dirname "$0")/.."
 out="${1:-logs/latest}"
+only="${2:-}"
 scratch="${SCRATCH_HOME:-$(cd .. && pwd)/scratch-home}"
 mkdir -p "$out" "$scratch"
 summary="$out/SUMMARY.txt"
@@ -14,6 +17,7 @@ fail=0
 
 run() {  # run <project> <test.gd> <rate> [timeout]
 	local project="$1" test="$2" rate="$3" timeout="${4:-120}"
+	if [ -n "$only" ] && [ "$test" != "$only" ]; then return; fi
 	local tag; if [ "$rate" = realtime ]; then tag=realtime; else tag="${rate}fps"; fi
 	local log="logs/$(basename "$project")_$(basename "$test" .gd)_${tag}.log"
 	HOME="$scratch" GODOT_PROJECT="$project" ./scripts/run-test.sh "$test" "$rate" "$timeout" > /dev/null 2>&1

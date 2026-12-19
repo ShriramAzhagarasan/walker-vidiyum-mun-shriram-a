@@ -1,0 +1,28 @@
+Read CLAUDE.md first, then CHANGE-BRIEF.md, HANDOFF.md, prompts/a10/run-2-menus.txt (run 2's task) and every file
+run 2 changed (git diff and git status show them: godot/scenes/intro.gd, godot/ui/pause_menu.gd,
+godot/ui/screen_cards.gd, godot/autoload/controls.gd, godot/autoload/loop_state.gd, godot/logic/progress_store.gd,
+godot/scenes/slice.gd, godot/tests/test_a10_menus.gd) plus godot/tests/harness.gd.
+
+Context: run 2 stopped at --max-turns before finishing. Its game-code changes are in the working tree and every
+existing suite passes on them (main session, logs/run2-partial). Two things are unfinished:
+1. godot/tests/test_a10_menus.gd does not parse ("Function get_tree() not found in base self", "get_viewport()"):
+   the harness extends SceneTree, so use the SceneTree's own members (root, paused, current_scene,
+   change_scene_to_file, root.gui_get_focus_owner(), etc.), not Node methods. Fix it so it runs.
+2. HANDOFF.md was not rewritten.
+
+Task: finish run 2 exactly as prompts/a10/run-2-menus.txt specifies, starting from the code already in the working
+tree. Check each requirement in that prompt against the code and the test, and complete what is missing (including
+the three run-1 gate findings and the New night -> Continue test). Run tests ONLY through these two forms, which
+redirect HOME for you (a HOME= prefix is not allowed in this session):
+  ./scripts/run-all-tests.sh logs/run2b-menus test_a10_menus.gd     # one test
+  ./scripts/run-all-tests.sh logs/run2b-after                       # everything
+Never delete or weaken an assertion to get it green; if a menu requirement can't be met, say so in HANDOFF.md.
+
+What must not change: as in run 2's prompt. Do not build anything for runs 3-4.
+
+Finish by running ./scripts/run-all-tests.sh logs/run2b-after, pasting the real SUMMARY.txt, and rewriting
+HANDOFF.md (new "Run 2 — menus" section at the top, above the gate notes; keep the older sections): files changed by
+runs 2 and 2b, exact commands and real results, what run 3 may rely on, and what is unverified (a headless run draws
+nothing: list what a human must look at on the title and pause screens). A run is clean only if every test exits 0
+and its log has no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines; list any other "ERROR:" line.
+Use Godot 4.7.2 API. Do not open a Godot window. Do not commit. Keep your turns few: read, fix, run, write.
