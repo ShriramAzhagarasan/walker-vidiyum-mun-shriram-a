@@ -49,6 +49,8 @@ run godot test_a7_state.gd 60 300
 for t in test_a9_pins test_a9_goap test_a9_overlay; do run godot $t.gd 60; done
 # A10 suites are added here by the run that creates them.
 for t in $(ls godot/tests/test_a10_*.gd 2>/dev/null | xargs -n1 basename 2>/dev/null); do run godot "$t" 60 300; done
+# A10 audits (evidence tables, exit 0 when they ran; the finding is in the log)
+for t in $(ls godot/tests/audit_*.gd 2>/dev/null | xargs -n1 basename 2>/dev/null); do run godot "$t" 60 300; done
 # A9 teaching projects: PASS on the solution, FAIL on an assertion on the starter
 for c in check_e1_planner check_e2_action check_e3_replan check_e4_overlay; do
 	run teach/solution $c.gd 60

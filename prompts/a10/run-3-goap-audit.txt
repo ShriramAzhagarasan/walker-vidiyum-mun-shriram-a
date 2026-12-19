@@ -37,14 +37,16 @@ see it fail, then fix intro.gd, and say in HANDOFF.md that you saw it fail (with
 Run tests ONLY through these forms (a HOME= prefix is not allowed in this session; the runner sets HOME itself):
   ./scripts/run-all-tests.sh logs/<name> <one_test.gd>     # one test
   ./scripts/run-all-tests.sh logs/<name>                   # everything
-  ./scripts/run-test.sh audit_goap_continue.gd 60          # the audit (it must use only injected user://a10_test/ paths)
+  ./scripts/run-all-tests.sh logs/<name> audit_goap_continue.gd   # the audit (runner picks up godot/tests/audit_*.gd)
+Never run a test or the audit with ./scripts/run-test.sh directly: that skips the scratch HOME and would write
+user://a10_test/ into Shriram's real user folder.
 Keep your turns few: read, write, run, fix, write HANDOFF.md.
 
 What must not change: every existing test and expected value; Advay's actions, costs and goals; the 1:40 emission
 order (test_a9_pins.gd); Hari's movement, collision and input; Story; the A7 authority table; A5/A6 files;
 scripts/run-test.sh; project.godot renderer, display, physics and autoloads; dialogue.json; any .gdshader.
 
-After implementing, run ./scripts/run-all-tests.sh logs/run3-after, run the audit through ./scripts/run-test.sh,
+After implementing, run ./scripts/run-all-tests.sh logs/run3-after, run the audit through ./scripts/run-all-tests.sh as above,
 paste the real SUMMARY.txt and the audit table, and rewrite HANDOFF.md with: files changed, exact commands, real
 results, the audit's finding in one sentence, what run 4 may rely on, and what is unverified. A run is clean only if
 every test exits 0 and its log has no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading resource" lines; list any
