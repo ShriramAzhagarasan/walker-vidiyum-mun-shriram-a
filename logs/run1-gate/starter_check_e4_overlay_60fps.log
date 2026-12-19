@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] setup: World autoload, main.tscn, AdvayAgent and DebugOverlay found   [World:<Node#26960987593>, AdvayAgent:<Node#30568089060>, DebugOverlay:<CanvasLayer#30584866277>]
+[PASS] E4.1 hidden by default   false
+[FAIL] E4.2 F9 shows it   false
+[FAIL] E4.3 it shows the goal (DriveOff) and every plan step   
+[FAIL] E4.4 it marks the current step (> 1. WalkToCar) and says Step: 1 of 3   
+[FAIL] E4.5 it shows the last replan reason   
+[FAIL] E4.6 after 1:40 it follows the plan to the end (Step: done)   
+[FAIL] E4.7 loop 2 after the refusal it shows SaveFace, SulkOnDeck and the refusal reason   
+[PASS] E4.8 F9 again hides it   false
+[PASS] check script ran to completion   true
+
+check_e4_overlay.gd: 10 checks, 6 failed -> FAIL

@@ -31,3 +31,4 @@ youtube/shriram-vidiyum-mun-a9-goap/mp3/
 
 # A10 export output and scratch
 build/
+evidence/a10/sessions/*.jsonl

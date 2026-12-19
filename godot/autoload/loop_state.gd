@@ -41,11 +41,14 @@ var clock_minutes := float(NIGHT_START)
 var phase := Phase.NIGHT
 var keys_holder := "car"                  ## car / manikandan / advay
 var advay_ai := preload("res://ai/advay_ai.gd").new()   ## A9: Advay's GOAP planner, driven by this timeline
+var progress := preload("res://logic/progress_store.gd").new()   ## A10 Part C: save file, empty path by default
+var completed := false                    ## persists across loops; true once a safe dawn has been reached
 var talking := false                      ## set by Story while a dialogue is open: freezes the clock
 var fast_forward := false                 ## set by Controls while T is held
 var running := false
 var test_hold_clock := false              ## test-only: stop the clock from moving by itself
 var _sequence_time := 0.0
+var _saved_continue_loop := -1            ## last refresh_progress result; -1 when no continuable save
 
 func _ready() -> void:
 	_clear_knowledge()
@@ -76,7 +79,48 @@ func _process(delta: float) -> void:
 ## Fresh slice: loop 1 with all knowledge cleared (used at launch and by R on the end card).
 func begin_slice() -> void:
 	_clear_knowledge()
+	completed = false
 	start_loop(1)
+
+## A10 Part C: title-screen API. "New night" clears progress and saves loop 1 (unless the save
+## file is locked as newer, in which case nothing is written). Equivalent to begin_slice today.
+func start_new_night() -> void:
+	_clear_knowledge()
+	completed = false
+	progress.clear()
+	start_loop(1)
+
+## A10 Part C: title-screen API. Loads the save file and starts the saved loop at 8 PM, with the
+## saved knowledge and notes. Returns false (and changes nothing) if the save is missing, corrupt
+## or newer.
+func continue_saved() -> bool:
+	var result := progress.load_progress()
+	if result.status != "ok":
+		return false
+	_clear_knowledge()
+	var saved: Dictionary = result.data
+	var saved_known: Dictionary = saved.knowledge
+	for id in KNOWLEDGE:
+		if saved_known.has(id):
+			knowledge[id] = bool(saved_known[id])
+	notes.clear()
+	for n in saved.notes:
+		notes.append(String(n))
+	completed = bool(saved.completed)
+	start_loop(int(saved.loop))
+	return true
+
+## A10 Part C: refresh the "Continue" button state. Called once by the title at ready, and again
+## whenever the title is re-entered. Sets can_continue() / continuable_loop() for the UI.
+func refresh_progress() -> void:
+	var result := progress.load_progress()
+	_saved_continue_loop = int(result.data.get("loop", -1)) if result.status == "ok" else -1
+
+func can_continue() -> bool:
+	return _saved_continue_loop > 0
+
+func continuable_loop() -> int:
+	return _saved_continue_loop
 
 func start_loop(index: int) -> void:
 	loop_index = index
@@ -90,6 +134,7 @@ func start_loop(index: int) -> void:
 	running = true
 	loop_started.emit(loop_index)
 	phone_buzz.emit()
+	_save_progress()
 
 func set_paused(paused: bool) -> void:
 	get_tree().paused = paused
@@ -205,7 +250,9 @@ func _dawn() -> void:
 	_sequence_time = 0.0
 	if not advay_ai.departure_committed:      # he committed to driving at 1:40 only if he got the keys
 		phase = Phase.SAFE_DAWN
+		completed = true
 		safe_dawn.emit()
+		_save_progress()
 	else:
 		phase = Phase.CRASH
 		dawn_crash.emit()
@@ -222,6 +269,18 @@ func _save_note(id: String) -> void:
 		return
 	notes.append(id)
 	clue_saved.emit(id)
+	_save_progress()
+
+func _save_progress() -> void:
+	progress.save({
+		"loop": loop_index,
+		"knowledge": {
+			"KNOW_SELVAM": knowledge.get("KNOW_SELVAM", false),
+			"KNOW_KEYS": knowledge.get("KNOW_KEYS", false),
+		},
+		"notes": notes.duplicate(),
+		"completed": completed,
+	})
 
 func _clear_knowledge() -> void:
 	knowledge.clear()

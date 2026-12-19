@@ -32,6 +32,10 @@ func _ready() -> void:
 	_tamil = ScreenCards.make_tamil_font()
 	for p in PANELS:
 		_textures.append(load(p[0]) if ResourceLoader.exists(p[0]) else null)
+	# A10 Part C: only the real title sets the real save path (once). Other scenes or tests that load
+	# slice.tscn directly keep the store's empty default and so never touch disk.
+	LoopState.progress.path = "user://progress.json"
+	LoopState.refresh_progress()
 	_music = _player(MUSIC, "Music", -9.0)
 	_sfx = _player(DAWN_SFX, "SFX", -4.0)
 	if _music.stream is AudioStreamOggVorbis:
