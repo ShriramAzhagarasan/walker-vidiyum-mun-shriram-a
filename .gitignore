@@ -28,3 +28,6 @@ youtube/shriram-vidiyum-mun-a9-goap/exports/
 youtube/shriram-vidiyum-mun-a9-goap/mp3/
 *.avi
 *.wav
+
+# A10 export output and scratch
+build/

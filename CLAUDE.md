@@ -79,6 +79,14 @@ never add `--rendering-driver`.
   plan, step and last replan. Presentation reads the planner, never writes it.
 - `teach/starter/`, `teach/solution/`: standalone greybox projects with the four exercise checks.
 
+### A10: final project (where it lives; see HANDOFF.md first)
+- **Every build run starts by reading `HANDOFF.md`** and rerunning every test it lists; it ends by rewriting it.
+- Save rules are CHANGE-BRIEF Part C. The store's default path is empty (saves nothing); only the title sets
+  `user://progress.json`. Save-touching tests run with `HOME="$PWD/../scratch-home"` (verified on this Mac, §0).
+- Export: macOS, Forward+, preset `godot/export_presets.cfg`; templates in
+  `~/Library/Application Support/Godot/export_templates/4.7.2.stable/`. Never commit `.godot/export_credentials.cfg`
+  or anything under `build/`.
+
 ## Current change
 
 @CHANGE-BRIEF.md

@@ -1,267 +1,265 @@
-# Change brief: Assignment 9, teach one game-AI technique (A9): goal-oriented action planning for Advay
+# Change brief: Assignment 10, final project — from brief to export
 
-*Revision 1, 2026-12-11, committed before the first build prompt.*
-*Authorship: Shriram chose the technique (GOAP for Advay) from options Claude laid out. Parts A–H are Shriram's,
-written with ChatGPT's help (SOURCES.md, Assignment 9) and placed by Claude as noted under each part. Claude wrote §0
-(project facts, each checked in the files), the headings and the notes marked as Claude's. Claude drafted D.2 and D.3
-from Shriram's D.1, G and H, and Shriram approved them before this commit. Claude chose no objective, rule, exercise,
-prediction or budget. Later changes go in dated revisions at the bottom; this text is not rewritten.*
+*Revision 1, 2026-12-19, committed before the first build run.*
+*Authorship: Shriram made the four decisions in §1 on 2026-12-19 by choosing from options Claude laid out. Parts A, E
+(predictions), F and G are Shriram's. Claude wrote §0 (project facts, each checked in the files or by running Godot),
+the headings, the facts under each part, and drafted B, C, D and H for Shriram to approve. Later changes go in dated
+revisions at the bottom; this text is not rewritten.*
 
-The A7 brief is at tag `a7` and archived in `design/briefs/CHANGE-BRIEF-A7.md`; earlier briefs are in `design/briefs/`.
-
----
-
-## 0. Project facts (Claude, checked 2026-12-11 at `1861179`)
-
-**Engine and loop.**
-- Godot 4.7.2.stable.official.ed1daf0bf, Forward+ (`godot/project.godot`); physics at the default 60 ticks/s.
-- `LoopState` (autoload, `godot/autoload/loop_state.gd`) owns the phase, the clock, the keys and knowledge:
-  - The night runs 8:00 PM to 5:55 AM in `NIGHT_REAL_SECONDS = 180` real seconds at 1×, ×8 while T is held
-    (`:21-25`).
-  - The clock advances in `LoopState._process`, the process tick, and stops while a dialogue is open (`:52-58`).
-  - Timeline events fire inside `_set_clock()` in order (`:164-175`).
-- `Story` (autoload) owns Hari's shown state and the dialogue (A7's authority table); it is not involved in Advay today.
-
-**How Advay decides today: he doesn't.** Advay is a timer event.
-- At `ADVAY_TIME` = 1:40 AM (`loop_state.gd:27`), `_set_clock()` sets `flags.ADVAY_DONE` and calls `_advay_arrives()`
-  (`:166-168`).
-- `_advay_arrives()` (`:177-185`): if `flags.KEYS_SAFE`, he is refused (`advay_arrived(false)`); otherwise
-  `keys_holder` becomes `"advay"`, `advay_arrived(true)` and `keys_exchanged` are emitted, and Hari learns `KNOW_KEYS`.
-- At `DAWN_TIME` = 5:50 AM, `_dawn()` (`:187-194`) checks one flag: `KEYS_SAFE` → `SAFE_DAWN`, otherwise `CRASH`.
-- `KEYS_SAFE` is set only by `ask_about_selvam()` (`:134-143`), available in loop ≥ 2 with both clues and before
-  1:40 (`:129-132`).
-- Presentation: `slice.gd` shows Advay only after 1:40 (`advay_present()`, `loop_state.gd:101-102`), places him at
-  the car on `advay_arrived` and shows the caption `advay_takes_keys` or `advay_refused` (`slice.gd:120-122`,
-  `dialogue.json:247-282`), then walks him between `ADVAY_AT_CAR` and `ADVAY_ON_DECK` (`slice.gd:17-18,140-143`).
-- Krishna and Manikandan stand in place. Manikandan's conversation is chosen by `manikandan_topic()` (`:107-119`).
-- There is no randomness anywhere in Advay's path.
-
-**Tests that pin Advay's behaviour today** (all must keep passing unchanged):
-- `test_loop_logic.gd:18-20`: after `ls.test_advance_to(ls.ADVAY_TIME)`, on the very next line,
-  `keys_holder == "advay"`, `KNOW_KEYS` is learned, and `manikandan_topic() == "mani_after_advay"`.
-- `test_loop_logic.gd:26`: without `KEYS_SAFE`, 5:50 → crash. `:35-40`: with `KEYS_SAFE`, 1:40 → keys stay with
-  Manikandan and dawn is safe.
-- `test_sound_triggers.gd:84-86,131-132`: the same two outcomes, with exact per-event sound counts
-  (`keys_exchanged` = 2 over the scripted two-loop run).
-- **Consequence:** whatever decides for Advay must reach the same outcome *within the same clock event*: the tests
-  read the result on the line after `test_advance_to(ADVAY_TIME)`, with no frames in between.
-
-**The story the code leaves out** (`design/input/STORY-BIBLE-v1.md` §6–7: Shriram's story; the bible marks Advay's
-details as drafted by Claude in A2, "name: Shriram; details Claude"):
-- Advay, Vastav's cousin: "Wants: to be the big man at the party. His flaw: ego. After the village boys make him look
-  small at midnight, he cannot let it go." (`:63-66`)
-- The night's chain (`:88-97`): 10:30 PM argument with Vastav → midnight bottles, Selvam humiliates him → 1:40 he
-  takes the keys from Manikandan and sends him to sleep → 4:45 rockets, the fire, Krishna burned → 5:30 he grabs
-  Krishna "to the hospital", drunk, on ECR → the crash. "One chain, not three tragedies."
-- The slice plays only the 1:40 and dawn links of that chain, so Advay's motive never reaches the player. The A8
-  review (instructor): "the game lives or dies on the story … Make the characters and what is at stake compelling
-  enough that the player wants to do another loop."
-
-**Input and debug keys.**
-- Actions are defined in code (`godot/logic/input_setup.gd:4-17`); there is no AI debug action yet.
-- Debug-only F10 (vsync) and F11 (A6 particles) exist (README "Controls").
-- Observed 2026-11-25 (scripted run, not yet checked by hand): the Esc that skips the intro can also pause the first
-  frame of the slice.
-
-**Is GOAP built into Godot?** No. Godot 4.7.2 has no planner, behaviour tree or utility system. `AStarGrid2D` /
-`AStar3D` search graphs of points, not world states, so the planner is written from scratch.
-
-**Source to cite.** Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers Conference 2006
-(paper and talk). Any other claim about a shipped game's AI is labelled as our own reading unless a source is cited.
-
-**Test wrapper.** `scripts/run-test.sh` is now the course's A9 version, which takes the project from `GODOT_PROJECT`
-(default `godot`) and names logs `logs/<project>_<test>_<rate>.log`. Baseline: `logs/a9-baseline/SUMMARY.txt`.
+The A9 brief is at tag `a9` and archived in `design/briefs/CHANGE-BRIEF-A9.md`; earlier briefs are in `design/briefs/`.
 
 ---
 
-## Part A — The technique
-*(Shriram's text, placed 2026-12-12 unchanged except one removal: "GDC Vault+1" after the reference, a citation label
-left over from ChatGPT.)*
+## 0. Project facts (Claude, checked 2026-12-19 at `b07faec`)
 
-GOAP (Goal-Oriented Action Planning) is a way of making NPCs decide what to do based on what they want to achieve. Each
-action has preconditions, effects and a cost. The AI finds the cheapest valid sequence of actions to achieve its goal.
+**Engine and machine.** Godot 4.7.2.stable.official.ed1daf0bf, Forward+ (`godot/project.godot:38`), on an Apple M1 Pro
+running macOS. The main scene is `res://scenes/intro.tscn`. Autoloads: `LoopState`, `Story`, `SoundBank`, `Controls`.
 
-Unlike a timer or a traditional state machine with predefined transitions, GOAP allows an NPC to adapt its decisions
-when the world changes without hardcoding every possible situation.
+**The flow today.**
+- `intro.tscn` (`godot/scenes/intro.gd`): a title screen and a four-panel motion comic.
+  - Enter, Space or E starts the comic or goes to the next panel. Esc skips to the game.
+  - The title is drawn, not built from Controls, so it has no buttons, focus or accessible names.
+- `slice.tscn`: the deck. `LoopState.begin_slice()` clears knowledge and starts loop 1.
+- **Pause:** P or Esc (`input_setup.gd:13`) toggles `get_tree().paused` (`controls.gd:19-20`, `loop_state.gd:94-96`).
+  The pause overlay is drawn with `draw_string` (`screen_cards.gd:102-105`), so it also has no buttons, focus or
+  accessible names.
+- **Ending:** a safe dawn leads to the end card. A crash resets to 8 PM of the next loop after 4 s.
 
-I want Advay's behaviour to be driven by his ego. After being humiliated by Selvam at midnight, he wants to prove that
-nobody can control him. Driving away is his way of reclaiming control. If Manikandan refuses to give him the keys,
-Advay retreats to the deck to save face.
+**What already survives a loop (in memory only).**
+- `LoopState.loop_index`, `knowledge` (`KNOW_SELVAM`, `KNOW_KEYS`) and `notes` (`loop_state.gd:34-36`) carry across
+  loops in one session.
+- `flags`, `keys_holder`, the clock and Advay's planner reset in `start_loop()` (`:79-90`).
+- Nothing is written to disk. There is no `user://` save anywhere in the game (searched 2026-12-19). The A8 pitch put
+  "no save system" under *Out* (`pitch/PROJECT-BRIEF.md:48`).
 
-This makes his personality visible through his actions rather than just through the story.
+**The GOAP element (A9) already runs in the real game, not only in scenario scenes.**
+- It lives in `godot/ai/`, is owned by `LoopState.advay_ai`, plans at the silent midnight event and acts at 1:40.
+- `slice.gd` adds the F9 view and walks a sulking Advay away sooner.
+- The tests that pin it are `test_a9_pins.gd`, `test_a9_goap.gd` and `test_a9_overlay.gd`.
+- The teaching projects `teach/starter` and `teach/solution` are standalone copies.
+- **The systems GOAP has never met:** a save that starts a night at loop N with knowledge already learned (no launch
+  path does that today), a menu that restarts a night mid-way, and an exported build.
 
-Reference: Jeff Orkin, Three States and a Plan: The A.I. of F.E.A.R., GDC 2006.
+**Where `user://` is on this machine** (checked with a headless script on 2026-12-19):
+- It is `~/Library/Application Support/Godot/app_userdata/Vidiyum Mun/`.
+- With `HOME=<scratch>`, it moves to `<scratch>/Library/Application Support/Godot/app_userdata/Vidiyum Mun/`. So the
+  HOME override works on this OS.
+- The real folder already holds `logs/`, `shader_cache/`, `vulkan/` and `objectdb_snapshots/`. Godot's own file log
+  writes `logs/` on *every* run, test or not, unless HOME is redirected. A "real save folder unchanged" check must
+  therefore look at the save file itself, not the whole folder.
 
-## Part B — The learner
-*(Shriram's text, placed 2026-12-12 unchanged.)*
+**Godot 4.7.2 API checked headless on 2026-12-19:**
+- `Button` has `accessibility_name` and `accessibility_description`.
+- `DirAccess.rename_absolute` exists.
 
-My intended learner is someone who has basic programming experience and understands functions, conditions and data
-structures. They should have a basic understanding of graph search but do not need experience implementing A*.
+**Export.**
+- **Before today:** no `export_presets.cfg` existed. The pitch's risk section (`pitch/PROJECT-BRIEF.md:56-58`) names
+  the missing templates and Gatekeeper blocking an unsigned app.
+- **Templates (Shriram's decision, §1):** `Godot_v4.7.2-stable_export_templates.tpz` was downloaded on 2026-12-19
+  (1,281,349,702 bytes, SHA-256 `f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011`). Only `macos.zip`
+  and `version.txt` were installed, in `~/Library/Application Support/Godot/export_templates/4.7.2.stable/`.
+- **Code that reads files directly**, which an export may not contain unless the preset includes them:
+  - `story_data.gd:9` reads `res://data/dialogue.json` with `FileAccess`. A `.json` file isn't an imported resource,
+    so the preset's include filter must list it.
+  - `sound_bank.gd:104` and `screen_cards.gd:31` fall back to `FileAccess.file_exists` for raw files.
 
-The tutorial assumes no prior knowledge of GOAP, GDScript or Godot's process tick.
+**Reproduction facts.**
+- 13 tracked `.gd` files have no `.uid` beside them; the `teach/` projects are clean. Among them:
+  - `godot/ai/advay_ai.gd`, `goap_action.gd` and `goap_planner.gd`;
+  - `scenes/hari_anim_state.gd`;
+  - the A7 and A9 tests.
+- `.gitignore` ignores `*.wav` and `*token*`.
+- There is no `a4` tag. The A4 GDD is `design/GAME-BIBLE.md`, approved by Shriram on 2026-10-19. `GDD.md`, `LICENSE`,
+  `HANDOFF.md` and `PERFORMANCE.md` don't exist yet.
 
-*Open (Shriram): confirm your friend's actual programming language, Godot experience and graph-search knowledge here.*
+**Tests today** (all must keep passing unchanged):
+- the 19 runs in `logs/a9-baseline/SUMMARY.txt`;
+- the A9 pins (11), rules (20) and overlay (9);
+- the 8 `teach/` check runs;
+- the cost scripts `cost_effects.gd` (A6) and `cost_goap.gd` (A9).
 
-## Part C — Learning objectives
-*(Shriram's four objectives, placed 2026-12-12 unchanged, in the order given. Claude copied the Exercise and Check
-columns from Part E, matching each objective to the exercise with the same number.)*
+**Brutalist.** The skills are installed at `../brutalist.art/skills/make/godot-waikthrough` (the folder's spelling;
+it also answers to `godot-walkthrough`) and `godot-gdd`.
 
-| # | After the tutorial, the learner can … | Exercise | Check |
-|---|---|---|---|
-| C1 | implement a planner that selects the lowest-cost valid action sequence. | E1 Planner search | Cheapest valid plan is selected |
-| C2 | define an action using preconditions and effects. | E2 Action definition | Keys are acquired only when Manikandan is not loyal |
-| C3 | trigger replanning when a relevant world-state fact changes. | E3 Replanning | Changing loyalty invalidates the existing plan |
-| C4 | display and inspect an NPC's planning decisions using a debug overlay. | E4 Debug overlay | F9 toggles the overlay and displays the correct planning state |
+---
 
-## Part D — Implementation specification
+## 1. Shriram's decisions (2026-12-19, chosen from options Claude worded)
 
-### D.1 Observable rules
-*(Shriram's text, placed 2026-12-12 unchanged; the tables and lists were tab-separated lines and are now Markdown.)*
+1. **Persisted data: loop progress.** Hari's memory survives a relaunch: the loop number, the clues learned and the
+   phone notes. The title offers Continue. This changes the A8 pitch's "no save system" (a ledger entry).
+2. **Export: macOS desktop, Forward+, with templates.** There is no renderer switch. Download the templates, export,
+   play the exported build and record its SHA-256. Aim for *export-ready*.
+3. **Front door: both.** A title menu (New night / Continue / Quit) and a pause menu (Resume / Restart night / Quit to
+   title), both real Buttons with focus set on open and accessible names.
+4. **The audit's predicted gap: continuing from a save.** When a night starts from saved loop progress instead of a
+   fresh launch, are Advay's beliefs and plan reset, or does something carry over from the previous night?
 
-I accept the proposed domain with one addition: SulkOnDeck as an explicit fallback action.
+## Part A — The element in the finished game
+*(Shriram's text, placed 2026-12-19 unchanged; ChatGPT helped paraphrase it, SOURCES.md.)*
 
-| Action | Preconditions | Effects | Cost |
-|---|---|---|---|
-| WalkToCar | None | At car | 1 |
-| TakeKeysFromCar | At car, keys in car | Has keys | 1 |
-| DemandKeysFromMani | At car, keys with Mani, Mani not loyal | Has keys | 2 |
-| Drive | Has keys | Departure committed | 1 |
-| SulkOnDeck | None | Saved face | 1 |
+GOAP now works in Vidiyum Mun through Advay's decisions around the car keys. At the 1:40 AM event, he can plan to get
+the keys and drive away, or replan and fall back to saving face when Manikandan refuses. For A10, I want that same
+behavior to work inside a game someone else can open, play, save, and continue without needing to understand the
+project. The menus, persistence, and export shouldn't change Advay's decisions, but they need to make the whole
+experience reliable.
 
-The key acquisition actions must also update the previous ownership of the keys.
+## Part B — Test contract
+*(Drafted by Claude; approved by Shriram on 2026-12-19: "Tests may read project resources and isolated test fixtures, but
+must not read or modify my real progress file or depend on my personal saved state.")*
 
-Advay initially plans after his humiliation at midnight and replans whenever a relevant fact changes. His key
-acquisition decision and its effects must complete within the 1:40 AM clock event. Driving is committed at that point,
-but the actual departure and crash remain at dawn.
+- **GOAP tests read only:**
+  - `LoopState.keys_holder`, `knowledge`, `loop_index`, `phase`, and the outcome signals;
+  - Advay's `goal_id()`, `plan_names()`, `plan_cost()`, `step`, `last_replan_reason` and `departure_committed`;
+  - the F9 label's `visible` and text.
+- **They never read:** the planner's open list or visited set, or any private `_` member.
+- **Time:** the clock is moved only by `test_advance_to()` with `test_hold_clock` set, and results are read on the line
+  after the event. Frame-counted suites run at `--fixed-fps 60`; the three wall-clock A2 suites run `realtime`.
+- **Save tests read only:**
+  - the bytes of the save file at an injected path;
+  - the public result of a load: `LoopState.loop_index`, `knowledge` and `notes`, plus the store's status (`ok`,
+    `missing`, `corrupt`, `newer`, `unwritable`);
+  - the real save file's existence, size and modified time before and after.
+- **Menu tests:** they press keys through `harness.gd` (`Input.parse_input_event`) and read only which control has
+  focus, buttons' `accessibility_name`, `get_tree().paused`, and the current scene's path.
+- **The player** is moved only by scripted key input, printed in the log as a fixture.
 
-**Loop 1**
-1. Walk to car
-2. Demand keys
-3. Commit to driving
-4. Crash at dawn
+## Part C — Save rules (written before any save code)
+*(Drafted by Claude from §1 and the assignment's four rules; approved by Shriram on 2026-12-19.)*
 
-Total action cost: 4
+- **What is saved:** loop progress only:
 
-**Loop 2 (KEYS_SAFE)**
-1. Evaluate world state
-2. Demand unavailable
-3. Fallback: sulk
-4. Safe dawn
+  | Field | Value |
+  |---|---|
+  | `loop` | int, 1–99 |
+  | `knowledge` | object mapping each of `KNOW_SELVAM` and `KNOW_KEYS` to a bool |
+  | `notes` | array of clue ids, each one of those two names, no repeats |
+  | `completed` | bool, true once a safe dawn has been reached |
 
-Fallback action cost: 1
+  Nothing about the current night is saved: not the clock, the keys or Advay's plan.
+- **Path and format:**
+  - The file is `user://progress.json`, UTF-8 JSON, one object.
+  - Its first field is `"version": 1` (an int).
+  - The game sets the real path at launch, from the title screen. The store's default path is empty, and an empty path
+    saves nothing. That makes test sessions safe by construction: a test saves only if it sets a path.
+- **When it saves:**
+  - when a loop starts (after a crash);
+  - when a clue is saved;
+  - at the safe dawn (`completed: true`).
+  
+  Never every frame.
+- **Loading order:**
+  1. Parse. If the file isn't a JSON object, it's *corrupt*.
+  2. Read `version` before any other field. If it's missing or not an int, it's *corrupt*. If it's greater than 1, it's
+     *newer*.
+  3. Only for version 1, validate every field above. If any field fails, the whole file is *corrupt*.
+  4. Only after the whole file passes, copy it into `LoopState`. Live state is never changed by a partial file.
+- **Each outcome:**
 
-The player sees Advay approach the car, demand the keys or retreat in frustration. F9 displays his current goal, plan,
-active step and last replanning reason.
+  | Outcome | What happens |
+  |---|---|
+  | Missing | No Continue button, no warning, a fresh night. |
+  | Corrupt | A warning on the title ("Saved progress couldn't be read, starting fresh"). Continue is hidden. The file is renamed to `progress.corrupt.json` before the next save writes a new one. Play continues. |
+  | Newer | A warning ("Progress was saved by a newer version"). Continue is hidden, and **saving is disabled for the whole session, so the newer file is never overwritten**, whatever else changes. Play continues. |
+  | Unwritable | One warning toast. Progress stays in memory for the session, and play continues. |
 
-**Shriram's decisions on two conflicts from Claude's fact check (2026-12-12; Shriram chose, Claude worded the
-options).** These take precedence over the lists above where they differ.
-1. **Where the keys are.** The code starts every loop with `keys_holder = "car"` (`loop_state.gd:41`), and Advay's
-   1:40 line asks Manikandan for them (`dialogue.json` D4a). Decision: the planner reads `"car"` as *keys with Mani*
-   (he is the driver, and the keys are in his car). The loop-1 plan (Walk → Demand → Drive, cost 4) stands.
-   TakeKeysFromCar appears only in Exercise 1's fixture, as the competing route. `keys_holder` and its values are
-   unchanged.
-2. **What Advay knows.** Decision: Advay plans from what he believes, and he doesn't know that Manikandan is loyal
-   until he asks. In loop 2, at 1:40, he demands the keys and is refused (`dialogue.json` D7a–c). He learns that
-   Manikandan is loyal, his plan is invalidated, and he replans to SulkOnDeck. All of this happens within the 1:40
-   clock event, and dawn is safe. Loop 2 therefore reads: Walk to car → Demand → refused → replan → sulk → safe dawn.
+- **Writing:**
+  1. Write the whole object to `progress.json.tmp`.
+  2. Close it.
+  3. Rename it over `progress.json` with `DirAccess.rename_absolute`.
+  4. If any step fails, the old file is left as it was and the result is *unwritable*.
+- **New night vs Continue:**
+  - **New night** clears progress and saves loop 1. If the file is *newer*, it saves nothing.
+  - **Continue** starts at 8 PM of the saved loop, with the saved knowledge and notes.
+  - **After `completed: true`,** the title shows Continue as "Replay from the last night".
+- **Test isolation, on this OS:**
+  - **Primary:** the empty default path above.
+  - **Backstop:** every test run uses `HOME=<repo>/../scratch-home`, which §0 checked moves `user://` on macOS.
+  - **Check:** a test records the real `progress.json` (existence, size, modified time) before and after the suite and
+    asserts it is unchanged.
 
-*Claude's note on the code (fact, not a rule):* no timeline event exists at midnight today. The events in
-`loop_state.gd:26-30` are at 1:20, 1:40, 3:00, 4:45 and 5:50. Planning "after his humiliation at midnight" therefore
-needs a new 12:00 AM event in `_set_clock()` that emits no sound or caption, so the existing per-event sound counts
-hold. `test_advance_to(ADVAY_TIME)` passes midnight first, so Advay's plan exists before the 1:40 event runs.
+## Part D — Export target and renderer
+*(Decision: Shriram, §1. Risk list: Claude.)*
 
-### D.2 Boundaries
-*(Drafted by Claude on 2026-12-12 from Shriram's D.1 and G and the project's standing rules in CLAUDE.md; approved by
-Shriram on 2026-12-12.)*
+- **Target and renderer:** macOS (Apple silicon), on Forward+ with Metal. Forward+ is what every earlier layer was
+  built and checked on, so no renderer switch is needed and no earlier feature is put at risk by one.
+- **Still at risk in an export (Claude's list, from §0):**
+  - `dialogue.json` must be included by the preset;
+  - raw-file fallbacks in `sound_bank.gd` and `screen_cards.gd`;
+  - Gatekeeper on an unsigned or ad-hoc-signed app;
+  - tests, previews and tools that shouldn't ship.
+- **The preset:** named "macOS". It excludes `tests/*`, `previews/*` and `tools/*`, includes `data/*.json`, and is
+  committed as `godot/export_presets.cfg`. `.godot/export_credentials.cfg` is never committed.
+- **State expected** *(Shriram's text, placed 2026-12-19 unchanged; ChatGPT helped paraphrase it, SOURCES.md.)*
 
-- All 19 existing baseline test runs (`logs/a9-baseline/SUMMARY.txt`) stay unchanged and pass (Part G).
-- `keys_holder` and its values (`car` / `manikandan` / `advay`) stay as they are. The 1:40 and dawn outcomes in §0
-  hold. `advay_arrived` and `keys_exchanged` are emitted as today, with the same per-event counts.
-- The `dialogue.json` lines D4a–c (`advay_takes_keys`) and D7a–c (`advay_refused`) stay unchanged.
-- The following stay untouched:
-  - Hari's movement, collision and input;
-  - `Story`'s state machine;
-  - the A7 authority table and its nodes (`WalkSheet`, `StartleRig`, `Animator`, `AnimState`).
-- `git diff --stat godot/shaders/` stays empty. A5 materials and A6 particle scenes stay untouched.
-- `scripts/run-test.sh` stays unchanged, as do the renderer, display, physics and autoload settings in
-  `project.godot`.
-- No randomness is added. The debug overlay is off by default, and F10 and F11 keep their current jobs.
+  My target is export-ready.
 
-### D.3 Evidence split
-*(Drafted by Claude on 2026-12-12 from Shriram's D.1, G and H; approved by Shriram on 2026-12-12.)*
+  I want to finish with a macOS build that launches properly, includes the dialogue, and allows the player to start or
+  continue a game. However, I won't call it fully verified until the exported application has been tested, preferably
+  on another Mac. If that doesn't happen, I'll report the actual result instead of claiming the export is complete.
 
-| Rule | Headless test or my eyes, and how |
+## Part E — Pitch ledger
+The "will exist" list, copied from `pitch/PROJECT-BRIEF.md:84-89`. Predictions and reasons *(Shriram's text, placed 2026-12-19 unchanged; ChatGPT helped paraphrase it, SOURCES.md.)*
+
+| A8 "will exist" item | Prediction | Reason |
+|---|---|---|
+| A macOS desktop export, opened by someone other than me. | Changed | I expect to produce and test the export locally, but another person's verification isn't guaranteed. |
+| On-screen controls in the first minute. | Delivered | This is achievable with a small controls screen or overlay, without changing gameplay. |
+| A whole-level profile on the M1 Pro, with the machine and the numbers. | Delivered | I expect to capture a real performance measurement of the whole level, not just the A6 particle effects. |
+| Polish that turns the slice into a finished level. | Changed | I can improve the presentation and fix obvious problems, but I don't want to claim the entire level is fully polished. |
+| A test report a stranger can rerun against the build's commit. | Delivered | I'll document the commands, environment, results, and limitations so someone else can repeat the checks. |
+| *(From "Out": "no save system", now replaced by loop progress, §1; Claude's row.)* | Changed | §1 decision 1. |
+
+## Part F — Predictions
+*(Shriram's text, placed 2026-12-19 unchanged; ChatGPT helped paraphrase it, SOURCES.md.)*
+
+1. **Continuing a night from a save.** I predict the audit will find at least one place where the restored story state
+   and GOAP state could disagree. My main concern is that loading during a night might replay an event or rebuild
+   Advay's plan from the wrong information. I'll check that key ownership, loop progress, and the outcome at dawn
+   remain consistent after loading.
+2. **Existing tests and persistence.** I expect the existing tests to use Godot's normal user:// location unless the
+   environment or save path is explicitly isolated. Since changing HOME redirects that location on this Mac, I want
+   tests to run with a temporary home and an empty save path by default. They shouldn't create or overwrite my actual
+   progress file. Godot logs are separate from the save-file check.
+3. **Fresh-clone import.** I expect a fresh clone to generate .godot import data and the missing .uid files for the 13
+   scripts identified in the audit. The UID files should be checked and committed where appropriate, while the
+   generated cache remains excluded. I'll verify that the imported project still runs the same tests.
+4. **Export commands.** I expect --export-release with the macOS preset to produce a runnable application, assuming the
+   preset and templates are correct. --export-pack should produce a .pck containing the game data, not a standalone
+   macOS application. I also predict that dialogue.json will be missing unless it is explicitly included in the export
+   configuration.
+
+*Claude's note on the code (fact, not a change):* under Part C, a save is only ever loaded at the start of a night
+(Continue starts at 8 PM of the saved loop); nothing loads mid-night. The save written at 1:40 comes from the
+`KNOW_KEYS` clue, so "save after 1:40, reload" in Part G means continuing the next launch from that file.
+
+## Part G — Predicted failure cases (at least three, each with how it will be checked)
+*(Shriram's text, placed 2026-12-19 unchanged; ChatGPT helped paraphrase it, SOURCES.md.)*
+
+| Predicted failure | How I'll check it |
 |---|---|
-| Loop 1: plan Walk → Demand → Drive, cost 4, keys to Advay | Headless test. Read on the line after `test_advance_to(ADVAY_TIME)`. |
-| Loop 2: demand refused → replan → SulkOnDeck inside the 1:40 event; keys stay with Manikandan; safe dawn | Headless test, same pattern, then advance to dawn. |
-| Advay plans at midnight | Headless test. A plan exists at 12:00 AM and none at 11:59 PM. |
-| Each replan records its reason | Headless test. Read the recorded reason after each fact change. |
-| Equal-cost plans resolve the same way every time | Headless test. Run the same scenario N times in fresh loops and compare the action lists. |
-| The midnight event adds no sound | Headless test. The existing `test_sound_triggers.gd` counts hold unchanged. |
-| F9 overlay: hidden by default, toggles, shows goal, plan, step and reason | Headless test. Send the key through `harness.gd` and read the label's `visible` and text. |
-| Budget: at most 0.5 ms per agent per frame with 4 agents (D.4) | Headless cost script using A6's method (`cost_effects.gd`). |
-| Advay approaches, demands and retreats, and reads as ego-driven | My eyes. Windowed play of loops 1 and 2, and the film capture. |
-| The overlay is readable at 4K | My eyes. The film capture. |
+| Loading a save causes an event to repeat or Advay to use the wrong plan | Save before and after the 1:40 AM event, reload, and compare the resulting states and dawn outcome. |
+| Tests accidentally modify my real save | Record the original progress.json hash and contents, run tests with isolated HOME, and confirm the original file is unchanged. |
+| Export launches but dialogue is missing | Inspect the exported data and play through a dialogue interaction in the exported app. |
+| Fresh clone creates missing UID files or fails resource references | Import from a clean clone and compare generated files and test results. |
+| Menu buttons work visually but are not accessible or behave incorrectly | Check accessibility_name values and test keyboard and mouse navigation. |
+| Whole-level performance is worse than the earlier effect-only measurements suggested | Profile the running level on the M1 Pro and record the measured results rather than estimating them. |
 
-### D.4 Budget
-*(Shriram's text, placed 2026-12-12 unchanged.)*
+## Part H — Run plan (Tool Orchestration)
+*(Drafted by Claude; approved by Shriram on 2026-12-19: "I want to verify that saving works before adding the menu
+flow, and that the existing GOAP behavior remains correct before packaging the game.")*
 
-- Current agents: 1
-- Maximum supported agents: 4
-- CPU budget per agent per frame: 0.5 ms
-- Combined AI budget: 2 ms
-- Target frame rate: 60 FPS
+Each run is a scoped `claude -p` session with the assignment's allowed-tools list. It starts by reading CLAUDE.md,
+this brief and HANDOFF.md and rerunning every test HANDOFF.md lists. It ends by writing HANDOFF.md. Between runs, the
+main session reads the final result event, the diff and HANDOFF.md, runs `godot --headless --path godot --import`,
+reruns every test through `scripts/run-test.sh` (save-touching ones with `HOME=../scratch-home`), and commits.
 
-Planning should happen when needed rather than every frame. This is a proposed budget, not a measured result.
+1. **Persistence:** `godot/logic/progress_store.gd`, owned by `LoopState` like `advay_ai`, so no new autoload is
+   needed. Tests cover the round trip, missing, corrupt, newer, unwritable, and the real file left unchanged.
+2. **Menus:** the title's Button menu (New night / Continue / Quit) and the pause menu (Resume / Restart night / Quit
+   to title). Focus is set on open, and every button has an accessible name. They replace the two drawn overlays.
+3. **GOAP in the finished game:** the audit for §1 decision 4 (`godot/audit/`). Then fix only what it finds, without
+   weakening any test.
+4. **Export:** the preset, `--export-pack` inspected, then `--export-release`, with the `.app` launched and played.
 
-## Part E — Exercise plan
-*(Shriram's text, placed 2026-12-12 unchanged; the failure messages, given as a separate list, are placed in the last
-column.)*
-
-| Exercise | Starter provides | Learner writes | Check asserts | Failure message for a typical wrong answer |
-|---|---|---|---|---|
-| 1. Planner search | World-state structure, search skeleton and basic action definitions | Lowest-cost search with visited-state tracking | Cheapest valid plan is selected | "Planner did not select the lowest-cost valid action sequence." |
-| 2. Action definition | Empty DemandKeysFromMani definition | Preconditions and effects | Keys are acquired only when Manikandan is not loyal | "Advay acquired the keys despite Manikandan being loyal, or failed to acquire available keys." |
-| 3. Replanning | World-state update hook | Plan invalidation, replanning and fallback selection | Changing loyalty invalidates the existing plan | "Advay continued using an invalid plan after the world state changed." |
-| 4. Debug overlay | UI container and F9 input binding | Planning information display and visibility logic | F9 toggles the overlay and displays the correct planning state | "Debug overlay does not reflect the current planning state." |
-
-All checks run through the actual game loop using the pinned clock. The first exercise can use a controlled action-data
-fixture with competing valid routes to verify cost selection. Each check must fail on the unfinished starter and pass on
-the completed solution.
-
-## Part F — Predicted learner challenges (at least three)
-*(Shriram's text, placed 2026-12-12 unchanged.)*
-
-1. Confusing preconditions with effects and changing the world state before an action executes.
-2. Choosing the shortest plan by action count instead of total cost.
-3. Treating an unreachable goal as an error instead of selecting a fallback goal.
-
-## Part G — Predicted implementation failures (at least three, each with the check that would catch it)
-*(Shriram's text, placed 2026-12-12 unchanged; the table was tab-separated.)*
-
-| Potential breakage | Check |
-|---|---|
-| Advay takes an additional frame to complete his decision. | Assert key ownership immediately after advancing to 1:40 AM. |
-| Equal-cost plans produce inconsistent results. | Repeat identical scenarios and verify deterministic action ordering. |
-| The debug overlay appears during normal gameplay. | Verify that it is hidden by default and toggles correctly with F9. |
-
-All 19 existing baseline test runs must remain unchanged and pass.
-
-## Part H — Short answers
-*(Shriram's answers, placed 2026-12-12 unchanged under the brief's questions. Shriram's message gave each question a
-shorter title.)*
-
-1. **Is the technique built into Godot? If so, what will the tutorial show underneath?**
-   No. The planner, action definitions, goal selection and replanning logic must be implemented manually.
-2. **On which clock does the AI decide, and what does that cost at your agent count?**
-   LoopState._process() because Advay's decisions depend on the existing game clock. The 1:40 AM decision must execute
-   synchronously within the clock event.
-   *Cost (Claude's cross-reference, approved by Shriram on 2026-12-12): see D.4. The budget is 0.5 ms per agent and
-   4 agents, 2 ms in total, at 60 fps; Advay plans only when needed.*
-3. **What makes the behaviour deterministic enough to test?**
-   Advay's planning uses no randomness, equal-cost plans use consistent action ordering, and tests control the clock
-   using test_advance_to.
-4. **Which objectives can a headless check verify, and which can only a real learner show?**
-   Automated tests can verify the functional outcomes of all four learning objectives. However, only the friend's
-   tryout can demonstrate whether the learner genuinely understands GOAP, can explain why a plan was chosen and can
-   independently apply the concepts to another NPC.
+This order puts persistence and the menu first because the audit's gap (continuing from a save) can't be probed
+until Continue exists. No renderer run is needed (Part D).

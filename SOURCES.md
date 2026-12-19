@@ -204,3 +204,15 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
   Claude agent and the main session). The narration voice is Kokoro (`am_onyx`), run locally.
 - **Source cited for the technique:** Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers
   Conference 2006.
+
+## Assignment 10 (final project: from brief to export)
+
+- **ChatGPT (same app model as A5–A9; the exact version wasn't noted):** helped Shriram paraphrase CHANGE-BRIEF.md
+  Parts A, D (expected state), E (predictions), F and G and the approvals of B, C and H (Shriram, 2026-12-19: "chatgpt
+  helped me paraphrase this prompt for better results"). The decisions in §1 were made by Shriram choosing from options
+  Claude worded.
+- **Claude Code (Claude Opus 5.5, Northeastern access):** wrote §0 of the brief (project facts, checked by running
+  Godot), drafted B, C, D's risk list and H, and placed Shriram's parts verbatim.
+- **Godot 4.7.2 export templates:** `Godot_v4.7.2-stable_export_templates.tpz` from the official 4.7.2-stable release
+  (MIT, Godot Engine contributors), SHA-256 `f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011`;
+  only `macos.zip` installed.
