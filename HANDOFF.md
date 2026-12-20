@@ -3,6 +3,158 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 9 (main session, 2026-12-20 ~18:05)
+
+- **Result events:** `success` (75 turns), then a resumed `success` (10 turns). The denials were `sed` and `grep`
+  reads. Excerpt: `evidence/a10/sessions/session-9-excerpt.md`.
+- **Import:** exited 0; the four portraits' `.import` files were generated and are committed. **Rerun**
+  (`logs/run9-gate`): **39 runs**, overall PASS. `test_a10_guests` 100/100; `test_assets_present` 70/70,
+  `test_a10_story` 99/99, `test_a10_layout` 43/43 and `test_a10_staging` 30/30 unchanged.
+- **The pause-menu warning** no longer appears in any log of the gate.
+
+## Run 9 — four talkable party guests, pause-menu anchor warning removed (2026-12-20)
+
+CHANGE-BRIEF Revision 7. Presentation and dispatch only. No new `LoopState` signal, no new `SoundBank`
+trigger, no change to LoopState, the GOAP planner, `progress_store.gd`, the menu flow, the export
+preset, Hari's state machine or flash timer, A5/A6/A7 files, `scripts/run-test.sh`,
+`scripts/run-all-tests.sh`, `godot/project.godot` or any `.gdshader`. `git diff --stat godot/shaders/`
+is empty.
+
+**Files changed** (4 edits, 1 new test file):
+
+- `godot/data/dialogue.json`: four new `speakers` entries (`nila` "Nila", `kk` "KK", `lakshmi`
+  "Lakshmi aunty", `disha` "Disha"); four new `conversations` entries `nila_talk` (N1-N3), `kk_talk`
+  (K1-K2), `lakshmi_talk` (L1-L2), `disha_talk` (D1-D2). Lines verbatim from Revision 7's table;
+  English-only lines carry `"gloss": ""`. Every pre-existing entry (speakers, conversations,
+  captions, clues, end_card, crash_card) is byte-identical.
+- `godot/autoload/story.gd`: `INTERACTABLES` extended to
+  `["manikandan", "krishna", "nila", "kk", "lakshmi", "disha"]`; `press_interact` match adds the
+  four new cases, each calling `start_conversation("<id>_talk")`. The state machine, `FLASH_SECONDS`,
+  the flash timer, `MIN_LINE_SECONDS`, `INTERACT_COOLDOWN`, `WHITEOUT_DELAY`, every existing
+  conversation and every pre-existing dispatch (Manikandan topic selector / Krish ambient variants)
+  are unchanged.
+- `godot/scenes/slice.gd`: new `const GUESTS` table (four entries: node name, texture path, height
+  and `Vector3` deck position) and `var guests: Array[Node3D]` populated at `_ready` by
+  `_build_guests()`. Each guest is a `Node3D` named `Nila` / `KK` / `Lakshmi` / `Disha` with a child
+  `Sprite` (`billboard_art.gd`, same preload as the existing NPCs) and a `blob_shadow` instance,
+  added as a child of the slice. `_nearest_interactable` iterates
+  `[manikandan, krishna] + guests` (same visibility and `INTERACT_RANGE` rules); `_tint_characters`
+  appends `[g, [g.get_node("Sprite")]]` pairs for each guest so the night/dawn tint path writes to
+  them with no change to the existing tint math. Nothing in `_process`, `_update_npcs`,
+  `_update_keys_icon`, `_update_lighting`, `_update_beat_staging`, `_on_loop_started`,
+  `_on_dawn_crash`, `_on_safe_dawn`, `_on_advay_arrived`, `_on_fire_glow`, `_on_clue_saved`,
+  `_on_keys_exchanged`, `_on_dialogue_closed`, any Rev 6 staging stage (Beats 1/B/C), the 1:40
+  walk-in, the headlights tween or the A7 authority table changed.
+- `godot/ui/pause_menu.gd`: dropped the explicit `size = get_viewport_rect().size` after
+  `set_anchors_and_offsets_preset(FULL_RECT)`. The preset is authoritative: with anchors (0,0,1,1)
+  and offsets (0,0,0,0), the Control fills the parent viewport every layout pass. Setting `size`
+  while the opposite anchors differed raised the "size overridden after _ready()" warning seen in
+  the real game log; the preset alone keeps the layout identical, and `test_a10_layout`'s pause
+  checks still pass unchanged (43/43). The dim/VBox, buttons, focus wiring and `_on_pause_changed`
+  are unchanged.
+- **New**: `godot/tests/test_a10_guests.gd` (100 checks, 8 groups). Uses `test_hold_clock`, frame
+  counts via `harness.gd`, `Input.parse_input_event` for key injection. Groups: (1) LoopState
+  signal list unchanged; (2) `Story.INTERACTABLES` holds Mani, Krish and the four guests; (3) each
+  guest exists as a slice child with the right texture, a `Sprite3D` and a blob-shadow
+  `MeshInstance3D`; (4) each guest is inside the deck interior rect `x ∈ (0, 26), z ∈ (-4, 4)` and
+  outside the pool and SUV colliders; (5) pairwise separation — each guest is ≥ 1.2 m from Hari
+  start, Mani, Krish, Advay-at-car and every other guest; (6) each guest is ≥ 1.2 m from the eight
+  sampled staging/walk-in segments (midnight walk-in and exit, 1:40 walk-in, Advay leaves,
+  Krish to rail, Beat C driver walk, Beat C Krish to SUV, Beat C driver to SUV); (7) moving Hari
+  next to each guest (position printed as a fixture) makes `_nearest_interactable` pick it and a
+  single `KEY_E` tap opens the matching `<id>_talk` with the brief's first line id
+  (N1 / K1 / L1 / D1); (8) `SoundBank.trigger_counts` captured before the four guest talks is
+  byte-identical afterwards (no guest conversation touches a sound trigger).
+
+**Guest positions chosen** (constants in `slice.gd`'s `GUESTS` table):
+
+| Guest | Position (x, 0, z) | Why that spot |
+|---|---|---|
+| `Nila` | `(24.0, 0, 3.0)` | Far east-front corner of the deck, 1 m from the Front wall and 2 m from the East wall — the photographer with the best angle on the beach backdrop. ~8.8 m from Krish; ~3.2 m from the nearest point on Advay's midnight exit route (12,3.6)→(23,0). |
+| `KK` | `(20.0, 0, -3.5)` | East-back corner, past the pool (pool ends at x=16). The startup founder is off to the side, talking shop. ~2.5 m from Lakshmi, ~13.8 m from Advay-at-car; ≥ 4.2 m from every staging segment. |
+| `Lakshmi` | `(17.5, 0, -3.5)` | East-middle-back, past the pool. The aunty sits by the back wall. ~4.7 m from Krish's start and the Beat-C Mani-walks diagonal to Krish; ≥ 2.9 m from Advay's post-1:40 leave path. |
+| `Disha` | `(2.5, 0, 3.0)` | West-front, clear of the SUV (SUV is at z ∈ [-3.15, -1.25]). The architecture student watches the deck from the quiet west end. ~4.7 m from Mani, ~5.4 m from Hari's start, ~5.3 m from both Advay's 1:40 walk-in and the Beat-C driver→SUV diagonal. |
+
+Each guest is reachable by Hari's normal walking inside `Deck/Bounds`: all four lie inside the
+interior rect, none is inside the pool or SUV colliders, and the paths from Hari's start avoid both
+colliders. Node names lower-case to the `Story.INTERACTABLES` ids
+(`Nila → "nila"`, `KK → "kk"`, `Lakshmi → "lakshmi"`, `Disha → "disha"`).
+
+**Exact commands and results** (counted from `exit=` lines in `SUMMARY.txt`, not estimated):
+
+```
+./scripts/run-all-tests.sh logs/run9-before                              # baseline, before any Rev 7 edit
+./scripts/run-all-tests.sh logs/run9-guests-only  test_a10_guests.gd     # new test only (diagnosed initial sort() bug)
+./scripts/run-all-tests.sh logs/run9-guests-only2 test_a10_guests.gd     # new test only, after .duplicate() fix
+./scripts/run-all-tests.sh logs/run9-after                               # final suite, after Rev 7 lands
+```
+
+- `logs/run9-before/SUMMARY.txt`: **38** `exit=` lines (34 game `exit=0`, 4 solution `exit=0`,
+  4 starter `exit=1` — expected: the teaching starter must fail on an assertion), overall **PASS**.
+  `error-grep hits (excluding starter logs): 0`.
+- `logs/run9-guests-only2/SUMMARY.txt`:
+  `test_a10_guests.gd exit=0  100 checks, 0 failed -> PASS`.
+- `logs/run9-after/SUMMARY.txt`: **39** `exit=` lines (35 game `exit=0`, 4 solution `exit=0`,
+  4 starter `exit=1`), overall **PASS**. The one new row is
+  `test_a10_guests.gd exit=0  100 checks, 0 failed -> PASS` (suite grew from 38 to 39).
+  `error-grep hits (excluding starter logs): 0`. Every other pre-existing test reports the
+  same check count as run 8's final suite:
+  `test_assets_present 70`, `test_audio_mix 10`, `test_sound_triggers 86`, `test_loop_logic 36`,
+  `test_slice_smoke 13`, `check_a3_assets 31`, `check_a3_selftest 17`, `test_night_skip 33` at
+  30/60/144, `test_materials 156`, `normal_map_check 11`, `test_footstep_scuff_config 128`,
+  `test_footstep_scuff_trigger 19`, `test_string_light_moths_config 255`,
+  `test_string_light_moths_controller 63`, `test_a7_pins 19`, `test_a7_clips_readback 147`,
+  `test_a7_state 102`, `test_a9_pins 11`, `test_a9_goap 20`, `test_a9_overlay 9`,
+  `test_a10_goap_continue 75`, `test_a10_layout 43`, `test_a10_menus 56`, `test_a10_props 12`,
+  `test_a10_save 132`, `test_a10_staging 30`, `test_a10_story 99`. `audit_goap_continue` still
+  reports `0 mismatches`.
+
+**Pause-menu warning check.** Every A10 suite's `godot_*_60fps.log` under `logs/run9-after/`
+reports `0` matches for `non-equal opposite anchors`, including the four logs that instantiate
+the pause menu via slice.tscn: `test_a10_guests`, `test_a10_layout`, `test_a10_menus`,
+`test_a10_props`, `test_a10_save`, `test_a10_staging`. The warning that run 8's gate flagged in
+the real game log (from `pause_menu.gd:21` setting `size` after a full-rect preset) is gone.
+
+**What a human must look at by eye** (headless draws nothing; these are the checks this run
+cannot make):
+- **Each guest reads as the right person.** Open `scenes/slice.tscn`, walk Hari to each of the
+  four deck positions above, and confirm the sprite is recognisable: Nila (camera / photographer
+  silhouette) at the east-front corner, KK (shirt / casual) at the east-back corner, Lakshmi
+  aunty (sari / shorter silhouette) next to KK, Disha (young / architect) at the west-front
+  corner. None should float or clip through the floor (shadows sit at y=0.015).
+- **Talking opens the right conversation.** Walk up to each guest, press E or Space. The
+  dialogue panel should open with N1 / K1 / L1 / D1 respectively. Advancing to the end should
+  close cleanly; Hari's flash states (NOTES / STARTLED / KEYS) never queue because no guest
+  line sets those.
+- **Guests don't block the Rev 6 staging.** Let midnight pass — Advay walks in along the rail
+  (past Lakshmi's spot but 2.9 m clear of her); at 4:45 Krish runs to his rail spot (clear of
+  the guests); at 5:25 the driver (Advay or Mani) and Krish walk to the SUV (clear). The guests
+  do not visibly obstruct any staged motion.
+- **Pause layout unchanged.** In the slice, press Esc or P. The full-screen dim and the Resume
+  / Restart / Quit box should sit centred on the viewport exactly as in run 7b (the test
+  verifies this headless-ly, but confirm by eye).
+- **Night-tint on the guests.** At 8 PM the guests read cool-blue like Hari and the existing
+  NPCs; between x=4..6 and x=19..21 they warm up under the string lights (Disha is east of 4,
+  KK and Lakshmi east of 19, Nila east of 21 — so KK and Lakshmi should pick up the warm tint
+  and Disha the cool tint). At dawn (5:50 onward) they turn warm like the others.
+
+**What is unverified in this run** (headless-only limits):
+- Every visual item in the look-check list above. The headless suite verifies existence,
+  texture paths, positions, bounds-inclusion, separation and the dispatch, but it draws
+  nothing.
+- The exported `.app` picking up the new `conversations` and `speakers` entries. The preset
+  already includes `data/*.json`, so no new include rule is needed; the next export run's pack
+  listing should show four new conversation hashes under `data/dialogue.json`.
+- Whole-level profile with four more billboards per frame — the four sprites + four blob
+  shadows add eight draw calls at most, all within the existing `_tint_characters` loop; not
+  re-profiled.
+
+**Tests to rerun** (one command; the runner picks up `test_a10_guests.gd` via the existing
+`test_a10_*.gd` glob):
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+```
+
 ## Gate after run 8 (main session, 2026-12-20 ~17:40)
 
 - **Result events:** `error_max_turns` (101 turns), then a resumed `success` (5 turns). One denial, a `ps` command.

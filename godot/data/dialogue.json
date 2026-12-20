@@ -9,6 +9,10 @@
 		"selvam": "Selvam",
 		"krishna": "Krish",
 		"vastav": "Vastav",
+		"nila": "Nila",
+		"kk": "KK",
+		"lakshmi": "Lakshmi aunty",
+		"disha": "Disha",
 		"narration": "",
 		"notes": "Notes"
 	},
@@ -242,6 +246,77 @@
 				"speaker": "krishna",
 				"text": "Enna da, adhukulla adichitiya? Chill pannu!",
 				"gloss": "What, already drunk? Chill!",
+				"hari_state": "TALK"
+			}
+		],
+		"nila_talk": [
+			{
+				"id": "N1",
+				"speaker": "nila",
+				"text": "Smile for 'the last night on the beach.' … Kidding. I'm not here for the party.",
+				"gloss": "",
+				"hari_state": "TALK"
+			},
+			{
+				"id": "N2",
+				"speaker": "nila",
+				"text": "That fence went up last year. Every post of it is in my camera roll now, with a timestamp.",
+				"gloss": "",
+				"hari_state": "TALK"
+			},
+			{
+				"id": "N3",
+				"speaker": "nila",
+				"text": "Whatever happens on that sand tonight, I'll have it on camera.",
+				"gloss": "",
+				"hari_state": "TALK"
+			}
+		],
+		"kk_talk": [
+			{
+				"id": "K1",
+				"speaker": "kk",
+				"text": "Hari, right? Engineering? Bro, I'm hiring. Equity, not salary.",
+				"gloss": "",
+				"hari_state": "TALK"
+			},
+			{
+				"id": "K2",
+				"speaker": "kk",
+				"text": "Advay owes me three lakhs. His dad cut him off. So I keep his glass full. He signs things when he's happy.",
+				"gloss": "",
+				"hari_state": "TALK"
+			}
+		],
+		"lakshmi_talk": [
+			{
+				"id": "L1",
+				"speaker": "lakshmi",
+				"text": "Vastav-oda paati indha paara-la village ponnungaloda sendhu kumbiduvaa. Appo fence-ae illa.",
+				"gloss": "Vastav's grandmother used to pray at that rock with the village women. There was no fence then.",
+				"hari_state": "TALK"
+			},
+			{
+				"id": "L2",
+				"speaker": "lakshmi",
+				"text": "Indha beach ellaarukkum dhaan, kanna.",
+				"gloss": "This beach belongs to everyone, dear.",
+				"hari_state": "TALK"
+			}
+		],
+		"disha_talk": [
+			{
+				"id": "D1",
+				"speaker": "disha",
+				"text": "You keep looking at the sea like it owes you something.",
+				"gloss": "",
+				"hari_state": "TALK"
+			},
+			{
+				"id": "D2",
+				"speaker": "disha",
+				"text": "Disha. Architecture. I came with Nila. I draw buildings that don't exist yet.",
+				"gloss": "",
 				"hari_state": "TALK"
 			}
 		]

@@ -1,0 +1,90 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28588377548> Story:<Node#29393683928> SoundBank:<Node#29746005466>
+[PASS] (a) overlay in slice   @CanvasLayer@90:<CanvasLayer#61018736579>
+[PASS] (a) dialogue panel in slice HUD   Dialogue:<Control#52915340968>
+[PASS] (a) LoopState.talking is true (amma_call_first open)   talking=true active_id=amma_call_first
+[PASS] (a) F9 shows overlay   true
+[PASS] (a) overlay panel bottom sits above the dialogue box top (y < 566)   panel_rect=[P: (16.0, 471.0), S: (575.0, 79.0)]
+[PASS] (a) overlay panel rect does not intersect the dialogue box rect   panel_rect=[P: (16.0, 471.0), S: (575.0, 79.0)] dlg=[P: (60.0, 566.0), S: (1160.0, 146.0)]
+[PASS] (a) overlay panel rect does not intersect the caption strip rect   panel_rect=[P: (16.0, 471.0), S: (575.0, 79.0)] caption=[P: (200.0, 200.0), S: (880.0, 62.0)]
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'this'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_progress (res://logic/progress_store.gd:39)
+       [1] refresh_progress (res://autoload/loop_state.gd:117)
+       [2] _title_warning_no_overlap (res://tests/test_a10_layout.gd:118)
+       [3] run (res://tests/test_a10_layout.gd:68)
+       [4] _goap_overlay_no_overlap (res://tests/test_a10_layout.gd:107)
+       [5] steps (res://tests/harness.gd:45)
+WARNING: progress: not a JSON object at user://a10_test/title_warning/progress.json
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] load_progress (res://logic/progress_store.gd:41)
+         [1] refresh_progress (res://autoload/loop_state.gd:117)
+         [2] _title_warning_no_overlap (res://tests/test_a10_layout.gd:118)
+         [3] run (res://tests/test_a10_layout.gd:68)
+         [4] _goap_overlay_no_overlap (res://tests/test_a10_layout.gd:107)
+         [5] steps (res://tests/harness.gd:45)
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'this'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_progress (res://logic/progress_store.gd:39)
+       [1] refresh_progress (res://autoload/loop_state.gd:117)
+       [2] _ready (res://scenes/intro.gd:49)
+       [3] _title_warning_no_overlap (res://tests/test_a10_layout.gd:120)
+       [4] run (res://tests/test_a10_layout.gd:68)
+       [5] _goap_overlay_no_overlap (res://tests/test_a10_layout.gd:107)
+       [6] steps (res://tests/harness.gd:45)
+WARNING: progress: not a JSON object at user://a10_test/title_warning/progress.json
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] load_progress (res://logic/progress_store.gd:41)
+         [1] refresh_progress (res://autoload/loop_state.gd:117)
+         [2] _ready (res://scenes/intro.gd:49)
+         [3] _title_warning_no_overlap (res://tests/test_a10_layout.gd:120)
+         [4] run (res://tests/test_a10_layout.gd:68)
+         [5] _goap_overlay_no_overlap (res://tests/test_a10_layout.gd:107)
+         [6] steps (res://tests/harness.gd:45)
+[PASS] (b) corrupt save: WarningLabel present   WarningLabel:<Label#67310192304>
+[PASS] (b) corrupt save: MenuBox present   MenuBox:<VBoxContainer#67125642875>
+[PASS] (b) corrupt save: warning text non-empty   Saved progress couldn't be read, starting fresh.
+[PASS] (b) corrupt save: warning visible   true
+[PASS] (b) WarningLabel rect does not intersect the 'Before Dawn' subtitle   warning=[P: (340.0, 576.0), S: (600.0, 40.0)] subtitle=[P: (0.0, 349.2), S: (1280.0, 24.0)]
+[PASS] (b) WarningLabel rect does not intersect the MenuBox   warning=[P: (340.0, 576.0), S: (600.0, 40.0)] menu=[P: (500.0, 403.2), S: (280.0, 150.0)]
+[PASS] (c) ControlsLabel present   ControlsLabel:<Label#69826774654>
+[PASS] (c) controls hint contains 'W' key for move_up   hint='Walk: A / Left / W / Up / S / Down / D / Right   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N'
+[PASS] (c) controls hint contains 'Up' key for move_up   hint='Walk: A / Left / W / Up / S / Down / D / Right   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N'
+[PASS] (c) controls hint contains 'A' key for move_left   hint='Walk: A / Left / W / Up / S / Down / D / Right   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N'
+[PASS] (c) controls hint contains 'Left' key for move_left   hint='Walk: A / Left / W / Up / S / Down / D / Right   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N'
+[PASS] (c) controls hint contains 'S' key for move_down   hint='Walk: A / Left / W / Up / S / Down / D / Right   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N'
+[PASS] (c) controls hint contains 'Down' key for move_down   hint='Walk: A / Left / W / Up / S / Down / D / Right   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N'
+[PASS] (c) controls hint contains 'D' key for move_right   hint='Walk: A / Left / W / Up / S / Down / D / Right   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N'
+[PASS] (c) controls hint contains 'Right' key for move_right   hint='Walk: A / Left / W / Up / S / Down / D / Right   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N'
+[PASS] (d) pause menu present in HUD   @Control@194:<Control#83047221156>
+[PASS] (d) Esc paused the tree   true
+[PASS] (d) pause menu visible   true
+[PASS] (d) pause menu size equals the viewport size   pm.size=(1280.0, 720.0) viewport=(1280.0, 720.0)
+[PASS] (d) pause menu VBox present   VBox:<VBoxContainer#83114330058>
+[PASS] (d) pause menu box centre is within 2 px of the viewport centre   centre=(640.0, 360.0) viewport_centre=(640.0, 360.0)
+[PASS] (d) pause menu box rect does not intersect the phone status bar rect   box_rect=[P: (441.0, 248.5), S: (398.0, 223.0)] status=[P: (14.0, 12.0), S: (300.0, 38.0)]
+[PASS] (d) Enter on Resume unpaused the tree   false
+[PASS] (e-safe) keys_holder=manikandan after ask   manikandan
+[PASS] (e-safe) Beat C S1 queued before dawn   queue=12 line={ "id": "M1", "speaker": "advay", "text": "Oi! Idhu yaaroda beach-nu theriyuma, bro? Go home, da!", "gloss": "Oi! Do you know whose beach this is, bro? Go home!" }
+[PASS] (e-safe) caption queue empty after safe_dawn   queue=0 line={  }
+[PASS] (e-crash) keys_holder=advay after 1:40   advay
+[PASS] (e-crash) Beat C C1/C2 queued before dawn   queue=13 line={ "id": "D4a", "speaker": "advay", "text": "Anna, keys kudunga. Morning naane drive pannikaren, bro. Neenga poi thoongunga.", "gloss": "Anna, give me the keys. I\'ll drive myself in the morning, bro. You go sleep." }
+[PASS] (e-crash) caption queue empty after dawn_crash   queue=0 line={  }
+[PASS] (f) just after 1:40 Advay is NOT at ADVAY_AT_CAR (he's walking in)   pos=(10.65333, 0.0, -0.5) at_car=(6.5, 0.0, -0.5)
+[PASS] (f) just after 1:40 Advay is near ADVAY_ARRIVE_FROM   pos=(10.65333, 0.0, -0.5) arrive_from=(10.7, 0.0, -0.5)
+[PASS] (f) after the walk-in Advay has reached ADVAY_AT_CAR   pos=(6.5, 0.0, -0.5) at_car=(6.5, 0.0, -0.5)
+[PASS] (f) arrival captions still on the strip after the walk-in   line={ "id": "D4b", "speaker": "manikandan", "text": "Sir, aana…", "gloss": "Sir, but…" } queue_size=7
+[PASS] (f) Advay still at ADVAY_AT_CAR while captions are showing   pos=(6.5, 0.0, -0.5) captions_pending=true
+[PASS] test script ran to completion   true
+
+test_a10_layout.gd: 43 checks, 0 failed -> PASS
+WARNING: 38 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 14 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -13,12 +13,14 @@ var quit_button: Button
 func _ready() -> void:
 	# The menu must respond while the tree is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# Run 7b: set_anchors_preset(FULL_RECT) by itself kept the Control at size (0, 0) because
+	# Run 7b: set_anchors_preset(FULL_RECT) alone kept the Control at size (0, 0) because
 	# _ready runs with the default (0,0,0,0) rect; the preset's anchors applied but the
 	# offsets stayed at the pre-preset values. set_anchors_and_offsets_preset forces both,
-	# and we explicitly stamp size from the viewport as a belt-and-braces.
+	# and that is enough: with full-rect anchors + zero offsets, the Control fills the
+	# parent viewport on every layout pass. Run 9: setting `size` here while the opposite
+	# anchors differ raised the "size overridden after _ready()" warning; the preset is
+	# authoritative, so we drop the belt-and-braces stamp.
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	size = get_viewport_rect().size
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
 	_build()

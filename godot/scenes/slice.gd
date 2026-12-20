@@ -108,6 +108,19 @@ const BEAT_A_MINUTES := 22 * 60 + 30            ## 10:30 PM: Vastav's plea, Adva
 # Run 7b (CHANGE-BRIEF Revision 5 amendment): Beat C moved from 29:30 to 29:25 so the two
 # captions (3.2 s each at 1x = ~21 game-minutes) finish before the 5:50 dawn/crash card.
 const BEAT_C_MINUTES := 29 * 60 + 25            ## 5:25 AM: the drive (variant by keys_holder)
+# CHANGE-BRIEF Revision 7: four party guests as talkable NPCs on the deck. Node names lower-case
+# to Story.INTERACTABLES ids; conversations are nila_talk / kk_talk / lakshmi_talk / disha_talk
+# (Story.press_interact dispatch). Positions are clear of Hari's start, Manikandan/SUV, Krish,
+# Advay's 1:40 walk-in path (ADVAY_ARRIVE_FROM → ADVAY_AT_CAR → ADVAY_ON_DECK), the Rev 6 staging
+# routes (midnight railing walk-in/exit, Krish's 4:45 run to rail, Beat C to the SUV) and the pool.
+const GUESTS := [
+	{"id": "Nila", "art": "res://assets/art/npc/nila.png", "height": 1.66, "pos": Vector3(24.0, 0, 3.0)},
+	{"id": "KK", "art": "res://assets/art/npc/kk.png", "height": 1.78, "pos": Vector3(20.0, 0, -3.5)},
+	{"id": "Lakshmi", "art": "res://assets/art/npc/lakshmi.png", "height": 1.55, "pos": Vector3(17.5, 0, -3.5)},
+	{"id": "Disha", "art": "res://assets/art/npc/disha.png", "height": 1.66, "pos": Vector3(2.5, 0, 3.0)},
+]
+
+var guests: Array[Node3D] = []
 
 func _ready() -> void:
 	hari.camera = rig.camera
@@ -116,6 +129,7 @@ func _ready() -> void:
 		n.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for npc in [manikandan, advay, krishna]:
 		npc.add_child(preload("res://scenes/blob_shadow.gd").new())
+	_build_guests()                                                    # Rev 7: four talkable guests on the deck
 	add_child(preload("res://scenes/environment_fill.gd").new())       # plinth, sand, compound wall (no void past the deck)
 	add_child(preload("res://scenes/a3_props.gd").new())               # CHANGE-BRIEF Rev 3: A3 Blender models placed in the slice
 	add_child(preload("res://ui/goap_debug_overlay.gd").new())         # A9: F9 shows Advay's goal, plan, step, last replan
@@ -172,12 +186,32 @@ func _process(delta: float) -> void:
 func _nearest_interactable() -> String:
 	var best := ""
 	var best_d := Spec.INTERACT_RANGE
-	for npc in [manikandan, krishna]:
+	var candidates: Array[Node3D] = [manikandan, krishna]
+	candidates.append_array(guests)                                      # Rev 7: four party guests are talkable like Mani/Krish
+	for npc in candidates:
 		var d := Vector2(npc.global_position.x - hari.global_position.x, npc.global_position.z - hari.global_position.z).length()
 		if npc.visible and d <= best_d:
 			best_d = d
 			best = npc.name.to_lower()
 	return best
+
+## Rev 7: four talkable billboard NPCs on the deck (Node3D + Sprite "Sprite" via billboard_art, blob shadow),
+## positioned clear of every existing NPC, Hari's start, the pool, SUV, the 1:40 walk-in and the Rev 6 staging
+## routes. Lower-case node name maps to Story.INTERACTABLES id; _tint_characters reads `guests` for the night tint.
+func _build_guests() -> void:
+	for info in GUESTS:
+		var root := Node3D.new()
+		root.name = info.id
+		root.position = info.pos
+		var sprite: Billboard = Billboard.new()
+		sprite.name = "Sprite"
+		sprite.art_path = info.art
+		sprite.height_m = info.height
+		sprite.placeholder_kind = String(info.id).to_lower()
+		root.add_child(sprite)
+		root.add_child(preload("res://scenes/blob_shadow.gd").new())
+		add_child(root)
+		guests.append(root)
 
 # --- LoopState signals -------------------------------------------------------------
 
@@ -491,7 +525,10 @@ func _tint_characters(m: float) -> void:
 	var t_dawn := clampf((m - 1740.0) / 60.0, 0.0, 1.0)
 	# Hari's A7 walk sheet and startled cutout parts take the same tint as his Sprite (modulate only, never keyed).
 	var hari_sprites := [hari.get_node("Sprite"), hari.get_node("WalkSheet"), hari.get_node("StartleRig/Root/Legs"), hari.get_node("StartleRig/Root/Waist/Torso")]
-	for pair in [[hari, hari_sprites], [manikandan, [manikandan_sprite]], [advay, [advay.get_node("Sprite")]], [krishna, [krishna.get_node("Sprite")]]]:
+	var pairs: Array = [[hari, hari_sprites], [manikandan, [manikandan_sprite]], [advay, [advay.get_node("Sprite")]], [krishna, [krishna.get_node("Sprite")]]]
+	for g in guests:
+		pairs.append([g, [g.get_node("Sprite")]])                        # Rev 7: guests get the same night/dawn tint as the existing NPCs
+	for pair in pairs:
 		var x: float = pair[0].global_position.x
 		var warm := smoothstep(4.0, 6.0, x) * (1.0 - smoothstep(19.0, 21.0, x))   # under the string lights
 		var lit := night.lerp(Color(1.0, 0.94, 0.84), warm * 0.85)

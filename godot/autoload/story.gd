@@ -15,7 +15,7 @@ signal dialogue_closed(conversation_id: String)
 const StoryData = preload("res://logic/story_data.gd")
 const STATES := ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
 const FLASH_SECONDS := {"NOTES": 1.5, "STARTLED": 1.2, "KEYS": 1.5}   ## brief states, queued over the base state
-const INTERACTABLES := ["manikandan", "krishna"]
+const INTERACTABLES := ["manikandan", "krishna", "nila", "kk", "lakshmi", "disha"]
 const INTERACT_COOLDOWN := 0.35     ## s after a dialogue closes before E can open another one
 const MIN_LINE_SECONDS := 0.15      ## a line stays up at least this long, so mashing can't skip it unseen
 const WHITEOUT_DELAY := 1.4         ## s from dawn_crash (headlights) to Hari's WHITEOUT image
@@ -89,6 +89,14 @@ func press_interact() -> void:
 				start_conversation(topic)
 		"krishna":
 			start_conversation("krishna_ambient_repeat" if _ls().loop_index >= 2 else "krishna_ambient")
+		"nila":
+			start_conversation("nila_talk")
+		"kk":
+			start_conversation("kk_talk")
+		"lakshmi":
+			start_conversation("lakshmi_talk")
+		"disha":
+			start_conversation("disha_talk")
 
 func move_choice(step: int) -> void:
 	var choices := current_choices()

@@ -1,0 +1,111 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28437382603> Story:<Node#29242688984> SoundBank:<Node#29595010522>
+[PASS] S state WALK exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S WALK -> clip 'walk_right' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S WALK -> clip 'walk_left' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state STARTLED exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S STARTLED -> clip 'startled' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state IDLE exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S IDLE -> clip 'hidden' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state TALK exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S TALK -> clip 'hidden' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state PHONE exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S PHONE -> clip 'hidden' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state NOTES exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S NOTES -> clip 'hidden' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state OVERHEAR exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S OVERHEAR -> clip 'hidden' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state KEYS exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S KEYS -> clip 'hidden' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state WHITEOUT exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S WHITEOUT -> clip 'hidden' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S state RELIEF exists in Story.STATES   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S RELIEF -> clip 'hidden' exists in Animator's library   ["hidden", "startled", "walk_left", "walk_right"]
+[PASS] S every Story state has a row in the state table   ["IDLE", "WALK", "TALK", "PHONE", "NOTES", "OVERHEAR", "STARTLED", "KEYS", "WHITEOUT", "RELIEF"]
+[PASS] S AnimState is the adapter script   
+[PASS] S load: PHONE shown -> 'hidden' assigned, old Sprite visible   ["PHONE", &"hidden"]
+[PASS] W D held -> WALK plays walk_right   ["WALK", &"walk_right"]
+[PASS] W WalkSheet shown, old Sprite and StartleRig/Root hidden   
+[PASS] W speed_scale = speed / 2.2 every frame (within one frame's acceleration)   0.06818184527484
+[PASS] W the clip's phase follows _travel (within 1.5 frames of walking, 0.055 m)   0.02666666639348
+[PASS] W WalkSheet frame = int(_travel / 0.42) % 4 (Part C start phase)   [3, 3.15916671454907]
+[PASS] W A held -> walk_left, flip_h true   walk_left
+[PASS] W released -> IDLE plays 'hidden', old Sprite visible again   ["IDLE", &"hidden"]
+[PASS] T loop 2: STARTLED plays 'startled' from its start   [&"startled", 0.01666666666667]
+[PASS] T StartleRig/Root shown, old Sprite and WalkSheet hidden   
+[PASS] T StartleRig mirrors with facing (left after walking left: scale.x = -1)   (-1.0, 1.0, 1.0)
+[PASS] T the clip ends and the flash ends within one frame of each other (two clocks)   [71, 71]
+[PASS] T after the clip, the recovered pose holds while STARTLED stays shown   (0.0, 0.0, 0.0)
+[PASS] T leaving STARTLED (to PHONE) plays 'hidden'   ["IDLE", &"hidden"]
+[PASS] E active (30 fps frame 6) -1 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E active (30 fps frame 6) -1 frame, E: clip not restarted (position advanced 2 frames)   [0.18333333333333, 0.21666666666667]
+[PASS] E active (30 fps frame 6) -1 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E active (30 fps frame 6) -1 frame, D: clip not restarted (position advanced 3 frames)   [0.18333333333333, 0.23333333333333]
+[PASS] E active (30 fps frame 6) -1 frame, P: paused, the clip holds its frame   [0.2, 0.2]
+[PASS] E active (30 fps frame 6) -1 frame, P: paused, the flash timer holds   [0.98333333333333, 0.98333333333333]
+[PASS] E active (30 fps frame 6) -1 frame, P: unpaused, the clip continues from where it held (no restart)   [0.2, 0.21666666666667]
+[PASS] E active (30 fps frame 6) +0 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E active (30 fps frame 6) +0 frame, E: clip not restarted (position advanced 2 frames)   [0.2, 0.23333333333333]
+[PASS] E active (30 fps frame 6) +0 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E active (30 fps frame 6) +0 frame, D: clip not restarted (position advanced 3 frames)   [0.2, 0.25]
+[PASS] E active (30 fps frame 6) +0 frame, P: paused, the clip holds its frame   [0.21666666666667, 0.21666666666667]
+[PASS] E active (30 fps frame 6) +0 frame, P: paused, the flash timer holds   [0.96666666666667, 0.96666666666667]
+[PASS] E active (30 fps frame 6) +0 frame, P: unpaused, the clip continues from where it held (no restart)   [0.21666666666667, 0.23333333333333]
+[PASS] E active (30 fps frame 6) +1 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E active (30 fps frame 6) +1 frame, E: clip not restarted (position advanced 2 frames)   [0.21666666666667, 0.25]
+[PASS] E active (30 fps frame 6) +1 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E active (30 fps frame 6) +1 frame, D: clip not restarted (position advanced 3 frames)   [0.21666666666667, 0.26666666666667]
+[PASS] E active (30 fps frame 6) +1 frame, P: paused, the clip holds its frame   [0.23333333333333, 0.23333333333333]
+[PASS] E active (30 fps frame 6) +1 frame, P: paused, the flash timer holds   [0.95, 0.95]
+[PASS] E active (30 fps frame 6) +1 frame, P: unpaused, the clip continues from where it held (no restart)   [0.23333333333333, 0.25]
+[PASS] E recovery (frame 18) -1 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E recovery (frame 18) -1 frame, E: clip not restarted (position advanced 2 frames)   [0.58333333333333, 0.61666666666667]
+[PASS] E recovery (frame 18) -1 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E recovery (frame 18) -1 frame, D: clip not restarted (position advanced 3 frames)   [0.58333333333333, 0.63333333333333]
+[PASS] E recovery (frame 18) -1 frame, P: paused, the clip holds its frame   [0.6, 0.6]
+[PASS] E recovery (frame 18) -1 frame, P: paused, the flash timer holds   [0.58333333333333, 0.58333333333333]
+[PASS] E recovery (frame 18) -1 frame, P: unpaused, the clip continues from where it held (no restart)   [0.6, 0.61666666666667]
+[PASS] E recovery (frame 18) +0 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E recovery (frame 18) +0 frame, E: clip not restarted (position advanced 2 frames)   [0.6, 0.63333333333333]
+[PASS] E recovery (frame 18) +0 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E recovery (frame 18) +0 frame, D: clip not restarted (position advanced 3 frames)   [0.6, 0.65]
+[PASS] E recovery (frame 18) +0 frame, P: paused, the clip holds its frame   [0.61666666666667, 0.61666666666667]
+[PASS] E recovery (frame 18) +0 frame, P: paused, the flash timer holds   [0.56666666666667, 0.56666666666667]
+[PASS] E recovery (frame 18) +0 frame, P: unpaused, the clip continues from where it held (no restart)   [0.61666666666667, 0.63333333333333]
+[PASS] E recovery (frame 18) +1 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E recovery (frame 18) +1 frame, E: clip not restarted (position advanced 2 frames)   [0.61666666666667, 0.65]
+[PASS] E recovery (frame 18) +1 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E recovery (frame 18) +1 frame, D: clip not restarted (position advanced 3 frames)   [0.61666666666667, 0.66666666666667]
+[PASS] E recovery (frame 18) +1 frame, P: paused, the clip holds its frame   [0.63333333333333, 0.63333333333333]
+[PASS] E recovery (frame 18) +1 frame, P: paused, the flash timer holds   [0.55, 0.55]
+[PASS] E recovery (frame 18) +1 frame, P: unpaused, the clip continues from where it held (no restart)   [0.63333333333333, 0.65]
+[PASS] E end (frame 36) -1 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E end (frame 36) -1 frame, E: clip not restarted (position advanced 2 frames)   [1.18333333333333, 1.2]
+[PASS] E end (frame 36) -1 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E end (frame 36) -1 frame, D: clip not restarted (position advanced 3 frames)   [1.18333333333333, 1.2]
+[PASS] E end (frame 36) -1 frame, P: paused, the clip holds its frame   [1.2, 1.2]
+[PASS] E end (frame 36) -1 frame, P: paused, the flash timer holds   [-1.0, -1.0]
+[PASS] E end (frame 36) -1 frame, P: unpaused, the clip continues from where it held (no restart)   [1.2, 1.2]
+[PASS] E end (frame 36) +0 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E end (frame 36) +0 frame, E: clip not restarted (position advanced 2 frames)   [1.2, 1.2]
+[PASS] E end (frame 36) +0 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E end (frame 36) +0 frame, D: clip not restarted (position advanced 3 frames)   [1.2, 1.2]
+[PASS] E end (frame 36) +0 frame, P: paused, the clip holds its frame   [1.2, 1.2]
+[PASS] E end (frame 36) +0 frame, P: paused, the flash timer holds   [-1.0, -1.0]
+[PASS] E end (frame 36) +0 frame, P: unpaused, the clip continues from where it held (no restart)   [1.2, 1.2]
+[PASS] E end (frame 36) +1 frame, E: shown state stays STARTLED   STARTLED
+[PASS] E end (frame 36) +1 frame, E: clip not restarted (position advanced 2 frames)   [1.2, 1.2]
+[PASS] E end (frame 36) +1 frame, D: Hari doesn't move (locked)   (0.0, 0.0, 0.0)
+[PASS] E end (frame 36) +1 frame, D: clip not restarted (position advanced 3 frames)   [1.2, 1.2]
+[PASS] E end (frame 36) +1 frame, P: paused, the clip holds its frame   [1.2, 1.2]
+[PASS] E end (frame 36) +1 frame, P: paused, the flash timer holds   [-1.0, -1.0]
+[PASS] E end (frame 36) +1 frame, P: unpaused, the clip continues from where it held (no restart)   [1.2, 1.2]
+[PASS] test script ran to completion   true
+
+test_a7_state.gd: 102 checks, 0 failed -> PASS
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 2 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
