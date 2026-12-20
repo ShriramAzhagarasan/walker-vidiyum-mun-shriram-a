@@ -27,6 +27,22 @@ const ADVAY_SULK_LEAVES_AFTER := 4.0       ## A9: refused, he retreats to the de
 const KEYS_MOVE_SECONDS := 0.6
 const CRASH_FLASH_SECONDS := 1.4
 const CRASH_WHITE_SECONDS := 1.2
+# CHANGE-BRIEF Revision 6: staging positions and speeds for the midnight, 4:45 and 5:25 beats. Presentation only.
+# Beach-side railing midpoint, in the camera's railing-zone framing; Advay walks in from along the rail (east),
+# the exit sends him back across the deck and out of view. Krish's rail spot sits straight forward from his start.
+const ADVAY_RAIL_SPOT := Vector3(12.0, 0, 3.6)
+const ADVAY_MIDNIGHT_FROM := Vector3(15.5, 0, 3.6)
+const ADVAY_MIDNIGHT_EXIT := Vector3(23.0, 0, 0.0)
+const KRISH_RAIL_SPOT := Vector3(15.5, 0, 3.6)
+const KRISHNA_START := Vector3(15.5, 0, 0.8)
+const MANIKANDAN_START := Vector3(5.2, 0, -0.9)
+const SUV_DRIVER_POS := Vector3(5.0, 0, -1.4)
+const SUV_PASSENGER_POS := Vector3(5.6, 0, -1.4)
+const NPC_WALK_SPEED := 1.4
+const KRISH_RUN_SPEED := 2.4
+const KRISH_WALK_BACK_SPEED := 0.7
+const BEAT1_RAIL_SECONDS := 9.6
+const HEADLIGHTS_STAGE_ENERGY := 3.0
 # Clock colour stops: [minutes, sky top, sky horizon, ambient, light colour, light energy].
 const SKY_KEYS := [
 	[1200.0, Color("1d1b4f"), Color("4a3f86"), Color("1c1a3a"), Color("8fa0ff"), 0.16],
@@ -72,6 +88,22 @@ var _beatC_shown := false
 # Run 7b: Advay's 1:40 approach. _advay_arriving is true while he walks from ADVAY_ARRIVE_FROM
 # to ADVAY_AT_CAR; leaving is gated on the arrival captions clearing from the strip too.
 var _advay_arriving := false
+# Rev 6: staged NPC movement state. Each stage drives the matching NPC in _update_npcs; the tweens
+# are owned here and killed in _on_loop_started so a new loop starts clean. No new signal is added.
+# Beat 1 (midnight): 0 idle, 1 walking in to rail, 2 held at rail, 3 walking back to exit, 4 done.
+# Beat B (4:45):    0 idle, 1 running to rail, 2 at rail, 3 walking back to start, 4 done.
+# Beat C (5:25):    0 idle, 1 driver walks to Krish, 2 driver+Krish walk to SUV, 3 done.
+var _advay_forced_visible := false
+var _beat1_stage := 0
+var _beat1_wait_t := 0.0
+var _beat1_lurched := false
+var _beatB_stage := 0
+var _beatB_jittered := false
+var _beatC_stage := 0
+var _beatC_driver: Node3D = null
+var _lurch_tween: Tween
+var _jitter_tween: Tween
+var _headlights_tween: Tween
 const BEAT_A_MINUTES := 22 * 60 + 30            ## 10:30 PM: Vastav's plea, Advay's retort
 # Run 7b (CHANGE-BRIEF Revision 5 amendment): Beat C moved from 29:30 to 29:25 so the two
 # captions (3.2 s each at 1x = ~21 game-minutes) finish before the 5:50 dawn/crash card.
@@ -110,11 +142,18 @@ func _process(delta: float) -> void:
 	_update_npcs(delta)
 	_update_keys_icon(delta)
 	_update_lighting()
+	_update_beat_staging(delta)
 	# Rev 4 Beat 1: the midnight humiliation caption strip, once per loop. ADVAY_PLANNED
 	# flips true inside LoopState._set_clock at ADVAY_PLAN_TIME and stays true for the loop.
 	if not _beat1_shown and LoopState.flags.get("ADVAY_PLANNED", false):
 		_beat1_shown = true
 		cards.show_caption("midnight_humiliation")
+		# Rev 6: start the midnight staging only if there's time before 1:40; a clock-jump that lands
+		# past ADVAY_TIME leaves the captions on the strip but doesn't stage any NPC movement.
+		if LoopState.clock_minutes < LoopState.ADVAY_TIME:
+			_beat1_stage = 1
+			_advay_forced_visible = true
+			advay.position = ADVAY_MIDNIGHT_FROM
 	# Rev 5 Beat A: 10:30 PM argument, once per loop. Clock is read, never written.
 	if not _beatA_shown and LoopState.clock_minutes >= BEAT_A_MINUTES:
 		_beatA_shown = true
@@ -122,7 +161,13 @@ func _process(delta: float) -> void:
 	# Rev 5 Beat C: 5:30 AM drive, once per loop; the variant depends on who holds the keys.
 	if not _beatC_shown and LoopState.clock_minutes >= BEAT_C_MINUTES:
 		_beatC_shown = true
-		cards.show_caption("drive_530_advay" if LoopState.keys_holder == "advay" else "drive_530_safe")
+		var advay_variant: bool = LoopState.keys_holder == "advay"
+		cards.show_caption("drive_530_advay" if advay_variant else "drive_530_safe")
+		# Rev 6: start Beat C staging. Driver walks to Krish, then both walk to the SUV.
+		_beatC_stage = 1
+		_beatC_driver = advay if advay_variant else manikandan
+		if advay_variant:
+			_advay_forced_visible = true
 
 func _nearest_interactable() -> String:
 	var best := ""
@@ -144,7 +189,16 @@ func _on_loop_started(_index: int) -> void:
 	hari.position = HARI_START
 	hari.velocity = Vector3.ZERO
 	hari.reset_physics_interpolation()               # teleport: don't interpolate from the old spot
+	# Rev 6: kill any staging tweens still running and reset sprite offsets/flips before repositioning.
+	_kill_tween(_lurch_tween); _lurch_tween = null
+	_kill_tween(_jitter_tween); _jitter_tween = null
+	_kill_tween(_headlights_tween); _headlights_tween = null
+	_reset_sprite(advay.get_node("Sprite"))
+	_reset_sprite(krishna.get_node("Sprite"))
+	_reset_sprite(manikandan_sprite)
 	advay.position = ADVAY_AT_CAR
+	krishna.position = KRISHNA_START                 # Rev 6 Beat B may have moved him
+	manikandan.position = MANIKANDAN_START           # Rev 6 Beat C may have moved him
 	_keys_path.clear()
 	_beat1_shown = false
 	_beat3_shown = false
@@ -152,6 +206,14 @@ func _on_loop_started(_index: int) -> void:
 	_beatB_shown = false
 	_beatC_shown = false
 	_advay_arriving = false
+	_advay_forced_visible = false
+	_beat1_stage = 0
+	_beat1_wait_t = 0.0
+	_beat1_lurched = false
+	_beatB_stage = 0
+	_beatB_jittered = false
+	_beatC_stage = 0
+	_beatC_driver = null
 	rig.snap()
 
 func _on_dialogue_closed(id: String) -> void:
@@ -178,6 +240,11 @@ func _on_advay_arrived(took_keys: bool) -> void:
 	# _update_npcs drives the walk at the existing 1.4 m/s; he reaches the car in ~3 real seconds.
 	advay.position = ADVAY_ARRIVE_FROM
 	_advay_arriving = true
+	# Rev 6: if the midnight staging is still running (clock-jump case), end it now so the 1:40
+	# walk-in owns Advay cleanly. In normal play Beat 1 has already finished by this point.
+	if _beat1_stage in [1, 2, 3]:
+		_beat1_stage = 4
+		_advay_forced_visible = false
 	cards.show_caption("advay_takes_keys" if took_keys else "advay_refused")
 
 ## Rev 5 Beat B: 4:45 AM rockets/fire captions ride the existing fire_glow signal (one per loop).
@@ -186,9 +253,13 @@ func _on_fire_glow() -> void:
 		return
 	_beatB_shown = true
 	cards.show_caption("fire_445")
+	# Rev 6: start Beat B staging (Krish runs to the rail, recoils on B3, walks back slowly).
+	_beatB_stage = 1
 
 func _on_dawn_crash() -> void:
 	# visual twins: headlight sweep from the SUV, camera shake, then the white-out
+	# Rev 6: kill the staging headlights tween first so it doesn't fight the crash sweep's ramp to 14.0.
+	_kill_tween(_headlights_tween); _headlights_tween = null
 	rig.shake = CRASH_FLASH_SECONDS
 	whiteout.play_crash(CRASH_FLASH_SECONDS, CRASH_WHITE_SECONDS)
 	cards.clear_captions()                                               # Run 7b: no night caption may outlive its night
@@ -206,21 +277,146 @@ func _on_safe_dawn() -> void:
 func _update_npcs(delta: float) -> void:
 	var on_phone: bool = LoopState.manikandan_on_phone()
 	manikandan_sprite.set_art("res://assets/art/npc/manikandan_phone.png" if on_phone else "res://assets/art/npc/manikandan.png", "phone" if on_phone else "")
-	advay.visible = LoopState.advay_present()
-	if advay.visible:
-		# Run 7b (A9 D.1 amendment): first, if he's walking in from ADVAY_ARRIVE_FROM, finish
-		# the approach (same 1.4 m/s as his existing walk between the car and the deck).
-		if _advay_arriving:
-			advay.position = advay.position.move_toward(ADVAY_AT_CAR, 1.4 * delta)
-			if advay.position.distance_to(ADVAY_AT_CAR) < 0.02:
-				_advay_arriving = false
-			return
-		# A9: refused and sulking, he turns away from the car sooner (reads the planner, never writes it).
-		var after: float = ADVAY_SULK_LEAVES_AFTER if LoopState.advay_ai.sulking() else ADVAY_LEAVES_CAR_AFTER
-		# Run 7b: don't start walking back to the deck while the arrival captions are still on the strip.
-		var captions_pending: bool = _advay_arrival_captions_pending()
-		var leave: bool = not captions_pending and LoopState.clock_minutes >= LoopState.ADVAY_TIME + after
-		advay.position = advay.position.move_toward(ADVAY_ON_DECK if leave else ADVAY_AT_CAR, 1.4 * delta)
+	# Rev 6: advay may be forced visible for the midnight staging even before his 1:40 arrival.
+	advay.visible = LoopState.advay_present() or _advay_forced_visible
+	_update_advay(delta)
+	_update_krishna(delta)
+	_update_manikandan(delta)
+
+## Rev 6: Advay's movement, prioritised: Beat C (drive) > Beat 1 (midnight) > the existing 1:40 arrival/leave logic.
+func _update_advay(delta: float) -> void:
+	if _beatC_stage > 0 and _beatC_driver == advay:
+		_tick_beatC(advay, SUV_DRIVER_POS, delta)
+		return
+	if _beat1_stage == 1:
+		if _step_toward(advay, ADVAY_RAIL_SPOT, NPC_WALK_SPEED, delta):
+			_beat1_stage = 2
+			_beat1_wait_t = 0.0
+		return
+	if _beat1_stage == 2:
+		return                                                           # held at rail; wait timer ticks in _update_beat_staging
+	if _beat1_stage == 3:
+		if _step_toward(advay, ADVAY_MIDNIGHT_EXIT, NPC_WALK_SPEED, delta):
+			_beat1_stage = 4
+			_advay_forced_visible = false
+		return
+	if not advay.visible:
+		return
+	# Run 7b (A9 D.1 amendment): first, if he's walking in from ADVAY_ARRIVE_FROM, finish
+	# the approach (same 1.4 m/s as his existing walk between the car and the deck).
+	if _advay_arriving:
+		advay.position = advay.position.move_toward(ADVAY_AT_CAR, 1.4 * delta)
+		if advay.position.distance_to(ADVAY_AT_CAR) < 0.02:
+			_advay_arriving = false
+		return
+	# A9: refused and sulking, he turns away from the car sooner (reads the planner, never writes it).
+	var after: float = ADVAY_SULK_LEAVES_AFTER if LoopState.advay_ai.sulking() else ADVAY_LEAVES_CAR_AFTER
+	# Run 7b: don't start walking back to the deck while the arrival captions are still on the strip.
+	var captions_pending: bool = _advay_arrival_captions_pending()
+	var leave: bool = not captions_pending and LoopState.clock_minutes >= LoopState.ADVAY_TIME + after
+	advay.position = advay.position.move_toward(ADVAY_ON_DECK if leave else ADVAY_AT_CAR, 1.4 * delta)
+
+## Rev 6: Krish's movement. Beat C (walk to SUV) takes priority over Beat B (rail / return).
+func _update_krishna(delta: float) -> void:
+	if _beatC_stage == 2:
+		_step_toward(krishna, SUV_PASSENGER_POS, NPC_WALK_SPEED, delta)
+		return
+	if _beatC_stage == 1:
+		return                                                           # waiting for the driver to reach him
+	if _beatB_stage == 1:
+		if _step_toward(krishna, KRISH_RAIL_SPOT, KRISH_RUN_SPEED, delta):
+			_beatB_stage = 2
+		return
+	if _beatB_stage == 2:
+		return                                                           # held at rail; jitter + transition handled in _update_beat_staging
+	if _beatB_stage == 3:
+		if _step_toward(krishna, KRISHNA_START, KRISH_WALK_BACK_SPEED, delta):
+			_beatB_stage = 4
+
+## Rev 6: Manikandan's movement. He only moves for Beat C's safe variant (he becomes the driver).
+func _update_manikandan(delta: float) -> void:
+	if _beatC_stage > 0 and _beatC_driver == manikandan:
+		_tick_beatC(manikandan, SUV_DRIVER_POS, delta)
+
+## Rev 6: Beat C per-driver tick. Stage 1 walks the driver to Krish's current spot; stage 2 walks both
+## of them to the SUV. On both arriving, the SUV headlights' light_energy tweens up. The crash sweep
+## (if the night ends in a crash) kills this tween and ramps energy to 14.0 unchanged.
+func _tick_beatC(driver: Node3D, driver_target: Vector3, delta: float) -> void:
+	if _beatC_stage == 1:
+		var approach := krishna.position
+		approach.x -= 0.6                                                # stand beside Krish, not on top of him
+		if _step_toward(driver, approach, NPC_WALK_SPEED, delta):
+			_beatC_stage = 2
+		return
+	if _beatC_stage == 2:
+		var driver_arrived := _step_toward(driver, driver_target, NPC_WALK_SPEED, delta)
+		if driver_arrived and krishna.position.distance_to(SUV_PASSENGER_POS) < 0.1:
+			_beatC_stage = 3
+			_raise_headlights()
+
+## Rev 6: once-per-frame updates for the staging timers and sprite tweens.
+func _update_beat_staging(delta: float) -> void:
+	# If the 1:40 event has fired (jump-the-clock in tests), end any still-running midnight staging.
+	if LoopState.flags.get("ADVAY_DONE", false) and _beat1_stage in [1, 2, 3]:
+		_beat1_stage = 4
+		_advay_forced_visible = false
+	# Beat 1 lurch: fire when M1 is on the strip (he lurches forward in a throw).
+	if _beat1_stage in [1, 2] and not _beat1_lurched:
+		if String(cards.caption_line.get("id", "")) == "M1":
+			_beat1_lurched = true
+			_play_advay_lurch()
+	# Beat 1 hold-at-rail timer: after a wait roughly spanning M1..M3, start walking back.
+	if _beat1_stage == 2:
+		_beat1_wait_t += delta
+		if _beat1_wait_t >= BEAT1_RAIL_SECONDS:
+			_beat1_stage = 3
+	# Beat B jitter: fire when B3 is on the strip (recoil + shake), then start walking back.
+	if _beatB_stage == 2 and not _beatB_jittered:
+		if String(cards.caption_line.get("id", "")) == "B3":
+			_beatB_jittered = true
+			_play_krish_jitter()
+			_beatB_stage = 3
+
+## Rev 6: move an NPC toward target at `speed` m/s; flip its sprite along x the way billboard_art's
+## flip_h convention does. Returns true if the NPC is within 0.02 m of the target.
+func _step_toward(npc: Node3D, target: Vector3, speed: float, delta: float) -> bool:
+	var before := npc.position
+	npc.position = npc.position.move_toward(target, speed * delta)
+	var dx := npc.position.x - before.x
+	if absf(dx) > 0.0001:
+		(npc.get_node("Sprite") as Sprite3D).flip_h = dx < 0.0
+	return npc.position.distance_to(target) < 0.02
+
+func _play_advay_lurch() -> void:
+	_kill_tween(_lurch_tween)
+	var sprite: Sprite3D = advay.get_node("Sprite")
+	sprite.offset = Vector2.ZERO
+	_lurch_tween = create_tween()
+	_lurch_tween.tween_property(sprite, "offset:y", -24.0, 0.12)
+	_lurch_tween.tween_property(sprite, "offset:y", 0.0, 0.22)
+
+func _play_krish_jitter() -> void:
+	_kill_tween(_jitter_tween)
+	var sprite: Sprite3D = krishna.get_node("Sprite")
+	sprite.offset = Vector2.ZERO
+	_jitter_tween = create_tween()
+	for i in 6:
+		var ox: float = 8.0 if i % 2 == 0 else -8.0
+		_jitter_tween.tween_property(sprite, "offset:x", ox, 0.07)
+	_jitter_tween.tween_property(sprite, "offset:x", 0.0, 0.1)
+
+func _raise_headlights() -> void:
+	_kill_tween(_headlights_tween)
+	_headlights_tween = create_tween()
+	_headlights_tween.tween_property(headlights, "light_energy", HEADLIGHTS_STAGE_ENERGY, 0.6)
+
+func _reset_sprite(sprite: Sprite3D) -> void:
+	sprite.flip_h = false
+	sprite.offset = Vector2.ZERO
+
+func _kill_tween(t: Tween) -> void:
+	if t != null and t.is_valid():
+		t.kill()
 
 ## Run 7b: true while any of D4a-c (took keys) or D7a-c (refused) is on the strip or queued.
 ## Used by _update_npcs to hold Advay at the car until his 1:40 exchange has finished speaking.

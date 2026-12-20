@@ -23,6 +23,10 @@ Task: CHANGE-BRIEF Revision 7, exactly as written. Add the four guests as talkab
    and not on the staging/walk-in paths (sample the path segments); walking Hari next to each (set position as a
    printed fixture) makes _nearest_interactable pick it and pressing E opens its conversation with the brief's first
    line; LoopState signal list and SoundBank.trigger_counts unchanged by talking to them.
+5. Also remove the runtime warning "Nodes with non-equal opposite anchors will have their size overridden after
+   _ready()" raised from godot/ui/pause_menu.gd:21 (set the full-rect preset without also setting size directly, or
+   set size deferred), keeping the layout identical: test_a10_layout's pause checks must still pass unchanged. Check that
+   no WARNING from pause_menu.gd remains in the test logs.
 What must not change: every existing test and expected value (test_assets_present, test_a10_story, test_a10_staging,
 test_a10_layout, test_a9_*, test_slice_smoke, test_sound_triggers); LoopState; Advay's planner; the A7 authority table
 (Hari); save, menus, export preset; A5/A6 files; run-test.sh; project.godot; any .gdshader.

@@ -3,6 +3,105 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 8 (main session, 2026-12-20 ~17:40)
+
+- **Result events:** `error_max_turns` (101 turns), then a resumed `success` (5 turns). One denial, a `ps` command.
+  Excerpt: `evidence/a10/sessions/session-8-excerpt.md`.
+- **Import:** exited 0. **Rerun** (`logs/run8-gate`): **38 runs**, overall PASS. `test_a10_staging` 30/30;
+  `test_a10_layout` 43/43 and `test_a10_story` 99/99 unchanged.
+- **The real save folder:** `progress.json` now exists there, written at 17:13:55 with `loop 3, KNOW_KEYS`. That is
+  **Shriram's own play session**: his 16:55 screenshot was loop 2 on the keys path, and the real `logs/godot.log` shows
+  a game launch at 17:05. All test runs use `HOME=../scratch-home`. This is real-play evidence of the save working.
+- **The real game log** shows `WARNING: Nodes with non-equal opposite anchors will have their size overridden after
+  _ready()` from `pause_menu.gd:21` (run 7b's size fix). It's harmless to the layout, which `test_a10_layout` checks,
+  but run 9 removes the warning.
+
+## Run 8 — staging the midnight, 4:45 and 5:25 beats with the existing characters (2026-12-20)
+
+CHANGE-BRIEF Revision 6. Presentation only. No new `LoopState` signal, no new `SoundBank` trigger,
+no change to `dialogue.json`, Story, LoopState, the GOAP planner, A5/A6/A7 files, the pause menu,
+`progress_store.gd`, the export preset, `scripts/run-test.sh`, `scripts/run-all-tests.sh`,
+`godot/project.godot` or any `.gdshader`. Every existing test's expectations are byte-identical.
+
+**Files changed** (1 edit, 1 new test file):
+
+- `godot/scenes/slice.gd`: Rev 6 constants and state (positions, speeds, stage flags, Tween refs);
+  `_on_loop_started` resets every staged NPC to its scene-file start position, kills every staging
+  Tween and clears the stage flags; `_on_fire_glow` also sets `_beatB_stage = 1`; `_on_dawn_crash`
+  kills `_headlights_tween` before the crash sweep so the ramp to 14.0 is unchanged;
+  `_on_advay_arrived` cancels any still-running midnight staging so the 1:40 walk-in from
+  `ADVAY_ARRIVE_FROM → ADVAY_AT_CAR` is untouched. `_process` adds `_update_beat_staging(delta)` and
+  starts Beat 1 staging only when `clock_minutes < ADVAY_TIME` (so a clock-jump past 1:40 queues the
+  captions without staging movement). `_update_npcs` is split into `_update_advay`,
+  `_update_krishna`, `_update_manikandan`, each with staging priority (Beat C > Beat 1 > the
+  existing 1:40 arrival/leave logic for Advay; Beat C > Beat B for Krish). `_tick_beatC` walks the
+  driver to Krish then both to the SUV and tweens the Headlights' `light_energy` to 3.0; the crash
+  tween still ramps to 14.0 from whatever value this left. `_step_toward` flips the sprite's
+  `flip_h` along the walking direction the way `billboard_art.gd` exposes it. Sprite lurch (Advay,
+  on M1) and jitter (Krish, on B3) are offset-Tweens on `Sprite3D.offset` so the fixed-Y billboard
+  doesn't fight them.
+- **New**: `godot/tests/test_a10_staging.gd` (30 checks, 7 groups). Uses `test_hold_clock`, frame
+  counts, `test_advance_to` for events. Groups: (1) midnight — Advay forced visible, spawns at
+  `ADVAY_MIDNIGHT_FROM`, reaches `ADVAY_RAIL_SPOT`, is hidden again before 1:40;
+  (2) 1:40 walk-in still starts at `ADVAY_ARRIVE_FROM` and reaches `ADVAY_AT_CAR` after the same
+  ~3.33 s as test_a10_layout (f); (3) 4:45 — Krish reaches the rail, `FireLight.light_energy` rises
+  above its pre-4:45 value, Krish walks back to his start; (4) 5:25 L1 crash path — Advay and Krish
+  end within 4 m of the SUV, Headlights energy > 0; (5) 5:25 L2 safe path — Manikandan (driver when
+  keys are safe) and Krish end near the SUV, Headlights energy > 0; (6) new loop starts return
+  Advay, Krish and Manikandan to their scene-file positions, Headlights back to 0; (7)
+  `SoundBank.trigger_counts` and the `LoopState` signal list are unchanged across the new staging.
+
+**Positions chosen** (constants on `slice.gd`):
+
+| Const | Value | What it is |
+|---|---|---|
+| `ADVAY_RAIL_SPOT` | `(12.0, 0, 3.6)` | Beach-side railing midpoint; the railing-zone camera's framing centre, between Hari's spawn (7.5) and Krish's spot (15.5). |
+| `ADVAY_MIDNIGHT_FROM` | `(15.5, 0, 3.6)` | He walks in from along the rail, ~3.5 m east of `ADVAY_RAIL_SPOT`. |
+| `ADVAY_MIDNIGHT_EXIT` | `(23.0, 0, 0.0)` | Storms back across the deck and out of view; he's hidden on arrival. |
+| `KRISH_RAIL_SPOT` | `(15.5, 0, 3.6)` | Straight forward from Krish's start (same x). |
+| `KRISHNA_START` | `(15.5, 0, 0.8)` | Mirrors slice.tscn's `Krishna` node. |
+| `MANIKANDAN_START` | `(5.2, 0, -0.9)` | Mirrors slice.tscn's `Manikandan` node. |
+| `SUV_DRIVER_POS` | `(5.0, 0, -1.4)` | Driver stand-in beside the SUV body at x = 2.4. |
+| `SUV_PASSENGER_POS` | `(5.6, 0, -1.4)` | Passenger door, next to the driver. |
+
+**Exact commands and results** (counted from `exit=` lines in `logs/run8-after/SUMMARY.txt` and
+`logs/run8-before/SUMMARY.txt`):
+
+```
+./scripts/run-all-tests.sh logs/run8-before          # baseline, before the slice.gd change
+./scripts/run-all-tests.sh logs/run8-staging-only2 test_a10_staging.gd   # new test only
+./scripts/run-all-tests.sh logs/run8-after           # final suite, after Rev 6 lands
+```
+
+- `logs/run8-before/SUMMARY.txt`: 37 game+solution runs `exit=0`, 4 starter runs `exit=1`
+  (expected — teaching starter must fail on an assertion), overall `PASS`.
+- `logs/run8-staging-only2/SUMMARY.txt`: `test_a10_staging.gd exit=0  30 checks, 0 failed -> PASS`.
+- `logs/run8-after/SUMMARY.txt` (final): identical game+solution and starter counts, overall `PASS`.
+  The A10 suites' exact exit-line numbers:
+  `test_a10_layout.gd exit=0  43/43`, `test_a10_story.gd exit=0  99/99`,
+  `test_a10_menus.gd exit=0  56/56`, `test_a10_save.gd exit=0  132/132`,
+  `test_a10_goap_continue.gd exit=0  75/75`, `test_a10_props.gd exit=0  12/12`,
+  `test_a10_staging.gd exit=0  30/30`.
+  A9: `test_a9_pins 11/11`, `test_a9_goap 20/20`, `test_a9_overlay 9/9`.
+  A7 and earlier layers unchanged. `test_sound_triggers.gd` (realtime) `86/86`.
+
+**Observed realtime flake, not a Rev 6 regression:** the first `run8-after` pass failed 1 check in
+`test_sound_triggers.gd` ("muted L1 Hari OVERHEAR while the call is open — IDLE"), a
+realtime-sensitive key-press + state-transition race. The test ran clean in isolation
+(`logs/run8-flakecheck/SUMMARY.txt`) and clean on the second `run8-after` pass; slice.gd is not
+instantiated by this test, so Rev 6's `_process` cannot affect it.
+
+**What a human must look at.** None of the staging motion is visible in a headless run; a windowed
+look check must confirm:
+
+- the midnight scene reads as a shouting-across-the-fence beat (Advay walks in along the rail,
+  lurches on M1, holds for M2-M3, storms back on M4);
+- Krish's 4:45 run to the rail is quick (2.4 m/s) and the recoil on B3 reads as a shake;
+- at 5:25, the driver (Advay in loop 1 crash, Manikandan in loop 2 safe) and Krish converge on the
+  SUV and the headlights visibly turn on before the dawn sequence;
+- the crash's own headlight sweep still plays (SUV lights flare from the staged 3.0 to the crash
+  14.0, then white-out).
+
 ## Gate after run 7b — FINAL GAME REVISION (main session, 2026-12-20)
 
 - **Result events:** `error_max_turns` (101 turns), then a resumed `success` (22 turns). No denials. Excerpt:
