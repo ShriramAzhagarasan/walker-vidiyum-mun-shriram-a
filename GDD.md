@@ -429,18 +429,32 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F81 | Whole-level profile on the M1 Pro | CORE | tested | `PERFORMANCE.md` §1, `evidence/a10/performance/profile_level.{log,csv}` | p99 12.1 ms; GPU time not captured |
 | F82 | Fresh clone imports and passes the same tests (A10) | CORE | implemented | 13 `.uid` files committed (`FRICTIONAL.md`, run 1 gate) | no A10 fresh-clone run recorded; last one A7.10 |
 
-**Label counts (83 features, recounted from the rows on 2026-12-20):** proposed 24 · implemented 9 · tested 46 · human decision pending 4. Human checks that
+**Roadmap rows (Shriram's direction, 2026-12-20; all proposed, none built for A10):**
+
+| ID | Feature | Scope | Status | Evidence | Note |
+|---|---|---|---|---|---|
+| F84 | A bigger villa: the party in the main hall, the pool at the back, the house explorable | FULL | proposed | §19 roadmap (Shriram, 2026-12-20) | the build is the pool deck only |
+| F85 | A front driveway, walkable from the house to the entrance gate | FULL | proposed | §19 | the SUV moves to the driveway |
+| F86 | A first floor with locked rooms | FULL | proposed | §19 | which rooms unlock, and with what, is human decision pending |
+| F87 | A path from the pool down to a walkable beach, where the fishermen fight with Advay happens | FULL | proposed | §19; bible §7 midnight | the beach is a painted backdrop today |
+| F88 | 10–15 party guests Hari can talk to | FULL | proposed | §19; bible §5 cast (Nila, KK, Lakshmi aunty, Disha and others) | each needs art and dialogue written by Shriram |
+| F89 | An open bar: pick a drink and drink it | FULL | proposed | §19 | |
+| F90 | Drinking blurs Hari's vision and makes him buzzed, more with each drink | FULL | proposed | §19 | needs a screen shader, which only Shriram writes (CLAUDE.md ownership) |
+| F91 | A DJ who plays music; the player picks from 5 songs | FULL | proposed | §19 | 5 tracks with licences; the A2 mix and ducking rules apply |
+| F92 | Fishermen Hari can talk to before and after the fight | FULL | proposed | §19; bible §6 (Selvam and the village boys) | state-dependent dialogue across the loop |
+
+**Label counts (92 features, recounted from the rows on 2026-12-20):** proposed 33 · implemented 9 · tested 46 · human decision pending 4. Human checks that
 sit inside tested rows (H3, H6, H9, H13 and PX3) are listed in §18.
 
 ## 15. Scope and out of scope
 
-**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **57 / 83 = 69 %**, above the
+**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **57 / 92 = 62 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope is unchanged at 57), above the
 40 % warning line. This is a visible warning, not proof of bad design:
 - The denominator counts only features the bible or a brief names; no optional feature was added to dilute it.
 - 53 of the 57 CORE rows are implemented or tested (44 tested). The other four are human checks (F61, F74, F78,
   F79). Among the implemented ones, F82 (an A10 fresh-clone run) is the
   cheapest to turn into a test.
-- **Effort uncertainty:** the FULL rows (26 of 83) are the bible's whole game; bible §13 calls "rigged, animated 3D
+- **Effort uncertainty:** the FULL rows (35 of 92, including the roadmap rows F84–F92) are the bible's whole game; bible §13 calls "rigged, animated 3D
   characters" the biggest single job. None of the four bible phases (§13) has started.
 - **For Shriram to decide (not chosen here):** keep the shipped scope as "one finished level" and move the FULL rows
   to a post-course roadmap; or name one FULL slice (for example F19, the loop-2 trap) as the next build.
@@ -515,6 +529,47 @@ rule; Q6 whether Advay's GOAP extends to other NPCs (A9 D.4 allows 4 agents); Q7
 Q8 the in-fiction meaning of "Replay from the last night"; Q9 collision layers.
 
 ---
+
+## 19. Roadmap: the full house and party (Shriram's direction, 2026-12-20)
+
+*Shriram's words, from a message on 2026-12-20, summarised by Claude. Shriram decided to record this as the roadmap
+instead of building it before the A10 deadline: "Roadmap it". None of it is built; rows F84–F92 are proposed.*
+
+> "currently the rest of the house cannot be explored, and we want more characters in this game who we can just
+> interact with … we want the house to be much bigger, the party happening in the hall and the pool's gotta be in the
+> backside, and there gotta be a driveway which is in front of the house and we can explore until the entrance, and
+> from the pool we should be allowed to walk off to the beach and that is where the fisherman fight will happen with
+> Advay and rest of the story, and keep at least 10–15 people in the party I can talk to … we should be allowed to go
+> to the first floor and there will be locked rooms, there will be an open bar where you could go and select a drink
+> and have it but having more alcohol keeps your vision and things buzzed … you could go to the DJ … select which
+> music you want from the 5 selected songs, also interact with the fishermen people before and after the incident"
+
+**Level plan (proposed; a diagram of the intended relations, not a map of the build):**
+
+```mermaid
+flowchart LR
+    Gate[Entrance gate] --- Drive[Front driveway: SUV, Manikandan, Perumal]
+    Drive --- Hall[Main hall: the party, DJ, open bar, 10–15 guests]
+    Hall --- Stairs[Stairs] --- First[First floor: locked rooms]
+    Hall --- Pool[Back: pool deck]
+    Pool --- Path[Path down] --- Beach[Beach: the rock, the fence, the boats]
+    Beach --- Village[Village side: Selvam, the fishermen, Muthu]
+```
+
+**What each piece depends on:**
+- **The level:** new geometry, collisions and camera zones; every A5, A6 and A7 placement rechecked.
+- **Guests and fishermen:** generated art for each, plus dialogue that Shriram writes (the story is his).
+- **The drink effect:** a screen shader, which Shriram writes himself.
+- **The DJ:** five licensed tracks.
+- **The fight:** staged as a scene, not as captions.
+
+**Suggested order, after A10** (Claude's suggestion, for Shriram to decide):
+1. the beach path and the fight, because it's the story's core;
+2. the hall with 5 guests;
+3. the bar and the drink effect;
+4. the DJ;
+5. the driveway and the gate;
+6. the first floor.
 
 ## Appendix A — Acceptance tests
 
