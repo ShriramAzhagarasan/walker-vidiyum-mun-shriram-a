@@ -1,0 +1,42 @@
+Read CLAUDE.md first, then CHANGE-BRIEF.md (Revision 4 at the bottom is this task), HANDOFF.md, and every file this
+task touches: godot/data/dialogue.json, godot/logic/story_data.gd, godot/ui/screen_cards.gd, godot/scenes/slice.gd,
+godot/scenes/intro.gd, godot/autoload/story.gd (read only: how conversations open/close and Story.dialogue_closed),
+godot/autoload/loop_state.gd (read only), godot/tests/harness.gd, godot/tests/test_a9_pins.gd,
+godot/tests/test_sound_triggers.gd, godot/tests/test_assets_present.gd. Run ./scripts/run-all-tests.sh logs/run6-before;
+if any fails, stop and report.
+
+Task: CHANGE-BRIEF Revision 4, exactly as written there (approved by Shriram). Implement it now:
+1. Add the Beat 1 lines (M1-M4, with the selvam speaker added to "speakers" as "Selvam" and narration shown without
+   a speaker name), the Beat 2 crash card and both Beat 3 variants to godot/data/dialogue.json, verbatim (text and
+   gloss exactly as in the brief's tables). Keep D4a-c and D7a-c and every other existing entry byte-identical except
+   the Krish rename below.
+2. Show them in presentation only, without adding any LoopState signal or SoundBank trigger:
+   - Beat 1: once per loop when the night passes midnight (LoopState's existing ADVAY_PLANNED flag turning true, or
+     clock_minutes >= ADVAY_PLAN_TIME), as the caption strip sequence screen_cards already uses for captions.
+   - Beat 2: on the existing dawn_crash signal, a card shown during the white-out (title, line, Tamil), gone when the
+     next loop starts.
+   - Beat 3: in loop >= 2, after Amma's 8 PM conversation closes (Story.dialogue_closed), once per loop, choosing the
+     variant by LoopState.knowledge.KNOW_SELVAM; speaker shown as "Hari (thinking)".
+3. Rename on screen: "Krishna" -> "Krish" in dialogue.json's speakers value, the two Amma-call lines and their glosses,
+   and intro.gd's panel 3 caption. Do not rename ids, node names or variables.
+4. godot/tests/test_a10_story.gd (extends harness.gd, frame counts, clock moved by test_advance_to with
+   test_hold_clock): Beat 1 appears after midnight and not before, once per loop, in loop 1 and loop 2; Beat 2 appears
+   on a crash with the exact strings; Beat 3 appears in loop 2 with the right variant for KNOW_SELVAM true and false,
+   and never in loop 1; no "Krishna" remains in any string shown to the player (dialogue.json values, intro panels);
+   SoundBank.trigger_counts is unchanged across midnight; LoopState emits no new signal at midnight (compare with
+   test_a9_pins' recorder pattern). Read only presentation state and the public state Part B names.
+
+What must not change: every existing test and expected value (test_a9_pins, test_sound_triggers' per-event counts,
+test_assets_present, test_slice_smoke and all others); Advay's planner; the 1:40 emission order; D4a-c/D7a-c; Hari's
+movement, collision and input; Story's state machine (read only); the A7 authority table; A5/A6 files; save, menus and
+export preset; scripts/run-test.sh; project.godot; any .gdshader. If an existing test fails because it asserts an
+old string, stop and report it rather than editing the test.
+
+Command rules: tests only through ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+test_a10_story.gd); no chaining with ; && or pipes; no cd; report denials.
+
+Finish with ./scripts/run-all-tests.sh logs/run6-after. Add a "Run 6 — story pass and Krish" section at the top of
+HANDOFF.md (keep the rest): files changed, exact commands, real results (count runs from "exit=" lines), what the main
+session must look at in a window (captions readable and not overlapping the dialogue box or the F9 panel; the crash
+card legible over the white-out), and what is unverified. Use Godot 4.7.2 API. Do not open a Godot window. Do not
+commit. Keep turns few.

@@ -321,3 +321,51 @@ camera could see it would double them.
 - The SUV model stays in the game, replacing A2's flat card.
 - The shrine and fence stay in `a3_showcase.tscn` only. The hidden placements are removed. The README and GDD say
   what was integrated, what wasn't, and why.
+
+---
+
+## Revision 4 — 2026-12-20: the story pass and Krish (Shriram's decision; lines drafted by Claude and approved)
+
+**Why.** The A8 review said: "the game lives or dies on the story … Make the characters and what is at stake
+compelling enough that the player wants to do another loop." The slice hides three links of the story bible's own
+chain (STORY-BIBLE-v1 §7, "one chain, not three tragedies"):
+1. why Advay takes the keys (the midnight humiliation is silent, GDD D5);
+2. what the crash costs;
+3. why Hari lives the night again.
+
+Claude drafted three caption beats in English. Shriram approved them on 2026-12-20 ("approve"). Shriram asked Claude
+to write rough Tamil, posh Chennai Tamil for Advay and the local dialect for the village, and to **rename Krishna to
+Krish in the game**, as in STORY-BIBLE-v3. The Tamil below is Claude's rough translation (labelled in SOURCES.md and
+LANGUAGE-NOTES.md). Shriram may correct it.
+
+**Beat 1: midnight, the humiliation, shown (every loop).** A caption exchange at midnight, from the fence:
+
+| id | speaker | text | gloss |
+|---|---|---|---|
+| M1 | advay | Oi! Idhu yaaroda beach-nu theriyuma, bro? Go home, da! | Oi! Do you know whose beach this is, bro? Go home! |
+| M2 | selvam | Indha paara-la enga aaya-ngo kumbtaanga, un mama mannu vaangradhukku munnaadiye. London-ukke thirumbi po, thambi. | Our grandmothers prayed at that rock before your uncle bought the sand. Go back to London, thambi. |
+| M3 | *(narration)* | *(Both sides of the fence laugh.)* | |
+| M4 | advay | Yaarum ennai paathu sirikka koodadhu. Yaarum. | Nobody laughs at me. Nobody. |
+
+**Beat 2: dawn, the stakes (every crash).** A card during the white-out, before the loop resets:
+- **Title:** "5:50 AM. The casuarina bend on ECR."
+- **Line:** "Advay was driving. Krish was in the passenger seat."
+- **Tamil:** "Advay dhaan ottinaan. Pakkathu seat-la Krish."
+
+**Beat 3: why replay (loop 2 onward, after Amma's call closes).** Hari's thought, with the speaker shown as "Hari
+(thinking)":
+- **If Hari knows Selvam (`KNOW_SELVAM`):** "Amma call… marupadiyum. Car. Keys. Manikandan anna phone-la yaaro kitta
+  pesittu irundhaaru — Selvam." Gloss: "Amma's call. Again. … The car. The keys. Manikandan was on the phone with
+  someone — Selvam."
+- **Otherwise:** "Amma call… marupadiyum. Car. Keys. Advay." Gloss: "Amma's call. Again. … The car. The keys.
+  Advay."
+
+**Krish:** every on-screen "Krishna" becomes "Krish": the speaker name, the two Amma-call lines and their glosses, and
+intro panel 3. Internal ids and node names (`krishna`, `$Krishna`) stay, so nothing else breaks.
+
+**Boundaries:**
+- Presentation only: captions and cards. No new `LoopState` signal, so `test_a9_pins` holds; midnight stays
+  sound-free. No new art or sound, and the mechanics are unchanged.
+- D4a–c and D7a–c are unchanged (A9 D.2). Every existing test and expected value is unchanged.
+- A new test pins the three beats and the rename.
+- The films are captured after this revision is gated.
