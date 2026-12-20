@@ -306,3 +306,18 @@ A3 brief says.
 - The export, profile and cost runs are repeated on the new revision, because the scene changed.
 
 Shriram is shown this revision before tag `a10`.
+
+### Revision 3, amendment — 2026-12-20 (Shriram's decision, chosen from options Claude worded)
+
+Run 5 placed all three models. Claude's look-check stills (`evidence/a10/look-run5/`) showed:
+- the SUV reads well at the driveway;
+- the shrine and fence can't be seen. On the sand 3 m below the deck camera, the deck edge hides them; at z = 12, only
+  one fence post shows.
+
+The beach the player sees is the painted `beach_backdrop.png`, which already shows both. A 3D copy placed where the
+camera could see it would double them.
+
+**Shriram's decision ("SUV only, explain"):**
+- The SUV model stays in the game, replacing A2's flat card.
+- The shrine and fence stay in `a3_showcase.tscn` only. The hidden placements are removed. The README and GDD say
+  what was integrated, what wasn't, and why.

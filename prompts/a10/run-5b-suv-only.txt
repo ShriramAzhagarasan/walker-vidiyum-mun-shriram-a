@@ -1,0 +1,18 @@
+Read CLAUDE.md first, then CHANGE-BRIEF.md (Revision 3 and its 2026-12-20 amendment at the bottom), HANDOFF.md (Run 5
+section), godot/scenes/a3_props.gd and godot/tests/test_a10_props.gd. Run ./scripts/run-all-tests.sh logs/run5b-before;
+if any fails, stop and report.
+
+Task: apply Shriram's decision in the Revision 3 amendment. Keep the SUV model exactly as run 5 placed it (suv.glb at
+the SUV node, flat card hidden, Headlights and collider untouched). Remove the rock-shrine and fence-segment
+placements from godot/scenes/a3_props.gd (they were invisible from every camera; the models stay in a3_showcase.tscn).
+Update godot/tests/test_a10_props.gd to match: keep every SUV check; replace the fence/shrine count and floor checks
+with checks that the slice contains no rock_shrine.glb or fence_segment.glb instance (so a hidden copy can't come
+back unnoticed). Do not change check_a3_assets.gd or any other test. Update the top of a3_props.gd's doc comment to say
+why only the SUV is placed (cite the amendment).
+
+Command rules: tests only through ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+test_a10_props.gd); no chaining with ; && or pipes; no cd.
+
+Finish with ./scripts/run-all-tests.sh logs/run5b-after. Add a short "Run 5b — SUV only" section at the top of
+HANDOFF.md (keep the rest): files changed, exact commands, real results (count the runs in SUMMARY.txt by counting its
+"exit=" lines; do not estimate), what is unverified. Do not open a Godot window. Do not commit. Keep turns few.
