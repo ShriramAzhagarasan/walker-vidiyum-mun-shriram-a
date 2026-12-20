@@ -1,0 +1,16 @@
+Read CLAUDE.md, HANDOFF.md ("Gate after run 9b"), evidence/a10/look-run8/probe_stage_run9b.txt (positions printed during
+a real play-through: at 5:45 Advay and Krish are still near x=10.8 while the SUV is at x=2.4, so they never reach the car
+before the 5:50 crash at 1x), godot/scenes/slice.gd (run 8's Beat C staging: _tick_beatC and its speed constants) and
+godot/tests/test_a10_staging.gd. Run ./scripts/run-all-tests.sh logs/run9c-before; if any fails, stop and report.
+Task: in the Beat C staging (an emergency: Krish is burned), the driver and Krish hurry, so that from the Beat C start
+(29*60+25) at the 1x clock rate (LoopState.MINUTES_PER_SECOND) they reach the SUV before 29*60+48. Change only Beat C's
+walk speed (and, if needed, Krish starting toward the car as soon as the driver reaches him). First add a check to
+test_a10_staging.gd that advances the clock at the real 1x rate per frame (MINUTES_PER_SECOND / 60 per frame, not
+test_advance_to jumps) from 29*60+25 and asserts both the driver and Krish are within 1.5 m of the SUV before
+29*60+48, in loop 1 (Advay drives) and loop 2 with the keys safe (Manikandan drives); see it fail; then fix. Record the
+failing lines in HANDOFF.md.
+What must not change: every other test and expected value; the midnight and 4:45 staging; captions; dialogue.json;
+Story; LoopState; outcome logic; A5/A6/A7 files; save, menus, export; run-test.sh; project.godot; any .gdshader.
+Command rules: tests only via ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+test_a10_staging.gd); no chaining; no cd. Finish with ./scripts/run-all-tests.sh logs/run9c-after and a short
+"Run 9c — the drive hurries" section at the top of HANDOFF.md. Do not commit. Hard cutoff: 25 minutes.

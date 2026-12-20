@@ -4,6 +4,17 @@ extends Control
 const StoryData = preload("res://logic/story_data.gd")
 const CAPTION_SECONDS := 3.2            ## per caption line
 const PHONE_SECONDS := 2.2
+## Run 9b (CHANGE-BRIEF Revision 7 amendment): a caption sequence remembers the game minute its
+## beat started. Each line in the queue carries its own `scheduled_clock` (beat_start + i * line
+## duration at 1x). When a line would come up more than CAPTION_LATE_WINDOW_MIN game minutes
+## after that scheduled time, it is dropped instead of being shown late. Under 1x play every
+## line still shows (natural pop aligns with its schedule); under ×8 fast-forward 3.2 real
+## seconds covers ~84 game minutes, so the stale tail of a beat is dropped within one frame of
+## the current line's end. The 1:40 hold on Advay (slice._advay_arrival_captions_pending) reads
+## caption_line.id and the queue, so caption_line is cleared when the queue drains.
+const CAPTION_LATE_WINDOW_MIN := 15.0
+const MINUTES_PER_SECOND := 595.0 / 180.0         ## mirrors LoopState.MINUTES_PER_SECOND (=(NIGHT_END - NIGHT_START) / NIGHT_REAL_SECONDS)
+const LINE_DURATION_MIN := CAPTION_SECONDS * MINUTES_PER_SECOND
 const TAMIL_FONT_NAMES := ["Tamil Sangam MN", "Tamil MN", "Noto Sans Tamil", "Nirmala UI", "Latha"]
 const TAMIL_FONT_FILES := ["/System/Library/Fonts/Supplemental/Tamil Sangam MN.ttc", "/System/Library/Fonts/Supplemental/Tamil MN.ttc"]
 ## Caption strip measurements. test_a10_story.gd reads these to measure every caption line.
@@ -44,7 +55,20 @@ static func make_tamil_font() -> Font:
 	return font
 
 func show_caption(id: String) -> void:
-	caption_queue.append_array(StoryData.caption(id))
+	# Run 9b: each line in a caption sequence carries its scheduled 1x game-minute. show_caption
+	# appends (existing sequences are left to drain or be dropped by the stale check in _process),
+	# so test_a10_story's Beat A/B/C queue-contents assertions and caption widths are unchanged.
+	var now := _clock_minutes()
+	var i := 0
+	for line in StoryData.caption(id):
+		var l: Dictionary = line.duplicate()
+		l["scheduled_clock"] = now + float(i) * LINE_DURATION_MIN
+		caption_queue.append(l)
+		i += 1
+
+func _clock_minutes() -> float:
+	var ls := get_node_or_null("/root/LoopState")
+	return float(ls.clock_minutes) if ls != null else 0.0
 
 func show_phone() -> void:
 	phone_time = PHONE_SECONDS
@@ -91,12 +115,41 @@ func _process(delta: float) -> void:
 	if paused:
 		return
 	caption_time = maxf(caption_time - delta, 0.0)
+	var clock_now := _clock_minutes()
+	# Run 9b: while fast-forward is held, cut a currently-shown line as soon as the clock has
+	# drifted more than CAPTION_LATE_WINDOW_MIN game minutes past its scheduled 1x start. At 1x
+	# gameplay a line's 3.2 s show advances the clock ~10.6 game min (< 15), so no cut fires;
+	# at ×8 the 3.2 s show advances ~84 game min, so the line is cut after ~0.58 s of real play.
+	# Gated on LoopState.fast_forward so test_a10_story's test_advance_to jumps (which are not
+	# fast-forward play) don't cut the lines those assertions still expect on the strip.
+	if caption_time > 0.0 and caption_line is Dictionary and caption_line.has("id") and _in_fast_forward():
+		var cur_sched: float = float(caption_line.get("scheduled_clock", clock_now))
+		if clock_now - cur_sched > CAPTION_LATE_WINDOW_MIN:
+			caption_line = {}
+			caption_time = 0.0
 	if caption_time <= 0.0 and not caption_queue.is_empty():
-		caption_line = caption_queue.pop_front()
-		caption_time = CAPTION_SECONDS
+		# Run 9b: drop stale heads, then pop the first fresh line. A head is stale when the clock
+		# has moved more than CAPTION_LATE_WINDOW_MIN game minutes past its scheduled 1x time.
+		while not caption_queue.is_empty():
+			var head: Dictionary = caption_queue[0]
+			var sched: float = float(head.get("scheduled_clock", clock_now))
+			if clock_now - sched > CAPTION_LATE_WINDOW_MIN:
+				caption_queue.pop_front()
+			else:
+				caption_line = caption_queue.pop_front()
+				caption_time = CAPTION_SECONDS
+				break
+	# Run 9b: with nothing fresh on screen, clear the identity so slice._advay_arrival_captions_pending
+	# doesn't keep Advay held at the car by a line that has already finished (or was dropped stale).
+	if caption_time <= 0.0 and caption_line is Dictionary and caption_line.has("id"):
+		caption_line = {}
 	phone_time = maxf(phone_time - delta, 0.0)
 	end_alpha = move_toward(end_alpha, _end_target, delta / 1.2)
 	queue_redraw()
+
+func _in_fast_forward() -> bool:
+	var ls := get_node_or_null("/root/LoopState")
+	return ls != null and bool(ls.fast_forward)
 
 func _draw() -> void:
 	var font := ThemeDB.fallback_font

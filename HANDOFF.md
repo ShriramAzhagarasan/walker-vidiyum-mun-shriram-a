@@ -3,6 +3,133 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 9b (main session, 2026-12-20 ~18:55)
+
+- **Result events:** `success` (37 turns), then `success` (6), with no denials. **Rerun** (`logs/run9b-gate`): **40 runs**,
+  overall PASS. `test_a10_caption_staleness` 7/7 (it failed first on four checks); `test_night_skip` passes unchanged
+  at 30, 60 and 144 fps.
+- **Fast-forward look check replayed** (`evidence/a10/look-run8/s3_sheet.png`): the captions now keep pace with the
+  clock under T.
+- **Probe of NPC positions in a real T-then-1× play-through** (`probe_stage_run9b.txt`): the staging works, but at 1×
+  the Beat C walk is too slow. At 5:45 Advay and Krish are still at x ≈ 10.8, with the SUV at x = 2.4, and the crash
+  card comes at 5:50 before they reach the car. `test_a10_staging` passed because it moves the clock with frames, not
+  at the real rate. That goes to run 9c.
+
+## Run 9b — stale captions dropped (2026-12-20)
+
+CHANGE-BRIEF Revision 7 amendment. The windowed look check under T-held play
+(`evidence/a10/look-run8/s2_*.png`, `evidence/a10/look-run8/look_stage2.gd`) showed the night's story
+captions falling hours behind the clock during fast-forward: at 4:47 the strip still read the 1:40 line
+"Anna, keys kudunga", at 5:38 it still read the 4:45 rockets line, and Advay waited at the car until
+5:29 because his 1:40 captions had not finished draining. Each line lasts 3.2 real seconds, and at ×8
+that covers ~84 game minutes, so the sequence trailed the clock. The fix is presentation-only: no
+change to `LoopState`, `Story`, `SoundBank`, the GOAP planner, `progress_store.gd`, the menu flow, the
+export preset, Hari's state machine, A5/A6/A7 files, `scripts/run-test.sh`, `scripts/run-all-tests.sh`,
+`godot/project.godot`, `godot/data/dialogue.json`, `godot/autoload/*.gd` or any `.gdshader`.
+`git diff --stat godot/shaders/` is empty.
+
+**Files changed** (1 edit, 1 new test file):
+
+- `godot/ui/screen_cards.gd`: a caption sequence now records each line's scheduled 1x game
+  minute (`beat_start_clock + i * CAPTION_SECONDS * MINUTES_PER_SECOND`) on push. In
+  `_process`, two new clock-based cuts fire with `CAPTION_LATE_WINDOW_MIN = 15.0`:
+  1. **Stale-head drop on pop**: when `caption_time` reaches 0 and the queue is non-empty,
+     drop every head whose `scheduled_clock` is more than 15 game minutes before `clock_now`
+     before popping the first fresh line. At 1x play, each line's natural pop lands at its
+     scheduled time (delta ≈ 0), so nothing is dropped. At ×8 play, 3.2 s of show has already
+     advanced the clock ~84 game minutes, so the whole tail of the sequence is dropped in one
+     frame.
+  2. **Current-line cut while fast-forward is held**: if `LoopState.fast_forward` is true and
+     the currently-shown line's `scheduled_clock` is more than 15 game minutes in the past,
+     clear `caption_line` and `caption_time` so the strip and `slice._advay_arrival_captions_pending`
+     both drop it. Gated on `fast_forward` so `test_a10_story`'s `test_advance_to` jumps
+     (which are not fast-forward play) do not cut the lines those assertions still expect on
+     the strip.
+  3. **Clear identity when drained**: when `caption_time` hits 0 with nothing fresh to pop,
+     clear `caption_line` so the 1:40 hold on Advay (reads `caption_line.id` ∈ `ADVAY_ARRIVAL_IDS`)
+     releases as soon as the arrival captions are gone. Existing `clear()` / `clear_captions()`
+     behaviour is unchanged.
+- **New**: `godot/tests/test_a10_caption_staleness.gd` (7 checks, 3 phases).
+  - Phase 1 (×8 through midnight and 1:40): `test_hold_clock = true`, hold `T` (so
+    `LoopState.fast_forward = true`), bump the clock by `MINUTES_PER_SECOND * 8 / 60` per
+    frame from 23:50 to 2:30. Asserts no M1-M4 visible past 1:00 AM, no D4a-c / D7a-c
+    visible past 2:10 AM, and `slice._advay_arrival_captions_pending()` is false (Advay is
+    not held at the car by pending captions).
+  - Phase 2 (×8 through Beat B): fresh loop 1, hold T, bump 4:30 → 5:40. Asserts no
+    B1-B3 visible past 5:15 AM.
+  - Phase 3 (1x shows all four midnight lines): fresh loop 1, T is **not** held, bump at
+    `MINUTES_PER_SECOND / 60` per frame from 23:50 to 25:00 and record which M* ids become
+    current. Asserts the four ids are shown in order (`["M1","M2","M3","M4"]`).
+
+**Failing lines seen first** (revert the `screen_cards.gd` edits and re-run — logs captured
+in `logs/run9b-see-fail/godot_test_a10_caption_staleness_60fps.log`):
+
+```
+[FAIL] 8x: no midnight caption (M1-M4) visible once clock is past 1:00 AM
+        clock=1590.4 cap=["A2", "M1", "M2", "M3", "M4", "D4a", "D4b", "D4c"]
+[FAIL] 8x: no 1:40 arrival caption (D4a-c / D7a-c) visible past 2:10 AM
+        clock=1590.4 cap=["A2", "M1", "M2", "M3", "M4", "D4a", "D4b", "D4c"]
+[FAIL] 8x: Advay not held at the car by pending captions past 2:10
+        pending=true line={ "id": "A2", "speaker": "advay", ... } queue=7
+[FAIL] 8x: no Beat B line (B1-B3) visible past 5:15 AM
+        clock=1780.1 cap=["D4a","D4b","D4c","M1","M2","M3","M4","A1","A2","B1","B2","B3","C1","C2"]
+```
+
+(The 1x "all four midnight lines shown in order" check passed even against the unfixed
+code — at 1x each line's natural pop and 3.2 s display line up with the clock, so the fix
+never fires there. The fix is only observable under fast-forward.)
+
+**Exact commands and results** (counted from `exit=` lines in each `SUMMARY.txt`, not
+estimated):
+
+```
+./scripts/run-all-tests.sh logs/run9b-before                                    # baseline, before any edit
+./scripts/run-all-tests.sh logs/run9b-see-fail test_a10_caption_staleness.gd    # new test, pre-fix
+./scripts/run-all-tests.sh logs/run9b-fixcheck test_a10_caption_staleness.gd    # pop-only intermediate (3/7)
+./scripts/run-all-tests.sh logs/run9b-fixcheck2 test_a10_caption_staleness.gd   # new test, post-fix (7/7)
+./scripts/run-all-tests.sh logs/run9b-after                                     # final full suite
+```
+
+- `logs/run9b-before/SUMMARY.txt`: **39** `exit=` lines (35 game `exit=0`, 4 solution `exit=0`,
+  4 starter `exit=1` — expected), overall **PASS**. `error-grep hits (excluding starter logs): 0`.
+- `logs/run9b-see-fail/SUMMARY.txt`: `test_a10_caption_staleness.gd exit=1  7 checks,
+  4 failed -> FAIL` (the four failing lines above).
+- `logs/run9b-fixcheck2/SUMMARY.txt`:
+  `test_a10_caption_staleness.gd exit=0  7 checks, 0 failed -> PASS`.
+- `logs/run9b-after/SUMMARY.txt`: **40** `exit=` lines (36 game `exit=0`, 4 solution
+  `exit=0`, 4 starter `exit=1`), overall **PASS**. The one new row is
+  `test_a10_caption_staleness.gd exit=0  7 checks, 0 failed -> PASS` (suite grew from 39 to
+  40). `error-grep hits (excluding starter logs): 0`. Every other pre-existing test reports
+  the same check count as run 9's final suite:
+  `test_assets_present 70`, `test_audio_mix 10`, `test_sound_triggers 86`, `test_loop_logic 36`,
+  `test_slice_smoke 13`, `check_a3_assets 31`, `check_a3_selftest 17`, `test_night_skip 33` at
+  30/60/144, `test_materials 156`, `normal_map_check 11`, `test_footstep_scuff_config 128`,
+  `test_footstep_scuff_trigger 19`, `test_string_light_moths_config 255`,
+  `test_string_light_moths_controller 63`, `test_a7_pins 19`, `test_a7_clips_readback 147`,
+  `test_a7_state 102`, `test_a9_pins 11`, `test_a9_goap 20`, `test_a9_overlay 9`,
+  `test_a10_goap_continue 75`, `test_a10_guests 100`, `test_a10_layout 43`,
+  `test_a10_menus 56`, `test_a10_props 12`, `test_a10_save 132`, `test_a10_staging 30`,
+  `test_a10_story 99`. `audit_goap_continue` still reports `0 mismatches`.
+
+**Tests to rerun** (one command; the runner picks up `test_a10_caption_staleness.gd` via
+the existing `test_a10_*.gd` glob):
+
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+```
+
+**What a human must look at by eye** (headless draws nothing; these are the checks this
+run cannot make):
+- **Hold T through midnight (×8).** The midnight M1-M4 lines should flash briefly on the
+  strip and then be gone well before 1:00 AM on the clock; the 1:40 D4a-c (crash path) or
+  D7a-c (refused path) lines should flash and clear before 2:10 AM, and Advay should start
+  walking back to the deck as soon as the strip is clear instead of waiting at the car
+  until 5:29 as in the run-8 footage.
+- **Hold T through Beat B (×8).** The 4:45 rockets/fire lines B1-B3 should flash and
+  clear before 5:15 AM; Beat C at 5:25 should appear on time.
+- **Release T at any point and let the night play 1x.** Every caption line should display
+  for its full 3.2 s; none should be cut short.
+
 ## Gate after run 9 (main session, 2026-12-20 ~18:05)
 
 - **Result events:** `success` (75 turns), then a resumed `success` (10 turns). The denials were `sed` and `grep`
