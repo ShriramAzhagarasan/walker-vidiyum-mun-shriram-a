@@ -650,3 +650,42 @@ Due to time constraints, no learner tryout was completed and recorded before sub
   and not the script. Run 3b pointed this out. Both fixes landed test-first, and run 3b recorded the failing lines:
   `[FAIL] rev2: reloaded notes include KEYS_WITH_MANI []` and `[FAIL] esc/title: Esc on title did not pause the
   tree … true`.
+
+## 2026-12-19 ~17:15–17:35: run 4 export, the performance numbers, and a missing layer (AI-recorded)
+- **Run 4, export.** It succeeded after two forced changes, both reported:
+  - **Universal, not arm64:** the official template has only universal binaries.
+  - **`import_etc2_astc=true`:** Godot refuses a universal or arm64 macOS export without it.
+
+  The pack has `dialogue.json`, and no tests, tools or `.md`. The release `.app` launched on the M1 Pro (Metal 4.0
+  Forward+, exit 0). Gatekeeper rejects it, as the A8 pitch predicted. The session couldn't run `shasum`, so the main
+  session recorded the SHA-256s.
+- **The performance numbers that didn't come out clean** (PERFORMANCE.md):
+  - **GPU time** read 0.000 on every frame: the render-time measurement never switched on. It is reported as not
+    captured, not as zero.
+  - **`TIME_PROCESS`** averaged above the frame interval, so it isn't used.
+  - **Advay's worst decision step** went over the 0.5 ms budget in 2 of 6 runs (2.21 ms and 0.612 ms), while the mean
+    stayed at 0.12 ms. Run 3's FAIL was kept, and three more runs were added to see how often it recurs. None was
+    discarded.
+- **A missing layer, found by the GDD-writing agent and confirmed by Claude:** the A3 Blender SUV, shrine and fence had
+  only ever been in the A3 showcase scene. The night slice still drew A2's flat SUV card. The A3 brief, approved in
+  October, had placed all three in the slice, but nobody had checked. The suites were green throughout:
+  `check_a3_assets` checks the models, not where they are used.
+- **Response:** brief Revision 3, then build run 5 to place them as the A3 brief said. The walkthrough film agent was
+  told to hold all gameplay capture until the new revision is gated, so the film shows the submitted game.
+
+## 2026-12-20 ~09:45–10:00: the look check, a correction of Claude's own numbers, and the story (AI-recorded)
+- **Plausibility, from rendered stills:** run 5's placement test passed (39/39). It checked that the models exist, have
+  scale 1 and sit on the floor. But the stills showed the shrine and fence can't be seen: the beach is a painted
+  backdrop, and the real sand is 3 m below the deck camera. Shriram decided: SUV only (CHANGE-BRIEF Revision 3
+  amendment). Run 5b removed the hidden copies, and its test now asserts that none exist.
+- **Claude's counting error:** the gate notes and commit messages for runs 1–4 quoted 34–37 test runs. The summary
+  files hold 30, 31, 32, 34, 34 and 35. The walkthrough-film agent caught it by counting the file it was about to quote.
+  Every verdict stands; the counts are corrected in HANDOFF.md and GDD.md, and the commit messages can't be changed.
+- **The story, after the A9 grade and the A8 review:**
+  - Shriram brought back the A8 review: "the game lives or dies on the story … make the characters and what is at
+    stake compelling enough that the player wants to do another loop."
+  - Claude identified three things the build hides, all from the story bible's own chain: Advay's midnight motive,
+    who was in the crashed car, and why Hari plays the night again.
+  - Claude drafted three caption beats in English. Shriram approved them ("approve") and asked Claude to write rough
+    Tamil: posh Chennai Tamil for Advay, local dialect for the village. Shriram also asked to rename Krishna to Krish
+    in the game, as in STORY-BIBLE-v3.

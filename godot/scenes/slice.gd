@@ -64,6 +64,7 @@ func _ready() -> void:
 	for npc in [manikandan, advay, krishna]:
 		npc.add_child(preload("res://scenes/blob_shadow.gd").new())
 	add_child(preload("res://scenes/environment_fill.gd").new())       # plinth, sand, compound wall (no void past the deck)
+	add_child(preload("res://scenes/a3_props.gd").new())               # CHANGE-BRIEF Rev 3: A3 Blender models placed in the slice
 	add_child(preload("res://ui/goap_debug_overlay.gd").new())         # A9: F9 shows Advay's goal, plan, step, last replan
 	$HUD.add_child(preload("res://ui/pause_menu.gd").new())            # A10 Part H run 2: Control-based pause menu
 	LoopState.loop_started.connect(_on_loop_started)

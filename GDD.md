@@ -34,7 +34,7 @@ check whose latest run passed, or a recorded measurement or human check).
 |---|---|
 | **proposed** | In the GAME-BIBLE or a brief, not built in this repo. |
 | **implemented** | Present in source and scenes; no automated test or recorded check of that behaviour. |
-| **tested** | Implemented and covered by a named test or check whose latest run passed (cited, usually `logs/run4-gate/SUMMARY.txt`, 37 runs, overall PASS, 2026-12-19), or a recorded measurement. |
+| **tested** | Implemented and covered by a named test or check whose latest run passed (cited, usually `logs/run4-gate/SUMMARY.txt`, 34 runs, overall PASS, 2026-12-19), or a recorded measurement. |
 | **human decision pending** | Needs Shriram's judgement or a human check that has not been recorded. |
 
 Where a feature is tested but its player-experience hypothesis is not, the row carries the stricter proven fact as its
@@ -227,8 +227,11 @@ listed as open questions (§18) rather than filled in here.
   terrace, study), the fenced private beach with the Manimekala rock, the wired fence, the kuppam, and the ECR drive
   (tea stall, petrol bunk, checkpoint, casuarina bend, hospital turn).
 - **Built:** the pool deck only (`slice.tscn`), with code-built geometry, A5 marble floors, string lights, and painted
-  backdrops of the beach, rock, fence and boats. The A3 Blender props (SUV, rock shrine, fence segment) exist in
-  `godot/scenes/a3_showcase.tscn`, not in the night slice (README A3 limitations).
+  backdrops of the beach, rock, fence and boats. The A3 Blender SUV replaces A2's flat SUV card in the night slice since
+  build run 5 (`godot/scenes/a3_props.gd`, `test_a10_props.gd`). The rock shrine and fence segment stay in
+  `godot/scenes/a3_showcase.tscn` only: placed on the sand they were hidden by the deck edge, and the painted backdrop
+  already shows both (CHANGE-BRIEF Revision 3 and its 2026-12-20 amendment, Shriram's decision; stills in
+  `evidence/a10/look-run5/`).
 
 ## 10. Narrative
 
@@ -300,7 +303,7 @@ dawn and an end card in English and Tamil (`test_loop_logic.gd:104`).
 
 Scope column: **CORE** = needed for the A8 pitch's one finished level ("one level (the deck), two loops, title screen
 to end card, desktop build, test report", `pitch/PROJECT-BRIEF.md` §5) plus the three A10 §1 decisions (save, menus,
-export). **FULL** = the whole game in the bible. Gate log = `logs/run4-gate/SUMMARY.txt` (2026-12-19, 37 runs, overall
+export). **FULL** = the whole game in the bible. Gate log = `logs/run4-gate/SUMMARY.txt` (2026-12-19, 34 runs, overall
 PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 
 ### 14.1 Loop and time
@@ -362,7 +365,7 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 |---|---|---|---|---|---|
 | F39 | The pool deck level (`slice.tscn`) builds with all nodes | CORE | tested | `test_slice_smoke.gd` 13/13, gate log | |
 | F40 | Villa interiors, beach, kuppam, ECR | FULL | proposed | bible §2 | |
-| F41 | A3 Blender props (SUV, rock shrine, fence) | FULL | tested | `check_a3_assets.gd` 31/31, `check_a3_selftest.gd` 17/17, gate log | in `a3_showcase.tscn` only, not in the slice |
+| F41 | A3 Blender props (SUV, rock shrine, fence) | FULL | tested | `check_a3_assets.gd` 31/31, `check_a3_selftest.gd` 17/17, `test_a10_props.gd` (run 5b gate) | SUV in the slice since run 5; shrine and fence in `a3_showcase.tscn` only (Revision 3 amendment) |
 | F42 | Hari: 10 generated states, facing flip, capsule | CORE | tested | `test_assets_present.gd` 70/70, `test_sound_triggers.gd`, gate log | |
 | F43 | NPCs in the slice: Manikandan, Advay, Krishna | CORE | tested | `test_assets_present.gd` 70/70, gate log | "Krish" rename not done (D2) |
 | F44 | The rest of the cast (§4) | FULL | proposed | bible §4 | |
@@ -537,7 +540,7 @@ headless, macOS on the M1 Pro, run 4 gate, 2026-12-19 (`logs/run4-gate/SUMMARY.t
 | AT15 | F74 | VoiceOver on | Tab through both menus | each Button's name is announced | heard names | *no result* |
 | AT16 | F75 | title and pause menus | click each Button | same result as the key path | scene path, `paused` | *no result* |
 | AT17 | F73, PX1 | a stranger, the export | first 60 s, no instructions | walking Hari by 60 s | stopwatch | *no result* |
-| AT18 | F82 | `git clone` of the A10 commit into an empty folder | `--import`, then `run-all-tests.sh` | 37 runs PASS, no new `.uid` files | SUMMARY.txt | *no result* |
+| AT18 | F82 | `git clone` of the A10 commit into an empty folder | `--import`, then `run-all-tests.sh` | every run in SUMMARY.txt PASS (starter checks FAIL as required), no new `.uid` files | SUMMARY.txt | *no result* |
 | AT19 | F60 | slice, Hari walked from deck to the fence end | read bus gains | party falls, gaana rises with position | gain vs x | *no result* |
 | AT20 | PX3, F49 | windowed play, loops 1 and 2 | watch Advay at 1:40 | approach → demand → keys / refuse → retreat | Shriram's words | *no result* |
 
@@ -571,3 +574,10 @@ headless, macOS on the M1 Pro, run 4 gate, 2026-12-19 (`logs/run4-gate/SUMMARY.t
 | A10 brief r1 | 2026-12-19 | Shriram (§1, A, D, E, F, G), Claude (§0, B, C, H approved) | save, menus, export |
 | A10 brief r2 | 2026-12-19 | Claude | `notes` may hold `KEYS_WITH_MANI` (correction of Claude's Part C) |
 | GDD r1 | 2026-12-19 | Claude | this document: the bible restated as an auditable GDD, every feature labelled; approval pending |
+
+
+## Correction note — 2026-12-20 (Claude)
+- **Run counts:** this draft quoted "37 runs" for `logs/run4-gate/SUMMARY.txt`, copied from the main session's gate
+  notes. The file has 34 runs (count its `exit=` lines). The verdict (overall PASS) is unchanged.
+- **A3 props:** F41 and §11 are updated for build run 5 and 5b (the SUV integrated; the shrine and fence not, with the
+  reason).

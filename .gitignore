@@ -32,3 +32,22 @@ youtube/shriram-vidiyum-mun-a9-goap/mp3/
 # A10 export output and scratch
 build/
 evidence/a10/sessions/*.jsonl
+
+# A10 walkthrough film work files (media stays on OneDrive)
+youtube/claude-liam-vidiyum-mun-a10-walkthrough/capture/
+youtube/claude-liam-vidiyum-mun-a10-walkthrough/capture-project/
+youtube/claude-liam-vidiyum-mun-a10-walkthrough/work/
+youtube/claude-liam-vidiyum-mun-a10-walkthrough/exports/
+youtube/claude-liam-vidiyum-mun-a10-walkthrough/mp3/
+youtube/claude-liam-vidiyum-mun-a10-walkthrough/media/
+youtube/claude-liam-vidiyum-mun-a10-walkthrough/_qc/labels/
+youtube/claude-liam-vidiyum-mun-a10-walkthrough/_qc/frames/
+
+# A10 GDD film work files (media stays out of git)
+youtube/claude-liam-vidiyum-mun-a10-gdd/capture/
+youtube/claude-liam-vidiyum-mun-a10-gdd/work/
+youtube/claude-liam-vidiyum-mun-a10-gdd/exports/
+youtube/claude-liam-vidiyum-mun-a10-gdd/mp3/
+youtube/claude-liam-vidiyum-mun-a10-gdd/media/
+youtube/claude-liam-vidiyum-mun-a10-gdd/_qc/labels/
+youtube/claude-liam-vidiyum-mun-a10-gdd/_qc/frames/

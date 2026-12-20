@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28437382603> Story:<Node#29242688984> SoundBank:<Node#29595010522>
+[PASS] exactly one suv.glb instance in the slice   1 instances
+[PASS] no rock_shrine.glb instance in the slice (amendment: shrine stays in a3_showcase only)   0 instances
+[PASS] no fence_segment.glb instance in the slice (amendment: fence stays in a3_showcase only)   0 instances
+[PASS] SUV node at the brief position (2.4, 0, -2.2) (unchanged by this run)   (2.4, 0.0, -2.2)
+[PASS] Headlights child of SUV is still a SpotLight3D (dawn white-out unchanged)   Headlights:<SpotLight3D#51304728174>
+[PASS] the flat A2 SUV card (direct MeshInstance3D child of SUV) is not visible   0 visible, 1 hidden
+[PASS] suv node scale = (1, 1, 1)   (1.0, 1.0, 1.0)
+[PASS] suv has a mesh (AABB non-empty)   size=(4.599999, 1.7, 1.9)
+[PASS] suv lowest mesh y ≈ 0.0 m ± 0.02 m (on the deck floor)   min_y = +0.0000
+[PASS] suv centred on the SUV collider x/z within 0.05 m   centre = (2.400, -2.200) vs collider (2.400, -2.200)
+[PASS] test script ran to completion   true
+
+test_a10_props.gd: 12 checks, 0 failed -> PASS
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
