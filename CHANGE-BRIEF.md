@@ -419,3 +419,17 @@ keys:**
   `departure_committed`.
 - Every existing test and expected value is unchanged. A new test pins the beats; the caption width check covers the
   new lines.
+
+### Revision 5, amendment — 2026-12-20 (Claude; from defects seen in the walkthrough film's footage at `73ff5e7`)
+
+Presentation fixes only, made in build run 7b. The story lines and outcomes are unchanged.
+- **Beat C moves from 5:30 to 5:25.** Caption lines last 3.2 real seconds each, which is about 10 game minutes at 1×,
+  so C1 and C2 starting at 5:30 would run into the 5:50 crash and white-out. At 5:25 they finish before dawn.
+- **Captions don't outlive their night:** the caption queue is cleared when a loop starts and when the night ends
+  (crash or safe dawn). The footage showed "Advay: Anna, keys." still on screen at 5:55 AM after a safe dawn.
+- **Advay is seen arriving:** at 1:40 he walks to the car instead of appearing beside it (A9 D.1: "the player sees
+  Advay approach the car"). He doesn't leave the car until his 1:40 lines have finished.
+- **The pause menu fills the screen,** with a dim behind a centred box. The footage showed it at size 0 in the
+  top-left corner, over the clock.
+- **Run 7b's earlier list stays:** the F9 panel never covers the dialogue box, the title warning never covers the
+  subtitle, and the controls hint lists all four walk directions.

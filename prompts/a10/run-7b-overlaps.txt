@@ -3,7 +3,7 @@ godot/ui/dialogue_panel.gd, godot/ui/screen_cards.gd (read only), godot/scenes/i
 godot/tests/test_a9_overlay.gd, godot/tests/test_a10_menus.gd, godot/tests/harness.gd. Run
 ./scripts/run-all-tests.sh logs/run7b-before; if any fails, stop and report.
 
-Task: three on-screen defects observed in the walkthrough film's footage at 73ff5e7 (reported by the GDD film agent;
+Task: six on-screen defects observed in the walkthrough film's footage at 73ff5e7 (reported by the GDD film agent;
 listed in HANDOFF.md by the main session). For each, write the test first, see it fail, then fix, and record the
 failing line in HANDOFF.md:
 (a) With F9 open during a dialogue, the GOAP panel (bottom-left, goap_debug_overlay.gd) covers the dialogue box
@@ -20,10 +20,27 @@ failing line in HANDOFF.md:
 (c) The title's controls hint lists Walk as only move_left and move_up (intro.gd _controls_hint), so it shows
     "A / Left / W / Up". Fix: list all four movement actions (move_up, move_left, move_down, move_right) as the
     bindings in input_setup.gd say. Test: the hint contains every key bound to each of the four move actions.
+(d) Pause menu layout: godot/ui/pause_menu.gd is a Control added under the slice's HUD CanvasLayer and resolves to
+    size (0, 0) at position (0, 0), so its box draws top-left over the phone status bar and its dim never covers the
+    screen (seen in the film footage; a scratch probe printed "menu size=(0.0, 0.0) box pos=(0.0, 0.0)"). Fix: the
+    menu fills the viewport (set size/anchors explicitly once in the tree, e.g. set_anchors_and_offsets_preset(FULL_RECT)
+    after add_child, or size = get_viewport_rect().size) with the dim full-screen and the box centred. Test: after Esc
+    pauses the slice, the menu's size equals the viewport size and the box's centre is within 2 px of the viewport
+    centre; the box doesn't intersect the status bar rect. Existing test_a10_menus checks stay unchanged.
+(e) Caption timing (CHANGE-BRIEF Revision 5 amendment): move Beat C from 29*60+30 to 29*60+25; clear the caption queue
+    on loop start and when the night ends (dawn crash or safe dawn); test: after a safe dawn and after a crash no
+    caption from the night is on screen; Beat C's lines are both shown before 5:50 at 1x (simulate the 3.2 s per line
+    with frames, not wall clock). Update test_a10_story.gd's Beat C timing checks to 5:25 and say so in HANDOFF.md
+    (that one expected value changes because the brief changed, cite the amendment).
+(f) Advay arrival (A9 D.1, amendment): at 1:40 Advay starts at his deck position and walks to ADVAY_AT_CAR over about
+    3 real seconds (presentation only, slice.gd; same speed rules as his existing walk between ADVAY_AT_CAR and
+    ADVAY_ON_DECK), and he doesn't start walking away from the car until the 1:40 caption sequence has finished.
+    Test: at the frame after 1:40 Advay is not at ADVAY_AT_CAR; after the walk he is; he stays while
+    advay_takes_keys / advay_refused captions are showing. Every A9 test (pins, goap, overlay) stays unchanged.
 Do not change dialogue.json, Story, LoopState, the GOAP planner, the pause menu behaviour, A5/A6/A7 files, save,
 export preset, run-test.sh, project.godot or any .gdshader. Every existing test and expected value stays.
 Command rules: tests only via ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
 <test.gd>); no chaining with ; && or pipes; no cd; report denials.
-Finish with ./scripts/run-all-tests.sh logs/run7b-after; add a "Run 7b — overlaps and controls hint" section at the
+Finish with ./scripts/run-all-tests.sh logs/run7b-after; add a "Run 7b — overlaps, pause layout, caption timing, Advay arrival" section at the
 top of HANDOFF.md (files, failing lines seen first, results counted from "exit=" lines, what a human must look at).
 Do not open a Godot window. Do not commit. Keep turns few.
