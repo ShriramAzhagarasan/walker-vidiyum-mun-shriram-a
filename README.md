@@ -92,7 +92,76 @@ Whole-level profile (windowed): `godot --path godot --script res://tools/profile
 [TEST-REPORT.md](TEST-REPORT.md), [PERFORMANCE.md](PERFORMANCE.md).
 
 ## Assignment 10: final project, from brief to export (tag `a10`)
-⟨A10 section: filled before tagging⟩
+The brief is [CHANGE-BRIEF.md](CHANGE-BRIEF.md), committed before the first build run (`93e6a8d`).
+- **Its parts:** Shriram's §1 decisions and Parts A, D, E, F and G; Claude's §0 facts and the drafts of B, C and H,
+  which Shriram approved.
+- **Its five dated revisions:**
+  1. Revision 2: the save keeps all three phone notes.
+  2. Revision 3: the A3 SUV in the level.
+  3. Revision 4: the story pass and the Krish rename.
+  4. Revision 5: completing the chain.
+  5. Amendments from defects seen in the film footage.
+- **The build runs:** eleven scoped `claude -p` sessions (runs 1–7 with follow-ups 2b, 3b, 5b, 6b and 7b), each gated
+  by the main session. The record is [HANDOFF.md](HANDOFF.md), with the prompts in `prompts/a10/` and session excerpts
+  in `evidence/a10/sessions/`.
+
+**Game-source revision shown in both films: `647055e`.** The commits after it change only docs, evidence and film
+records.
+
+| A10 piece | What it is | Evidence |
+|---|---|---|
+| GOAP in the finished game | Advay plans at midnight from beliefs and acts at 1:40. The audit compares continuing from a save with playing straight through. | `test_a10_goap_continue` 75/75; `audit_goap_continue`: 0 mismatches across scenarios (b)–(e) |
+| Persistence | `user://progress.json` holds the loop, clues, notes and completion. Rules: version read first, a newer file never overwritten, the whole file validated, temp then rename, an empty default path in tests. | `test_a10_save` 132/132; real save folder unchanged in every gate (HANDOFF) |
+| Front door | Title menu (New night / Continue / Quit) and pause menu (Resume / Restart night / Quit to title). Real Buttons with focus and `accessibility_name`. | `test_a10_menus` 56/56; `test_a10_layout` 43/43 |
+| Story | Shown in captions, in order: the 10:30 argument, the midnight humiliation, the 4:45 rockets and fire, the 5:25 drive, the crash card, and Hari's loop-2 thought. Krish is renamed on screen. | `test_a10_story` 99/99; stills in `evidence/a10/look-run6*`, `look-run7b` |
+| A3 SUV in the level | `suv.glb` replaces the flat SUV card. The shrine and fence stay in the A3 showcase, with the reason given. | `test_a10_props` 12/12; `evidence/a10/look-run5/` |
+| Export | macOS preset, universal, ad-hoc signed; excludes tests, tools, previews, audit and `.md`; includes `dialogue.json`. | `evidence/a10/export/` (pack listing, 213 files; SHA-256; codesign; Gatekeeper; launch log) |
+| Performance | Whole-night profile on the M1 Pro; A6 and A9 cost scripts at the final revision. | [PERFORMANCE.md](PERFORMANCE.md) §0 |
+| GDD | [GDD.md](GDD.md): 92 features, each labelled proposed, implemented, tested or human decision pending, plus §19's roadmap of the full house and party. | Claude's draft from the approved Game Bible; Shriram's approval is pending |
+
+**State claimed: export-ready on this machine. Not verified on another Mac.**
+- **What's verified:**
+  - The release export built from the final revision with templates installed (`export-release.log`).
+  - The `.app` launched on the M1 Pro: "Metal 4.0 - Forward+", exit 0 (`launch-smoke.log`).
+  - Its pack contains everything the game reads (`pack-listing.txt`).
+- **What isn't:**
+  - Gatekeeper rejects the ad-hoc signature (`gatekeeper.txt`), so a stranger must use Open Anyway.
+  - Opening it on someone else's Mac is the pitch's unfinished promise (ledger below).
+- **The export package:**
+  - File: `Vidiyum Mun.zip` (77,447,762 bytes, built at `647055e`).
+  - SHA-256: `0a2dfb0b2ebe65cf56c7c31ba961cf94e9fab9ca25c7645322069f990bd112dd`
+  - Kept out of git, as course media.
+
+**Pitch ledger** (the A8 `pitch/PROJECT-BRIEF.md` "Will exist" list, plus the "Out" item that changed):
+
+| A8 "will exist" | Shriram's prediction (Part E) | Outcome | Evidence or reason |
+|---|---|---|---|
+| A macOS desktop export, opened by someone other than me | changed | **changed** | Exported and launched on this Mac; no one else has opened it. FRICTIONAL A10 entries. |
+| On-screen controls in the first minute | delivered | **delivered** | The title lists every play key (`test_a10_layout` check (c)); the pause menu repeats the music, sfx and fast-forward keys. |
+| A whole-level profile on the M1 Pro, with the machine and the numbers | delivered | **delivered** | PERFORMANCE.md §0, with the GPU-time gap stated. |
+| Polish that turns the slice into a finished level | changed | **changed** | The story chain, menus, save, SUV model and fixes from the film footage were added. The full house and party is roadmap (GDD §19), not built. FRICTIONAL 2026-12-20. |
+| A test report a stranger can rerun against the build's commit | delivered | **delivered** | `./scripts/run-all-tests.sh`; TEST-REPORT A10; the clean-clone run of tag `a10`. |
+| *(Out: "no save system")* | changed | **changed** | Loop progress is saved (CHANGE-BRIEF §1 decision 1, Part C). |
+
+Totals: **3 delivered, 3 changed, 0 dropped.**
+
+**Films:**
+- **Walkthrough** (`godot-waikthrough`, walker mode): ⟨link, file name and SHA-256 added after rendering⟩
+- **GDD defence** (`godot-gdd`, walker mode): ⟨link, file name and SHA-256 added after rendering⟩
+
+**Licence:** [LICENSE](LICENSE). Shriram's code is MIT, and his writing and design are CC BY 4.0. Generated and
+third-party assets keep their own terms (SOURCES.md). Nothing from the unlicensed walker-jumpman is relicensed.
+
+**Known limitations:**
+- **Not built:** the full game (the house, beach, guests, bar and DJ: GDD §19).
+- **Not verified:**
+  - the export on another Mac;
+  - GPU time (not captured);
+  - a screen reader (accessible names are set, but nothing has been tested with one).
+- **Rough translation:** the story captions' Tamil is Claude's rough translation, unchecked by a native speaker.
+- **The A3 shrine and fence** aren't in the level.
+- **One A9 cost-script tail:** 2 of 9 runs went over 0.5 ms at `3be79e1`.
+- **Human checks:** the human results are in TEST-REPORT A10.
 
 ## Assignment 3: three Blender assets (tag `a3`)
 Three game assets built from Blender's basic shapes by directing Claude through the **Blender MCP**, then exported as `.glb` and shown together in `godot/scenes/a3_showcase.tscn` beside Hari's 1.75 m billboard:
