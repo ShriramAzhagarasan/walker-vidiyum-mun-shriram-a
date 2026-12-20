@@ -501,3 +501,19 @@ system. They're short conversations, not quests.
 2. the licence: MIT for code and CC BY 4.0 for writing;
 3. Revisions 2–7;
 4. tagging `a10` and pushing tonight, once everything is placed and checked.
+
+### Revision 7, amendment — 2026-12-20 ~17:50 (Claude; from the main session's look check of run 8)
+
+A windowed look check that played the night with T held (`evidence/a10/look-run8/`, script `look_stage2.gd`) showed
+the story captions falling hours behind the clock under fast-forward. Each line lasts 3.2 real seconds, about 80 game
+minutes at ×8.
+- At 4:47 the screen still showed the 1:40 line "Anna, keys kudunga".
+- At 5:38 it showed the 4:45 rockets line.
+- Advay waited at the car until 5:29, because he waits for his 1:40 lines to finish (run 7b).
+
+**Change (build run 9b):** a caption sequence remembers the game minute its beat started. A line that comes up more
+than 15 game minutes after that is dropped, along with the rest of its sequence, instead of being shown late. Starting
+a new beat drops any older leftover sequence.
+- At 1×, every line still shows: four lines take about 40 game minutes, so the 15-minute window is measured per line
+  from when the previous line ended.
+- The clock itself isn't slowed, so `test_night_skip` stays unchanged.

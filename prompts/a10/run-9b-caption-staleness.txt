@@ -1,0 +1,27 @@
+Read CLAUDE.md first, then CHANGE-BRIEF.md (the "Revision 7, amendment" at the bottom is this task), HANDOFF.md (top
+sections), the stills evidence/a10/look-run8/s2_*.png (they show the bug: night captions hours behind the clock under
+fast-forward), and godot/ui/screen_cards.gd, godot/scenes/slice.gd, godot/autoload/controls.gd (read only),
+godot/tests/test_a10_story.gd, godot/tests/test_a10_layout.gd, godot/tests/test_a10_staging.gd,
+godot/tests/test_night_skip.gd (read only), godot/tests/harness.gd. Run ./scripts/run-all-tests.sh logs/run9b-before;
+if any fails, stop and report.
+
+Task: stale story captions are dropped, not shown late.
+1. Write the test first in a new godot/tests/test_a10_caption_staleness.gd (extends harness.gd, frame counts): with
+   test_hold_clock, simulate fast-forward by advancing the clock in steps of 8x the 1x rate per frame
+   (MINUTES_PER_SECOND * 8 / 60 per frame) from 23:50 to 2:30 through the midnight beat and the 1:40 event, and from
+   4:30 to dawn through Beat B and Beat C; assert that no midnight caption (M1-M4) is visible once the clock is past
+   1:00, no 1:40 caption (D4a-c / D7a-c) past 2:10, no Beat B line past 5:15 and that Advay is not still held at the car
+   by pending captions after 2:10. At 1x (advance by the 1x rate per frame) assert all four midnight lines are shown in
+   order. Run it and see it fail on the current code; write the failing lines into HANDOFF.md.
+2. Fix in presentation (screen_cards.gd and/or slice.gd): each queued caption sequence records the game minute its
+   current line became current; when advancing to the next line, if clock_minutes is more than 15 game minutes past the
+   previous line's end (or the beat start for the first line), drop the rest of that sequence. Starting a new beat drops
+   any older sequence still queued. The 1:40 hold on Advay must release when his captions are dropped.
+What must not change: every existing test and expected value (test_night_skip at 30/60/144, test_a10_story,
+test_a10_layout, test_a10_staging, test_a10_guests if present, test_a9_*, test_sound_triggers); dialogue.json; Story;
+LoopState; outcome logic; A5/A6/A7 files; save, menus, export preset; run-test.sh; project.godot; any .gdshader.
+Command rules: tests only via ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+test_a10_caption_staleness.gd); no chaining with ; && or pipes; no cd; report denials.
+Finish with ./scripts/run-all-tests.sh logs/run9b-after; add a "Run 9b — stale captions dropped" section at the top of
+HANDOFF.md (files, failing lines seen first, results counted from "exit=" lines). Do not open a Godot window. Do not
+commit. Hard cutoff: 45 minutes from your start.
