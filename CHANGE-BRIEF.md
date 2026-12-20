@@ -369,3 +369,5 @@ intro panel 3. Internal ids and node names (`krishna`, `$Krishna`) stay, so noth
 - D4a–c and D7a–c are unchanged (A9 D.2). Every existing test and expected value is unchanged.
 - A new test pins the three beats and the rename.
 - The films are captured after this revision is gated.
+
+*Correction to Revision 4 (Claude, 2026-12-20): `LANGUAGE-NOTES.md` is the A5 shader language notes, not a Tamil file. The rough Tamil is labelled in SOURCES.md only.*

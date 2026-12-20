@@ -15,6 +15,7 @@ var phone_time := 0.0
 var paused := false
 var end_alpha := 0.0
 var _end_target := 0.0
+var crash_shown := false                 ## Rev 4 Beat 2: dawn-crash card, visible until the next loop starts
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -58,11 +59,17 @@ func show_end_card(value: bool) -> void:
 	if not value:
 		end_alpha = 0.0
 
+## Rev 4 Beat 2: slice.gd calls show_crash_card(true) on dawn_crash; clear() on the next loop hides it.
+func show_crash_card(value: bool) -> void:
+	crash_shown = value
+	queue_redraw()
+
 func clear() -> void:
 	caption_time = 0.0
 	caption_queue.clear()
 	caption_line = {}
 	phone_time = 0.0
+	crash_shown = false
 	show_end_card(false)
 	queue_redraw()
 
@@ -90,9 +97,17 @@ func _draw() -> void:
 	if caption_time > 0.0:
 		var a := minf(caption_time * 2.0, 1.0)
 		var who := StoryData.speaker_name(caption_line.get("speaker", ""))
+		var body := (who + ": " + str(caption_line.get("text", ""))) if who != "" else str(caption_line.get("text", ""))
 		draw_rect(Rect2(w / 2 - 440, 200, 880, 62), Color(0, 0, 0, 0.6 * a))
-		draw_string(font, Vector2(w / 2 - 430, 226), who + ": " + str(caption_line.get("text", "")), HORIZONTAL_ALIGNMENT_CENTER, 860, 17, Color(1, 1, 1, a))
+		draw_string(font, Vector2(w / 2 - 430, 226), body, HORIZONTAL_ALIGNMENT_CENTER, 860, 17, Color(1, 1, 1, a))
 		draw_string(font, Vector2(w / 2 - 430, 250), str(caption_line.get("gloss", "")), HORIZONTAL_ALIGNMENT_CENTER, 860, 14, Color(0.75, 0.75, 0.78, a))
+	if crash_shown:
+		# Rev 4 Beat 2: drawn over the whiteout, above the caption strip so Beat 1/3 can't peek through.
+		var card := StoryData.crash_card()
+		draw_rect(Rect2(w / 2 - 440, 70, 880, 110), Color(0.05, 0.03, 0.03, 0.78))
+		draw_string(font, Vector2(w / 2 - 430, 100), str(card.get("title", "")), HORIZONTAL_ALIGNMENT_CENTER, 860, 22, Color(1, 0.93, 0.85))
+		draw_string(font, Vector2(w / 2 - 430, 132), str(card.get("line", "")), HORIZONTAL_ALIGNMENT_CENTER, 860, 18, Color(1, 1, 1))
+		draw_string(tamil_font, Vector2(w / 2 - 430, 160), str(card.get("tamil", "")), HORIZONTAL_ALIGNMENT_CENTER, 860, 16, Color(0.9, 0.92, 1))
 	if end_alpha > 0.0:
 		var card := StoryData.end_card()
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.12, 0.06, 0.08, 0.8 * end_alpha))

@@ -1,0 +1,22 @@
+Read CLAUDE.md first, then HANDOFF.md ("Gate after run 6" is this task), godot/ui/screen_cards.gd,
+godot/data/dialogue.json, godot/logic/story_data.gd, godot/tests/test_a10_story.gd, godot/tests/harness.gd, and the
+still evidence/a10/look-run6/crash_card.png (it shows Selvam's line M2 clipped at the caption strip's edge). Run
+./scripts/run-all-tests.sh logs/run6b-before; if any fails, stop and report.
+
+Task: the caption strip must show every caption line in full. First write the test, see it fail, then fix:
+1. In godot/tests/test_a10_story.gd add checks that, for every line in every dialogue.json "captions" entry, the text
+   and the gloss as the strip draws them (with "Speaker: " prefix rules exactly as screen_cards draws them, the same
+   Font object and font sizes screen_cards uses) fit inside the strip's drawable width at the reference viewport
+   (1280x720 and 3840x2160 if the strip scales). Measure with Font.get_string_size or get_multiline_string_size, the
+   way the fix will draw. Print each line's measured width. Run it and see M2 fail; write the failing line into
+   HANDOFF.md.
+2. Fix screen_cards.gd so long lines fit: wrap to at most two lines (draw_multiline_string with the strip width and
+   a grown strip height) or shrink the font for that line only, keeping existing short captions looking exactly as
+   now. Don't change any dialogue.json text (Shriram approved it verbatim) and don't change any other UI.
+Command rules: tests only via ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+test_a10_story.gd); no chaining with ; && or pipes; no cd; report denials.
+What must not change: every existing test and expected value; dialogue.json; Story; LoopState; A5/A6/A7 files; save,
+menus, export preset; run-test.sh; project.godot; any .gdshader.
+Finish with ./scripts/run-all-tests.sh logs/run6b-after and add a short "Run 6b — captions fit" section at the top of
+HANDOFF.md (files, failing line seen first, real results counted from "exit=" lines, what a human must look at). Do
+not open a Godot window. Do not commit. Keep turns few.

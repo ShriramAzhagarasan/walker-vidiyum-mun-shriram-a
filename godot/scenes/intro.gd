@@ -15,7 +15,7 @@ const FADE := 0.9
 const PANELS := [
 	["res://assets/art/intro/intro_1.png", "East Coast Road, Chennai.", "The last night before the beach goes back to the people.", 1.0, 1.12, Vector2(0.5, 0.5), Vector2(0.56, 0.44)],
 	["res://assets/art/intro/intro_2.png", "Vastav's father fenced off the sand,", "and the rock the fishermen have always prayed to.", 1.12, 1.0, Vector2(0.45, 0.55), Vector2(0.5, 0.5)],
-	["res://assets/art/intro/intro_3.png", "Hari came for one thing: a referral.", "He told Amma he was at Krishna's place, studying.", 1.0, 1.1, Vector2(0.4, 0.5), Vector2(0.55, 0.5)],
+	["res://assets/art/intro/intro_3.png", "Hari came for one thing: a referral.", "He told Amma he was at Krish's place, studying.", 1.0, 1.1, Vector2(0.4, 0.5), Vector2(0.55, 0.5)],
 	["res://assets/art/intro/intro_4.png", "At dawn, something terrible happens on ECR.", "", 1.0, 1.25, Vector2(0.5, 0.5), Vector2(0.5, 0.5)],
 ]
 const MUSIC := "res://assets/audio/music/gaana_loop.ogg"

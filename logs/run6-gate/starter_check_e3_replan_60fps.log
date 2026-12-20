@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] setup: World autoload, main.tscn, AdvayAgent and DebugOverlay found   [World:<Node#26960987593>, AdvayAgent:<Node#30568089060>, DebugOverlay:<CanvasLayer#30584866277>]
+[FAIL] E3.1 the hook updates Advay's belief (mani_loyal = true)   { "at_car": false, "has_keys": false, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": false, "departure_committed": false, "saved_face": false }
+[FAIL] E3.2 the old plan is replaced, with a reason   [] -> [], reason 'Midnight: Selvam humiliated him'
+[FAIL] E3.3 no plan reaches DriveOff, so he falls back to SaveFace: [SulkOnDeck]   DriveOff []
+[PASS] E3.4 Advay didn't see Hari ask: his belief is unchanged   { "at_car": false, "has_keys": false, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": false, "departure_committed": false, "saved_face": false }
+[FAIL] E3.5 the line after 1:40: refused, and he replanned in the same event   refused false, replans 1 -> 1, reason 'Midnight: Selvam humiliated him'
+[FAIL] E3.6 after the refusal: goal SaveFace, plan [SulkOnDeck], carried out   DriveOff [] step 0
+[PASS] E3.7 the refuse -> replan cycle ran a bounded number of times   1
+[PASS] E3.8 keys with Manikandan, dawn safe   manikandan safe
+[PASS] check script ran to completion   true
+
+check_e3_replan.gd: 10 checks, 5 failed -> FAIL
+
+Advay continued using an invalid plan after the world state changed.
+Hint: in on_fact_changed(), update the belief, check whether the rest of the plan still works, and if not call _replan(); _replan() must try each goal in GOALS in order.

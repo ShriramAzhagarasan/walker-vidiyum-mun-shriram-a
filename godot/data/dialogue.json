@@ -6,7 +6,9 @@
 		"amma": "Amma (phone)",
 		"manikandan": "Manikandan",
 		"advay": "Advay",
-		"krishna": "Krishna",
+		"selvam": "Selvam",
+		"krishna": "Krish",
+		"narration": "",
 		"notes": "Notes"
 	},
 	"conversations": {
@@ -21,8 +23,8 @@
 			{
 				"id": "D1b",
 				"speaker": "hari",
-				"text": "Krishna veetla dhaan Ma. Padichittu irukom, naalaiku exam la.",
-				"gloss": "At Krishna's place, Ma. We're studying, the exam's tomorrow, right.",
+				"text": "Krish veetla dhaan Ma. Padichittu irukom, naalaiku exam la.",
+				"gloss": "At Krish's place, Ma. We're studying, the exam's tomorrow, right.",
 				"hari_state": "PHONE"
 			},
 			{
@@ -79,8 +81,8 @@
 			{
 				"id": "D9c",
 				"speaker": "hari",
-				"text": "…Krishna veetla dhaan Ma. Padikkirom.",
-				"gloss": "…At Krishna's place, Ma. We're studying.",
+				"text": "…Krish veetla dhaan Ma. Padikkirom.",
+				"gloss": "…At Krish's place, Ma. We're studying.",
 				"hari_state": "PHONE"
 			},
 			{
@@ -283,6 +285,48 @@
 				"text": "Whatever, bro.",
 				"gloss": ""
 			}
+		],
+		"midnight_humiliation": [
+			{
+				"id": "M1",
+				"speaker": "advay",
+				"text": "Oi! Idhu yaaroda beach-nu theriyuma, bro? Go home, da!",
+				"gloss": "Oi! Do you know whose beach this is, bro? Go home!"
+			},
+			{
+				"id": "M2",
+				"speaker": "selvam",
+				"text": "Indha paara-la enga aaya-ngo kumbtaanga, un mama mannu vaangradhukku munnaadiye. London-ukke thirumbi po, thambi.",
+				"gloss": "Our grandmothers prayed at that rock before your uncle bought the sand. Go back to London, thambi."
+			},
+			{
+				"id": "M3",
+				"speaker": "narration",
+				"text": "(Both sides of the fence laugh.)",
+				"gloss": ""
+			},
+			{
+				"id": "M4",
+				"speaker": "advay",
+				"text": "Yaarum ennai paathu sirikka koodadhu. Yaarum.",
+				"gloss": "Nobody laughs at me. Nobody."
+			}
+		],
+		"loop2_hari_thought_selvam": [
+			{
+				"id": "T1s",
+				"speaker": "hari_thought",
+				"text": "Amma call… marupadiyum. Car. Keys. Manikandan anna phone-la yaaro kitta pesittu irundhaaru — Selvam.",
+				"gloss": "Amma's call. Again. … The car. The keys. Manikandan was on the phone with someone — Selvam."
+			}
+		],
+		"loop2_hari_thought_advay": [
+			{
+				"id": "T1a",
+				"speaker": "hari_thought",
+				"text": "Amma call… marupadiyum. Car. Keys. Advay.",
+				"gloss": "Amma's call. Again. … The car. The keys. Advay."
+			}
 		]
 	},
 	"clues": {
@@ -304,5 +348,10 @@
 		"title": "…but someone is missing.",
 		"tamil": "…ஆனால் யாரோ காணவில்லை.",
 		"hint": "R  restart from loop 1      Esc  quit"
+	},
+	"crash_card": {
+		"title": "5:50 AM. The casuarina bend on ECR.",
+		"line": "Advay was driving. Krish was in the passenger seat.",
+		"tamil": "Advay dhaan ottinaan. Pakkathu seat-la Krish."
 	}
 }

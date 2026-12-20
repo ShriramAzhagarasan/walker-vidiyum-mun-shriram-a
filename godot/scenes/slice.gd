@@ -55,6 +55,9 @@ var _keys_path: Array[String] = []
 var _keys_from := Vector3.ZERO
 var _keys_t := 0.0
 var _lit_key := Vector2(-1, -1)
+# Rev 4 Beats 1 and 3: once-per-loop guards; no new LoopState signal (it stays silent at midnight).
+var _beat1_shown := false
+var _beat3_shown := false
 
 func _ready() -> void:
 	hari.camera = rig.camera
@@ -88,6 +91,11 @@ func _process(delta: float) -> void:
 	_update_npcs(delta)
 	_update_keys_icon(delta)
 	_update_lighting()
+	# Rev 4 Beat 1: the midnight humiliation caption strip, once per loop. ADVAY_PLANNED
+	# flips true inside LoopState._set_clock at ADVAY_PLAN_TIME and stays true for the loop.
+	if not _beat1_shown and LoopState.flags.get("ADVAY_PLANNED", false):
+		_beat1_shown = true
+		cards.show_caption("midnight_humiliation")
 
 func _nearest_interactable() -> String:
 	var best := ""
@@ -111,11 +119,20 @@ func _on_loop_started(_index: int) -> void:
 	hari.reset_physics_interpolation()               # teleport: don't interpolate from the old spot
 	advay.position = ADVAY_AT_CAR
 	_keys_path.clear()
+	_beat1_shown = false
+	_beat3_shown = false
 	rig.snap()
 
 func _on_dialogue_closed(id: String) -> void:
 	if id.begins_with("amma"):
 		cards.hide_phone()
+	# Rev 4 Beat 3: Hari's thought after Amma's loop-2 call closes, once per loop. Loop-start _close
+	# fires before slice's loop_started handler, but cards.clear() in that handler wipes a stray
+	# queue; the loop_index >= 2 and _beat3_shown guards keep it from doubling.
+	if id == "amma_call_repeat" and LoopState.loop_index >= 2 and not _beat3_shown:
+		_beat3_shown = true
+		var variant := "loop2_hari_thought_selvam" if LoopState.knowledge.get("KNOW_SELVAM", false) else "loop2_hari_thought_advay"
+		cards.show_caption(variant)
 
 func _on_clue_saved(id: String) -> void:
 	toast.push(StoryData.clue(id))                                       # visual twin: notes card
@@ -133,6 +150,7 @@ func _on_dawn_crash() -> void:
 	# visual twins: headlight sweep from the SUV, camera shake, then the white-out
 	rig.shake = CRASH_FLASH_SECONDS
 	whiteout.play_crash(CRASH_FLASH_SECONDS, CRASH_WHITE_SECONDS)
+	cards.show_crash_card(true)                                          # Rev 4 Beat 2: the stakes card
 	var tween := create_tween()
 	tween.tween_property(headlights, "light_energy", 14.0, 0.3)
 	tween.parallel().tween_property(headlights, "rotation_degrees:y", -60.0, CRASH_FLASH_SECONDS).from(-120.0)

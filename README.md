@@ -1,25 +1,40 @@
 # walker-vidiyum-mun-shriram-a: Vidiyum Mun (விடியும் முன், "Before Dawn")
 
-**CSYE 7270 Fall 2026 · current submission: Assignment 9, Teach One Game-AI Technique: GOAP for Advay (tag `a9`; see
-["Assignment 9"](#assignment-9-teaching-goap-with-advay-tag-a9) and [teach/](teach/)). Before it: Assignment 8, Final
-Project Pitch Film (tag `a8`; see [pitch/](pitch/README.md)), and Assignment 7, Doing Animation with Claude and Godot (tag `a7`; see
-["Assignment 7"](#assignment-7-two-animations-tag-a7)). The game began in Assignment 2 (art, sound and music);
-Assignment 3 added Blender models, Assignment 5 shaders and materials, Assignment 6 particle effects.**
-**Student:** Shriram Alagarasan · **Engine:** Godot 4.7.2.stable.official (macOS) · **Renderer:** Forward+
+**CSYE 7270 Fall 2026 · current submission: Assignment 10, Final Project: From Brief to Export (tag `a10`; see
+["Assignment 10"](#assignment-10-final-project-from-brief-to-export-tag-a10)).** Earlier tags: `a2` (art, sound, music),
+`a3` (Blender models), `a5` (shaders and materials), `a6` (particles), `a7` (animation), `a8` (pitch film, see
+[pitch/](pitch/README.md)), `a9` (GOAP for Advay, taught in [teach/](teach/)).
+**Student:** Shriram Alagarasan · **Engine:** Godot 4.7.2.stable.official.ed1daf0bf (macOS) · **Renderer:** Forward+
+(Metal on macOS; unchanged for export) · **Licence:** [LICENSE](LICENSE) (MIT for code, CC BY 4.0 for writing; third-party
+and generated assets keep their own terms, see [SOURCES.md](SOURCES.md))
 
-A time-loop mystery at the last party on a rich family's illegally fenced beach on ECR, Chennai. You play Hari, a middle-class engineering student. Every dawn ends in tragedy and he wakes at 8 PM again, keeping only what he learned. This repo holds the **asset slice**: one playable 2.5D scene (Telltale-style 3D deck, generated cel-shaded characters) that proves the generated art, sound effects and music work together in the engine.
-
-## Started from
-An **empty Godot 4.7.2 project**. GDScript conventions and the headless test pattern were borrowed from my Assignment 1 repo [walker-jumpman-shriram-a](https://github.com/ShriramAzhagarasan/walker-jumpman-shriram-a), which was based on [nikbearbrown/walker-jumpman](https://github.com/nikbearbrown/walker-jumpman) by Nik Bear Brown. No art, levels or characters from either are reused.
+A time-loop mystery at the last party on a rich family's illegally fenced beach on ECR, Chennai. You play Hari, a
+middle-class engineering student. Every dawn ends in tragedy and he wakes at 8 PM again, keeping only what he learned.
+The finished build is **one level, two loops**: the pool deck from 8 PM to dawn, a title menu, a pause menu, saved
+progress, and a macOS export. Advay decides with goal-oriented action planning (GOAP): he plans at midnight, after the
+village boys humiliate him at the fence, and at 1:40 he goes for the car keys. Loop 1 ends in the crash; in loop 2 Hari
+uses what he learned to keep the keys with Manikandan.
 
 ## Run it
+**From source (any Mac with Godot 4.7.2):**
 1. Install [Godot 4.7.2](https://godotengine.org/download) (standard build, no .NET needed).
-2. Clone this repo and import once (this builds the `.godot/` cache, which isn't committed):
+2. Clone and import once (this builds the `.godot/` cache, which isn't committed):
    ```bash
-   GODOT=/Applications/Godot.app/Contents/MacOS/Godot   # adjust to your install
+   git clone https://github.com/ShriramAzhagarasan/walker-vidiyum-mun-shriram-a.git
+   cd walker-vidiyum-mun-shriram-a
+   GODOT=/Applications/Godot.app/Contents/MacOS/Godot   # or `godot` if it is on your PATH
    "$GODOT" --headless --path godot --import
    ```
-3. Run: `"$GODOT" --path godot`, or open `godot/project.godot` in the editor and press **F5**. It opens on the **title screen**: press **Enter** for the ~30 s intro (Enter skips a panel, **Esc** skips the intro), then the slice starts at 8 PM.
+3. Run: `"$GODOT" --path godot`, or open `godot/project.godot` in the editor and press **F5**. The title menu has
+   **New night** (plays the ~30 s motion comic, then 8 PM), **Continue** (shown only when a save can be continued) and
+   **Quit**. Arrow keys or Tab move the focus; Enter or Space presses.
+
+**The exported macOS app** (Apple silicon or Intel; built from tag `a10`, see "Export" below):
+1. Unzip `Vidiyum Mun.zip` and move `Vidiyum Mun.app` anywhere.
+2. It is ad-hoc signed, not notarised, so macOS **Gatekeeper blocks the first open** (`spctl` reports "rejected",
+   `evidence/a10/export/gatekeeper.txt`). Right-click the app → **Open** → **Open**. On newer macOS versions, if that
+   offers no Open button: try to open it once, then System Settings → Privacy & Security → **Open Anyway**.
+3. Saved progress lives in `~/Library/Application Support/Godot/app_userdata/Vidiyum Mun/progress.json`.
 
 ## Controls
 | Key | Action |
@@ -27,37 +42,57 @@ An **empty Godot 4.7.2 project**. GDScript conventions and the headless test pat
 | **W A S D** / arrow keys | Walk (camera-relative) |
 | **E** / **Space** | Talk, advance dialogue, pick a choice (W/S to move between choices) |
 | **Hold T** | Fast-forward the night (×8) |
-| **Esc** / **P** | Pause (music is muffled while paused) |
-| **M** | Mute or unmute **music** |
-| **N** | Mute or unmute **sound effects** |
-| **R** | Restart from loop 1 (after the end card) |
-| **Enter / Esc** | Title: start the intro / skip the intro |
-| **F10** (debug builds) | Vsync on/off, for the A6 FPS comparison only (no project-setting change). On a Mac: **fn+F10** |
-| **F11** (debug builds) | Both A6 particle effects off/on, for the A6 price comparison. On a Mac: **fn+F11** |
-| **F9** | A9 debug view on/off: Advay's goal, plan (with cost), active step and last replan reason. On a Mac: **fn+F9** |
+| **Esc** / **P** | Pause menu during the night: **Resume**, **Restart night**, **Quit to title** (music is muffled while paused). On the title, Esc does nothing (it can't erase a save). |
+| **M** / **N** | Mute or unmute music / sound effects |
+| **R** | After the end card: a new night from loop 1 (clears the saved progress) |
+| **Title menu** | Up/Down or Tab to move, Enter or Space to press; the play keys are listed on the title |
+| **F9** | Debug view of Advay's planner: goal, plan (with cost), active step, last replan reason. On a Mac: **fn+F9** |
+| **F10** / **F11** (debug builds) | Vsync on/off; both A6 particle effects off/on (for the A6 comparisons). On a Mac: **fn+F10 / fn+F11** |
 
-## What the slice demonstrates
-- **Hari in 10 states**, one static generated image per state (idle, walk, talk, phone, notes, overhear, startled, keys, white-out, relief). He faces the way he walks (the image flips at runtime). Collision is a 0.28 × 1.70 m capsule.
-- **A generated environment:** a white glass villa, Italian marble, the beach view with the rock shrine, the fence and village boats, a fire overlay, the SUV. **Generated non-player characters:** Manikandan (2 states), Advay, Krishna.
-- **Five generated sound effects on real game events:** Amma's call buzz (loop start), clue chime (new knowledge only), keys (they change hands), dawn horn and screech (failure), waves and crows (safe dawn). Each fires exactly once per event (automated test).
-- **Two generated music loops** (party dance music and village gaana) that crossfade as you walk toward the fence, thin out after 3 AM, muffle on pause, stop at dawn, and restart at 8 PM.
-- **The core loop, once:** loop 1 earns two clues; loop 2 uses them to keep the car keys with Manikandan, and the end card follows.
-- **A title screen and intro motion comic** (4 generated stills, story captions) that set up the story, then cut to 8 PM. It covers storyboard panel 1.
-- **Loop 2 isn't a replay:** Hari wakes in shock and notices people repeating themselves word for word.
-- **Readable when muted:** every sound has a visual twin (phone card, notes card, keys icon, headlights and white-out, sunrise).
+## What the game does
+- **The night:** 8 PM to 5:55 AM in three real minutes (hold T for ×8). Amma's call opens every loop.
+- **The story the player sees:**
+  - At midnight Advay throws his weight around at the fence, and Selvam, from the village side, makes him look small.
+  - At 1:40 Advay comes for the keys.
+  - At dawn, the crash at the casuarina bend, with Advay driving and Krish beside him.
+  - In loop 2 Hari remembers. If he has learned who Manikandan was talking to, he can ask about Selvam and keep the
+    keys safe, and the dawn is safe.
+- **Advay's AI (GOAP, A9):** he plans from what he *believes*, and learns that Manikandan is loyal to Hari only when he
+  is refused. Then he replans and sulks off to the deck. F9 shows his reasoning.
+- **Saved progress (A10):** the loop number, the clues and the phone notes survive a relaunch. The title offers
+  Continue. The save rules are in [CHANGE-BRIEF.md](CHANGE-BRIEF.md) Part C and Revision 2.
+- **Every earlier layer in the one build:**
+  - generated art, sound and two music loops (A2);
+  - the Blender SUV (A3);
+  - the marble deck shader and material (A5);
+  - footstep scuffs and string-light moths (A6);
+  - Hari's walk cycle and startle flinch (A7);
+  - Advay's planner (A9).
+
+  The A3 rock shrine and fence are **not** in the level: the beach is a painted backdrop, and 3D copies were hidden
+  by the deck edge or would double the painted ones. They stay in `scenes/a3_showcase.tscn` (CHANGE-BRIEF Revision 3
+  amendment).
 
 ## Tests
+Every documented check, in its time mode, with `user://` redirected to a scratch folder so no test touches your real
+save (verified on macOS: `HOME` moves `user://`):
 ```bash
-"$GODOT" --headless --path godot -s res://tests/test_assets_present.gd   # every generated asset is present and well-formed (70 checks)
-"$GODOT" --headless --path godot -s res://tests/test_audio_mix.gd        # music under SFX, ducking, N/M mute toggles (10 checks)
-"$GODOT" --headless --path godot -s res://tests/test_sound_triggers.gd   # exact per-event sound counts over a scripted 2-loop run
-"$GODOT" --headless --path godot -s res://tests/test_loop_logic.gd       # knowledge persists, flags reset, keys-safe prevents the crash
-"$GODOT" --headless --path godot -s res://tests/test_slice_smoke.gd      # the 3D scene builds with all nodes
-python3 tools/check/loop_seam_check.py                                   # music loop seams (needs numpy + soundfile)
+./scripts/run-all-tests.sh logs/my-run        # writes logs/my-run/SUMMARY.txt; exits 1 on any failure
 ```
-These are the A2 suites, run without `--fixed-fps` on purpose: three of them measure wall-clock time (`Story._now()`)
-and fail only when the frame rate is pinned (a known A2 limitation, kept out of A5's scope). The A5 tests run through
-`scripts/run-test.sh` (section "Assignment 5" below). Results and the human playtest are in [TEST-REPORT.md](TEST-REPORT.md).
+It runs each suite through `scripts/run-test.sh <file> <fps|realtime>`. Time modes:
+- **realtime (wall clock):** `test_sound_triggers`, `test_loop_logic`, `test_slice_smoke`.
+- **frame-counted at 60:** every other game suite, plus `test_night_skip` at 30, 60 and 144, and the A10 suites:
+  `test_a10_save`, `test_a10_menus`, `test_a10_goap_continue`, `test_a10_props`, `test_a10_story` and the audit
+  `audit_goap_continue`.
+- **The A9 teaching checks** run against both `teach/solution` (must PASS) and `teach/starter` (must FAIL on an
+  assertion).
+
+Cost scripts (not pass/fail): `./scripts/run-test.sh cost_effects.gd 60 300`, `./scripts/run-test.sh cost_goap.gd 60`.
+Whole-level profile (windowed): `godot --path godot --script res://tools/profile_level.gd -- 0 <out.csv>`. Results:
+[TEST-REPORT.md](TEST-REPORT.md), [PERFORMANCE.md](PERFORMANCE.md).
+
+## Assignment 10: final project, from brief to export (tag `a10`)
+⟨A10 section: filled before tagging⟩
 
 ## Assignment 3: three Blender assets (tag `a3`)
 Three game assets built from Blender's basic shapes by directing Claude through the **Blender MCP**, then exported as `.glb` and shown together in `godot/scenes/a3_showcase.tscn` beside Hari's 1.75 m billboard:

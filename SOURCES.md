@@ -216,3 +216,15 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
 - **Godot 4.7.2 export templates:** `Godot_v4.7.2-stable_export_templates.tpz` from the official 4.7.2-stable release
   (MIT, Godot Engine contributors), SHA-256 `f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011`;
   only `macos.zip` installed.
+- **Story pass (CHANGE-BRIEF Revision 4):** Claude drafted the three new caption beats in English from the story
+  bible's chain: the midnight humiliation at the fence, the crash stakes card, and Hari's loop-2 thought. Shriram
+  approved them ("approve", 2026-12-20). **The Tamil lines (M1–M4, the crash card's Tamil, both Beat 3 variants) are
+  Claude's rough translations**, written at Shriram's request: "posh Chennai Tamil" for Advay and a local dialect for
+  the village. They haven't been checked by a native speaker; Shriram may correct them. Shriram also decided to
+  rename Krishna to Krish on screen.
+- **Build runs:** six scoped `claude -p` sessions, plus follow-ups 2b, 3b and 5b. The CLI reported its model as
+  `claude-opus-4-7[1m]`, its default. Each run's prompt is in `prompts/a10/`, and each session's excerpt is in
+  `evidence/a10/sessions/`. The main session (Claude Opus 5.5) gated and committed every run.
+- **Background agents in the main session:** `GDD.md` was drafted from `design/GAME-BIBLE.md` and the repo evidence,
+  using the Walker `zelda-gdd.md` prompt; Shriram's approval is pending. Two Brutalist film agents made the
+  `godot-waikthrough` and `godot-gdd` films. The GDD agent also found that the A3 props weren't in the slice.

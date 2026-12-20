@@ -25,3 +25,7 @@ static func caption(id: String) -> Array:
 
 static func end_card() -> Dictionary:
 	return data().get("end_card", {"title": "...but someone is missing.", "hint": "R restart / Esc quit"})
+
+## CHANGE-BRIEF Rev 4 Beat 2: the card shown during the dawn white-out (title, line, Tamil).
+static func crash_card() -> Dictionary:
+	return data().get("crash_card", {})

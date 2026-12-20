@@ -3,6 +3,169 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 6 (main session, 2026-12-20)
+
+- **Result events:** `success`, 70 turns. One denial in the first pass (`wait` with `cat`), then a 5-turn `success`.
+  Excerpt: `evidence/a10/sessions/session-6-excerpt.md`.
+- **Import:** exited 0; `test_a10_story.gd.uid` was generated and is committed. **Rerun** (`logs/run6-gate`): **36 runs**,
+  overall PASS. `test_a10_story` 35/35; `test_a9_pins` 11/11 and `test_sound_triggers` 86/86 unchanged. The real save
+  folder is untouched. The `dialogue.json` diff matches Revision 4 verbatim.
+- **Look check** (windowed stills, `evidence/a10/look-run6/`, script `evidence/a10/look_story.gd`; the clock was
+  jumped with `test_advance_to`, so these aren't gameplay):
+  - The midnight caption reads clearly beside the F9 panel, which says "Last replan (12:00 AM): midnight: Selvam made
+    him look small; he wants control back". The motive and the plan are on screen together.
+  - **Defect: Selvam's line M2 is clipped** at the caption strip's fixed 860 px width ("…munnaadiye. Lond"). The text
+    is drawn on one line with no wrap. No test measures text width, so all 36 runs passed.
+  - The crash card is legible over the white-out. In the still it overlaps the 1:40 notes toast and the M2 caption,
+    but only because the clock jumped; in play both have expired hours before dawn.
+- **For run 6b:** make the caption strip fit long lines, by wrapping or by shrinking the font. Add a test that measures
+  every caption line in `dialogue.json` with the strip's real font and size against the strip width.
+
+## Run 6 — story pass and Krish (2026-12-20, applies CHANGE-BRIEF Revision 4 on top of Run 5b)
+
+Implements Revision 4 as Shriram approved it: the three beats (midnight humiliation shown every loop, crash
+stakes card every crash, Hari's loop-2 thought with the Selvam/Advay variant) and the on-screen rename of
+Krishna to Krish. Presentation only: no new `LoopState` signal, no new `SoundBank` trigger, no change to
+Advay's planner, the 1:40 emission order, D4a-c/D7a-c, Hari's movement/collision/input, Story's state
+machine, the A7 authority table, A5/A6, save, menus or the export preset. `test_a9_pins` is byte-identical
+and still prints "midnight emits nothing today". `scripts/run-test.sh` and `project.godot` are unchanged
+(`git diff --stat` empty for both).
+
+**Files changed** (5 edits + 1 new test; nothing else):
+- `godot/data/dialogue.json`: Krish rename in `speakers.krishna` ("Krishna" → "Krish"), in D1b text and gloss,
+  in D9c text and gloss (the only player-shown strings that mentioned the name; K1/K2/K3 don't). Two new
+  `speakers` entries: `"selvam": "Selvam"` and `"narration": ""` (empty value → no "who:" prefix is drawn
+  for the narration line). Three new `captions`: `midnight_humiliation` with M1–M4 verbatim from the brief,
+  `loop2_hari_thought_selvam` with the single thought line ending `— Selvam.`, `loop2_hari_thought_advay`
+  with the shorter variant ending `Advay.`. One new top-level `crash_card` with the brief's title, line and
+  Tamil. Every other entry is byte-identical; D4a-c, D7a-c, the Amma call lines around the rename, and the
+  conversation ids are unchanged.
+- `godot/logic/story_data.gd`: one new accessor `crash_card() -> Dictionary` that reads the top-level
+  `crash_card` object the same way `end_card()` reads its field. No existing accessor is edited.
+- `godot/ui/screen_cards.gd`: one new `var crash_shown := false`, one new `show_crash_card(value: bool)`
+  setter, and the drawing block for the crash card (title, line, Tamil) above the caption strip. `clear()`
+  now also sets `crash_shown = false` so a new loop hides it. The caption-draw line was changed so an empty
+  speaker name (the new `"narration"` row) produces `"text"` instead of `": text"`; the existing speakers
+  still render as `"Name: text"` unchanged.
+- `godot/scenes/slice.gd`: two new instance vars `_beat1_shown` and `_beat3_shown`, both reset to `false` in
+  `_on_loop_started`. `_process` polls `LoopState.flags.get("ADVAY_PLANNED", false)` once per frame and, on
+  the first true of the loop, calls `cards.show_caption("midnight_humiliation")` — the same caption strip
+  Beat 1 shares with every other caption today. `_on_dialogue_closed` grew a second branch: for
+  `id == "amma_call_repeat"` with `loop_index >= 2` and the once-per-loop guard, it calls `show_caption` with
+  the Selvam or Advay variant selected from `LoopState.knowledge.KNOW_SELVAM`. `_on_dawn_crash` now also calls
+  `cards.show_crash_card(true)` at the top of the existing crash body, so the card lands with the headlight
+  sweep and the white-out. No signal was added, no autoload was touched.
+- `godot/scenes/intro.gd`: Panel 3's english line changed from "He told Amma he was at Krishna's place,
+  studying." to "...Krish's place...". No other panel, var, or node name is edited; the internal `$Krishna`
+  node and `krishna_ambient` conversation id stay.
+- `godot/tests/test_a10_story.gd` **(new)**: extends `harness.gd`, `--fixed-fps 60`, clock moved by
+  `test_advance_to` with `test_hold_clock = true`. 35 checks across five groups:
+  1. **LoopState shape and Krish rename**: `LoopState` declares exactly the 10 pre-existing signals (no
+     Beat-1 signal was added); no `"Krishna"` substring survives in any value of `speakers`, `conversations`,
+     `captions`, `clues`, `end_card` or `crash_card` in `dialogue.json`; `StoryData.speaker_name("krishna")`
+     is `"Krish"`; `intro.gd`'s `PANELS` constant contains no `"Krishna"`.
+  2. **Loop 1 Beat 1 after midnight**: After closing `amma_call_first`, Beat 3 is NOT shown (loop 1).
+     At 23:59, `caption_queue` has no `M1-M4`. Crossing midnight (23:59 → 24:01) with the signal recorder
+     (test_a9_pins pattern, all 10 signals) emits nothing, and `SoundBank.trigger_counts` is byte-identical
+     before/after. Three frames later, `caption_line + caption_queue` contain `M1, M2, M3, M4` in order, and
+     advancing further to 25:00 does not add the lines a second time.
+  3. **Loop 2 Beat 3 with Selvam**: `test_setup(2, {"KNOW_SELVAM": true, "KNOW_KEYS": true})` reopens
+     `amma_call_repeat` and clears cards; walking the call to close puts the Selvam-variant thought in the
+     caption strip (speaker `"hari_thought"`, text containing `"Selvam"`). Beat 1 still fires after midnight
+     in loop 2.
+  4. **Loop 2 Beat 3 Advay variant**: same, with knowledge cleared — the shorter thought ending `"Advay."`
+     is the one that appears.
+  5. **Loop 1 (again) + crash card**: a fresh loop 1 opens `amma_call_first` and closes without Beat 3
+     appearing. For Beat 2, `StoryData.crash_card()` returns the brief's exact title, line and Tamil;
+     `cards.crash_shown` is false before the crash and true right after `dawn_crash`; the next `loop_started`
+     (via `test_setup(2, …)`) clears it. A wall-clock helper `_wait_wall(ms)` sits between taps because
+     `--fixed-fps 60` elapses `Story.MIN_LINE_SECONDS` (0.15 s, wall-clock) in microseconds otherwise.
+
+**Files not changed** (verified by `git status` / `git diff`):
+- Every A5 shader (`godot/shaders/*` — `git diff --stat godot/shaders/` empty), every A6 particle scene and
+  `.tres` under `godot/effects/`, `godot/ai/`, `godot/logic/progress_store.gd`, every autoload except
+  via existing public API, `godot/export_presets.cfg`, `project.godot` (`git diff --stat` empty),
+  `scripts/run-test.sh`, `scripts/run-all-tests.sh`, every `.glb` and its `.import`, every other test
+  under `godot/tests/`, `scenes/slice.tscn` and every other `.tscn`.
+- `git diff --stat godot/shaders/ scripts/run-test.sh godot/project.godot` reports an empty diff.
+- The `.gdshader` ownership rule still holds: 0 edits, 0 new files.
+
+**Exact commands run** (from the repository root, in order; no `cd`, no chaining, no pipes):
+```bash
+./scripts/run-all-tests.sh logs/run6-before
+./scripts/run-all-tests.sh logs/run6-one  test_a10_story.gd     # sanity: 1st draft, 34 checks, 2 failed
+./scripts/run-all-tests.sh logs/run6-one2 test_a10_story.gd     # after loosening the Beat 3 IDLE filter, still failing
+./scripts/run-all-tests.sh logs/run6-one3 test_a10_story.gd     # diagnostic check exposed dialogue_active still true
+./scripts/run-all-tests.sh logs/run6-one4 test_a10_story.gd     # with wall-clock wait between taps: 35 checks, 0 failed
+./scripts/run-all-tests.sh logs/run6-after
+```
+
+**Real results — exit= line counts from each SUMMARY.txt** (counted with `grep -c "exit=" <summary>`):
+- `logs/run6-before/SUMMARY.txt`: **35** `exit=` lines, overall **PASS**. No `test_a10_story.gd` yet
+  (the new test didn't exist). The 4 `exit=1` entries are the expected starter-project assertion failures;
+  `error-grep hits (excluding starter logs): 0`.
+- `logs/run6-one4/SUMMARY.txt`: **1** `exit=` line, `test_a10_story.gd` with 35 checks, 0 failed, PASS.
+  Sanity check against the finished implementation.
+- `logs/run6-after/SUMMARY.txt`: **36** `exit=` lines, overall **PASS**. The new row is
+  `test_a10_story.gd  exit=0  test_a10_story.gd: 35 checks, 0 failed -> PASS`. Every pre-existing test
+  reports the same check count as run 5b (the gate baseline): `test_assets_present` 70, `test_audio_mix` 10,
+  `test_sound_triggers` 86, `test_loop_logic` 36, `test_slice_smoke` 13, `check_a3_assets` 31,
+  `check_a3_selftest` 17, `test_night_skip` 33 at 30/60/144, `test_materials` 156, `normal_map_check` 11,
+  `test_footstep_scuff_config` 128, `test_footstep_scuff_trigger` 19, `test_string_light_moths_config` 255,
+  `test_string_light_moths_controller` 63, `test_a7_pins` 19, `test_a7_clips_readback` 147, `test_a7_state`
+  102, `test_a9_pins` 11, `test_a9_goap` 20, `test_a9_overlay` 9, `test_a10_goap_continue` 75,
+  `test_a10_menus` 56, `test_a10_props` 12, `test_a10_save` 132. `audit_goap_continue` still reports
+  `0 mismatches`. `error-grep hits (excluding starter logs): 0`.
+
+**What the main session (or Shriram) must look at by eye** (headless draws nothing; these are the human
+checks this run cannot make — captions and the crash card are drawn with `draw_string` on the HUD layer, on
+top of the 3D scene):
+- **Beat 1 at midnight, legibility.** Open `scenes/slice.tscn` and fast-forward to just past 12:00. The four
+  M1–M4 lines appear in the usual caption strip at `y = 200` (the band `screen_cards._draw` has always used),
+  each for `CAPTION_SECONDS = 3.2 s`. Expected: the text and gloss sit above the dialogue box and don't
+  overlap the F9 debug panel (F9 overlay is drawn by `goap_debug_overlay.gd` in a different corner). M3's
+  narration line should render as the bare string `"(Both sides of the fence laugh.)"` — no `":" prefix,
+  because the empty `narration` speaker value triggers the new "no who" branch in `screen_cards.gd`.
+- **Beat 2 crash card on the white-out.** Reach a loop-1 crash (don't ask about Selvam; let 5:50 AM happen).
+  The crash card is drawn at `y = 70` to `y = 180` (title/line/Tamil), above the caption strip. Expected:
+  all three lines are readable against the dawn white-out that `whiteout.play_crash` paints; the Tamil line
+  shapes under the `tamil_font` fallback the end card already uses. After `CRASH_RESET_DELAY` (~4 s) the
+  next loop starts and `cards.clear()` hides the card — if the card lingers into loop 2's 8 PM, the
+  `crash_shown = false` in `clear()` broke.
+- **Beat 3 after loop-2 Amma, both variants.** Play loop 1 to a crash, let loop 2 open with the Amma call,
+  finish it (press E through D8…D9d). The thought line appears in the caption strip as
+  `"Hari (thinking): Amma call… marupadiyum. …"`. Reach loop 2 with `KNOW_SELVAM` (ask Mani about Selvam in
+  loop 2) and the line ends `"— Selvam."`; reach loop 2 without the Selvam clue (never ask) and it ends
+  `"Advay."`. Expected: the gloss sits in the second (smaller, grey) row the caption strip already uses.
+- **Krish on screen, everywhere.** Panel 3 of the intro now reads "He told Amma he was at Krish's place,
+  studying." Loop 1 Amma call's D1b and loop 2's D9c both show `"Krish veetla dhaan Ma…"` with glosses
+  `"At Krish's place, Ma…"`. The internal `$Krishna` node and the `krishna_ambient` conversation id are not
+  shown to the player, so they stay as-is; the rename is strictly on-screen.
+- **No crash card on a safe dawn.** Reach loop 2 with the Selvam clue + ask (safe dawn). Expected: no crash
+  card ever appears (slice wires `cards.show_crash_card(true)` to `dawn_crash` only, not to `safe_dawn`).
+
+**What is unverified in this run** (headless-only limits):
+- Visually, every item in the look-check list above. The headless suite verifies the queue contents, the
+  `crash_shown` bool, and the exact strings, but it draws nothing.
+- The **flash/startle 1.2 s** overlap with Beat 3: in the exported game, Story adds a `STARTLED` flash at
+  loop-start; the dialogue takes well over 1.2 s to click through, so by the time Beat 3 is queued the
+  flash has ended and the hari sprite is IDLE. The test confirmed `dialogue_active == false` after the
+  wall-clock walk, but did not read `hari_state` at the exact emit tick.
+- Whether the **exported `.app`** ships Beat 2's `crash_card` field inside `data/dialogue.json`: the preset
+  already includes `data/*.json` via the include filter (run 4), and the key sits inside the same file. No
+  new include rule is needed; the next export run's pack listing will confirm. The export, profile and cost
+  runs are not repeated here (presentation only; no scene file changed, no new asset).
+- Whether the slice still hits the `p99 12.1 ms` the run-4/5 profile recorded. The new work is a 4-line
+  `_process` check and a conditional `show_caption` call once per loop; the cost should be negligible but
+  was not re-profiled.
+- The handful of ERROR lines in the logs are the same shutdown-cleanup noise and the two deliberate JSON
+  errors `test_a10_save.gd` parses — unchanged from earlier runs.
+
+**Tests to rerun** (one command; the runner picks up `test_a10_story.gd` via the existing `test_a10_*.gd` glob):
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+```
+
 ## Gate after runs 5 and 5b (main session, 2026-12-20)
 
 - **Result events:** run 5 `success` (47 turns), run 5b `success` (18 turns), no denials.
