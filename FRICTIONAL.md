@@ -719,3 +719,19 @@ Due to time constraints, no learner tryout was completed and recorded before sub
   record it as the roadmap (GDD §19, rows F84–F92) and to build it after A10.
 - **The A9 grade** (80/100, lost on no tryout and no observed column) changed the plan. Shriram's human checks were
   moved to the front of what remains.
+
+## 2026-12-20: The five Supervisory Capacities (Shriram's words, placed verbatim; Claude's evidence notes in italics)
+
+**PA (Plausibility Auditing).** "PA was true for me because i spotted a lot of mistakes and calculated the timing
+pretty wrong because when the build was finished, i noticed there were only dialogues and no playable elemnts and a lot
+of the party elemetns which i wanted to build and amek this a complete game couldn't be done"
+*Evidence: Shriram's playtest messages in TEST-REPORT A10.13 (16:30, "there is a lot of dialogues … I don't see an
+animation at all"; 16:55, "it should feel I reach the beach and not … a view of it"). They led to CHANGE-BRIEF
+Revision 6 (staging, build run 8) and to the GDD §19 roadmap (F84–F92).*
+
+**IJ (Interpretive Judgment).** "i took a judgement of each and every review the TA and prf gave me and improved things
+on top of it because i felt their guidance was necessary for me to see how well i could improve my game … and also i
+felt renaming from krishna to krish made the character easy to remember"
+*Evidence: the A8 review ("the game lives or dies on the story") led to Revisions 4–5, the story pass (commits
+`7d925d1`, `c6ba9e8` and run 7). The A9 grade feedback (no tryout, no observed column) moved the human checks forward.
+The Krish rename is Revision 4.*
