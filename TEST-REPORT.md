@@ -987,7 +987,17 @@ PERFORMANCE.md §0, at `647055e`:
 README "Assignment 10": **3 delivered, 3 changed, 0 dropped.** Each "changed" item has a FRICTIONAL entry.
 
 ## A10.13 Human playtest [HUMAN]
-*(Shriram's own full session, and any other player in their actual words.)* **Not yet recorded.**
+*(Shriram's own full session, and any other player in their actual words.)*
+
+- **Shriram, 2026-12-20 ~16:55, playing `647055e` (his message, verbatim, with his screenshot at loop 2, 1:45 AM, on the
+  railing):** "also this part of the game looks very bad, when i enter to the beach, it should feel i reach the beach and
+  not something like where i just see a view of it". *Claude's note:* the beach is the painted `beach_backdrop.png`
+  seen from the deck. A walkable beach is GDD §19 F87, proposed, and first in the post-A10 build order.
+- **Shriram, 2026-12-20 ~16:30, after playing (verbatim):** "there is a lot of dialogues happening in the game but i
+  don't see an animation at all, fisherman fighting with advay and also krish talking about the nets it's only
+  dialogue, there needs to be a gameplay for all of that". This led to Revision 6, staging the scenes with the existing
+  characters.
+- *(The rest of Shriram's full-session notes follow when he sends them.)*
 
 ## A10.14 Inspect-and-revise cycles (observation → revision)
 1. **The A3 props were invisible.** Claude's look-check stills (`evidence/a10/look-run5/`) showed the shrine and fence
