@@ -1,0 +1,29 @@
+Read CLAUDE.md first, then HANDOFF.md (top sections), and these files: godot/ui/goap_debug_overlay.gd,
+godot/ui/dialogue_panel.gd, godot/ui/screen_cards.gd (read only), godot/scenes/intro.gd, godot/logic/input_setup.gd,
+godot/tests/test_a9_overlay.gd, godot/tests/test_a10_menus.gd, godot/tests/harness.gd. Run
+./scripts/run-all-tests.sh logs/run7b-before; if any fails, stop and report.
+
+Task: three on-screen defects observed in the walkthrough film's footage at 73ff5e7 (reported by the GDD film agent;
+listed in HANDOFF.md by the main session). For each, write the test first, see it fail, then fix, and record the
+failing line in HANDOFF.md:
+(a) With F9 open during a dialogue, the GOAP panel (bottom-left, goap_debug_overlay.gd) covers the dialogue box
+    (dialogue_panel.gd: position (60, 566), size (1160, 146)), including the choice line. Fix: the panel must never
+    intersect the dialogue box. While a dialogue is open (LoopState.talking), raise it so its bottom sits above the
+    dialogue box; otherwise keep today's placement. Test (extend test_a9_overlay.gd only by ADDING checks, or put the
+    checks in a new godot/tests/test_a10_layout.gd): with F9 on and a dialogue open, the panel's global rect does not
+    intersect the dialogue box's global rect, nor the caption strip's rect (screen_cards: x 200..1080, y 200..262 for
+    a one-line caption). Keep every existing test_a9_overlay check unchanged and passing.
+(b) On the title, the save warning label (intro.gd WarningLabel at y = size.y * 0.48) is drawn over the "Before Dawn"
+    subtitle (drawn at size.y * 0.36 + 108). Fix: put the warning where it overlaps neither the title text nor the
+    menu. Test: with a corrupt save at an injected user://a10_test/ path, the WarningLabel rect does not intersect the
+    subtitle's text rect or the MenuBox rect.
+(c) The title's controls hint lists Walk as only move_left and move_up (intro.gd _controls_hint), so it shows
+    "A / Left / W / Up". Fix: list all four movement actions (move_up, move_left, move_down, move_right) as the
+    bindings in input_setup.gd say. Test: the hint contains every key bound to each of the four move actions.
+Do not change dialogue.json, Story, LoopState, the GOAP planner, the pause menu behaviour, A5/A6/A7 files, save,
+export preset, run-test.sh, project.godot or any .gdshader. Every existing test and expected value stays.
+Command rules: tests only via ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+<test.gd>); no chaining with ; && or pipes; no cd; report denials.
+Finish with ./scripts/run-all-tests.sh logs/run7b-after; add a "Run 7b — overlaps and controls hint" section at the
+top of HANDOFF.md (files, failing lines seen first, results counted from "exit=" lines, what a human must look at).
+Do not open a Godot window. Do not commit. Keep turns few.

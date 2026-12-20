@@ -228,3 +228,7 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
 - **Background agents in the main session:** `GDD.md` was drafted from `design/GAME-BIBLE.md` and the repo evidence,
   using the Walker `zelda-gdd.md` prompt; Shriram's approval is pending. Two Brutalist film agents made the
   `godot-waikthrough` and `godot-gdd` films. The GDD agent also found that the A3 props weren't in the slice.
+- **Completing the chain (CHANGE-BRIEF Revision 5):** Claude drafted the 10:30 argument, the 4:45 rockets and fire,
+  and the 5:30 drive beats from STORY-BIBLE-v1 §7. A2 ("Your dad bought this whole beach and you're scared of
+  fishermen?") is the bible's own line. Shriram approved them "as drafted" (2026-12-20). The Tamil is again Claude's
+  rough translation, unchecked by a native speaker.

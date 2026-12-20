@@ -244,13 +244,13 @@ drowning, so she gives him the night back, until it ends with no one lost."
 | Time | Bible event | In the build |
 |---|---|---|
 | 8:00 PM | Amma's call | built (phone buzz, call dialogue) |
-| 8:30–11:00 | Disha, toast, biryani, Vastav–Advay argument, cable carried | not built |
-| 12:00 AM | Advay's bottles; Selvam humiliates him | silent planning event only; not shown to the player |
+| 8:30–11:00 | Disha, toast, biryani, Vastav–Advay argument, cable carried | the 10:30 argument is shown as captions (A1–A2, CHANGE-BRIEF Revision 5); the rest isn't built |
+| 12:00 AM | Advay's bottles; Selvam humiliates him | shown as captions at the fence (M1–M4, Revision 4), while Advay plans (F9 shows "midnight: Selvam made him look small") |
 | 1:20 | Manikandan on the phone to Selvam | built (overhear) |
 | 1:40 | Advay takes the keys from Manikandan | built (GOAP; keys start "car", read as "with Mani", A9 D.1 decision 1) |
 | 2:00–4:00 | Nila, Perumal dozes, Raghavan, boats | not built (music thins from 3:00 is built) |
-| 4:45 | Rockets; Saravanan aims one at the nets; fire | fire glow on the backdrop only (`loop_state.gd:30`, `slice.gd:205-206`) |
-| 5:15–5:30 | Muthu in the surf; fence shock; the drive and crash | crash heard at 5:50 dawn (horn, screech, white-out), never shown |
+| 4:45 | Rockets; Saravanan aims one at the nets; fire | fire glow on the backdrop, plus captions: the rockets, the nets catch, Krish burns his arm (B1–B3, Revision 5); in the build Advay's rockets aren't attributed to Saravanan |
+| 5:15–5:30 | Muthu in the surf; fence shock; the drive and crash | the 5:30 drive as captions: Advay takes burned Krish (C1–C2) or, with the keys safe, Manikandan does (S1), Revision 5; the crash card at 5:50 names Advay and Krish (Revision 4); Muthu and the fence shock aren't built |
 | ~5:55 | Dawn, white-out, reset | built |
 
 **Endings (bible §9):** Before Dawn, The Hollow Dawn, The Witness, The Drowned: all proposed. The build has one safe
@@ -332,9 +332,10 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F15 | Dawn: crash if Advay committed, else safe dawn → end card | CORE | tested | `test_loop_logic.gd:26,40,42`; `test_sound_triggers.gd`, gate log | |
 | F16 | End card in English and Tamil | CORE | tested | `test_loop_logic.gd:104`, gate log | |
 | F17 | Crash heard, never shown (horn, screech, headlights, shake, white-out) | CORE | tested | `test_sound_triggers.gd` (dawn_crash 1), gate log; `ui/whiteout.gd` | visuals not asserted; seen in scripted capture `p06_whiteout.jpg` |
-| F18 | 4:45 fire glow on the backdrop | CORE | implemented | `loop_state.gd:30,236-238`; `slice.gd:205-206` | only the flag reset is asserted |
+| F18 | 4:45 fire glow on the backdrop, with the rockets and fire captions | CORE | tested | `loop_state.gd:30,236-238`; `slice.gd`; `test_a10_story.gd` (Beat B), run 7 gate log | the glow's look is a human check |
 | F19 | Loop 2 "trap": keys kept → Advay to the kuppam, Selvam arrested, Muthu lost | FULL | proposed | bible §6, §8.2 | build ends loop 2 at a safe dawn (D1) |
-| F20 | The rest of the night's timeline (argument, cable, bottles shown, rockets, Muthu, drive) | FULL | proposed | bible §5 | |
+| F20 | The night's chain shown as captions: the 10:30 argument, the midnight humiliation, the 4:45 rockets and fire, the 5:30 drive | CORE | tested | Revisions 4–5; `slice.gd`; `test_a10_story.gd`, run 7 gate log | whether the captions make the chain compelling is H10 |
+| F20b | The rest of the night's timeline: the cable, Muthu in the surf, Disha, the toast, the fence shock | FULL | proposed | bible §5 | |
 | F21 | Loops 3–8 and the second mystery (Raghavan, Saravanan, the cable) | FULL | proposed | bible §8 | |
 | F22 | Four endings with Disha's epilogues | FULL | proposed | bible §9 | |
 | F23 | Cutscenes 3–10 as staged scenes | FULL | proposed | bible §11 | |
@@ -367,7 +368,7 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F40 | Villa interiors, beach, kuppam, ECR | FULL | proposed | bible §2 | |
 | F41 | A3 Blender props (SUV, rock shrine, fence) | FULL | tested | `check_a3_assets.gd` 31/31, `check_a3_selftest.gd` 17/17, `test_a10_props.gd` (run 5b gate) | SUV in the slice since run 5; shrine and fence in `a3_showcase.tscn` only (Revision 3 amendment) |
 | F42 | Hari: 10 generated states, facing flip, capsule | CORE | tested | `test_assets_present.gd` 70/70, `test_sound_triggers.gd`, gate log | |
-| F43 | NPCs in the slice: Manikandan, Advay, Krishna | CORE | tested | `test_assets_present.gd` 70/70, gate log | "Krish" rename not done (D2) |
+| F43 | NPCs in the slice: Manikandan, Advay, Krish | CORE | tested | `test_assets_present.gd` 70/70; `test_a10_story.gd` checks no on-screen "Krishna" | renamed on screen in Revision 4; the internal id `krishna` stays |
 | F44 | The rest of the cast (§4) | FULL | proposed | bible §4 | |
 | F45 | Ordinary guests repeating lines; Hari finishes them from loop 3 | FULL | proposed | bible §4 | |
 | F46 | Disha's track | FULL | proposed | bible §9 | |
@@ -424,22 +425,22 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F77 | Exported app launches (Metal, Forward+) | CORE | tested | `evidence/a10/export/launch-smoke.log`; SHA-256 in `SHA256.txt` | shows the title starts only |
 | F78 | A whole night, dialogue, audio and save/continue in the exported app | CORE | human decision pending | `HANDOFF.md` run 4 "What the main session (or Shriram) must verify" | |
 | F79 | Someone else opens the export on their Mac and reaches the end card | CORE | human decision pending | pitch §5; A10 Part D | Gatekeeper rejects the ad-hoc app (`evidence/a10/export/gatekeeper.txt`) |
-| F80 | README open-anyway steps for Gatekeeper | CORE | proposed | `HANDOFF.md` gate after run 4: "The README must give the open-anyway steps" | not in `README.md` |
+| F80 | README open-anyway steps for Gatekeeper | CORE | implemented | `README.md` "Run it" (added in the A10 README rewrite) | not yet followed by a stranger (F79) |
 | F81 | Whole-level profile on the M1 Pro | CORE | tested | `PERFORMANCE.md` §1, `evidence/a10/performance/profile_level.{log,csv}` | p99 12.1 ms; GPU time not captured |
 | F82 | Fresh clone imports and passes the same tests (A10) | CORE | implemented | 13 `.uid` files committed (`FRICTIONAL.md`, run 1 gate) | no A10 fresh-clone run recorded; last one A7.10 |
 
-**Label counts (82 features):** proposed 25 · implemented 9 · tested 44 · human decision pending 4. Human checks that
+**Label counts (83 features, recounted from the rows on 2026-12-20):** proposed 24 · implemented 9 · tested 46 · human decision pending 4. Human checks that
 sit inside tested rows (H3, H6, H9, H13 and PX3) are listed in §18.
 
 ## 15. Scope and out of scope
 
-**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **56 / 82 = 68 %**, above the
+**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **57 / 83 = 69 %**, above the
 40 % warning line. This is a visible warning, not proof of bad design:
 - The denominator counts only features the bible or a brief names; no optional feature was added to dilute it.
-- 51 of the 56 CORE rows are implemented or tested (42 tested). The other five are four human checks (F61, F74,
-  F78, F79) and one small documentation item (F80). Among the implemented ones, F82 (an A10 fresh-clone run) is the
+- 53 of the 57 CORE rows are implemented or tested (44 tested). The other four are human checks (F61, F74, F78,
+  F79). Among the implemented ones, F82 (an A10 fresh-clone run) is the
   cheapest to turn into a test.
-- **Effort uncertainty:** the FULL rows (26) are the bible's whole game; bible §13 calls "rigged, animated 3D
+- **Effort uncertainty:** the FULL rows (26 of 83) are the bible's whole game; bible §13 calls "rigged, animated 3D
   characters" the biggest single job. None of the four bible phases (§13) has started.
 - **For Shriram to decide (not chosen here):** keep the shipped scope as "one finished level" and move the FULL rows
   to a post-course roadmap; or name one FULL slice (for example F19, the loop-2 trap) as the next build.
@@ -465,12 +466,12 @@ store (zelda-gdd.md: uploading needs separate authorisation).
 
 | ID | Risk | Evidence | Mitigation (status) |
 |---|---|---|---|
-| R1 | A stranger's Mac blocks the ad-hoc app | `evidence/a10/export/gatekeeper.txt`: rejected | README open-anyway steps (F80, proposed) |
+| R1 | A stranger's Mac blocks the ad-hoc app | `evidence/a10/export/gatekeeper.txt`: rejected | README open-anyway steps (F80, implemented) |
 | R2 | Dialogue, audio or a night fail only in the export | `HANDOFF.md` run 4 unverified list | human play of the exported app (F78) |
 | R3 | ASTC marble copy looks different in the export | `HANDOFF.md` gate after run 4 | look check beside the editor (H3) |
 | R4 | GOAP worst-case step exceeds 0.5 ms | `PERFORMANCE.md` §3: 2.21 ms and 0.612 ms in 2 of 6 runs | decides twice per night; accept or revise the budget (H13) |
 | R5 | `test_sound_triggers.gd` wall-clock jitter | `FRICTIONAL.md` run 1 (failed once, passed on rerun) | rerun; known A2 limitation |
-| R6 | Advay's motive never reaches the player (midnight is silent) | A9 brief §0 "Advay's motive never reaches the player" | a shown midnight scene (proposed, F20) |
+| R6 | Advay's motive never reaches the player (midnight is silent) | A9 brief §0 "Advay's motive never reaches the player" | the midnight scene is now shown (Revision 4); whether it reads as ego is still H5 |
 | R7 | Music licence is non-commercial | `SOURCES.md` (MusicGen CC-BY-NC 4.0) | replace for any commercial release |
 | R8 | The bible and the build tell different loop-2 stories | §10, D1 | Shriram decides which is authoritative (Q1) |
 
@@ -479,15 +480,15 @@ store (zelda-gdd.md: uploading needs separate authorisation).
 **Discrepancies between the approved bible and the build** (zelda-gdd.md step 8: reported, not silently resolved):
 - **D1** Loop 2: bible §8.2 "The 'win' was a trap" (Muthu drowns); the build ends loop 2 at a safe dawn and the end card
   (`loop_state.gd:262-271`; A9 D.1 "Loop 2 (KEYS_SAFE) … Safe dawn").
-- **D2** "Krish" (bible §4; STORY-BIBLE-v3:73) is still "Krishna" in `dialogue.json` and `slice.gd`.
+- **D2** "Krish" (bible §4; STORY-BIBLE-v3:73): **resolved 2026-12-20.** Shriram chose Krish; it's renamed on screen (Revision 4). Internal ids stay `krishna`.
 - **D3** 2.5D on one deck vs a 3D third-person world (bible §12 itself flags this as today's slice).
 - **D4** Controls (bible §10, new detail 5): Shift run, mouse look, Tab phone, F car, Space handbrake are not built;
   Space is bound to *interact*; P, R, F9, F10, F11 exist but are not in the bible.
-- **D5** The midnight humiliation is a silent planning event, not a scene.
+- **D5** The midnight humiliation: **resolved 2026-12-20.** It's shown as captions at the fence (Revision 4). Visually it is still a caption strip, not a staged scene with Selvam present.
 - **D6** The 1:40 keys start in the car (`keys_holder = "car"`) and are read as "with Mani" (A9 D.1 decision 1, Shriram's).
 - **D7** Progress now persists to disk (A10 §1 decision 1), replacing the pitch's "no save system".
 - **D8** None of bible §13's phases 1–4 was built; A4–A10 went to materials, particles, animation, AI and export.
-- **D9** `README.md` still names Assignment 9 as the current submission and has no Gatekeeper steps.
+- **D9** README: **resolved 2026-12-20.** It names A10 as the current submission and gives the Gatekeeper open-anyway steps.
 
 **Human decisions pending (Shriram):**
 - **H1** Approve or revise this GDD revision.
@@ -581,3 +582,6 @@ headless, macOS on the M1 Pro, run 4 gate, 2026-12-19 (`logs/run4-gate/SUMMARY.t
   notes. The file has 34 runs (count its `exit=` lines). The verdict (overall PASS) is unchanged.
 - **A3 props:** F41 and §11 are updated for build run 5 and 5b (the SUV integrated; the shrine and fence not, with the
   reason).
+- **Story pass (Revisions 4 and 5, 2026-12-20):** the timeline rows for 10:30, midnight, 4:45 and 5:30, and rows F18,
+  F20 and F43, are updated. D2 and D5 are resolved. The A8 review's point ("the game lives or dies on the story") is
+  why these were built; whether they make a player want another loop is H10, Shriram's playtest.
