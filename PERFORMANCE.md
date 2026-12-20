@@ -6,8 +6,11 @@ its log. Nothing is estimated; where a measurement failed or can't be read, this
 **Machine:** Apple M1 Pro, macOS (Darwin 25.6.0). **Engine:** Godot 4.7.2.stable.official.ed1daf0bf. **Renderer:**
 Forward+ on Metal 4.0, device "Apple M1 Pro (Apple7)", as printed by the profile and by the exported app.
 
-**Final revision.** The numbers below were measured at the final game revision **`647055e`** on 2026-12-20, ~12:40–12:55,
-with nothing else running. The measurements at `3be79e1` (2026-12-19), before the SUV model and the story captions,
+**Final revision.** The numbers below were measured at the final game revision **`647055e`** on 2026-12-20, ~12:37–12:52.
+**Correction (2026-12-20, found by the walkthrough-film agent):** an earlier version of this line said "with nothing
+else running". That was wrong. The film agent's 4K Movie Maker capture (launch A) ran on the same Mac from 12:40 to
+about 12:56 (`youtube/claude-liam-vidiyum-mun-a10-walkthrough/capture/run_capture.out`), so the profile and the cost
+runs shared the CPU and GPU with it. Treat the figures below as an **upper bound** on cost, measured under load. The measurements at `3be79e1` (2026-12-19), before the SUV model and the story captions,
 follow in sections 1–4 and are kept as history. The earlier cost logs are in `evidence/a10/performance/at-3be79e1/`.
 
 ## 0. Final revision `647055e`

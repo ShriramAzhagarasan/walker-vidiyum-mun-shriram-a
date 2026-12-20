@@ -942,6 +942,11 @@ do, did anything break, and does he read as ego-driven?)* **Not yet recorded.**
   - Every gate ran with `HOME=../scratch-home`.
   - The real `~/Library/Application Support/Godot/app_userdata/Vidiyum Mun/` still has no `progress.json`, and its
     `logs/` kept its 2026-12-19 14:58 modified time through every gate (HANDOFF gate notes).
+  - **One exception, stated exactly:** the folder's *own* modified time changed on 2026-12-20 at 12:39, which is when
+    the main session ran the export. The export must run with the real `HOME`, because that's where the templates
+    are. Its contents didn't change: there is still no `progress.json`, and `logs/` is still at 14:58 on 2026-12-19
+    (`youtube/claude-liam-vidiyum-mun-a10-walkthrough/evidence/real-userdata-final.txt`). No test ran with the real
+    `HOME`.
 - **[HUMAN] Quit, relaunch, confirm:** *(Shriram)* **Not yet recorded.**
 
 ## A10.7 The whole game [HUMAN]
