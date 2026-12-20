@@ -1,2 +1,2 @@
-bb4d6aa271185e9272b25002b8501173f257d033716f9aef8d43ff5a536fa65d  build/macos/Vidiyum Mun.zip
-b0668e3ea23728e91dcb3b3711d781e1a3d7c3d73deb46a073d47eb8661bcf5e  build/pack/game.zip
+c8546f93a6562703ab24485c4ea9802d3515bb10abb6639d1739605568e53e4c  build/macos/Vidiyum Mun.zip
+ae53ea8e36af8bed1148355886abe16cbac834bb51e9d3856126920bbad8d544  build/pack/game.zip

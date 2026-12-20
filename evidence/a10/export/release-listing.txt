@@ -1,12 +1,12 @@
 Archive:  build/macos/Vidiyum Mun.zip
   Length      Date    Time    Name
 ---------  ---------- -----   ----
-     3179  12-19-2026 16:56   Vidiyum Mun.app/Contents/_CodeSignature/CodeResources
-170963648  12-19-2026 16:56   Vidiyum Mun.app/Contents/MacOS/Vidiyum Mun
-    67500  12-19-2026 16:56   Vidiyum Mun.app/Contents/Resources/icon.icns
-      229  12-19-2026 16:56   Vidiyum Mun.app/Contents/Resources/PrivacyInfo.xcprivacy
- 24233404  12-19-2026 16:56   Vidiyum Mun.app/Contents/Resources/Vidiyum Mun.pck
-     1753  12-19-2026 16:56   Vidiyum Mun.app/Contents/Info.plist
-        9  12-19-2026 16:56   Vidiyum Mun.app/Contents/PkgInfo
+     3179  12-20-2026 10:49   Vidiyum Mun.app/Contents/_CodeSignature/CodeResources
+170963648  12-20-2026 10:49   Vidiyum Mun.app/Contents/MacOS/Vidiyum Mun
+    67500  12-20-2026 10:49   Vidiyum Mun.app/Contents/Resources/icon.icns
+      229  12-20-2026 10:49   Vidiyum Mun.app/Contents/Resources/PrivacyInfo.xcprivacy
+ 24237336  12-20-2026 10:49   Vidiyum Mun.app/Contents/Resources/Vidiyum Mun.pck
+     1753  12-20-2026 10:49   Vidiyum Mun.app/Contents/Info.plist
+        9  12-20-2026 10:49   Vidiyum Mun.app/Contents/PkgInfo
 ---------                     -------
-195269722                     7 files
+195273654                     7 files
