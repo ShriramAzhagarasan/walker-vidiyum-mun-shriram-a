@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)
+
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1519)
+     GDScript backtrace (most recent call first):
+         [0] _ready (res://ui/pause_menu.gd:21)
+         [1] _ready (res://scenes/slice.gd:90)
+         [2] _run (res://tools/profile_level.gd:32)
+PROFILE: macOS | Apple M1 Pro | Apple M1 Pro (Apple7) | 4.0
+PROFILE: renderer=forward_plus  window=(1280, 720)  vsync=1  Godot 4.7.2-stable (official)
+PROFILE: 21333 frames recorded; CSV /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/evidence/a10/performance/profile_level.csv
+PROFILE: --- 8 PM - midnight: 8710 frames ---
+PROFILE:   frame_ms    mean     8.375  p50     8.265  p95    11.736  p99    13.492  max    20.922
+PROFILE:   process_ms  mean    14.221  p50    13.446  p95    17.462  p99    20.503  max    54.793
+PROFILE:   physics_ms  mean     4.200  p50     1.456  p95     3.289  p99     4.487  max   341.139
+PROFILE:   gpu_ms      mean     0.000  p50     0.000  p95     0.000  p99     0.000  max     0.000
+PROFILE:   draw_calls  mean   164.523  p50   165.000  p95   200.000  p99   203.000  max   206.000
+PROFILE:   primitives  mean 21247.087  p50 21464.000  p95 29634.000  p99 29966.000  max 30220.000
+PROFILE:   vram_mb     mean   220.438  p50   220.438  p95   220.438  p99   220.438  max   221.125
+PROFILE: --- midnight - 1:40 AM: 3598 frames ---
+PROFILE:   frame_ms    mean     8.409  p50     8.275  p95    11.840  p99    13.246  max   125.061
+PROFILE:   process_ms  mean    17.267  p50    13.146  p95    18.947  p99   124.554  max   124.554
+PROFILE:   physics_ms  mean     1.235  p50     1.132  p95     2.564  p99     3.383  max     3.383
+PROFILE:   gpu_ms      mean     0.000  p50     0.000  p95     0.000  p99     0.000  max     0.000
+PROFILE:   draw_calls  mean   161.223  p50   158.000  p95   198.000  p99   203.000  max   206.000
+PROFILE:   primitives  mean 23847.765  p50 23740.000  p95 29726.000  p99 30106.000  max 30346.000
+PROFILE:   vram_mb     mean   220.472  p50   220.438  p95   220.609  p99   220.609  max   221.297
+PROFILE: --- 1:40 AM - dawn (F9 overlay on): 9025 frames ---
+PROFILE:   frame_ms    mean     8.380  p50     8.251  p95    11.717  p99    13.414  max    23.179
+PROFILE:   process_ms  mean    13.935  p50    13.385  p95    18.669  p99    22.717  max    22.717
+PROFILE:   physics_ms  mean     1.276  p50     0.924  p95     3.044  p99     4.873  max     4.873
+PROFILE:   gpu_ms      mean     0.000  p50     0.000  p95     0.000  p99     0.000  max     0.000
+PROFILE:   draw_calls  mean   169.587  p50   169.000  p95   211.000  p99   234.000  max   238.000
+PROFILE:   primitives  mean 24570.192  p50 24174.000  p95 30044.000  p99 30370.000  max 31452.000
+PROFILE:   vram_mb     mean   221.610  p50   221.609  p95   221.609  p99   221.609  max   222.469
+PROFILE: --- whole night: 21333 frames ---
+PROFILE:   frame_ms    mean     8.383  p50     8.261  p95    11.749  p99    13.431  max   125.061
+PROFILE:   process_ms  mean    14.614  p50    13.363  p95    18.594  p99    22.717  max   124.554
+PROFILE:   physics_ms  mean     2.463  p50     1.135  p95     3.044  p99     4.487  max   341.139
+PROFILE:   gpu_ms      mean     0.000  p50     0.000  p95     0.000  p99     0.000  max     0.000
+PROFILE:   draw_calls  mean   166.109  p50   165.000  p95   204.000  p99   217.000  max   238.000
+PROFILE:   primitives  mean 23091.565  p50 23766.000  p95 29862.000  p99 30224.000  max 31452.000
+PROFILE:   vram_mb     mean   220.939  p50   220.438  p95   221.609  p99   221.609  max   222.469

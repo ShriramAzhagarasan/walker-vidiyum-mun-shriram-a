@@ -1,0 +1,2 @@
+GDD evidence check PASS: {"sections": 24, "excerpts": 17, "evidence_files": 50}
+Structural coverage only; editorial accuracy and human judgment are separate.

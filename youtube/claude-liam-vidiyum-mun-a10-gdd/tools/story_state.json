@@ -1,0 +1,11 @@
+{
+ "rev4_gated": true,
+ "note": "CHANGE-BRIEF Revision 4 (story pass, Shriram's decision 2026-12-20). Set rev4_gated=true once build run 6 is gated and GDD.md's D2/D5 rows are updated; update b18_anchor to a line that exists in the updated GDD (must match exactly one line). Then rerun author_sheet.py, regenerate Kokoro for B05/B18/B27 only.",
+ "b18_anchor": "| 12:00 AM | Advay's bottles; Selvam humiliates him",
+ "gated_by": "73ff5e7 (runs 6 + 6b, logs/run6b-gate, 36 runs PASS)",
+ "rev5_gated": true,
+ "note5": "CHANGE-BRIEF Revision 5 (run 7): set rev5_gated=true once run 7 is gated and the captures at its SHA are copied; B18 then narrates the full chain and figures/story.png shows six frames.",
+ "run7b_fixed": true,
+ "note7b": "Set run7b_fixed=true once run 7b (the three layout fixes, test-first) is gated and the final captures show the fixes; B07/B13/B25 then drop their defect lines and B15b narrates before -> after.",
+ "final_revision": "647055e (run 7b gate, 37 runs PASS)"
+}

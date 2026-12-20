@@ -1,0 +1,13 @@
+{
+ "status": "draft",
+ "note": "DRAFT candidate moments written by Claude from the record, awaiting Shriram's own five. Replace 'lines' and 'narration' with Shriram's text verbatim, set status to 'shriram', then follow BUILD-PROMPT.md 'Re-render the capacities beat'.",
+ "heading": "Claude's candidates · Shriram's own five moments go in FRICTIONAL.md",
+ "lines": [
+  "PA, Plausibility Auditing: the F9 panel covered the clock HUD while its test passed (f7188a3); six layout defects seen only in the films' footage, fixed in run 7b (647055e).",
+  "PF, Problem Formulation: the A10 brief, four decisions and the predictions, committed before any build run (93e6a8d).",
+  "TO, Tool Orchestration: run 2 was denied every HOME= test command, so the runner got a one-test filter (FRICTIONAL A10, run 2).",
+  "IJ, Interpretive Judgment: Advay learns Manikandan is loyal only by being refused (A9 brief D.1 decision 2, 6cbc5a4).",
+  "EI, Executive Integration: one deck, two loops, every layer A2 to A9 in one build, saved and exported."
+ ],
+ "narration": "Let's recap with Claude. These five moments are Claude's candidates; Shriram's own go in his reflection, in FRICTIONAL. Plausibility auditing: seeing that the debug panel covered the clock while its test passed, and the six layout defects only the footage showed. Problem formulation: the brief, decisions and predictions committed before any build. Tool orchestration: rewiring the test runner after a run was denied its isolated home folder. Interpretive judgment: Advay learns Manikandan's loyalty only by being refused. Executive integration: one deck, two loops, every layer in one build. Claude organised and checked. Approving the design, and judging whether it's worth playing, stay human."
+}

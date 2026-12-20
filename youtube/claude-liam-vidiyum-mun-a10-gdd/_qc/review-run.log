@@ -1,0 +1,57 @@
+[run] no Manim beats in this reel's beat sheet — skipping Manim stage
+[run] nothing to render — recompiling only
+[run] GATE L — beat-mix lint
+[beat-lint] clean — beat mix OK (beat_sheet.json)
+[run] GATE SHAPE — finance chart-shape enforcement
+[gate-shape] skip — not a finance reel (beat_sheet.json)
+[remotion] B00: filled already (skip)
+[remotion] B01: filled already (skip)
+[remotion] B02: filled already (skip)
+[remotion] B03: filled already (skip)
+[remotion] B04: filled already (skip)
+[remotion] B05: filled already (skip)
+[remotion] B06: filled already (skip)
+[remotion] B08: filled already (skip)
+[remotion] B11: filled already (skip)
+[remotion] B14: filled already (skip)
+[remotion] B15: filled already (skip)
+[remotion] B16: filled already (skip)
+[remotion] B17: filled already (skip)
+[remotion] B18: filled already (skip)
+[remotion] B20: filled already (skip)
+[remotion] B21: filled already (skip)
+[remotion] B22: filled already (skip)
+[remotion] B23: filled already (skip)
+[remotion] B24: filled already (skip)
+[remotion] B26: filled already (skip)
+[remotion] B27: filled already (skip)
+[remotion] B28: filled already (skip)
+[remotion] B29: filled already (skip)
+[remotion] B30: filled already (skip)
+[remotion] B31: filled already (skip)
+[remotion] B32: filled already (skip)
+[remotion] B33: filled already (skip)
+[remotion] done — run `bash scripts/run.sh <REEL>` to compile the cut
+[art] compiled B03  VIDEO    20.7s  ← B03.mp4
+[art] compiled B07  VIDEO    22.5s  ← B07.mp4
+[art] compiled B09  VIDEO    21.1s  ← B09.mp4
+[art] compiled B10  VIDEO    14.2s  ← B10.mp4
+[art] compiled B12  VIDEO    11.5s  ← B12.mp4
+[art] compiled B13  VIDEO    17.8s  ← B13.mp4
+[art] compiled B14  VIDEO    22.1s  ← B14.mp4
+[art] compiled B18  VIDEO    26.9s  ← B18.mp4
+[art] compiled B19  VIDEO    18.7s  ← B19.mp4
+[art] compiled B22  VIDEO    21.0s  ← B22.mp4
+[art] compiled B24  VIDEO    21.5s  ← B24.mp4
+[art] compiled B25  VIDEO    17.5s  ← B25.mp4
+[art] compiled B26  VIDEO    21.3s  ← B26.mp4
+[art] motion histogram: graphic:27  gameplay:7
+[art] build stamp → beat_sheet.json (34/34 filled)
+[art] QC contact sheet → /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-gdd/qc-sheet.png
+[art] wrote /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-gdd/claude-liam-vidiyum-mun-a10-gdd-slate.mp4  (678.6s, audio: per-beat timeline (source audio preserved), drawtext: no — PIL overlays)
+[art] slots: 34/34 filled — B00:VIDEO B01:VIDEO B02:VIDEO B03:VIDEO B04:VIDEO B05:VIDEO B06:VIDEO B07:VIDEO B08:VIDEO B09:VIDEO B10:VIDEO B11:VIDEO B12:VIDEO B13:VIDEO B14:VIDEO B15:VIDEO B16:VIDEO B17:VIDEO B18:VIDEO B19:VIDEO B20:VIDEO B21:VIDEO B22:VIDEO B23:VIDEO B24:VIDEO B25:VIDEO B26:VIDEO B27:VIDEO B28:VIDEO B29:VIDEO B30:VIDEO B31:VIDEO B32:VIDEO B33:VIDEO
+[run] GATE V — frame-level visual QC on the compiled reel
+[gate-v] frames=68 BLOCKER=0 MAJOR=0 → /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-gdd/_qc/REPORT.md
+[run] done → /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-gdd  (QC gates: on)
+[run] REVIEW built; no final exported. Use ./art final <reel> for a verified master.
+[run] any remaining slates are YOUR slots — see /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-gdd/SHOTLIST.md

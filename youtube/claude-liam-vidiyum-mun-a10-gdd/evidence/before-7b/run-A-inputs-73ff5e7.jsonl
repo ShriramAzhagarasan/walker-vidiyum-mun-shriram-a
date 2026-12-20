@@ -1,0 +1,276 @@
+{"clock":"8:00 PM","engine":"4.7.2-stable (official)","event":"setup","frame":0,"loop":1,"renderer":"forward_plus","route":"A","save_before":"<no progress.json>","t":0.0,"take":"run-A","user_data_dir":"/Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/scratch-home-film/Library/Application Support/Godot/app_userdata/Vidiyum Mun","x":0.0,"z":0.0}
+{"buttons":[{"accessibility_name":"Start a new night","text":"New night","visible":true},{"accessibility_name":"Continue the saved night","text":"Continue","visible":false},{"accessibility_name":"Quit the game","text":"Quit","visible":true}],"clock":"8:00 PM","controls_hint":"Walk: A / Left / W / Up   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N","event":"title","focus":"New night (accessibility_name: Start a new night)","frame":6,"loop":1,"t":0.2,"warning":"","x":0.0,"z":0.0}
+{"clock":"8:00 PM","detail":"[{ \"text\": \"New night\", \"visible\": true, \"accessibility_name\": \"Start a new night\" }, { \"text\": \"Continue\", \"visible\": false, \"accessibility_name\": \"Continue the saved night\" }, { \"text\": \"Quit\", \"visible\": true, \"accessibility_name\": \"Quit the game\" }]","event":"check","frame":6,"loop":1,"name":"title: no save, Continue hidden","ok":true,"t":0.2,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","detail":"New night (accessibility_name: Start a new night)","event":"check","frame":6,"loop":1,"name":"title focus on New night","ok":true,"t":0.2,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","detail":"Walk: A / Left / W / Up   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N","event":"check","frame":6,"loop":1,"name":"controls hint shown","ok":true,"t":0.2,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"input","frame":171,"key":"Down","loop":1,"pressed":true,"t":5.7,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"input","frame":174,"key":"Down","loop":1,"pressed":false,"t":5.8,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"focus","focus":"Quit (accessibility_name: Quit the game)","frame":177,"loop":1,"t":5.9,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","detail":"Quit (accessibility_name: Quit the game)","event":"check","frame":177,"loop":1,"name":"focus -> Quit","ok":true,"t":5.9,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"input","frame":252,"key":"Up","loop":1,"pressed":true,"t":8.4,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"input","frame":255,"key":"Up","loop":1,"pressed":false,"t":8.5,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"focus","focus":"New night (accessibility_name: Start a new night)","frame":258,"loop":1,"t":8.6,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","detail":"New night (accessibility_name: Start a new night)","event":"check","frame":258,"loop":1,"name":"focus -> New night","ok":true,"t":8.6,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"route","frame":318,"loop":1,"step":"Enter on New night -> motion comic (panels run on their own timers)","t":10.6,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"input","frame":318,"key":"Enter","loop":1,"pressed":true,"t":10.6,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"input","frame":321,"key":"Enter","loop":1,"pressed":false,"t":10.7,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","detail":"panels","event":"check","frame":324,"loop":1,"name":"comic started","ok":true,"t":10.8,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"route","frame":1000,"loop":1,"step":"Enter on the last panel -> 'wakes up at 8 PM. Again.'","t":33.333,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"input","frame":1000,"key":"Enter","loop":1,"pressed":true,"t":33.333,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"input","frame":1003,"key":"Enter","loop":1,"pressed":false,"t":33.433,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"loop_started","frame":1097,"knowledge":{"KNOW_KEYS":false,"KNOW_SELVAM":false},"loop":1,"notes":[],"t":36.567,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"hari_state","frame":1097,"loop":1,"state":"PHONE","t":36.567,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","conversation":"amma_call_first","event":"dialogue_line","frame":1097,"line":"D1a","loop":1,"speaker":"amma","t":36.567,"text":"Hari, enga da irukka? Saaptiya?","x":0.0,"z":0.0}
+{"clock":"8:00 PM","event":"sfx_event","frame":1097,"id":"phone_buzz","loop":1,"t":36.567,"x":0.0,"z":0.0}
+{"clock":"8:00 PM","detail":"","event":"check","frame":1101,"loop":1,"name":"slice has GOAP overlay and pause menu","ok":true,"t":36.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","detail":"paused=false","event":"check","frame":1101,"loop":1,"name":"not paused on the slice's first frames","ok":true,"t":36.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"scene","frame":1101,"knowledge":{"KNOW_KEYS":false,"KNOW_SELVAM":false},"loop":1,"notes":[],"scene":"slice","t":36.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","detail":"","event":"check","frame":1101,"loop":1,"name":"loop 1 at 8 PM","ok":true,"t":36.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"save","frame":1101,"loop":1,"t":36.7,"text":"{\"completed\":false,\"knowledge\":{\"KNOW_KEYS\":false,\"KNOW_SELVAM\":false},\"loop\":1,\"notes\":[],\"version\":1}","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"route","frame":1101,"loop":1,"step":"loop 1: Amma's 8 PM call","t":36.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":1191,"key":"E","loop":1,"pressed":true,"t":39.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_first","event":"dialogue_line","frame":1192,"line":"D1b","loop":1,"speaker":"hari","t":39.733,"text":"Krish veetla dhaan Ma. Padichittu irukom, naalaiku exam la.","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":1194,"key":"E","loop":1,"pressed":false,"t":39.8,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":1287,"key":"E","loop":1,"pressed":true,"t":42.9,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_first","event":"dialogue_line","frame":1288,"line":"D1c","loop":1,"speaker":"amma","t":42.933,"text":"Seri, seekiram thoongu. Phone-a silent-la podadha.","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":1290,"key":"E","loop":1,"pressed":false,"t":43.0,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":1383,"key":"E","loop":1,"pressed":true,"t":46.1,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"hari_state","frame":1384,"loop":1,"state":"IDLE","t":46.133,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_first","event":"dialogue_closed","frame":1384,"loop":1,"t":46.133,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":1386,"key":"E","loop":1,"pressed":false,"t":46.2,"x":7.5,"z":1.0}
+{"clock":"8:03 PM","event":"route","frame":1419,"loop":1,"step":"loop 1: walk to Krishna, mute toggles on the way, talk","t":47.3,"x":7.5,"z":1.0}
+{"clock":"8:03 PM","event":"walk_start","frame":1419,"loop":1,"t":47.3,"to":[10.5,1.2],"what":"toward Krishna","x":7.5,"z":1.0}
+{"clock":"8:03 PM","event":"input","frame":1419,"key":"D","loop":1,"pressed":true,"t":47.3,"x":7.5,"z":1.0}
+{"clock":"8:03 PM","event":"hari_state","frame":1419,"loop":1,"state":"WALK","t":47.3,"x":7.5,"z":1.0}
+{"clock":"8:07 PM","event":"input","frame":1457,"key":"S","loop":1,"pressed":true,"t":48.567,"x":10.04,"z":1.0}
+{"clock":"8:08 PM","event":"input","frame":1462,"key":"D","loop":1,"pressed":false,"t":48.733,"x":10.35,"z":1.13}
+{"clock":"8:08 PM","event":"input","frame":1462,"key":"S","loop":1,"pressed":false,"t":48.733,"x":10.35,"z":1.13}
+{"clock":"8:08 PM","event":"walk_end","frame":1462,"loop":1,"t":48.733,"what":"toward Krishna","x":10.35,"z":1.13}
+{"clock":"8:08 PM","event":"input","frame":1462,"key":"M","loop":1,"pressed":true,"t":48.733,"x":10.35,"z":1.13}
+{"clock":"8:08 PM","event":"hari_state","frame":1462,"loop":1,"state":"IDLE","t":48.733,"x":10.37,"z":1.15}
+{"clock":"8:08 PM","event":"input","frame":1465,"key":"M","loop":1,"pressed":false,"t":48.833,"x":10.45,"z":1.21}
+{"clock":"8:14 PM","event":"input","frame":1514,"key":"M","loop":1,"pressed":true,"t":50.467,"x":10.46,"z":1.22}
+{"clock":"8:14 PM","event":"input","frame":1517,"key":"M","loop":1,"pressed":false,"t":50.567,"x":10.46,"z":1.22}
+{"clock":"8:16 PM","event":"input","frame":1536,"key":"N","loop":1,"pressed":true,"t":51.2,"x":10.46,"z":1.22}
+{"clock":"8:16 PM","event":"input","frame":1539,"key":"N","loop":1,"pressed":false,"t":51.3,"x":10.46,"z":1.22}
+{"clock":"8:21 PM","event":"input","frame":1582,"key":"N","loop":1,"pressed":true,"t":52.733,"x":10.46,"z":1.22}
+{"clock":"8:22 PM","event":"input","frame":1585,"key":"N","loop":1,"pressed":false,"t":52.833,"x":10.46,"z":1.22}
+{"clock":"8:22 PM","event":"walk_start","frame":1586,"loop":1,"t":52.867,"to":[14.3,1.0],"what":"Krishna","x":10.46,"z":1.22}
+{"clock":"8:22 PM","event":"input","frame":1586,"key":"D","loop":1,"pressed":true,"t":52.867,"x":10.46,"z":1.22}
+{"clock":"8:22 PM","event":"hari_state","frame":1586,"loop":1,"state":"WALK","t":52.867,"x":10.46,"z":1.22}
+{"clock":"8:27 PM","event":"input","frame":1635,"key":"W","loop":1,"pressed":true,"t":54.5,"x":13.8,"z":1.22}
+{"clock":"8:28 PM","event":"input","frame":1640,"key":"D","loop":1,"pressed":false,"t":54.667,"x":14.12,"z":1.09}
+{"clock":"8:28 PM","event":"input","frame":1640,"key":"W","loop":1,"pressed":false,"t":54.667,"x":14.12,"z":1.09}
+{"clock":"8:28 PM","event":"walk_end","frame":1640,"loop":1,"t":54.667,"what":"Krishna","x":14.12,"z":1.09}
+{"clock":"8:28 PM","event":"hari_state","frame":1640,"loop":1,"state":"IDLE","t":54.667,"x":14.14,"z":1.07}
+{"clock":"8:30 PM","event":"input","frame":1664,"key":"E","loop":1,"pressed":true,"t":55.467,"x":14.23,"z":1.0}
+{"clock":"8:30 PM","event":"hari_state","frame":1665,"loop":1,"state":"TALK","t":55.5,"x":14.23,"z":1.0}
+{"clock":"8:30 PM","conversation":"krishna_ambient","event":"dialogue_line","frame":1665,"line":"K1","loop":1,"speaker":"krishna","t":55.5,"text":"Machan, vandhutiya! Paaru da, idhu dhaan life.","x":14.23,"z":1.0}
+{"clock":"8:30 PM","event":"input","frame":1667,"key":"E","loop":1,"pressed":false,"t":55.567,"x":14.23,"z":1.0}
+{"clock":"8:30 PM","detail":"got krishna_ambient active=true","event":"check","frame":1670,"loop":1,"name":"E opened krishna_ambient","ok":true,"t":55.667,"x":14.23,"z":1.0}
+{"clock":"8:30 PM","event":"input","frame":1766,"key":"E","loop":1,"pressed":true,"t":58.867,"x":14.23,"z":1.0}
+{"clock":"8:30 PM","event":"hari_state","frame":1767,"loop":1,"state":"IDLE","t":58.9,"x":14.23,"z":1.0}
+{"clock":"8:30 PM","conversation":"krishna_ambient","event":"dialogue_closed","frame":1767,"loop":1,"t":58.9,"x":14.23,"z":1.0}
+{"clock":"8:31 PM","event":"input","frame":1769,"key":"E","loop":1,"pressed":false,"t":58.967,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"route","frame":1796,"loop":1,"step":"loop 1: pause menu, keyboard focus, Resume","t":59.867,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1796,"key":"P","loop":1,"pressed":true,"t":59.867,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"pause_changed","frame":1797,"loop":1,"paused":true,"t":59.9,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1799,"key":"P","loop":1,"pressed":false,"t":59.967,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","detail":"paused=true visible=true","event":"check","frame":1803,"loop":1,"name":"P opened the pause menu","ok":true,"t":60.1,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"focus","focus":"Resume (accessibility_name: Resume the night)","frame":1803,"loop":1,"t":60.1,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","detail":"Resume (accessibility_name: Resume the night)","event":"check","frame":1803,"loop":1,"name":"pause menu focus on Resume","ok":true,"t":60.1,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1851,"key":"Down","loop":1,"pressed":true,"t":61.7,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1854,"key":"Down","loop":1,"pressed":false,"t":61.8,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"focus","focus":"Restart night (accessibility_name: Restart the current loop)","frame":1857,"loop":1,"t":61.9,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","detail":"Restart night (accessibility_name: Restart the current loop)","event":"check","frame":1857,"loop":1,"name":"focus -> Restart night","ok":true,"t":61.9,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1890,"key":"Down","loop":1,"pressed":true,"t":63.0,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1893,"key":"Down","loop":1,"pressed":false,"t":63.1,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"focus","focus":"Quit to title (accessibility_name: Quit to the title screen)","frame":1896,"loop":1,"t":63.2,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","detail":"Quit to title (accessibility_name: Quit to the title screen)","event":"check","frame":1896,"loop":1,"name":"focus -> Quit to title","ok":true,"t":63.2,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1929,"key":"Up","loop":1,"pressed":true,"t":64.3,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1932,"key":"Up","loop":1,"pressed":false,"t":64.4,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"focus","focus":"Restart night (accessibility_name: Restart the current loop)","frame":1935,"loop":1,"t":64.5,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","detail":"Restart night (accessibility_name: Restart the current loop)","event":"check","frame":1935,"loop":1,"name":"focus -> Restart night","ok":true,"t":64.5,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1959,"key":"Up","loop":1,"pressed":true,"t":65.3,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1962,"key":"Up","loop":1,"pressed":false,"t":65.4,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"focus","focus":"Resume (accessibility_name: Resume the night)","frame":1965,"loop":1,"t":65.5,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","detail":"Resume (accessibility_name: Resume the night)","event":"check","frame":1965,"loop":1,"name":"focus -> Resume","ok":true,"t":65.5,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1995,"key":"Enter","loop":1,"pressed":true,"t":66.5,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"input","frame":1998,"key":"Enter","loop":1,"pressed":false,"t":66.6,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","event":"pause_changed","frame":1998,"loop":1,"paused":false,"t":66.6,"x":14.23,"z":1.0}
+{"clock":"8:34 PM","detail":"","event":"check","frame":2002,"loop":1,"name":"Resume unpaused","ok":true,"t":66.733,"x":14.23,"z":1.0}
+{"clock":"8:37 PM","event":"route","frame":2026,"loop":1,"step":"loop 1: walk to the railing (music crossfade, fence and shrine), then back to the SUV","t":67.533,"x":14.23,"z":1.0}
+{"clock":"8:37 PM","event":"walk_start","frame":2026,"loop":1,"t":67.533,"to":[22.6,1.6],"what":"railing","x":14.23,"z":1.0}
+{"clock":"8:37 PM","event":"input","frame":2026,"key":"D","loop":1,"pressed":true,"t":67.533,"x":14.23,"z":1.0}
+{"clock":"8:37 PM","event":"hari_state","frame":2026,"loop":1,"state":"WALK","t":67.533,"x":14.23,"z":1.0}
+{"clock":"8:46 PM","event":"input","frame":2108,"key":"W","loop":1,"pressed":true,"t":70.267,"x":19.95,"z":1.22}
+{"clock":"8:46 PM","event":"input","frame":2113,"key":"D","loop":1,"pressed":false,"t":70.433,"x":20.28,"z":1.37}
+{"clock":"8:47 PM","event":"input","frame":2119,"key":"A","loop":1,"pressed":true,"t":70.633,"x":20.68,"z":1.52}
+{"clock":"8:50 PM","event":"input","frame":2143,"key":"A","loop":1,"pressed":false,"t":71.433,"x":22.42,"z":1.57}
+{"clock":"8:50 PM","event":"input","frame":2143,"key":"W","loop":1,"pressed":false,"t":71.433,"x":22.42,"z":1.57}
+{"clock":"8:50 PM","event":"walk_end","frame":2143,"loop":1,"t":71.433,"what":"railing","x":22.42,"z":1.57}
+{"clock":"8:50 PM","event":"hari_state","frame":2143,"loop":1,"state":"IDLE","t":71.433,"x":22.45,"z":1.57}
+{"clock":"9:05 PM","event":"walk_start","frame":2278,"loop":1,"t":75.933,"to":[5.4,0.5],"what":"Manikandan","x":22.57,"z":1.58}
+{"clock":"9:05 PM","event":"input","frame":2278,"key":"D","loop":1,"pressed":true,"t":75.933,"x":22.57,"z":1.58}
+{"clock":"9:05 PM","event":"input","frame":2278,"key":"S","loop":1,"pressed":true,"t":75.933,"x":22.57,"z":1.58}
+{"clock":"9:05 PM","event":"hari_state","frame":2278,"loop":1,"state":"WALK","t":75.933,"x":22.57,"z":1.58}
+{"clock":"9:09 PM","event":"input","frame":2322,"key":"D","loop":1,"pressed":false,"t":77.4,"x":19.62,"z":1.6}
+{"clock":"9:10 PM","event":"input","frame":2328,"key":"A","loop":1,"pressed":true,"t":77.6,"x":19.19,"z":1.66}
+{"clock":"9:11 PM","event":"input","frame":2334,"key":"S","loop":1,"pressed":false,"t":77.8,"x":18.76,"z":1.74}
+{"clock":"9:26 PM","event":"input","frame":2477,"key":"W","loop":1,"pressed":true,"t":82.567,"x":8.3,"z":1.69}
+{"clock":"9:27 PM","event":"input","frame":2483,"key":"W","loop":1,"pressed":false,"t":82.767,"x":7.93,"z":1.51}
+{"clock":"9:28 PM","event":"input","frame":2490,"key":"W","loop":1,"pressed":true,"t":83.0,"x":7.47,"z":1.38}
+{"clock":"9:29 PM","event":"input","frame":2496,"key":"W","loop":1,"pressed":false,"t":83.2,"x":7.1,"z":1.2}
+{"clock":"9:29 PM","event":"input","frame":2502,"key":"W","loop":1,"pressed":true,"t":83.4,"x":6.72,"z":1.07}
+{"clock":"9:30 PM","event":"input","frame":2508,"key":"W","loop":1,"pressed":false,"t":83.6,"x":6.35,"z":0.89}
+{"clock":"9:31 PM","event":"input","frame":2514,"key":"W","loop":1,"pressed":true,"t":83.8,"x":5.97,"z":0.76}
+{"clock":"9:31 PM","event":"input","frame":2520,"key":"A","loop":1,"pressed":false,"t":84.0,"x":5.6,"z":0.58}
+{"clock":"9:31 PM","event":"input","frame":2520,"key":"W","loop":1,"pressed":false,"t":84.0,"x":5.6,"z":0.58}
+{"clock":"9:31 PM","event":"walk_end","frame":2520,"loop":1,"t":84.0,"what":"Manikandan","x":5.6,"z":0.58}
+{"clock":"9:31 PM","event":"hari_state","frame":2520,"loop":1,"state":"IDLE","t":84.0,"x":5.57,"z":0.56}
+{"clock":"9:33 PM","event":"route","frame":2535,"loop":1,"step":"loop 1: hold T at the SUV, release at 11:50 PM","t":84.5,"x":5.48,"z":0.48}
+{"clock":"9:33 PM","event":"input","frame":2535,"key":"T","loop":1,"pressed":true,"t":84.5,"x":5.48,"z":0.48}
+{"clock":"11:50 PM","event":"input","frame":2692,"key":"T","loop":1,"pressed":false,"t":89.733,"x":5.48,"z":0.48}
+{"clock":"11:53 PM","event":"input","frame":2704,"key":"F9","loop":1,"pressed":true,"t":90.133,"x":5.48,"z":0.48}
+{"clock":"11:53 PM","event":"input","frame":2707,"key":"F9","loop":1,"pressed":false,"t":90.233,"x":5.48,"z":0.48}
+{"clock":"11:53 PM","detail":"[visible] ADVAY · GOAP   [F9]\nGoal:  none yet (he plans at midnight, after Selvam humiliates him)","event":"check","frame":2710,"loop":1,"name":"F9 overlay visible == true","ok":true,"t":90.333,"x":5.48,"z":0.48}
+{"clock":"11:53 PM","event":"overlay","frame":2710,"loop":1,"t":90.333,"text":"[visible] ADVAY · GOAP   [F9]\nGoal:  none yet (he plans at midnight, after Selvam humiliates him)","x":5.48,"z":0.48}
+{"clock":"11:53 PM","detail":"","event":"check","frame":2710,"loop":1,"name":"overlay: no plan before midnight","ok":true,"t":90.333,"x":5.48,"z":0.48}
+{"clock":"12:00 AM","event":"caption","frame":2768,"id":"M1","loop":1,"overlay":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n▶ WalkToCar\n  DemandKeysFromMani\n  Drive\nStep:  1/3 WalkToCar\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","speaker":"advay","t":92.267,"text":"Oi! Idhu yaaroda beach-nu theriyuma, bro? Go home, da!","x":5.48,"z":0.48}
+{"clock":"12:00 AM","event":"overlay","frame":2770,"loop":1,"t":92.333,"text":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n▶ WalkToCar\n  DemandKeysFromMani\n  Drive\nStep:  1/3 WalkToCar\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","x":5.48,"z":0.48}
+{"clock":"12:00 AM","detail":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n▶ WalkToCar\n  DemandKeysFromMani\n  Drive\nStep:  1/3 WalkToCar\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","event":"check","frame":2770,"loop":1,"name":"midnight plan Walk > Demand > Drive, cost 4","ok":true,"t":92.333,"x":5.48,"z":0.48}
+{"clock":"12:10 AM","event":"caption","frame":2865,"id":"M2","loop":1,"overlay":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n▶ WalkToCar\n  DemandKeysFromMani\n  Drive\nStep:  1/3 WalkToCar\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","speaker":"selvam","t":95.5,"text":"Indha paara-la enga aaya-ngo kumbtaanga, un mama mannu vaangradhukku munnaadiye. London-ukke thirumbi po, thambi.","x":5.48,"z":0.48}
+{"clock":"12:21 AM","event":"caption","frame":2962,"id":"M3","loop":1,"overlay":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n▶ WalkToCar\n  DemandKeysFromMani\n  Drive\nStep:  1/3 WalkToCar\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","speaker":"narration","t":98.733,"text":"(Both sides of the fence laugh.)","x":5.48,"z":0.48}
+{"clock":"12:32 AM","event":"caption","frame":3059,"id":"M4","loop":1,"overlay":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n▶ WalkToCar\n  DemandKeysFromMani\n  Drive\nStep:  1/3 WalkToCar\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","speaker":"advay","t":101.967,"text":"Yaarum ennai paathu sirikka koodadhu. Yaarum.","x":5.48,"z":0.48}
+{"clock":"12:44 AM","event":"input","frame":3175,"key":"T","loop":1,"pressed":true,"t":105.833,"x":5.48,"z":0.48}
+{"clock":"1:21 AM","event":"input","frame":3218,"key":"T","loop":1,"pressed":false,"t":107.267,"x":5.48,"z":0.48}
+{"clock":"1:21 AM","detail":"1:21 AM","event":"check","frame":3218,"loop":1,"name":"fast-forward stopped before 1:40","ok":true,"t":107.267,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"route","frame":3248,"loop":1,"step":"loop 1: overhear the Selvam call","t":108.267,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"input","frame":3248,"key":"E","loop":1,"pressed":true,"t":108.267,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"hari_state","frame":3249,"loop":1,"state":"OVERHEAR","t":108.3,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","conversation":"mani_overhear","event":"dialogue_line","frame":3249,"line":"D3","loop":1,"speaker":"manikandan","t":108.3,"text":"Selvam, sonna kelu da. Indha pakkam vaaradha. Ivanga ellam kudichitu irukaanga… Kadal Amma paathukuva. Seri, seri.","x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"input","frame":3251,"key":"E","loop":1,"pressed":false,"t":108.367,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","detail":"got mani_overhear active=true","event":"check","frame":3254,"loop":1,"name":"E opened mani_overhear","ok":true,"t":108.467,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"input","frame":3380,"key":"E","loop":1,"pressed":true,"t":112.667,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","clue":"KNOW_SELVAM","event":"sfx_event","frame":3381,"id":"clue_saved","loop":1,"t":112.7,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"hari_state","frame":3381,"loop":1,"state":"NOTES","t":112.7,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","conversation":"mani_overhear","event":"dialogue_closed","frame":3381,"loop":1,"t":112.7,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"input","frame":3383,"key":"E","loop":1,"pressed":false,"t":112.767,"x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"save","frame":3386,"loop":1,"t":112.867,"text":"{\"completed\":false,\"knowledge\":{\"KNOW_KEYS\":false,\"KNOW_SELVAM\":true},\"loop\":1,\"notes\":[\"KNOW_SELVAM\"],\"version\":1}","x":5.48,"z":0.48}
+{"clock":"1:26 AM","event":"route","frame":3386,"loop":1,"step":"loop 1: wait at 1x for 1:40, Advay takes the keys","t":112.867,"x":5.48,"z":0.48}
+{"clock":"1:31 AM","event":"hari_state","frame":3426,"loop":1,"state":"IDLE","t":114.2,"x":5.48,"z":0.48}
+{"clock":"1:40 AM","event":"advay_arrived","frame":3505,"loop":1,"overlay":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n▶ WalkToCar\n  DemandKeysFromMani\n  Drive\nStep:  1/3 WalkToCar\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","t":116.833,"took_keys":true,"x":5.48,"z":0.48}
+{"clock":"1:40 AM","event":"sfx_event","frame":3505,"from":"car","id":"keys_exchanged","loop":1,"t":116.833,"to":"advay","x":5.48,"z":0.48}
+{"clock":"1:40 AM","clue":"KNOW_KEYS","event":"sfx_event","frame":3505,"id":"clue_saved","loop":1,"t":116.833,"x":5.48,"z":0.48}
+{"clock":"1:40 AM","event":"hari_state","frame":3505,"loop":1,"state":"NOTES","t":116.833,"x":5.48,"z":0.48}
+{"clock":"1:40 AM","event":"caption","frame":3506,"id":"D4a","loop":1,"overlay":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n✓ WalkToCar\n✓ DemandKeysFromMani\n✓ Drive\nStep:  done\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","speaker":"advay","t":116.867,"text":"Anna, keys kudunga. Morning naane drive pannikaren, bro. Neenga poi thoongunga.","x":5.48,"z":0.48}
+{"clock":"1:40 AM","detail":"advay","event":"check","frame":3507,"loop":1,"name":"1:40 loop 1: keys to Advay","ok":true,"t":116.9,"x":5.48,"z":0.48}
+{"clock":"1:40 AM","event":"overlay","frame":3507,"loop":1,"t":116.9,"text":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n✓ WalkToCar\n✓ DemandKeysFromMani\n✓ Drive\nStep:  done\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","x":5.48,"z":0.48}
+{"clock":"1:44 AM","event":"hari_state","frame":3549,"loop":1,"state":"IDLE","t":118.3,"x":5.48,"z":0.48}
+{"clock":"1:50 AM","event":"caption","frame":3603,"id":"D4b","loop":1,"overlay":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n✓ WalkToCar\n✓ DemandKeysFromMani\n✓ Drive\nStep:  done\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","speaker":"manikandan","t":120.1,"text":"Sir, aana…","x":5.48,"z":0.48}
+{"clock":"2:01 AM","event":"caption","frame":3700,"id":"D4c","loop":1,"overlay":"[visible] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n✓ WalkToCar\n✓ DemandKeysFromMani\n✓ Drive\nStep:  done\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","speaker":"advay","t":123.333,"text":"Chill bro. Naan paathukaren.","x":5.48,"z":0.48}
+{"clock":"2:14 AM","event":"input","frame":3822,"key":"F9","loop":1,"pressed":true,"t":127.4,"x":5.48,"z":0.48}
+{"clock":"2:15 AM","event":"input","frame":3825,"key":"F9","loop":1,"pressed":false,"t":127.5,"x":5.48,"z":0.48}
+{"clock":"2:15 AM","detail":"[hidden] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n✓ WalkToCar\n✓ DemandKeysFromMani\n✓ Drive\nStep:  done\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","event":"check","frame":3828,"loop":1,"name":"F9 overlay visible == false","ok":true,"t":127.6,"x":5.48,"z":0.48}
+{"clock":"2:15 AM","event":"overlay","frame":3828,"loop":1,"t":127.6,"text":"[hidden] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n✓ WalkToCar\n✓ DemandKeysFromMani\n✓ Drive\nStep:  done\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","x":5.48,"z":0.48}
+{"clock":"2:18 AM","event":"route","frame":3858,"loop":1,"step":"loop 1: hold T to 5:44 AM, dawn at 1x","t":128.6,"x":5.48,"z":0.48}
+{"clock":"2:18 AM","event":"input","frame":3858,"key":"T","loop":1,"pressed":true,"t":128.6,"x":5.48,"z":0.48}
+{"clock":"2:18 AM","event":"walk_start","frame":3858,"loop":1,"t":128.6,"to":[11.0,1.0],"what":"mid deck","x":5.48,"z":0.48}
+{"clock":"2:18 AM","event":"input","frame":3858,"key":"D","loop":1,"pressed":true,"t":128.6,"x":5.48,"z":0.48}
+{"clock":"2:18 AM","event":"hari_state","frame":3858,"loop":1,"state":"WALK","t":128.6,"x":5.48,"z":0.48}
+{"clock":"3:07 AM","event":"input","frame":3915,"key":"S","loop":1,"pressed":true,"t":130.5,"x":9.4,"z":0.33}
+{"clock":"3:12 AM","event":"input","frame":3921,"key":"S","loop":1,"pressed":false,"t":130.7,"x":9.77,"z":0.51}
+{"clock":"3:18 AM","event":"input","frame":3927,"key":"S","loop":1,"pressed":true,"t":130.9,"x":10.15,"z":0.64}
+{"clock":"3:23 AM","event":"input","frame":3933,"key":"S","loop":1,"pressed":false,"t":131.1,"x":10.52,"z":0.82}
+{"clock":"3:27 AM","event":"input","frame":3938,"key":"D","loop":1,"pressed":false,"t":131.267,"x":10.83,"z":0.95}
+{"clock":"3:27 AM","event":"walk_end","frame":3938,"loop":1,"t":131.267,"what":"mid deck","x":10.83,"z":0.95}
+{"clock":"3:28 AM","event":"hari_state","frame":3938,"loop":1,"state":"IDLE","t":131.267,"x":10.86,"z":0.95}
+{"clock":"4:45 AM","event":"fire_glow","frame":4025,"loop":1,"t":134.167,"x":10.98,"z":0.96}
+{"clock":"5:44 AM","event":"input","frame":4093,"key":"T","loop":1,"pressed":false,"t":136.433,"x":10.98,"z":0.96}
+{"clock":"5:50 AM","event":"sfx_event","frame":4129,"id":"dawn_crash","loop":1,"t":137.633,"x":10.98,"z":0.96}
+{"clock":"5:50 AM","event":"crash_card","frame":4130,"loop":1,"shown":true,"t":137.667,"x":10.98,"z":0.96}
+{"clock":"5:50 AM","event":"hari_state","frame":4170,"loop":1,"state":"WHITEOUT","t":139.0,"x":10.98,"z":0.96}
+{"clock":"8:00 PM","event":"loop_started","frame":4250,"knowledge":{"KNOW_KEYS":true,"KNOW_SELVAM":true},"loop":2,"notes":["KNOW_SELVAM","KNOW_KEYS"],"t":141.667,"x":10.98,"z":0.96}
+{"clock":"8:00 PM","event":"hari_state","frame":4250,"loop":2,"state":"STARTLED","t":141.667,"x":10.98,"z":0.96}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":4250,"line":"D8","loop":2,"speaker":"hari_thought","t":141.667,"text":"Thirumba 8 mani…?","x":10.98,"z":0.96}
+{"clock":"8:00 PM","event":"sfx_event","frame":4250,"id":"phone_buzz","loop":2,"t":141.667,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"crash_card","frame":4251,"loop":2,"shown":false,"t":141.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","detail":"{ \"KNOW_SELVAM\": true, \"KNOW_KEYS\": true }","event":"check","frame":4251,"loop":2,"name":"loop 2 keeps both clues","ok":true,"t":141.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"save","frame":4251,"loop":2,"t":141.7,"text":"{\"completed\":false,\"knowledge\":{\"KNOW_KEYS\":true,\"KNOW_SELVAM\":true},\"loop\":2,\"notes\":[\"KNOW_SELVAM\",\"KNOW_KEYS\"],\"version\":1}","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"route","frame":4251,"loop":2,"step":"loop 2: wake-up, then Restart night from the pause menu mid-call","t":141.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4521,"key":"P","loop":2,"pressed":true,"t":150.7,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"pause_changed","frame":4522,"loop":2,"paused":true,"t":150.733,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4524,"key":"P","loop":2,"pressed":false,"t":150.8,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","detail":"paused=true visible=true","event":"check","frame":4528,"loop":2,"name":"P opened the pause menu","ok":true,"t":150.933,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"focus","focus":"Resume (accessibility_name: Resume the night)","frame":4528,"loop":2,"t":150.933,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","detail":"Resume (accessibility_name: Resume the night)","event":"check","frame":4528,"loop":2,"name":"pause menu focus on Resume","ok":true,"t":150.933,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4558,"key":"Down","loop":2,"pressed":true,"t":151.933,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4561,"key":"Down","loop":2,"pressed":false,"t":152.033,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"focus","focus":"Restart night (accessibility_name: Restart the current loop)","frame":4564,"loop":2,"t":152.133,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","detail":"Restart night (accessibility_name: Restart the current loop)","event":"check","frame":4564,"loop":2,"name":"focus -> Restart night","ok":true,"t":152.133,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4600,"key":"Enter","loop":2,"pressed":true,"t":153.333,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4603,"key":"Enter","loop":2,"pressed":false,"t":153.433,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"pause_changed","frame":4603,"loop":2,"paused":false,"t":153.433,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"loop_started","frame":4603,"knowledge":{"KNOW_KEYS":true,"KNOW_SELVAM":true},"loop":2,"notes":["KNOW_SELVAM","KNOW_KEYS"],"t":153.433,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_closed","frame":4603,"loop":2,"t":153.433,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":4603,"line":"D8","loop":2,"speaker":"hari_thought","t":153.433,"text":"Thirumba 8 mani…?","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"sfx_event","frame":4603,"id":"phone_buzz","loop":2,"t":153.433,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","detail":"loop 2 8:00 PM","event":"check","frame":4607,"loop":2,"name":"Restart night: same loop, 8 PM, unpaused","ok":true,"t":153.567,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4679,"key":"E","loop":2,"pressed":true,"t":155.967,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":4680,"line":"D8b","loop":2,"speaker":"hari_thought","t":156.0,"text":"Andha horn sattham… apram verum vellai. Adhu kanava?","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4682,"key":"E","loop":2,"pressed":false,"t":156.067,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4757,"key":"E","loop":2,"pressed":true,"t":158.567,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":4758,"line":"D8c","loop":2,"speaker":"hari_thought","t":158.6,"text":"Sattai en eerama irukku…? Pocket-la manal?","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4760,"key":"E","loop":2,"pressed":false,"t":158.667,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4835,"key":"E","loop":2,"pressed":true,"t":161.167,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"hari_state","frame":4836,"loop":2,"state":"PHONE","t":161.2,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":4836,"line":"D1a","loop":2,"speaker":"amma","t":161.2,"text":"Hari, enga da irukka? Saaptiya?","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4838,"key":"E","loop":2,"pressed":false,"t":161.267,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4913,"key":"E","loop":2,"pressed":true,"t":163.767,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":4914,"line":"D9a","loop":2,"speaker":"hari","t":163.8,"text":"Amma… nee… idhe dhaan ippo dhaan sonna…","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4916,"key":"E","loop":2,"pressed":false,"t":163.867,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4991,"key":"E","loop":2,"pressed":true,"t":166.367,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":4992,"line":"D9b","loop":2,"speaker":"amma","t":166.4,"text":"Enna da olarura? Saaptiya illaya?","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":4994,"key":"E","loop":2,"pressed":false,"t":166.467,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":5069,"key":"E","loop":2,"pressed":true,"t":168.967,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":5070,"line":"D9c","loop":2,"speaker":"hari","t":169.0,"text":"…Krish veetla dhaan Ma. Padikkirom.","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":5072,"key":"E","loop":2,"pressed":false,"t":169.067,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":5147,"key":"E","loop":2,"pressed":true,"t":171.567,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":5148,"line":"D1c","loop":2,"speaker":"amma","t":171.6,"text":"Seri, seekiram thoongu. Phone-a silent-la podadha.","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":5150,"key":"E","loop":2,"pressed":false,"t":171.667,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":5225,"key":"E","loop":2,"pressed":true,"t":174.167,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"hari_state","frame":5226,"loop":2,"state":"IDLE","t":174.2,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_line","frame":5226,"line":"D9d","loop":2,"speaker":"hari_thought","t":174.2,"text":"Same call. Same words. Indha raathiri thirumba nadakkudhu… aana enakku ellame nyabagam irukku. Notes-um irukku.","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":5228,"key":"E","loop":2,"pressed":false,"t":174.267,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":5303,"key":"E","loop":2,"pressed":true,"t":176.767,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","conversation":"amma_call_repeat","event":"dialogue_closed","frame":5304,"loop":2,"t":176.8,"x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"caption","frame":5305,"id":"T1s","loop":2,"overlay":"[hidden] ADVAY · GOAP   [F9]\nGoal:  Drive off at dawn (prove nobody controls him)\nPlan (cost 4):\n✓ WalkToCar\n✓ DemandKeysFromMani\n✓ Drive\nStep:  done\nLast replan (12:00 AM): midnight: Selvam made him look small; he wants control back","speaker":"hari_thought","t":176.833,"text":"Amma call… marupadiyum. Car. Keys. Manikandan anna phone-la yaaro kitta pesittu irundhaaru — Selvam.","x":7.5,"z":1.0}
+{"clock":"8:00 PM","event":"input","frame":5306,"key":"E","loop":2,"pressed":false,"t":176.867,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"route","frame":5429,"loop":2,"step":"loop 2: pause, Quit to title","t":180.967,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"input","frame":5429,"key":"P","loop":2,"pressed":true,"t":180.967,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"pause_changed","frame":5430,"loop":2,"paused":true,"t":181.0,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"input","frame":5432,"key":"P","loop":2,"pressed":false,"t":181.067,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","detail":"paused=true visible=true","event":"check","frame":5436,"loop":2,"name":"P opened the pause menu","ok":true,"t":181.2,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"focus","focus":"Resume (accessibility_name: Resume the night)","frame":5436,"loop":2,"t":181.2,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","detail":"Resume (accessibility_name: Resume the night)","event":"check","frame":5436,"loop":2,"name":"pause menu focus on Resume","ok":true,"t":181.2,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"input","frame":5460,"key":"Down","loop":2,"pressed":true,"t":182.0,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"input","frame":5463,"key":"Down","loop":2,"pressed":false,"t":182.1,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"focus","focus":"Restart night (accessibility_name: Restart the current loop)","frame":5466,"loop":2,"t":182.2,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","detail":"Restart night (accessibility_name: Restart the current loop)","event":"check","frame":5466,"loop":2,"name":"focus -> Restart night","ok":true,"t":182.2,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"input","frame":5490,"key":"Down","loop":2,"pressed":true,"t":183.0,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"input","frame":5493,"key":"Down","loop":2,"pressed":false,"t":183.1,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"focus","focus":"Quit to title (accessibility_name: Quit to the title screen)","frame":5496,"loop":2,"t":183.2,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","detail":"Quit to title (accessibility_name: Quit to the title screen)","event":"check","frame":5496,"loop":2,"name":"focus -> Quit to title","ok":true,"t":183.2,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"input","frame":5526,"key":"Enter","loop":2,"pressed":true,"t":184.2,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"input","frame":5529,"key":"Enter","loop":2,"pressed":false,"t":184.3,"x":7.5,"z":1.0}
+{"clock":"8:13 PM","event":"pause_changed","frame":5529,"loop":2,"paused":false,"t":184.3,"x":7.5,"z":1.0}
+{"buttons":[{"accessibility_name":"Start a new night","text":"New night","visible":true},{"accessibility_name":"Continue — night 2","text":"Continue — night 2","visible":true},{"accessibility_name":"Quit the game","text":"Quit","visible":true}],"clock":"8:13 PM","controls_hint":"Walk: A / Left / W / Up   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N","event":"title","focus":"Continue — night 2 (accessibility_name: Continue — night 2)","frame":5535,"loop":2,"t":184.5,"warning":"","x":0.0,"z":0.0}
+{"clock":"8:13 PM","detail":"{ \"buttons\": [{ \"text\": \"New night\", \"visible\": true, \"accessibility_name\": \"Start a new night\" }, { \"text\": \"Continue — night 2\", \"visible\": true, \"accessibility_name\": \"Continue — night 2\" }, { \"text\": \"Quit\", \"visible\": true, \"accessibility_name\": \"Quit the game\" }], \"focus\": \"Continue — night 2 (accessibility_name: Continue — night 2)\", \"warning\": \"\", \"controls_hint\": \"Walk: A / Left / W / Up   ·   Talk: E / Space   ·   Fast-forward (hold): T   ·   Pause: Escape / P   ·   Mute music: M   ·   Mute sfx: N\" }","event":"check","frame":5535,"loop":2,"name":"title shows Continue — night 2 with focus","ok":true,"t":184.5,"x":0.0,"z":0.0}
+{"clock":"8:13 PM","event":"save","frame":5535,"loop":2,"t":184.5,"text":"{\"completed\":false,\"knowledge\":{\"KNOW_KEYS\":true,\"KNOW_SELVAM\":true},\"loop\":2,\"notes\":[\"KNOW_SELVAM\",\"KNOW_KEYS\"],\"version\":1}","x":0.0,"z":0.0}
+{"clock":"8:13 PM","event":"input","frame":5640,"key":"Down","loop":2,"pressed":true,"t":188.0,"x":0.0,"z":0.0}
+{"clock":"8:13 PM","event":"input","frame":5643,"key":"Down","loop":2,"pressed":false,"t":188.1,"x":0.0,"z":0.0}
+{"clock":"8:13 PM","event":"focus","focus":"Quit (accessibility_name: Quit the game)","frame":5646,"loop":2,"t":188.2,"x":0.0,"z":0.0}
+{"clock":"8:13 PM","detail":"Quit (accessibility_name: Quit the game)","event":"check","frame":5646,"loop":2,"name":"focus -> Quit","ok":true,"t":188.2,"x":0.0,"z":0.0}
+{"checks_passed":35,"checks_total":35,"clock":"8:13 PM","counts":{"clue_saved":2,"dawn_crash":1,"keys_exchanged":1,"phone_buzz":3,"safe_dawn":0},"ended":false,"event":"summary","failed":"","foreign_events":0,"frame":5682,"loop":2,"quitting_via_game":true,"reasserts":0,"route":"A","save_after":"{\"completed\":false,\"knowledge\":{\"KNOW_KEYS\":true,\"KNOW_SELVAM\":true},\"loop\":2,\"notes\":[\"KNOW_SELVAM\",\"KNOW_KEYS\"],\"version\":1}","states_seen":["PHONE","IDLE","WALK","TALK","OVERHEAR","NOTES","WHITEOUT","STARTLED"],"t":189.4,"unmatched_driver_events":0,"x":0.0,"z":0.0}
+{"clock":"8:13 PM","event":"input","frame":5682,"key":"Enter","loop":2,"pressed":true,"t":189.4,"x":0.0,"z":0.0}
+{"clock":"8:13 PM","event":"input","frame":5685,"key":"Enter","loop":2,"pressed":false,"t":189.5,"x":0.0,"z":0.0}
