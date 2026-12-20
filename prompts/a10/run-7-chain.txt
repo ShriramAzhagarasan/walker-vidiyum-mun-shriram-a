@@ -1,0 +1,30 @@
+Read CLAUDE.md first, then CHANGE-BRIEF.md (Revision 5 at the bottom is this task; Revision 4 is the pattern you
+follow), HANDOFF.md (Run 6 and 6b sections: how the Revision 4 beats were implemented), and every file this task
+touches: godot/data/dialogue.json, godot/scenes/slice.gd, godot/ui/screen_cards.gd, godot/logic/story_data.gd,
+godot/autoload/loop_state.gd (read only), godot/tests/test_a10_story.gd, godot/tests/harness.gd,
+godot/tests/test_a9_pins.gd, godot/tests/test_sound_triggers.gd. Run ./scripts/run-all-tests.sh logs/run7-before; if
+any fails, stop and report.
+
+Task: CHANGE-BRIEF Revision 5, exactly as written (approved by Shriram). Implement it the same way run 6 implemented
+Revision 4:
+1. dialogue.json: add speaker "vastav": "Vastav"; add captions for Beat A (A1, A2), Beat B (B1-B3), Beat C keys-with-
+   Advay (C1, C2) and Beat C keys-safe (S1), text and gloss verbatim from the brief. Every other entry byte-identical.
+2. slice.gd presentation only, once per loop each, guards reset in _on_loop_started like _beat1_shown:
+   - Beat A when LoopState.clock_minutes first passes 22*60+30 in the loop;
+   - Beat B on the existing LoopState.fire_glow signal (connect to it; do not add or emit any signal);
+   - Beat C when clock_minutes first passes 29*60+30, choosing the variant by LoopState.keys_holder == "advay".
+   Use the same caption strip (cards.show_caption) as Revision 4. No LoopState, Story or SoundBank change. If a beat
+   would start while another caption sequence is still showing, follow whatever queueing screen_cards already does
+   and say in HANDOFF.md what happens.
+3. godot/tests/test_a10_story.gd: add checks, clock moved by test_advance_to with test_hold_clock: Beat A appears after
+   22:30 and not before, once per loop; Beat B appears at 4:45 in both loops; Beat C shows C1/C2 when Advay holds the
+   keys (loop 1) and S1 when they're safe (loop 2 after the ask), never both, once per loop; LoopState signal list and
+   SoundBank.trigger_counts unchanged by the new beats; the existing width checks now include the new lines and pass.
+What must not change: every existing test and expected value; the crash/safe outcome logic; Advay's planner; the 1:40
+emission order; D4a-c/D7a-c; Revision 4's beats; Story; A5/A6/A7 files; save, menus, export preset; run-test.sh;
+project.godot; any .gdshader. If an existing test breaks, stop and report.
+Command rules: tests only via ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+test_a10_story.gd); no chaining with ; && or pipes; no cd; report denials.
+Finish with ./scripts/run-all-tests.sh logs/run7-after; add a "Run 7 — complete the chain" section at the top of
+HANDOFF.md (files, exact commands, results counted from "exit=" lines, what a human must look at, what's unverified).
+Do not open a Godot window. Do not commit. Keep turns few.

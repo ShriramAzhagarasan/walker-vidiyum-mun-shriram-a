@@ -371,3 +371,51 @@ intro panel 3. Internal ids and node names (`krishna`, `$Krishna`) stay, so noth
 - The films are captured after this revision is gated.
 
 *Correction to Revision 4 (Claude, 2026-12-20): `LANGUAGE-NOTES.md` is the A5 shader language notes, not a Tamil file. The rough Tamil is labelled in SOURCES.md only.*
+
+---
+
+## Revision 5 — 2026-12-20: complete the chain (Shriram's decision; lines drafted by Claude and approved as drafted)
+
+**Why.** Revision 4 showed the midnight humiliation and the crash, but not the links between them. The player can't
+tell why Krish is in the car. The story bible's chain (STORY-BIBLE-v1 §7: "the humiliation becomes the rockets → the
+rockets become the fire → the fire becomes the drowning and the crash") is completed on the existing deck. Shriram
+chose "Yes, as drafted" on 2026-12-20. As in Revision 4, the Tamil is Claude's rough translation at Shriram's request.
+**This is the last build change before `a10`.**
+
+**Beat A: 10:30 PM, the argument (every loop, once, when the clock passes 22:30).** Captions:
+
+| id | speaker | text | gloss |
+|---|---|---|---|
+| A1 | vastav ("Vastav") | Advay, please da. Kaalaila ezhu manikku officials varaanga. Oru naal amaidhiya irukkattum. | Advay, please. Officials come at seven. One quiet night, da. |
+| A2 | advay | Un appa indha full beach-ae vaangittaaru, nee meenavanga-kitta bayapadriya? | Your dad bought this whole beach and you're scared of fishermen? |
+
+**Beat B: 4:45 AM, the rockets and the fire (every loop, once, on the existing `fire_glow` signal / fire glow).**
+Captions:
+
+| id | speaker | text | gloss |
+|---|---|---|---|
+| B1 | narration | (Rockets streak toward the village boats. The drying nets catch fire.) | |
+| B2 | krishna | Dei — valai! Thanni, thanni! | Dei — the nets! Water, water! |
+| B3 | narration | (Krish beats at the flames. His arm is burned.) | |
+
+**Beat C: 5:30 AM, the drive (every loop, once, when the clock passes 29:30). The variant depends on who holds the
+keys:**
+- **`keys_holder == "advay"`** (the night ends in the crash):
+
+  | id | speaker | text | gloss |
+  |---|---|---|---|
+  | C1 | advay | Ukkaaru, Krish. Naan unna hospital-ku kootittu poren. | Get in, Krish. I'm taking you to the hospital. |
+  | C2 | narration | (Advay has been drinking since ten.) | |
+
+- **Otherwise** (the keys are safe; the night ends in a safe dawn):
+
+  | id | speaker | text | gloss |
+  |---|---|---|---|
+  | S1 | manikandan | Thambi, ukkaaru. Naan hospital-ku kootittu poren. | Sit, son. I'll take you to the hospital. |
+
+**Boundaries:** the same as Revision 4.
+- Presentation only. No new `LoopState` signal: the existing `fire_glow` and the clock are read, not added to.
+- No new sound, art or mechanics. The outcome logic is unchanged: the crash still depends only on
+  `departure_committed`.
+- Every existing test and expected value is unchanged. A new test pins the beats; the caption width check covers the
+  new lines.
