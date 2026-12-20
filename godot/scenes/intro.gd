@@ -103,8 +103,10 @@ func _build_menu() -> void:
 	_warning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_warning_label.add_theme_font_size_override("font_size", 14)
 	_warning_label.modulate = Color(1.0, 0.85, 0.7, 0.95)
-	_warning_label.position = Vector2(size_v.x * 0.5 - 300.0, size_v.y * 0.48)
-	_warning_label.size = Vector2(600, 20)
+	# Run 7b: y=0.48 drew over "Before Dawn" (size_v.y*0.36 + 108). Move below the menu box
+	# (menu top y=size_v.y*0.56, height 150) and above the controls hint at y=size_v.y*0.92.
+	_warning_label.position = Vector2(size_v.x * 0.5 - 300.0, size_v.y * 0.80)
+	_warning_label.size = Vector2(600, 40)
 	add_child(_warning_label)
 
 	_controls_label = Label.new()
@@ -134,7 +136,7 @@ func _make_button(text: String, accessible_name: String, accessible_description:
 ## Build the hint line from the same action names controls.gd reads, so it stays in sync with the bindings.
 func _controls_hint() -> String:
 	var want := [
-		["Walk", "move_left", "move_up"],
+		["Walk", "move_left", "move_up", "move_down", "move_right"],
 		["Talk", "interact"],
 		["Fast-forward (hold)", "fast_forward"],
 		["Pause", "pause"],

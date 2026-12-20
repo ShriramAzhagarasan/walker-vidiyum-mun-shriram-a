@@ -78,6 +78,15 @@ func clear() -> void:
 	show_end_card(false)
 	queue_redraw()
 
+## Run 7b: slice.gd calls this on dawn_crash and safe_dawn so a night's caption queue never
+## bleeds into the crash card or the safe-dawn sunrise (footage showed "Advay: Anna, keys." at
+## 5:55 AM after a safe dawn). The crash card and end-card state are untouched.
+func clear_captions() -> void:
+	caption_time = 0.0
+	caption_queue.clear()
+	caption_line = {}
+	queue_redraw()
+
 func _process(delta: float) -> void:
 	if paused:
 		return

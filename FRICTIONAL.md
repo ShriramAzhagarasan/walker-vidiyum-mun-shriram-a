@@ -689,3 +689,33 @@ Due to time constraints, no learner tryout was completed and recorded before sub
   - Claude drafted three caption beats in English. Shriram approved them ("approve") and asked Claude to write rough
     Tamil: posh Chennai Tamil for Advay, local dialect for the village. Shriram also asked to rename Krishna to Krish
     in the game, as in STORY-BIBLE-v3.
+
+## 2026-12-20 ~10:00–12:10: two story passes, film footage as a test, and the full game deferred (AI-recorded)
+- **Run 6 (Revision 4)** put the midnight humiliation, the crash stakes card and Hari's loop-2 thought on screen, and
+  renamed Krish. Claude's windowed stills then showed **Selvam's line clipped** at the caption strip's 860 px, with all
+  36 runs green. In run 6b the width test failed first on M2 (1101/860 px), then the strip wrapped it. In the same still,
+  the midnight caption sits beside F9 reading "midnight: Selvam made him look small". The story and the AI are now
+  visible together.
+- **Run 7 (Revision 5)** completed the chain, approved by Shriram "as drafted":
+  - 10:30, the argument (A2 is the bible's own line);
+  - 4:45, the rockets and Krish burned;
+  - 5:30, the drive. Advay takes Krish and crashes, or Manikandan drives him safely.
+  
+  It answers "why is Krish in the car?", and the safe dawn becomes a consequence of what the player did.
+- **The films' footage worked as a test suite.** At `73ff5e7` the two film agents reported six defects no headless
+  test could see:
+  - F9 covering the dialogue box;
+  - the title warning over the subtitle;
+  - a controls hint naming only half the walk keys;
+  - the pause menu laid out at size 0 in the corner;
+  - captions outliving their night, e.g. "Anna, keys." still on screen after the safe dawn;
+  - Advay appearing at the car instead of walking up.
+  
+  The GDD agent also found that Claude's own GDD label counts lagged the rows. All six defects went to run 7b,
+  test-first, and the 5:30 beat moved to 5:25 so its lines finish before the crash (Revision 5 amendment).
+- **The full game, deferred.** Shriram asked for the whole house: a hall, a first floor, the driveway, a walkable
+  beach fight, 10–15 guests, a bar with a drunk effect, and a DJ. Claude laid out why none of it could be built and
+  tested before the deadline: new level, art, dialogue, and a screen shader only Shriram writes. Shriram chose to
+  record it as the roadmap (GDD §19, rows F84–F92) and to build it after A10.
+- **The A9 grade** (80/100, lost on no tryout and no observed column) changed the plan. Shriram's human checks were
+  moved to the front of what remains.

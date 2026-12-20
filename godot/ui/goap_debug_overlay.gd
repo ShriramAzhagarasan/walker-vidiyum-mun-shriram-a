@@ -34,6 +34,11 @@ func _ready() -> void:
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	visible = false
 
+## Run 7b: while a dialogue is open, the dialogue box sits at y=566 (dialogue_panel.gd:14). Raise the
+## panel so its bottom edge is above that y (shift the bottom-left preset upward by TALKING_SHIFT).
+const DIALOGUE_TOP := 566.0
+const BASE_MARGIN := 16.0
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(ACTION) and not event.is_echo():
 		visible = not visible
@@ -43,6 +48,17 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if visible:
 		refresh()
+		_reposition()
 
 func refresh() -> void:
 	label.text = LoopState.advay_ai.debug_text()
+
+func _reposition() -> void:
+	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, BASE_MARGIN)
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	if LoopState.talking:
+		var viewport_h: float = get_viewport().get_visible_rect().size.y
+		# shift bottom edge from (viewport_h - BASE_MARGIN) up to (DIALOGUE_TOP - BASE_MARGIN).
+		var shift: float = (DIALOGUE_TOP - BASE_MARGIN) - (viewport_h - BASE_MARGIN)
+		panel.offset_top += shift
+		panel.offset_bottom += shift

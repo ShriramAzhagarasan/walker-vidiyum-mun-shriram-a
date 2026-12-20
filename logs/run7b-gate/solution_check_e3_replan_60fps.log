@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] setup: World autoload, main.tscn, AdvayAgent and DebugOverlay found   [World:<Node#26960987593>, AdvayAgent:<Node#30568089060>, DebugOverlay:<CanvasLayer#30584866277>]
+[PASS] E3.1 the hook updates Advay's belief (mani_loyal = true)   { "at_car": false, "has_keys": false, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": true, "departure_committed": false, "saved_face": false }
+[PASS] E3.2 the old plan is replaced, with a reason   ["WalkToCar", "DemandKeysFromMani", "Drive"] -> ["SulkOnDeck"], reason 'Learned mani_loyal = true; the plan no longer works'
+[PASS] E3.3 no plan reaches DriveOff, so he falls back to SaveFace: [SulkOnDeck]   SaveFace ["SulkOnDeck"]
+[PASS] E3.4 Advay didn't see Hari ask: his belief is unchanged   { "at_car": false, "has_keys": false, "keys_in_car": false, "keys_with_mani": true, "mani_loyal": false, "departure_committed": false, "saved_face": false }
+[PASS] E3.5 the line after 1:40: refused, and he replanned in the same event   refused true, replans 1 -> 2, reason 'Manikandan refused: loyal to Hari'
+[PASS] E3.6 after the refusal: goal SaveFace, plan [SulkOnDeck], carried out   SaveFace ["SulkOnDeck"] step 1
+[PASS] E3.7 the refuse -> replan cycle ran a bounded number of times   2
+[PASS] E3.8 keys with Manikandan, dawn safe   manikandan safe
+[PASS] check script ran to completion   true
+
+check_e3_replan.gd: 10 checks, 0 failed -> PASS

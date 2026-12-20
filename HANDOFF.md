@@ -3,6 +3,220 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 7b — FINAL GAME REVISION (main session, 2026-12-20)
+
+- **Result events:** `error_max_turns` (101 turns), then a resumed `success` (22 turns). No denials. Excerpt:
+  `evidence/a10/sessions/session-7b-excerpt.md`.
+- **Import:** exited 0; `test_a10_layout.gd.uid` was generated and is committed. **Rerun** (`logs/run7b-gate`):
+  **37 runs**, overall PASS. `test_a10_layout` 43/43 (each defect was seen failing first; the lines are below);
+  `test_a10_story` 99/99; `test_a10_menus` 56/56; `test_a9_overlay` 9/9 and `test_a9_pins` 11/11 unchanged. The real
+  save folder is untouched.
+- **Look check** (`evidence/a10/look-run7b/`): with F9 open during Amma's call, the panel sits above the dialogue box.
+  The pause menu is centred on a full-screen dim, with focus on Resume. (The F9 panel draws above the dim; it's a debug
+  view, so that's accepted.)
+- **This commit is the final game-source revision.** The films are captured at it, and the export, profile and cost
+  runs are redone at it. Later commits are docs, evidence and film records only.
+
+## Run 7b — overlaps, pause layout, caption timing, Advay arrival (2026-12-20)
+
+Fixes the six on-screen defects the GDD film agent found in the walkthrough footage at `73ff5e7`
+(CHANGE-BRIEF Revision 5 amendment). Presentation only. No new `LoopState` signal, no new
+`SoundBank` trigger, no change to `dialogue.json`, Story, LoopState, the GOAP planner, the pause
+menu behaviour, A5/A6/A7 files, `progress_store.gd`, the export preset, `scripts/run-test.sh`,
+`scripts/run-all-tests.sh`, `godot/project.godot` or any `.gdshader`. One expected-value change
+in `test_a10_story.gd` is tied to Revision 5's own amendment (Beat C 29:30 → 29:25); every other
+existing test is byte-identical in its expectations.
+
+**Files changed** (6 edits, 1 new test file):
+- `godot/ui/goap_debug_overlay.gd`: new consts `DIALOGUE_TOP = 566.0`, `BASE_MARGIN = 16.0` and a
+  `_reposition()` helper called from `_process` when the overlay is `visible`. When
+  `LoopState.talking`, it shifts the bottom-left panel up so its bottom edge sits at `DIALOGUE_TOP
+  - BASE_MARGIN = 550 px` instead of `viewport_h - BASE_MARGIN = 704 px`; otherwise it keeps
+  today's placement. Reads `LoopState.talking` only; never writes it. The A9 overlay test
+  (`test_a9_overlay.gd`) is unchanged and still passes 9/9.
+- `godot/scenes/intro.gd`: (b) the `WarningLabel` y moved from `size_v.y * 0.48` (which drew over
+  the "Before Dawn" subtitle at `size_v.y * 0.36 + 108`) to `size_v.y * 0.80`, below the MenuBox
+  bottom (`size_v.y * 0.56 + 150`) and above the ControlsLabel at `size_v.y * 0.92`. Size grew
+  from (600, 20) to (600, 40) so a two-line warning still fits. (c) `_controls_hint` `want[0]`
+  grew from `["Walk", "move_left", "move_up"]` to `["Walk", "move_left", "move_up", "move_down",
+  "move_right"]`, so the hint lists every key bound to each of the four move actions.
+- `godot/ui/pause_menu.gd`: (d) `set_anchors_preset(FULL_RECT)` by itself kept the Control at
+  size `(0, 0)` because `_ready` runs with the default `(0,0,0,0)` rect and that preset leaves
+  the offsets alone. Replaced with `set_anchors_and_offsets_preset(FULL_RECT)` plus an explicit
+  `size = get_viewport_rect().size`. The VBox also got `grow_horizontal/vertical =
+  GROW_DIRECTION_BOTH` so it stays centred around the viewport centre as its content sets its
+  minimum size (the earlier `PRESET_CENTER` alone parked the top-left at the viewport centre).
+  No change to the Button list, focus behaviour, signal wiring or `pause_changed` handler.
+- `godot/scenes/slice.gd`: (e) `BEAT_C_MINUTES` moved from `29*60+30` to `29*60+25` (Revision 5
+  amendment). `_on_dawn_crash` and `_on_safe_dawn` now call `cards.clear_captions()` so a
+  night's caption queue cannot survive the crash card or the safe-dawn sunrise. (f) added
+  `ADVAY_ARRIVE_FROM = Vector3(10.7, 0, -0.5)` (4.2 m from `ADVAY_AT_CAR` along x, so the
+  existing 1.4 m/s walk covers it in ~3 real seconds), `ADVAY_ARRIVAL_IDS = ["D4a"..."D7c"]`,
+  and a `_advay_arriving` flag reset in `_on_loop_started`. `_on_advay_arrived` now sets
+  `advay.position = ADVAY_ARRIVE_FROM` (instead of teleporting to the car) and marks
+  `_advay_arriving = true`; `_update_npcs` walks him in, then holds him at the car while
+  `_advay_arrival_captions_pending()` reports a D4a-c or D7a-c line is on the strip. Nothing
+  else in slice.gd moved.
+- `godot/ui/screen_cards.gd`: new `clear_captions()` helper (wipes `caption_queue`,
+  `caption_time`, `caption_line`). Separated from the existing `clear()` because the dawn clear
+  must leave the crash card / end card state untouched.
+- `godot/tests/test_a10_story.gd`: Beat C timing checks updated from 29:30 to 29:25 (and the
+  pre-Beat-C clock check from 29:29 to 29:24), per Revision 5's amendment. All other 97 checks
+  unchanged. Total check count still 99.
+- **New**: `godot/tests/test_a10_layout.gd` (43 checks across six groups): (a) F9 panel vs
+  dialogue box and caption strip, (b) title warning vs subtitle and MenuBox, (c) every move key
+  in the hint, (d) pause menu size == viewport and box centred, (e-safe) and (e-crash) caption
+  queue empty after dawn, (f) Advay walks from `ADVAY_ARRIVE_FROM` to `ADVAY_AT_CAR` and holds
+  during arrival captions.
+
+**Failing lines seen first** (each defect was reproduced by reverting its fix and running
+`./scripts/run-all-tests.sh logs/run7b-see-fail-<tag> test_a10_layout.gd`, then restoring):
+
+- (a) `logs/run7b-see-fail-a/godot_test_a10_layout_60fps.log`:
+  ```
+  [FAIL] (a) overlay panel bottom sits above the dialogue box top (y < 566)
+          panel_rect=[P: (16.0, 625.0), S: (575.0, 79.0)]
+  [FAIL] (a) overlay panel rect does not intersect the dialogue box rect
+          panel_rect=[P: (16.0, 625.0), S: (575.0, 79.0)] dlg=[P: (60.0, 566.0), S: (1160.0, 146.0)]
+  ```
+- (b) `logs/run7b-see-fail-bcef/godot_test_a10_layout_60fps.log`:
+  ```
+  [FAIL] (b) WarningLabel rect does not intersect the 'Before Dawn' subtitle
+          warning=[P: (340.0, 345.6), S: (600.0, 23.0)] subtitle=[P: (0.0, 349.2), S: (1280.0, 24.0)]
+  ```
+- (c) `logs/run7b-see-fail-bcef/godot_test_a10_layout_60fps.log`:
+  ```
+  [FAIL] (c) controls hint contains 'Down' key for move_down
+          hint='Walk: A / Left / W / Up   ·   Talk: E / Space   ·   ...'
+  [FAIL] (c) controls hint contains 'D' key for move_right        (same hint)
+  [FAIL] (c) controls hint contains 'Right' key for move_right    (same hint)
+  ```
+- (d) `logs/run7b-see-fail-d/godot_test_a10_layout_60fps.log`:
+  ```
+  [FAIL] (d) pause menu box centre is within 2 px of the viewport centre
+          centre=(839.0, 471.5) viewport_centre=(640.0, 360.0)
+  ```
+  (With the `set_anchors_preset(FULL_RECT)` bug still in place the earlier failure was
+  `(d) pause menu size equals the viewport size   pm.size=(0, 0) viewport=(1280, 720)`.)
+- (e) `logs/run7b-see-fail-bcef/godot_test_a10_layout_60fps.log`:
+  ```
+  [FAIL] (e-safe) caption queue empty after safe_dawn
+          queue=13 line={ "id": "M1", "speaker": "advay", ...}
+  [FAIL] (e-crash) caption queue empty after dawn_crash
+          queue=13 line={ "id": "D4a", "speaker": "advay", ...}
+  ```
+- (f) `logs/run7b-see-fail-bcef/godot_test_a10_layout_60fps.log`:
+  ```
+  [FAIL] (f) just after 1:40 Advay is NOT at ADVAY_AT_CAR (he's walking in)
+          pos=(6.5, 0.0, -0.5) at_car=(6.5, 0.0, -0.5)
+  [FAIL] (f) just after 1:40 Advay is near ADVAY_ARRIVE_FROM
+          pos=(6.5, 0.0, -0.5) arrive_from=(10.7, 0.0, -0.5)
+  ```
+
+**One expected-value change** (brief-driven, not a code drift):
+- `test_a10_story.gd`'s three Beat C timing checks now read 29:25 / 29:24 instead of 29:30 / 29:29,
+  because CHANGE-BRIEF Revision 5's amendment moved Beat C from 5:30 AM to 5:25 AM so the two
+  3.2-second caption lines finish before the 5:50 crash card. The strings mentioning "5:30" were
+  rewritten to "5:25" verbatim. The 62 pre-Revision-5 checks and the 35 other Revision-5 checks
+  are byte-identical in their expectations; the total stays at 99.
+
+**Files not changed** (verified by `git diff --stat`):
+- `godot/data/dialogue.json`, `godot/autoload/loop_state.gd`, `godot/autoload/story.gd`,
+  `godot/autoload/sound_bank.gd`, `godot/autoload/controls.gd`, `godot/ai/` (planner and
+  advay_ai), `godot/logic/progress_store.gd`, `godot/logic/story_data.gd`,
+  `godot/logic/input_setup.gd`, `godot/scenes/hari.gd`, every A5 shader (`godot/shaders/` diff
+  empty), every A6 particle scene and `.tres` under `godot/effects/`, `scripts/run-test.sh`,
+  `scripts/run-all-tests.sh`, `godot/project.godot`, `godot/export_presets.cfg`, every `.tscn`,
+  every `.glb`. `git diff --stat` reports only the six files listed under "Files changed" above,
+  plus the new `godot/tests/test_a10_layout.gd` as an untracked addition.
+
+**Exact commands run** (from the repository root, in order; no `cd`, no chaining, no pipes):
+```bash
+./scripts/run-all-tests.sh logs/run7b-before
+./scripts/run-all-tests.sh logs/run7b-layout test_a10_layout.gd
+./scripts/run-all-tests.sh logs/run7b-layout2 test_a10_layout.gd
+./scripts/run-all-tests.sh logs/run7b-layout3 test_a10_layout.gd
+./scripts/run-all-tests.sh logs/run7b-story test_a10_story.gd
+./scripts/run-all-tests.sh logs/run7b-menus test_a10_menus.gd
+./scripts/run-all-tests.sh logs/run7b-overlay test_a9_overlay.gd
+./scripts/run-all-tests.sh logs/run7b-see-fail-d test_a10_layout.gd
+./scripts/run-all-tests.sh logs/run7b-after
+./scripts/run-all-tests.sh logs/run7b-see-fail-a test_a10_layout.gd
+./scripts/run-all-tests.sh logs/run7b-see-fail-bcef test_a10_layout.gd
+./scripts/run-all-tests.sh logs/run7b-restore-check test_a10_layout.gd
+```
+
+**Real results — `exit=` line counts from each `SUMMARY.txt`** (counted with
+`grep -c "exit=" <summary>`, not estimated):
+- `logs/run7b-before/SUMMARY.txt`: **36** `exit=` lines, overall **PASS**.
+  `test_a10_story.gd` reports 99 checks (the run-7 state). The four `exit=1` entries are the
+  expected starter-project assertion failures; `error-grep hits (excluding starter logs): 0`.
+- `logs/run7b-after/SUMMARY.txt`: **37** `exit=` lines, overall **PASS**. The new row is
+  `test_a10_layout.gd  exit=0  test_a10_layout.gd: 43 checks, 0 failed -> PASS` (the suite
+  grew from 36 to 37). `test_a10_story.gd` still reports 99 checks (the three Beat-C-timing
+  strings changed from "5:30" to "5:25" per Revision 5's amendment, but the 99 total is
+  unchanged). Every other pre-existing test reports the same check count as the run-7 gate:
+  `test_assets_present` 70, `test_audio_mix` 10, `test_sound_triggers` 86, `test_loop_logic`
+  36, `test_slice_smoke` 13, `check_a3_assets` 31, `check_a3_selftest` 17, `test_night_skip`
+  33 at 30/60/144, `test_materials` 156, `normal_map_check` 11, `test_footstep_scuff_config`
+  128, `test_footstep_scuff_trigger` 19, `test_string_light_moths_config` 255,
+  `test_string_light_moths_controller` 63, `test_a7_pins` 19, `test_a7_clips_readback` 147,
+  `test_a7_state` 102, `test_a9_pins` 11, `test_a9_goap` 20, `test_a9_overlay` 9,
+  `test_a10_goap_continue` 75, `test_a10_menus` 56, `test_a10_props` 12, `test_a10_save` 132.
+  `audit_goap_continue` still reports `0 mismatches`. `error-grep hits (excluding starter
+  logs): 0`. Real save folder untouched (the runner uses `HOME=../scratch-home`, verified by
+  `test_a10_save.gd` which still passes 132/132).
+
+**What the main session (or Shriram) must look at by eye** (headless draws nothing; these are
+the human checks this run cannot make):
+- **F9 during a dialogue.** Open `scenes/slice.tscn`, let `amma_call_first` open, press F9. The
+  GOAP panel should sit above the dialogue box (its bottom edge at ~y=550, clear of the box at
+  y=566..712). Press F9 again; the panel disappears. Press F9 when no dialogue is open; the
+  panel should sit at the bottom-left as it did in A9 (grows upward from ~y=704).
+- **Title warning placement.** Delete `~/Library/Application Support/Godot/app_userdata/Vidiyum
+  Mun/progress.json` and launch the title. No warning (missing save). Then corrupt the file
+  (write garbage) and relaunch; the warning "Saved progress couldn't be read, starting fresh"
+  should sit below the MenuBox at y ≈ 0.80 * viewport_h, not over "Before Dawn".
+- **Controls hint on the title.** The hint line at the bottom should read
+  "Walk: A / Left / W / Up / S / Down / D / Right · Talk: E / Space · Fast-forward (hold): T
+  · Pause: Escape / P · Mute music: M · Mute sfx: N" (or the actual keys bound by
+  `input_setup.gd`). All four move actions' keys must appear in Walk.
+- **Pause menu layout.** In the slice, press Esc or P. A full-screen dim should cover everything
+  (including the phone status bar at (14, 12, 300, 38)) and the Resume / Restart night / Quit
+  to title buttons should sit centred on screen. The box centre should be within 2 px of the
+  viewport centre, so on a 1280x720 window the box is at ~(640, 360).
+- **Caption timing at dawn.** Fast-forward through the night; at 5:25 AM Beat C's two lines
+  (either C1/C2 or S1) should appear; by 5:50 AM they should be gone. On a crash dawn the
+  crash card should land at 5:50 with no stray "Advay: Anna, keys." behind it. On a safe dawn
+  the sunrise takes over cleanly with no residual caption lingering past 5:50.
+- **Advay's 1:40 approach.** Just before 1:40 the deck is empty. At 1:40 Advay appears about
+  4.2 m to the right of Manikandan and walks toward him over ~3 real seconds (same step speed
+  as his existing walk between the car and the deck). His 1:40 captions (D4a-c for the crash
+  path, D7a-c for the refused path) play while he stays at the car. Only after the last
+  caption clears does he start walking back to `ADVAY_ON_DECK`.
+
+**What is unverified in this run** (headless-only limits):
+- Every visual item in the look-check list above. The headless suite verifies rects, positions
+  and caption queue state, but it draws nothing.
+- Whether the exported `.app` picks up the Beat C timing change and the layout tweaks. The
+  files edited are `.gd` scripts that the preset already includes, so no new include rule is
+  needed; the next export run's pack listing should still show the same hashes for every
+  caption string.
+- The whole-level profile on the M1 Pro after these edits. The only new per-frame cost is the
+  overlay's `_reposition()` (two numeric compares and an arithmetic branch while the overlay
+  is visible) and `_update_npcs` walking Advay from `ADVAY_ARRIVE_FROM` (one extra Vector3
+  compare and the caption-pending scan over an array that usually has 0 or 3 entries); both
+  negligible but not re-profiled.
+- The handful of ERROR lines in the logs are the two deliberate JSON parse errors in
+  `test_a10_save.gd` and `test_a10_layout.gd`'s intentional corrupt-save fixture, plus the
+  usual shutdown-cleanup noise — unchanged from earlier runs.
+
+**Tests to rerun** (one command; the runner picks up the new `test_a10_layout.gd` via its
+existing `test_a10_*.gd` glob):
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+```
+
 ## Gate after run 7 (main session, 2026-12-20)
 
 - **Result event:** `success`, 45 turns. One denial, a compound `ls`/`git diff` command. Excerpt:

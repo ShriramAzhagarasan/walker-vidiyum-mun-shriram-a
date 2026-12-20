@@ -13,7 +13,12 @@ var quit_button: Button
 func _ready() -> void:
 	# The menu must respond while the tree is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Run 7b: set_anchors_preset(FULL_RECT) by itself kept the Control at size (0, 0) because
+	# _ready runs with the default (0,0,0,0) rect; the preset's anchors applied but the
+	# offsets stayed at the pre-preset values. set_anchors_and_offsets_preset forces both,
+	# and we explicitly stamp size from the viewport as a belt-and-braces.
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	size = get_viewport_rect().size
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
 	_build()
@@ -28,7 +33,12 @@ func _build() -> void:
 
 	var box := VBoxContainer.new()
 	box.name = "VBox"
+	# Run 7b: PRESET_CENTER alone (without KEEP_SIZE/MINSIZE) would keep the current (0,0,0,0)
+	# rect, parking the top-left at the viewport centre. Grow both directions so the box
+	# stays centred around the viewport centre as its content sets its minimum size.
 	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	box.grow_vertical = Control.GROW_DIRECTION_BOTH
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 10)
 	add_child(box)

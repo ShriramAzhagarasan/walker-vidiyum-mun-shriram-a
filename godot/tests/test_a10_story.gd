@@ -8,10 +8,10 @@ extends "res://tests/harness.gd"
 ##
 ## CHANGE-BRIEF Revision 5 (complete the chain): Beat A (10:30 PM argument A1/A2) fires once per
 ## loop when the clock first passes 22:30; Beat B (4:45 AM rockets/fire B1-B3) rides the existing
-## fire_glow signal once per loop; Beat C (5:30 AM drive, once per loop when clock passes 29:30)
-## picks C1/C2 when keys_holder == "advay" and S1 otherwise. None of them emits a LoopState signal
-## or a SoundBank trigger beyond what is already there (fire_glow is not an SFX; 22:30 and 29:30
-## cross no timeline event).
+## fire_glow signal once per loop; Beat C (Run 7b, Revision 5 amendment: 5:25 AM drive, once per
+## loop when clock passes 29:25) picks C1/C2 when keys_holder == "advay" and S1 otherwise. None
+## of them emits a LoopState signal or a SoundBank trigger beyond what is already there
+## (fire_glow is not an SFX; 22:30 and 29:25 cross no timeline event).
 
 const StoryData = preload("res://logic/story_data.gd")
 const Cards = preload("res://ui/screen_cards.gd")
@@ -367,18 +367,19 @@ func _test_rev5_beats() -> void:
 	check("Beat B: not re-added when clock keeps advancing (still 3 lines)",
 		_ids_from(["B1", "B2", "B3"]).size() == 3, _snapshot())
 
-	# Beat C: not before 29:30; crossing 29:30 is silent (no signal, no SoundBank trigger).
-	ls.test_advance_to(29 * 60 + 29)
+	# Run 7b (Revision 5 amendment): Beat C moved from 29:30 to 29:25. Not before 29:25;
+	# crossing 29:25 is silent (no signal, no SoundBank trigger).
+	ls.test_advance_to(29 * 60 + 24)
 	await steps(3)
-	check("Beat C: not shown before 5:30 (clock=29:29)",
+	check("Beat C: not shown before 5:25 (clock=29:24)",
 		_ids_from(["C1", "C2", "S1"]).is_empty(), _snapshot())
 	sig_log.clear()
 	counts_before = sound.trigger_counts.duplicate()
-	ls.test_advance_to(29 * 60 + 31)
+	ls.test_advance_to(29 * 60 + 26)
 	await steps(3)
-	check("Beat C cross 5:30: LoopState emits no signal",
+	check("Beat C cross 5:25: LoopState emits no signal",
 		sig_log.is_empty(), sig_log)
-	check("Beat C cross 5:30: SoundBank.trigger_counts unchanged",
+	check("Beat C cross 5:25: SoundBank.trigger_counts unchanged",
 		sound.trigger_counts == counts_before, "before=%s after=%s" % [counts_before, sound.trigger_counts])
 	check("Beat C L1: advay variant C1/C2 shown, S1 not shown (keys_holder=advay)",
 		_ids_from(["C1", "C2", "S1"]) == ["C1", "C2"], _snapshot())
@@ -392,7 +393,7 @@ func _test_rev5_beats() -> void:
 	check("Rev 5 L2 safe: ask_about_selvam succeeds", ls.ask_about_selvam(), ls.flags)
 	check("Rev 5 L2 safe: keys_holder=manikandan after ask",
 		ls.keys_holder == "manikandan", ls.keys_holder)
-	ls.test_advance_to(29 * 60 + 31)
+	ls.test_advance_to(29 * 60 + 26)
 	await steps(3)
 	check("Beat C L2 safe: S1 shown, C1/C2 not shown (keys_holder=manikandan)",
 		_ids_from(["C1", "C2", "S1"]) == ["S1"], _snapshot())

@@ -16,6 +16,12 @@ const Whiteout = preload("res://ui/whiteout.gd")
 const HARI_START := Vector3(7.5, 0, 1.0)
 const ADVAY_AT_CAR := Vector3(6.5, 0, -0.5)        # beside Manikandan, not in front of him (seen overlapping in shot p05)
 const ADVAY_ON_DECK := Vector3(17.0, 0, -0.6)        # far side of the deck, not through Hari (playtest 2 screenshot)
+# Run 7b (A9 D.1 amendment): at 1:40 the player sees Advay approach the car instead of popping
+# in beside it. He starts 4.2 m away along x (3 real seconds at the existing 1.4 m/s walk speed)
+# and walks to ADVAY_AT_CAR. The arrival captions D4a-c / D7a-c (3 lines × 3.2 s = 9.6 s) must
+# finish before he leaves, so the leave logic is also gated on the arrival captions clearing.
+const ADVAY_ARRIVE_FROM := Vector3(10.7, 0, -0.5)
+const ADVAY_ARRIVAL_IDS := ["D4a", "D4b", "D4c", "D7a", "D7b", "D7c"]
 const ADVAY_LEAVES_CAR_AFTER := 12.0       ## game minutes after 1:40
 const ADVAY_SULK_LEAVES_AFTER := 4.0       ## A9: refused, he retreats to the deck sooner (game minutes)
 const KEYS_MOVE_SECONDS := 0.6
@@ -58,13 +64,18 @@ var _lit_key := Vector2(-1, -1)
 # Rev 4 Beats 1 and 3: once-per-loop guards; no new LoopState signal (it stays silent at midnight).
 var _beat1_shown := false
 var _beat3_shown := false
-# Rev 5 Beats A/B/C: once-per-loop guards. Beat A at 10:30 PM and Beat C at 5:30 AM poll the clock
+# Rev 5 Beats A/B/C: once-per-loop guards. Beat A at 10:30 PM and Beat C at 5:25 AM poll the clock
 # in _process (no new signal); Beat B rides the existing fire_glow signal connected in _ready.
 var _beatA_shown := false
 var _beatB_shown := false
 var _beatC_shown := false
+# Run 7b: Advay's 1:40 approach. _advay_arriving is true while he walks from ADVAY_ARRIVE_FROM
+# to ADVAY_AT_CAR; leaving is gated on the arrival captions clearing from the strip too.
+var _advay_arriving := false
 const BEAT_A_MINUTES := 22 * 60 + 30            ## 10:30 PM: Vastav's plea, Advay's retort
-const BEAT_C_MINUTES := 29 * 60 + 30            ## 5:30 AM: the drive (variant by keys_holder)
+# Run 7b (CHANGE-BRIEF Revision 5 amendment): Beat C moved from 29:30 to 29:25 so the two
+# captions (3.2 s each at 1x = ~21 game-minutes) finish before the 5:50 dawn/crash card.
+const BEAT_C_MINUTES := 29 * 60 + 25            ## 5:25 AM: the drive (variant by keys_holder)
 
 func _ready() -> void:
 	hari.camera = rig.camera
@@ -140,6 +151,7 @@ func _on_loop_started(_index: int) -> void:
 	_beatA_shown = false
 	_beatB_shown = false
 	_beatC_shown = false
+	_advay_arriving = false
 	rig.snap()
 
 func _on_dialogue_closed(id: String) -> void:
@@ -162,7 +174,10 @@ func _on_keys_exchanged(from: String, to: String) -> void:
 	_keys_t = 0.0
 
 func _on_advay_arrived(took_keys: bool) -> void:
-	advay.position = ADVAY_AT_CAR
+	# Run 7b (A9 D.1 amendment): the player sees Advay walk from ADVAY_ARRIVE_FROM to the car.
+	# _update_npcs drives the walk at the existing 1.4 m/s; he reaches the car in ~3 real seconds.
+	advay.position = ADVAY_ARRIVE_FROM
+	_advay_arriving = true
 	cards.show_caption("advay_takes_keys" if took_keys else "advay_refused")
 
 ## Rev 5 Beat B: 4:45 AM rockets/fire captions ride the existing fire_glow signal (one per loop).
@@ -176,12 +191,14 @@ func _on_dawn_crash() -> void:
 	# visual twins: headlight sweep from the SUV, camera shake, then the white-out
 	rig.shake = CRASH_FLASH_SECONDS
 	whiteout.play_crash(CRASH_FLASH_SECONDS, CRASH_WHITE_SECONDS)
+	cards.clear_captions()                                               # Run 7b: no night caption may outlive its night
 	cards.show_crash_card(true)                                          # Rev 4 Beat 2: the stakes card
 	var tween := create_tween()
 	tween.tween_property(headlights, "light_energy", 14.0, 0.3)
 	tween.parallel().tween_property(headlights, "rotation_degrees:y", -60.0, CRASH_FLASH_SECONDS).from(-120.0)
 
 func _on_safe_dawn() -> void:
+	cards.clear_captions()                                               # Run 7b: no night caption may outlive its night
 	create_tween().tween_property(self, "sunrise", 1.0, 2.5)            # visual twin: sunrise
 
 # --- presentation ------------------------------------------------------------------
@@ -191,10 +208,29 @@ func _update_npcs(delta: float) -> void:
 	manikandan_sprite.set_art("res://assets/art/npc/manikandan_phone.png" if on_phone else "res://assets/art/npc/manikandan.png", "phone" if on_phone else "")
 	advay.visible = LoopState.advay_present()
 	if advay.visible:
+		# Run 7b (A9 D.1 amendment): first, if he's walking in from ADVAY_ARRIVE_FROM, finish
+		# the approach (same 1.4 m/s as his existing walk between the car and the deck).
+		if _advay_arriving:
+			advay.position = advay.position.move_toward(ADVAY_AT_CAR, 1.4 * delta)
+			if advay.position.distance_to(ADVAY_AT_CAR) < 0.02:
+				_advay_arriving = false
+			return
 		# A9: refused and sulking, he turns away from the car sooner (reads the planner, never writes it).
 		var after: float = ADVAY_SULK_LEAVES_AFTER if LoopState.advay_ai.sulking() else ADVAY_LEAVES_CAR_AFTER
-		var leave: bool = LoopState.clock_minutes >= LoopState.ADVAY_TIME + after
+		# Run 7b: don't start walking back to the deck while the arrival captions are still on the strip.
+		var captions_pending: bool = _advay_arrival_captions_pending()
+		var leave: bool = not captions_pending and LoopState.clock_minutes >= LoopState.ADVAY_TIME + after
 		advay.position = advay.position.move_toward(ADVAY_ON_DECK if leave else ADVAY_AT_CAR, 1.4 * delta)
+
+## Run 7b: true while any of D4a-c (took keys) or D7a-c (refused) is on the strip or queued.
+## Used by _update_npcs to hold Advay at the car until his 1:40 exchange has finished speaking.
+func _advay_arrival_captions_pending() -> bool:
+	if String(cards.caption_line.get("id", "")) in ADVAY_ARRIVAL_IDS:
+		return true
+	for c in cards.caption_queue:
+		if String(c.get("id", "")) in ADVAY_ARRIVAL_IDS:
+			return true
+	return false
 
 func _update_keys_icon(delta: float) -> void:
 	if _keys_path.is_empty():
