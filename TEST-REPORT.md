@@ -879,3 +879,123 @@ supported by actual learner feedback.
 ## A9.10 Inspect-and-revise cycle
 *(Filled from an actual observation: a check message the learner misread, or a decision the debug view showed was
 wrong.)*
+
+---
+
+# Assignment 10: final project (from brief to export)
+
+**Revision:** game source `647055e` (final), tested from `4fb931d`.
+**Engine:** Godot 4.7.2.stable.official.ed1daf0bf. **Renderer:** Forward+ (Metal 4.0 on macOS; unchanged for the
+export). **OS:** macOS (Darwin 25.6.0), Apple M1 Pro. **Date:** 2026-12-19 to 2026-12-20.
+*Claude recorded the [AUTO] sections from the logs named. The [HUMAN] sections are Shriram's, in his words; where none
+has been recorded, the section says so.*
+
+## A10.1 Clean clone [AUTO]
+- **Rehearsal** (main session, 2026-12-20 ~14:30): `git clone` of `main` at `4fb931d` into an empty folder
+  `../a10-rehearsal`. Evidence is in `evidence/a10/clean-clone-rehearsal/`.
+  - Version string: `4.7.2.stable.official.ed1daf0bf`.
+  - `godot --headless --path godot --import`: exit 0 (`a10-rehearsal-import.log`).
+  - `git status --short` after the import: **empty** (`a10-rehearsal-status.txt`). The 13 `.uid` files the first
+    import generated on 2026-12-19 were committed in run 1, and each later run's new `.uid` file was committed at its
+    gate.
+  - `./scripts/run-all-tests.sh logs/clean-clone`: **37 runs, overall PASS** (`SUMMARY.txt`).
+  - `timeout 120 godot --headless --path godot --quit-after 120`: exit 0, no script errors
+    (`a10-rehearsal-mainscene.log`).
+- **The final check of tag `a10` cloned from GitHub** is recorded in A10.10, after tagging.
+
+## A10.2 Teaching package [AUTO]
+In the clone, the four A9 checks pass on `teach/solution` (7, 9, 10 and 10 checks) and fail on assertions on
+`teach/starter` (2, 4, 5 and 6 failed), with 0 script errors outside the starter's own expected failures. The E4
+teaching message is still not printed (DEBUGGING entry 10).
+
+## A10.3 Renderer [AUTO]
+- **The renderer is unchanged:** Forward+ throughout, so no earlier suite or look check needed redoing for a switch.
+- **The one project-setting change** is `textures/vram_compression/import_etc2_astc=true`, which the macOS universal
+  export requires (run 4). All suites passed after it (`logs/run4-gate` onward). The marble deck in the exported app
+  is a human check (A10.7).
+
+## A10.4 The game-AI element in the finished game [AUTO]
+- **The suites at the final revision** (`logs/run7b-gate/SUMMARY.txt`), frame-counted at 60:
+  - `test_a9_pins` 11/11;
+  - `test_a9_goap` 20/20;
+  - `test_a9_overlay` 9/9;
+  - `test_a10_goap_continue` 75/75.
+- **Repetition:** the same suites passed in every gate from run 3 onward (7 gates) and in the clean clone.
+- **The audit** (`godot/tests/audit_goap_continue.gd`): it compares continuing from a save with playing straight
+  through, field by field at 8 PM, midnight, the line after 1:40, and dawn. It found **0 mismatches** across
+  scenarios (b)–(e) and prints (c) and (d).
+- **What the audit and the gates found that the tests didn't** (each fixed test-first, HANDOFF):
+  - Esc on the title cleared the save;
+  - Esc on the title paused the tree;
+  - the save silently dropped the `KEYS_WITH_MANI` note (CHANGE-BRIEF Revision 2).
+
+## A10.5 HUMAN CHECK: play against it [HUMAN]
+*(Shriram: F9 on. Ask about Selvam just before 1:40, pause at 1:40, restart the night after he acts. What did Advay
+do, did anything break, and does he read as ego-driven?)* **Not yet recorded.**
+
+## A10.6 Persistence [AUTO] + [HUMAN]
+- **[AUTO]** `test_a10_save` 132/132 covers the round trip, missing, 17 kinds of corrupt file, newer (saving locked
+  for the session, the file's bytes unchanged), unwritable, no `.tmp` left behind, a failed write keeping the old
+  file, the three-note round trip (Revision 2), and the empty default path writing nothing.
+- **Isolation on this OS:**
+  - `HOME` was confirmed on 2026-12-19 to move `user://` on macOS (CHANGE-BRIEF §0).
+  - Every gate ran with `HOME=../scratch-home`.
+  - The real `~/Library/Application Support/Godot/app_userdata/Vidiyum Mun/` still has no `progress.json`, and its
+    `logs/` kept its 2026-12-19 14:58 modified time through every gate (HANDOFF gate notes).
+- **[HUMAN] Quit, relaunch, confirm:** *(Shriram)* **Not yet recorded.**
+
+## A10.7 The whole game [HUMAN]
+*(Shriram: one full session from launch to the end card, every earlier layer seen working: the A2 art and sound, the A3
+SUV, the A5 marble, the A6 scuffs and moths, the A7 walk and flinch, the A9 Advay; plus the story beats.)* **Not yet
+recorded.** The A3 shrine and fence are not in the level (CHANGE-BRIEF Revision 3 amendment).
+
+## A10.8 Menu [AUTO] + [HUMAN]
+- **[AUTO]** `test_a10_menus` 56/56: focus on Continue or New night; Down and Enter; accessible names on every
+  Button; pause and Resume; Restart night; Quit to title; Esc on the title doing nothing.
+- **[AUTO]** `test_a10_layout` 43/43: the pause menu fills the viewport, with its box centred.
+- **[HUMAN]** Start, play, pause and quit by keyboard alone: *(Shriram)* **not yet recorded.** No screen reader was
+  tried.
+
+## A10.9 Export [AUTO] + [HUMAN]
+Evidence is in `evidence/a10/export/`, made at `647055e`.
+- **The pack** (`pack-listing.txt`): 213 files. It contains `data/dialogue.json`, the SUV model and every script.
+  `tests/`, `tools/`, `previews/`, `audit/` and `*.md`: 0 matches.
+- **The release** (`export-release.log`): exported with no errors; `Vidiyum Mun.zip`, 77,447,762 bytes, SHA-256
+  `0a2dfb0b2ebe65cf56c7c31ba961cf94e9fab9ca25c7645322069f990bd112dd`.
+- **Signature** (`codesign.txt`): adhoc, universal (x86_64 arm64). **Gatekeeper** (`gatekeeper.txt`): rejected.
+- **Launch** (`launch-smoke.log`): "Metal 4.0 - Forward+ - Apple M1 Pro", run with `--quit-after 600`, exit 0, no
+  script errors. This doesn't show that dialogue, audio or a whole night work in the export.
+- **[HUMAN] Playing the exported build** (served as a local `.app`, opened with right-click → Open): *(Shriram)* **not
+  yet recorded.** Opening it on someone else's Mac: **not done** (pitch ledger: changed).
+
+## A10.10 Final clean clone of tag `a10` from GitHub [AUTO]
+*(Recorded after tagging.)*
+
+## A10.11 Frame budget [AUTO]
+PERFORMANCE.md §0, at `647055e`:
+- **The whole night:** p99 frame time 13.4 ms; one 125 ms frame; GPU time not captured.
+- **A6 Effect A:** about 0.010 ms against 0.15 ms.
+- **A9:** mean 0.12 ms; the worst step was under 0.5 ms in 3 of 3 runs at the final revision, and over it in 2 of 9
+  across all runs on record.
+
+## A10.12 Pitch ledger
+README "Assignment 10": **3 delivered, 3 changed, 0 dropped.** Each "changed" item has a FRICTIONAL entry.
+
+## A10.13 Human playtest [HUMAN]
+*(Shriram's own full session, and any other player in their actual words.)* **Not yet recorded.**
+
+## A10.14 Inspect-and-revise cycles (observation → revision)
+1. **The A3 props were invisible.** Claude's look-check stills (`evidence/a10/look-run5/`) showed the shrine and fence
+   hidden by the deck edge, though `test_a10_props` passed. Shriram decided "SUV only"; run 5b.
+2. **Selvam's line was clipped.** Claude's still (`evidence/a10/look-run6/crash_card.png`) showed it cut at 860 px. A
+   width test failed first (1101/860 px); the strip now wraps (run 6b).
+3. **Six defects in the film footage** at `73ff5e7`, reported by the two film agents:
+   - F9 over the dialogue box;
+   - the title warning over the subtitle;
+   - half a controls hint;
+   - the pause menu at size 0;
+   - captions outliving the night;
+   - Advay popping in at the car.
+   
+   Each failed a new test first, and run 7b fixed them. The failing lines are in HANDOFF "Run 7b"; the after-stills are
+   in `evidence/a10/look-run7b/`.
