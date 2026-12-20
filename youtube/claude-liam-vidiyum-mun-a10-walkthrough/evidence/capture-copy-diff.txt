@@ -1,0 +1,12 @@
+--- diff game vs capture copy (expected: project.godot overrides + capture_driver.gd only)
+Only in /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough/capture-project: capture_driver.gd
+Files /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/godot/project.godot and /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough/capture-project/project.godot differ
+32a33,35
+> window/size/window_width_override=3840
+> window/size/window_height_override=2160
+> window/size/no_focus=true
+44a48,51
+> 
+> [editor]
+> 
+> movie_writer/mjpeg_quality=0.85

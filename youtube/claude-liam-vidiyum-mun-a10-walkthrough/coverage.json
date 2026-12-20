@@ -1,0 +1,531 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "walker-vidiyum-mun-shriram-a",
+  "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a"
+ },
+ "captures": {
+  "run-A": {
+   "path": "capture/run-A.mp4",
+   "sha256": "a3d4bdd0ee8dd6c85bb9829517bd4dc168cf0d7723ce0ec9fc9f9fc432abf697",
+   "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a",
+   "method": "scripted-input",
+   "input_log": "capture/run-A-inputs.jsonl"
+  },
+  "run-B": {
+   "path": "capture/run-B.mp4",
+   "sha256": "951428fe65763a1710bad8267fc74ccaad54a0f58d662bf6ea4339d3ddd93513",
+   "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a",
+   "method": "scripted-input",
+   "input_log": "capture/run-B-inputs.jsonl"
+  },
+  "run-C": {
+   "path": "capture/run-C.mp4",
+   "sha256": "76962ef6f7f3e5f4042924bd9619c9c97d456ab5b0ecb2421ac32f50a275fa5f",
+   "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a",
+   "method": "scripted-input",
+   "input_log": "capture/run-C-inputs.jsonl"
+  },
+  "run-D": {
+   "path": "capture/run-D.mp4",
+   "sha256": "c0b7dcd95cb845708819b3a61a5ed8373a0948589a035315e4b9e1b5cf6db0fd",
+   "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a",
+   "method": "scripted-input",
+   "input_log": "capture/run-D-inputs.jsonl"
+  }
+ },
+ "features": [
+  {
+   "id": "title-menu",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B02",
+     "start_s": 0.0,
+     "action_s": 5.22,
+     "end_s": 11.6,
+     "observation": "Title shows New night and Quit (no save, no Continue); Down moves focus to Quit, Up back; Enter on New night.",
+     "riff": "Real Buttons with focus set on open replace a drawn title; keyboard-only works. Mouse not exercised."
+    }
+   ]
+  },
+  {
+   "id": "controls-hint",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B02",
+     "start_s": 0.0,
+     "action_s": 2.32,
+     "end_s": 11.6,
+     "observation": "Controls line under the menu lists Walk, Talk, Fast-forward, Pause, Mute keys.",
+     "riff": "Built from InputMap, so it can't drift from the bindings (source: intro.gd _controls_hint)."
+    }
+   ]
+  },
+  {
+   "id": "motion-comic",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B03",
+     "start_s": 11.6,
+     "action_s": 34.73,
+     "end_s": 37.3,
+     "observation": "Four panels play on their timers; Enter on the last panel goes to the 8 PM card and the deck.",
+     "riff": "Sets the stakes in 30 s; Esc-skip not exercised (DEBUGGING.md 6)."
+    }
+   ]
+  },
+  {
+   "id": "deck-8pm-phone-call",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B04",
+     "start_s": 37.3,
+     "action_s": 39.077,
+     "end_s": 55.06666666666667,
+     "observation": "8:00 PM loop 1, phone_buzz, incoming-call card, Amma/Hari lines advance on E.",
+     "riff": "The loop's fixed start."
+    }
+   ]
+  },
+  {
+   "id": "walk-cycle-scuffs-moths-marble",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B04",
+     "start_s": 37.3,
+     "action_s": 47.96,
+     "end_s": 55.06666666666667,
+     "observation": "Hari walks across the marble deck with the walk sheet, scuffs and moths visible.",
+     "riff": "A5-A7 features live in one scene; whether motion reads is judged by eye in QC."
+    }
+   ]
+  },
+  {
+   "id": "mute-toggles",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B04",
+     "start_s": 37.3,
+     "action_s": 52.402,
+     "end_s": 55.06666666666667,
+     "observation": "M dims the music icon then restores it; N dims SFX then restores it.",
+     "riff": "Visual twin of an audio toggle."
+    }
+   ]
+  },
+  {
+   "id": "railing-music-crossfade-a3-suv",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B06",
+     "start_s": 67.53333333333333,
+     "action_s": 74.2,
+     "end_s": 84.2,
+     "observation": "At the railing the music crossfades to gaana; walking back, the A3 Blender SUV is in frame.",
+     "riff": "Revision 3 amendment: SUV only in the slice; shrine and fence stay in the A3 showcase."
+    }
+   ]
+  },
+  {
+   "id": "talk-krish",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B05",
+     "start_s": 55.06666666666667,
+     "action_s": 57.56,
+     "end_s": 67.53333333333333,
+     "observation": "E opens Krish's lines near him.",
+     "riff": "Interaction is proximity + E."
+    }
+   ]
+  },
+  {
+   "id": "pause-menu",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B05",
+     "start_s": 55.06666666666667,
+     "action_s": 62.547,
+     "end_s": 67.53333333333333,
+     "observation": "P opens PAUSED with Resume focused; Down/Down/Up/Up move focus; Enter on Resume unpauses.",
+     "riff": "Real Buttons with focus on open."
+    },
+    {
+     "capture": "run-A",
+     "beat_id": "B14",
+     "start_s": 173.4,
+     "action_s": 176.6,
+     "end_s": 181.4,
+     "observation": "P mid-call, Down to Restart night, Enter: 8 PM again, loop 2.",
+     "riff": "Restart keeps the loop number."
+    },
+    {
+     "capture": "run-A",
+     "beat_id": "B15",
+     "start_s": 200.1,
+     "action_s": 205.193,
+     "end_s": 212.83333333333334,
+     "observation": "Pause, Quit to title: title returns with Continue — night 2 focused.",
+     "riff": "Quit to title saves nothing extra; the loop-start save is what Continue reads."
+    }
+   ]
+  },
+  {
+   "id": "fast-forward",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B08",
+     "start_s": 94.4,
+     "action_s": 98.087,
+     "end_s": 112.83333333333333,
+     "observation": "Holding T races the clock at the SUV.",
+     "riff": "The game's own x8, not a test jump."
+    }
+   ]
+  },
+  {
+   "id": "goap-debug-overlay",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B08",
+     "start_s": 94.4,
+     "action_s": 108.225,
+     "end_s": 112.83333333333333,
+     "observation": "F9 shows 'none yet' at 11:5x PM; at 12:00 AM the plan WalkToCar > DemandKeysFromMani > Drive, cost 4.",
+     "riff": "The overlay reads the planner, never writes it."
+    }
+   ]
+  },
+  {
+   "id": "story-1030-argument",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B07",
+     "start_s": 84.2,
+     "action_s": 90.32,
+     "end_s": 94.4,
+     "observation": "10:30 PM at 1x: A1 Vastav (one quiet night, officials at seven), A2 Advay (your dad bought this whole beach…).",
+     "riff": "Rev 5: the first link of the chain, as captions."
+    }
+   ]
+  },
+  {
+   "id": "story-445-fire-krish-burned",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B12",
+     "start_s": 138.26666666666668,
+     "action_s": 143.567,
+     "end_s": 159.46666666666667,
+     "observation": "4:45 AM at 1x: B1 rockets at the boats, nets on fire; B2 Krish; B3 Krish's arm is burned.",
+     "riff": "Rev 5: on the existing fire glow."
+    },
+    {
+     "capture": "run-B",
+     "beat_id": "B20",
+     "start_s": 108.2,
+     "action_s": 115.04,
+     "end_s": 131.0,
+     "observation": "Loop 2: the same 4:45 beat plays again.",
+     "riff": "The ask doesn't stop the fire."
+    }
+   ]
+  },
+  {
+   "id": "story-525-drive-by-key-holder",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B12",
+     "start_s": 138.26666666666668,
+     "action_s": 155.227,
+     "end_s": 159.46666666666667,
+     "observation": "5:25 AM loop 1 (Advay has the keys): C1 'Get in, Krish…', C2 '(Advay has been drinking since ten.)', then the crash.",
+     "riff": "The drive follows the key holder."
+    },
+    {
+     "capture": "run-B",
+     "beat_id": "B20",
+     "start_s": 108.2,
+     "action_s": 126.44,
+     "end_s": 131.0,
+     "observation": "5:25 AM loop 2 (keys with Manikandan): S1 Manikandan drives Krish.",
+     "riff": "Same beat, other branch."
+    }
+   ]
+  },
+  {
+   "id": "story-midnight-humiliation",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B08",
+     "start_s": 94.4,
+     "action_s": 102.695,
+     "end_s": 112.83333333333333,
+     "observation": "12:00 AM captions M1-M4 at the fence while F9 shows the midnight replan reason.",
+     "riff": "Rev 4: Advay's motive on screen, not only in the bible."
+    }
+   ]
+  },
+  {
+   "id": "overhear-clue",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B09",
+     "start_s": 112.83333333333333,
+     "action_s": 120.71,
+     "end_s": 122.1,
+     "observation": "E at 1:2x AM: Manikandan's Selvam call; on close, the clue is saved to phone notes.",
+     "riff": "Knowledge carries across loops."
+    }
+   ]
+  },
+  {
+   "id": "goap-loop1-takes-keys",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B10",
+     "start_s": 122.1,
+     "action_s": 126.522,
+     "end_s": 134.73333333333332,
+     "observation": "At 1:40 AM Advay demands and takes the keys; overlay ticks the steps.",
+     "riff": "Decided within one clock event."
+    }
+   ]
+  },
+  {
+   "id": "dawn-crash-failure",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B13",
+     "start_s": 159.46666666666667,
+     "action_s": 163.647,
+     "end_s": 173.4,
+     "observation": "5:50 AM: headlights, horn, white-out.",
+     "riff": "The failure state."
+    }
+   ]
+  },
+  {
+   "id": "story-crash-stakes-card",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B13",
+     "start_s": 159.46666666666667,
+     "action_s": 163.647,
+     "end_s": 173.4,
+     "observation": "During the white-out: '5:50 AM. The casuarina bend on ECR.' / 'Advay was driving. Krish was in the passenger seat.'",
+     "riff": "Rev 4: the stakes, stated."
+    }
+   ]
+  },
+  {
+   "id": "story-loop2-thought",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B15",
+     "start_s": 200.1,
+     "action_s": 201.119,
+     "end_s": 212.83333333333334,
+     "observation": "After the repeat call: Hari (thinking) caption, Selvam variant (he knows KNOW_SELVAM).",
+     "riff": "Rev 4 Beat 3: memory made visible."
+    }
+   ]
+  },
+  {
+   "id": "loop-reset-recovery",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B13",
+     "start_s": 159.46666666666667,
+     "action_s": 171.31,
+     "end_s": 173.4,
+     "observation": "8:00 PM loop 2: STARTLED, the repeat call; knowledge kept.",
+     "riff": "Recovery keeps the clues."
+    }
+   ]
+  },
+  {
+   "id": "game-quit-button",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B15",
+     "start_s": 200.1,
+     "action_s": 211.56,
+     "end_s": 212.83333333333334,
+     "observation": "Down to Quit, Enter: the game process ends (capture log ends; Movie Maker finalised).",
+     "riff": "Quit is a real exit."
+    }
+   ]
+  },
+  {
+   "id": "save-continue-across-relaunch",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-B",
+     "beat_id": "B16",
+     "start_s": 0.0,
+     "action_s": 3.44,
+     "end_s": 11.466666666666667,
+     "observation": "New process: title shows Continue — night 2 focused; Enter starts loop 2 with both clues.",
+     "riff": "Two separate launches; the save lives in user:// (scratch HOME)."
+    }
+   ]
+  },
+  {
+   "id": "goap-loop2-same-plan",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-B",
+     "beat_id": "B17",
+     "start_s": 46.46666666666667,
+     "action_s": 59.933,
+     "end_s": 63.3,
+     "observation": "Loop 2 midnight plan identical to loop 1.",
+     "riff": "He plans from beliefs; loyalty isn't visible."
+    }
+   ]
+  },
+  {
+   "id": "ask-about-selvam",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-B",
+     "beat_id": "B18",
+     "start_s": 63.3,
+     "action_s": 80.2,
+     "end_s": 85.83333333333333,
+     "observation": "Choice cursor down/up, Ask about Selvam; keys to Manikandan, KEYS pose, note; overlay unchanged.",
+     "riff": "The player's lever."
+    }
+   ]
+  },
+  {
+   "id": "goap-refusal-replan-sulk",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-B",
+     "beat_id": "B19",
+     "start_s": 85.83333333333333,
+     "action_s": 90.083,
+     "end_s": 100.0,
+     "observation": "1:40 AM refused; overlay: Save face, SulkOnDeck cost 1, reason 'Manikandan refused…'; Advay walks off.",
+     "riff": "Replan inside the same event."
+    }
+   ]
+  },
+  {
+   "id": "safe-dawn-end-card",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-B",
+     "beat_id": "B21",
+     "start_s": 131.0,
+     "action_s": 136.78,
+     "end_s": 140.63333333333333,
+     "observation": "5:50 AM sunrise, no crash; end card.",
+     "riff": "Completion."
+    }
+   ]
+  },
+  {
+   "id": "replay-after-completion",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-C",
+     "beat_id": "B22",
+     "start_s": 0.0,
+     "action_s": 3.14,
+     "end_s": 10.466666666666667,
+     "observation": "Third launch: 'Replay from the last night' focused; Enter starts loop 2.",
+     "riff": "Completion persists."
+    }
+   ]
+  },
+  {
+   "id": "end-card-restart",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-C",
+     "beat_id": "B23",
+     "start_s": 51.06666666666667,
+     "action_s": 56.927,
+     "end_s": 60.833333333333336,
+     "observation": "R on the end card: loop 1, 8 PM, first call.",
+     "riff": "New night clears progress."
+    }
+   ]
+  },
+  {
+   "id": "save-load-error-handling",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-D",
+     "beat_id": "B24",
+     "start_s": 0.0,
+     "action_s": 2.0,
+     "end_s": 10.0,
+     "observation": "Corrupt file: warning line on the title; Continue hidden. (The newer-version and unwritable outcomes are NOT shown in this film; test_a10_save.gd covers them headless.)",
+     "riff": "Failure handling on load."
+    }
+   ]
+  },
+  {
+   "id": "gdd-open-world-ecr-driving",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GAME-BIBLE §2 world beyond the villa deck; not built in this slice."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+Sat Dec 19 17:17:42 EST 2026
+total 0
+drwxr-xr-x@  6 shriramalagarasan  staff   192 Dec 19 16:56 .
+drwxr-xr-x@  8 shriramalagarasan  staff   256 Dec 12 21:13 ..
+drwxr-xr-x@  7 shriramalagarasan  staff   224 Dec 19 14:58 logs
+drwxr-xr-x@  2 shriramalagarasan  staff    64 Oct  6 23:28 objectdb_snapshots
+drwxr-xr-x@ 85 shriramalagarasan  staff  2720 Oct  6 23:48 shader_cache
+drwxr-xr-x@  3 shriramalagarasan  staff    96 Nov  8 21:20 vulkan
+logs mtime=Dec 19 14:58:07 2026
+-rw-r--r--@ 1 shriramalagarasan  staff  1053 Dec 12 21:29 godot2026-12-12T21.29.32.log
+-rw-r--r--@ 1 shriramalagarasan  staff   210 Dec 19 14:58 godot2026-12-19T14.58.03.log
+-rw-r--r--@ 1 shriramalagarasan  staff   483 Dec 19 14:58 godot2026-12-19T14.58.07.log

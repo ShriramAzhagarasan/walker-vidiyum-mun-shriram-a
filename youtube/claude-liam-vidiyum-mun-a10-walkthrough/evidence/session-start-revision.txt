@@ -1,0 +1,2 @@
+974e2d5f6f881821e2779fe864131ced6f150b31
+3be79e124e6b91152bb4bc719cad02975fe6d7bb A10 run 4 (claude -p, success, gated): macOS export preset (universal, ad-hoc, dialogue.json included, tests/tools/previews/audit/md excluded); project.godot gains the required etc2_astc import flag (renderer unchanged); pack 211 files inspected; release exported, launched on the M1 Pro (Metal 4.0 Forward+), SHA-256s recorded; Gatekeeper rejects as predicted; gate 37/37 PASS; profile script added

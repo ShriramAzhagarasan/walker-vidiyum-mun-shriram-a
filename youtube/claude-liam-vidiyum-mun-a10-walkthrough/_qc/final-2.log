@@ -1,0 +1,36 @@
+[art] compiled B00  VIDEO    15.4s  ← B00.mp4
+[art] compiled B01  VIDEO    13.4s  ← B01.mp4
+[art] compiled B02  VIDEO    15.0s  ← B02.mp4
+[art] compiled B03  VIDEO    25.7s  ← B03.mp4
+[art] compiled B04  VIDEO    17.8s  ← B04.mp4
+[art] compiled B05  VIDEO    12.5s  ← B05.mp4
+[art] compiled B06  VIDEO    18.1s  ← B06.mp4
+[art] compiled B07  VIDEO    12.0s  ← B07.mp4
+[art] compiled B08  VIDEO    20.6s  ← B08.mp4
+[art] compiled B09  VIDEO     9.3s  ← B09.mp4
+[art] compiled B10  VIDEO    14.0s  ← B10.mp4
+[art] compiled B11  VIDEO     3.7s  ← B11.mp4
+[art] compiled B12  VIDEO    21.2s  ← B12.mp4
+[art] compiled B13  VIDEO    15.7s  ← B13.mp4
+[art] compiled B14  VIDEO     8.0s  ← B14.mp4
+[art] compiled B15  VIDEO    12.7s  ← B15.mp4
+[art] compiled B16  VIDEO    12.2s  ← B16.mp4
+[art] compiled B17  VIDEO    16.8s  ← B17.mp4
+[art] compiled B18  VIDEO    22.5s  ← B18.mp4
+[art] compiled B19  VIDEO    14.2s  ← B19.mp4
+[art] compiled B20  VIDEO    22.8s  ← B20.mp4
+[art] compiled B21  VIDEO     9.6s  ← B21.mp4
+[art] compiled B22  VIDEO    10.5s  ← B22.mp4
+[art] compiled B23  VIDEO     9.8s  ← B23.mp4
+[art] compiled B24  VIDEO    10.5s  ← B24.mp4
+[art] compiled B25  VIDEO    20.4s  ← B25.mp4
+[art] compiled B26  VIDEO    30.3s  ← B26.mp4
+[art] compiled B27  VIDEO    22.2s  ← B27.mp4
+[art] compiled B28  VIDEO    30.7s  ← B28.mp4
+[art] compiled B29  VIDEO    19.7s  ← B29.mp4
+[art] compiled B30  VIDEO     5.2s  ← B30.mp4
+[art] REFUSED: [art] command failed:
+/opt/homebrew/opt/python@3.13/bin/python3.13 /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/brutalist.art/runtime/qc/final_frame_check.py /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough --mp4 /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough/exports/landscape/.claude-liam-vidiyum-mun-a10-walkthrough-candidate-er3fr_u8/candidate.mp4 --sheet /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough/clips/_work/resolved-sheet.json
+
+[art] motion histogram: gameplay:23  graphic:8
+compile exit 2
