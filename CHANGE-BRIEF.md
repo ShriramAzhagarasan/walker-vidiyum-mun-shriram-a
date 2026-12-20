@@ -469,3 +469,29 @@ mechanic):**
   moved).
 - Every existing test and expected value is unchanged, including `test_a10_layout`'s 1:40 walk-in and
   `test_a10_story`.
+
+---
+
+## Revision 7 — 2026-12-20, ~17:20: four party guests to talk to (Shriram's decision; lines drafted by Claude and approved)
+
+**Why.** Shriram, after playing: the party feels "way too bland … keep at least 10–15 people in the party I can talk
+to." The full guest list is roadmap (GDD §19, F88). Shriram chose "Yes, add 4 guests" from STORY-BIBLE-v3 §5. The art
+is generated with A2's exact character recipe (FLUX.2 klein, the same style line, then the rembg cutout; logged in
+`gen/log.jsonl` and `gen/edit_log.jsonl`). Shriram approved the lines below on 2026-12-20 ("approve the guest
+lines"). Tamil is Claude's rough translation.
+
+| Guest | id | Lines (text — gloss) |
+|---|---|---|
+| **Nila**, 24, photographer | nila | N1 "Smile for 'the last night on the beach.' … Kidding. I'm not here for the party." · N2 "That fence went up last year. Every post of it is in my camera roll now, with a timestamp." · N3 "Whatever happens on that sand tonight, I'll have it on camera." |
+| **KK**, 27, startup founder | kk | K1 "Hari, right? Engineering? Bro, I'm hiring. Equity, not salary." · K2 "Advay owes me three lakhs. His dad cut him off. So I keep his glass full. He signs things when he's happy." |
+| **Lakshmi aunty**, 70s | lakshmi ("Lakshmi aunty") | L1 "Vastav-oda paati indha paara-la village ponnungaloda sendhu kumbiduvaa. Appo fence-ae illa." — "Vastav's grandmother used to pray at that rock with the village women. There was no fence then." · L2 "Indha beach ellaarukkum dhaan, kanna." — "This beach belongs to everyone, dear." |
+| **Disha**, 22, architecture student | disha | D1 "You keep looking at the sea like it owes you something." · D2 "Disha. Architecture. I came with Nila. I draw buildings that don't exist yet." |
+
+**Scope.** Each guest is a billboard NPC on the deck, placed out of the existing walk paths, the 1:40 walk-in and the
+Revision 6 staging routes. Hari talks to them with E/Space like Manikandan and Krish, using the same conversation
+system. They're short conversations, not quests.
+- **What may change:** `Story`'s interactable dispatch, to add the four ids. Hari's state machine, the flash timer
+  and every existing conversation stay unchanged.
+- **Unchanged:** no new sound or mechanic; every existing test and expected value.
+
+**Fallback.** If not gated by 19:45, the submission uses the last gated revision.
