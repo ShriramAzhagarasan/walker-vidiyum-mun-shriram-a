@@ -6,6 +6,11 @@ const CAPTION_SECONDS := 3.2            ## per caption line
 const PHONE_SECONDS := 2.2
 const TAMIL_FONT_NAMES := ["Tamil Sangam MN", "Tamil MN", "Noto Sans Tamil", "Nirmala UI", "Latha"]
 const TAMIL_FONT_FILES := ["/System/Library/Fonts/Supplemental/Tamil Sangam MN.ttc", "/System/Library/Fonts/Supplemental/Tamil MN.ttc"]
+## Caption strip measurements. test_a10_story.gd reads these to measure every caption line.
+const CAPTION_STRIP_WIDTH := 860.0       ## drawable text width inside the strip
+const CAPTION_BODY_FONT_SIZE := 17
+const CAPTION_GLOSS_FONT_SIZE := 14
+const CAPTION_MAX_BODY_LINES := 2        ## Run 6b: wrap long bodies (M2, T1s) with draw_multiline_string
 
 var caption_queue: Array = []            ## caption lines waiting (Tanglish text + English gloss)
 var caption_line := {}
@@ -98,9 +103,14 @@ func _draw() -> void:
 		var a := minf(caption_time * 2.0, 1.0)
 		var who := StoryData.speaker_name(caption_line.get("speaker", ""))
 		var body := (who + ": " + str(caption_line.get("text", ""))) if who != "" else str(caption_line.get("text", ""))
-		draw_rect(Rect2(w / 2 - 440, 200, 880, 62), Color(0, 0, 0, 0.6 * a))
-		draw_string(font, Vector2(w / 2 - 430, 226), body, HORIZONTAL_ALIGNMENT_CENTER, 860, 17, Color(1, 1, 1, a))
-		draw_string(font, Vector2(w / 2 - 430, 250), str(caption_line.get("gloss", "")), HORIZONTAL_ALIGNMENT_CENTER, 860, 14, Color(0.75, 0.75, 0.78, a))
+		# Run 6b: long bodies wrap to at most CAPTION_MAX_BODY_LINES at CAPTION_STRIP_WIDTH; the strip
+		# rect and the gloss baseline move down by the extra body line so short captions look identical.
+		var body_line_h := font.get_height(CAPTION_BODY_FONT_SIZE)
+		var body_h := maxf(font.get_multiline_string_size(body, HORIZONTAL_ALIGNMENT_CENTER, CAPTION_STRIP_WIDTH, CAPTION_BODY_FONT_SIZE, CAPTION_MAX_BODY_LINES).y, body_line_h)
+		var extra_h := body_h - body_line_h
+		draw_rect(Rect2(w / 2 - 440, 200, 880, 62 + extra_h), Color(0, 0, 0, 0.6 * a))
+		draw_multiline_string(font, Vector2(w / 2 - 430, 226), body, HORIZONTAL_ALIGNMENT_CENTER, CAPTION_STRIP_WIDTH, CAPTION_BODY_FONT_SIZE, CAPTION_MAX_BODY_LINES, Color(1, 1, 1, a))
+		draw_string(font, Vector2(w / 2 - 430, 250 + extra_h), str(caption_line.get("gloss", "")), HORIZONTAL_ALIGNMENT_CENTER, CAPTION_STRIP_WIDTH, CAPTION_GLOSS_FONT_SIZE, Color(0.75, 0.75, 0.78, a))
 	if crash_shown:
 		# Rev 4 Beat 2: drawn over the whiteout, above the caption strip so Beat 1/3 can't peek through.
 		var card := StoryData.crash_card()

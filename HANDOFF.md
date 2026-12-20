@@ -3,6 +3,148 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 6b — GAME REVISION LOCKED (main session, 2026-12-20)
+
+- **Result event:** `success`, 39 turns, no denials. Excerpt: `evidence/a10/sessions/session-6b-excerpt.md`.
+- **Import:** exited 0. **Rerun** (`logs/run6b-gate`): **36 runs**, overall PASS. `test_a10_story` 62/62 (35 before,
+  plus 27 width checks); it failed first on M2 (1101/860 px). The real save folder is untouched.
+- **Look check** (`evidence/a10/look-run6b/`): M2 now wraps to two lines inside the strip, and the gloss fits on one.
+- **This commit is the game-source revision both films show.** Any later commit before `a10` changes only docs, film
+  records and evidence, which the final commit is checked for.
+
+## Run 6b — captions fit (2026-12-20, fixes the run 6 look-check defect)
+
+Fixes the caption-strip clipping the run 6 look-check caught in `evidence/a10/look-run6/crash_card.png`:
+Selvam's M2 line was drawn single-line by `draw_string(...860, 17)` and truncated after "…munnaadiye.
+Lond". The test added here measures every caption line in `dialogue.json` with the same Font object and
+font sizes `screen_cards.gd` uses, and failed on **two** lines before the fix, not just the one visible
+in the still.
+
+**Files changed** (2 edits, no new files):
+- `godot/ui/screen_cards.gd`:
+  - Four new constants: `CAPTION_STRIP_WIDTH = 860.0`, `CAPTION_BODY_FONT_SIZE = 17`,
+    `CAPTION_GLOSS_FONT_SIZE = 14`, `CAPTION_MAX_BODY_LINES = 2`.
+  - The caption body now draws through `draw_multiline_string` at `CAPTION_STRIP_WIDTH` with
+    `CAPTION_MAX_BODY_LINES` so a long body wraps to at most two lines.
+  - The strip's background `Rect2` height and the gloss baseline both grow by `extra_h` (the
+    wrapped body's extra line height) only when the body wraps; for one-line bodies `extra_h == 0`
+    and the strip is 880 × 62 at `y = 200` with the gloss at `y = 250` — byte-identical to run 6.
+  - The phone card, crash card, end card and `clear()` are untouched.
+- `godot/tests/test_a10_story.gd`: one new group `_check_caption_widths()` (called before the slice
+  loads). For every line of every `captions` entry it:
+  - builds `body` with the same `"Speaker: text"` / bare-text rule `screen_cards._draw` uses
+    (via `StoryData.speaker_name`, and the `""` narration speaker keeps the bare text);
+  - builds the same `Font` object `screen_cards` draws with (`Cards.make_tamil_font()`);
+  - measures the natural single-line width with `Font.get_string_size` and the wrapped height at
+    `CAPTION_STRIP_WIDTH` with `Font.get_multiline_string_size`;
+  - prints `[WIDTH] cap_id/line_id body=N/860 px (wraps to K at 860 px) gloss=N/860 px (wraps to K)`
+    for every line, so the next look-check has the numbers in the log;
+  - asserts the body wraps to ≤ `CAPTION_MAX_BODY_LINES` and the gloss wraps to ≤ 1 line.
+
+  Check count: 35 → **62** (27 new = 2 setup + 2 per-line × 12 caption lines + 1 summary). The
+  pre-existing 35 checks are unchanged and still all pass.
+
+**The failing line seen first** (run before the fix, with `CAPTION_MAX_BODY_LINES = 1`):
+- `logs/run6b-see-fail/godot_test_a10_story_60fps.log`: **62 checks, 3 failed**, exit 1.
+  ```
+  [WIDTH] midnight_humiliation/M2 body=1101/860 px (wraps to 2 at 860 px) gloss=691/860 px (wraps to 1)
+  [FAIL] caption midnight_humiliation/M2 body fits in 1 line(s) at 860 px (wraps to 2)   single-line width=1101 px
+  [WIDTH] loop2_hari_thought_selvam/T1s body=1008/860 px (wraps to 2 at 860 px) gloss=654/860 px (wraps to 1)
+  [FAIL] caption loop2_hari_thought_selvam/T1s body fits in 1 line(s) at 860 px (wraps to 2)   single-line width=1008 px
+  [FAIL] every caption line fits as the strip draws it (12 lines checked)   false
+  ```
+  So the look-check still only caught **one** of the two overflowing lines: the loop-2 Selvam-variant
+  Hari thought (T1s, 1008 px) was being clipped silently too, because it only appears after the Amma
+  call in loop 2 with the Selvam clue and the look-check's `test_advance_to` jumped past it.
+
+**Why the exact reference viewport only needs one measurement.** `project.godot:31-34` sets
+`window/size/viewport_width = 1280`, `viewport_height = 720`, `window/stretch/mode = canvas_items`.
+`canvas_items` stretch keeps the control coordinate system at 1280×720 for every window size, and the
+strip is drawn at `Rect2(w/2 − 440, 200, 880, …)` — fixed 880 px band centred horizontally. The strip
+does not scale with the window, so measuring at 1280×720 covers 3840×2160 and every other size.
+
+**Short captions look exactly as now.** `draw_multiline_string` with a 1-line text that doesn't need
+wrapping renders identically to `draw_string` with the same font, position, alignment, width and font
+size; and `extra_h == 0` for every 1-line body (`body_h == body_line_h`), so the strip rect and gloss
+baseline are byte-identical to run 6 for D4a-c, D7a-c, M1, M3, M4 and T1a. Only M2 and T1s get the
+grown strip (62 → ~82 px) and the gloss nudge (y 250 → ~270).
+
+**Files not changed** (verified with `git diff --stat`):
+- `godot/data/dialogue.json`, `godot/autoload/story.gd`, `godot/autoload/loop_state.gd`,
+  every A5 shader (`godot/shaders/` diff empty), every A6 particle scene and `.tres` under
+  `godot/effects/`, `godot/ai/`, `godot/logic/progress_store.gd`, `scripts/run-test.sh`,
+  `scripts/run-all-tests.sh`, `godot/project.godot`, `godot/export_presets.cfg`, every other test
+  under `godot/tests/`, every `.tscn`, every `.glb`. `git diff --stat godot/shaders/
+  scripts/run-test.sh godot/project.godot godot/data/dialogue.json` reports an empty diff.
+
+**Exact commands run** (from the repository root, in order; no `cd`, no chaining, no pipes):
+```bash
+./scripts/run-all-tests.sh logs/run6b-before
+./scripts/run-all-tests.sh logs/run6b-see-fail test_a10_story.gd
+./scripts/run-all-tests.sh logs/run6b-see-pass test_a10_story.gd
+./scripts/run-all-tests.sh logs/run6b-after
+```
+
+**Real results — `exit=` line counts from each `SUMMARY.txt`** (counted with `grep -c "exit=" <summary>`,
+not estimated):
+- `logs/run6b-before/SUMMARY.txt`: **36** `exit=` lines, overall **PASS**. `test_a10_story.gd`
+  reports 35 checks (the run-6 state, before the width group was added). The four `exit=1` entries
+  are the expected starter-project assertion failures; `error-grep hits (excluding starter logs): 0`.
+- `logs/run6b-see-fail/SUMMARY.txt`: **1** `exit=` line, `test_a10_story.gd` with 62 checks, 3 failed,
+  **FAIL** (exit 1). This is the failing state: width checks fail on M2 and T1s with
+  `CAPTION_MAX_BODY_LINES = 1`, before the drawing swap.
+- `logs/run6b-see-pass/SUMMARY.txt`: **1** `exit=` line, `test_a10_story.gd` with 62 checks, 0 failed,
+  PASS. Same test file, after the `screen_cards.gd` fix (constant = 2 and `draw_multiline_string`).
+- `logs/run6b-after/SUMMARY.txt`: **36** `exit=` lines, overall **PASS**. The new row is
+  `test_a10_story.gd  exit=0  test_a10_story.gd: 62 checks, 0 failed -> PASS`. Every pre-existing
+  test reports the same check count as the run 6 gate: `test_assets_present` 70, `test_audio_mix`
+  10, `test_sound_triggers` 86, `test_loop_logic` 36, `test_slice_smoke` 13, `check_a3_assets` 31,
+  `check_a3_selftest` 17, `test_night_skip` 33 at 30/60/144, `test_materials` 156,
+  `normal_map_check` 11, `test_footstep_scuff_config` 128, `test_footstep_scuff_trigger` 19,
+  `test_string_light_moths_config` 255, `test_string_light_moths_controller` 63, `test_a7_pins` 19,
+  `test_a7_clips_readback` 147, `test_a7_state` 102, `test_a9_pins` 11, `test_a9_goap` 20,
+  `test_a9_overlay` 9, `test_a10_goap_continue` 75, `test_a10_menus` 56, `test_a10_props` 12,
+  `test_a10_save` 132. `audit_goap_continue` still reports `0 mismatches`. `error-grep hits
+  (excluding starter logs): 0`.
+
+**What the main session (or Shriram) must look at by eye** (headless draws nothing; these are the
+human checks this run cannot make):
+- **Re-capture `evidence/a10/look-run6/crash_card.png`** (or an equivalent still): M2 should now
+  show two centred rows ("Selvam: Indha paara-la enga aaya-ngo kumbtaanga, un mama mannu
+  vaangradhukku munnaadiye." on line 1, "London-ukke thirumbi po, thambi." on line 2), with the
+  English gloss sitting below the wrapped body (gloss y ≈ 270 instead of 250 on the clock-jumped
+  still). The strip background should grow in sympathy (~62 → ~82 px) and the crash card at
+  y = 70..180 above it should still clear the strip. No clip on either end.
+- **Capture a still of T1s in loop 2** (ask Mani about Selvam in loop 1, crash, let Amma call close
+  in loop 2): the thought should read "Hari (thinking): Amma call… marupadiyum. Car. Keys.
+  Manikandan anna phone-la yaaro kitta pesittu irundhaaru — Selvam." on two lines. The look-check
+  from run 6 did not cover this path.
+- **Every other caption looks exactly as in run 6.** The one-line captions (D4a..D4c, D7a..D7c,
+  M1, M3, M4, T1a) should be byte-identical pixels; only the strip-height and gloss-y for M2 and
+  T1s change. If anyone sees a shift on a 1-line caption, the `extra_h` branch leaked.
+
+**What is unverified in this run** (headless-only limits):
+- Visually, the wrap for M2 and T1s on an actual render. The headless suite verifies that
+  `get_multiline_string_size` reports 2 wrapped lines at `CAPTION_STRIP_WIDTH` for both and that
+  the drawing code uses `CAPTION_MAX_BODY_LINES = 2`, but it doesn't draw anything.
+- Whether the wrapped second line of T1s still sits above the Dialogue box when the Amma call has
+  just closed — the Dialogue box fades out on `_on_dialogue_closed` before Beat 3 fires, so the
+  caption strip should have the HUD to itself, but this wasn't photographed.
+- The whole-level profile on the M1 Pro after this edit. The change is a `_process`-side measure
+  (`get_multiline_string_size` once per `queue_redraw` while a caption is shown) and the swap of
+  one `draw_string` for one `draw_multiline_string`; cost should be negligible but was not
+  re-profiled.
+- The export, cost and film runs — this is presentation-only, no scene file, no new asset, no new
+  signal; the next full gate reruns them.
+- The handful of ERROR lines in the logs are the same shutdown-cleanup noise and the two deliberate
+  JSON errors `test_a10_save.gd` parses — unchanged from earlier runs.
+
+**Tests to rerun** (one command; the runner picks up the edited `test_a10_story.gd` via its existing
+glob):
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+```
+
 ## Gate after run 6 (main session, 2026-12-20)
 
 - **Result events:** `success`, 70 turns. One denial in the first pass (`wait` with `cat`), then a 5-turn `success`.

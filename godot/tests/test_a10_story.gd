@@ -7,6 +7,7 @@ extends "res://tests/harness.gd"
 ## LoopState signals are both unchanged across the new silent midnight event.
 
 const StoryData = preload("res://logic/story_data.gd")
+const Cards = preload("res://ui/screen_cards.gd")
 const LOOP_STATE_SIGNALS := ["advay_arrived", "clue_saved", "dawn_crash", "fire_glow",
 	"keys_exchanged", "loop_started", "pause_changed", "phone_buzz", "safe_dawn", "slice_ended"]
 
@@ -18,6 +19,7 @@ func run() -> bool:
 	ls.test_hold_clock = true
 	_check_loop_state_signal_list()
 	_check_krish_rename()
+	_check_caption_widths()
 	slice = load("res://scenes/slice.tscn").instantiate()
 	root.add_child(slice)
 	await steps(5)
@@ -130,6 +132,54 @@ func _krishna_strings_in(v: Variant) -> Array:
 	elif v is String and String(v).contains("Krishna"):
 		out.append(v)
 	return out
+
+# ---------- Caption strip width (Run 6b: Selvam's M2 is clipped at 860 px) ----------
+## Every caption line's body ("Speaker: text") and gloss, as screen_cards.gd draws them with the same
+## Font object and font sizes, must fit inside the strip's drawable width at the reference viewport
+## (1280x720). The strip is a fixed 880 px band centered horizontally; `canvas_items` stretch keeps the
+## coordinate system at 1280x720 for every window size, so no 3840x2160 measurement is needed. Measured
+## with get_string_size (natural single-line width, what draw_string drew pre-fix) and
+## get_multiline_string_size (wrap at the strip width, what draw_multiline_string draws post-fix).
+
+func _check_caption_widths() -> void:
+	var strip_w: float = Cards.CAPTION_STRIP_WIDTH
+	var body_size: int = Cards.CAPTION_BODY_FONT_SIZE
+	var gloss_size: int = Cards.CAPTION_GLOSS_FONT_SIZE
+	var max_body_lines: int = Cards.CAPTION_MAX_BODY_LINES
+	var font: Font = Cards.make_tamil_font()
+	var body_line_h: float = font.get_height(body_size)
+	var gloss_line_h: float = font.get_height(gloss_size)
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue.json"))
+	check("caption-width check: dialogue.json parses", parsed is Dictionary, typeof(parsed))
+	var captions: Dictionary = (parsed as Dictionary).get("captions", {}) if parsed is Dictionary else {}
+	check("caption-width check: non-empty captions block", captions.size() > 0, captions.size())
+	var all_fit := true
+	var seen_lines := 0
+	for cap_id in captions:
+		for line in captions[cap_id]:
+			seen_lines += 1
+			var who: String = StoryData.speaker_name(line.get("speaker", ""))
+			var body: String = (who + ": " + str(line.get("text", ""))) if who != "" else str(line.get("text", ""))
+			var gloss: String = str(line.get("gloss", ""))
+			var body_1: float = font.get_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, -1, body_size).x
+			var body_wrap_y: float = font.get_multiline_string_size(body, HORIZONTAL_ALIGNMENT_CENTER, strip_w, body_size).y
+			var body_lines: int = maxi(1, ceili(body_wrap_y / body_line_h - 0.05))
+			var gloss_1: float = font.get_string_size(gloss, HORIZONTAL_ALIGNMENT_LEFT, -1, gloss_size).x if gloss != "" else 0.0
+			var gloss_wrap_y: float = font.get_multiline_string_size(gloss, HORIZONTAL_ALIGNMENT_CENTER, strip_w, gloss_size).y if gloss != "" else 0.0
+			var gloss_lines: int = maxi(1, ceili(gloss_wrap_y / gloss_line_h - 0.05)) if gloss != "" else 0
+			print("[WIDTH] %s/%s body=%d/%d px (wraps to %d at %d px) gloss=%d/%d px (wraps to %d)" % [
+				cap_id, line.get("id", "?"), int(body_1), int(strip_w), body_lines, int(strip_w),
+				int(gloss_1), int(strip_w), gloss_lines])
+			var body_ok: bool = body_lines <= max_body_lines
+			var gloss_ok: bool = gloss_lines <= 1
+			check("caption %s/%s body fits in %d line(s) at %d px (wraps to %d)" % [cap_id, line.get("id", "?"), max_body_lines, int(strip_w), body_lines],
+				body_ok, "single-line width=%d px" % int(body_1))
+			check("caption %s/%s gloss fits in 1 line at %d px (wraps to %d)" % [cap_id, line.get("id", "?"), int(strip_w), gloss_lines],
+				gloss_ok, "single-line width=%d px" % int(gloss_1))
+			if not body_ok or not gloss_ok:
+				all_fit = false
+	check("every caption line fits as the strip draws it (%d lines checked)" % seen_lines,
+		all_fit, all_fit)
 
 # ---------- signal shape and recorder (test_a9_pins pattern) ------------------------
 
