@@ -1,0 +1,36 @@
+Read CLAUDE.md first, then CHANGE-BRIEF.md (Revision 6 at the bottom is this task), HANDOFF.md (Runs 6, 7 and 7b
+show how the beats and Advay's 1:40 walk-in were implemented), and every file this task touches: godot/scenes/slice.gd,
+godot/scenes/slice.tscn (read only: node names, the Krishna node, Manikandan, Advay, SUV/Headlights,
+Backdrops/FireLight), godot/scenes/billboard_art.gd and godot/scenes/fallback_prop.gd (how NPC sprites face and
+flip), godot/tests/test_a10_story.gd, godot/tests/test_a10_layout.gd, godot/tests/harness.gd. Run
+./scripts/run-all-tests.sh logs/run8-before; if any fails, stop and report.
+
+Task: CHANGE-BRIEF Revision 6, exactly as written. Stage the midnight, 4:45 and 5:25 beats with the existing characters
+in slice.gd, presentation only, driven by the same once-per-loop triggers run 6/7 already use for those captions:
+1. Midnight: Advay walks to a railing spot on the beach side (pick one the railing-zone camera sees; say which in
+   HANDOFF.md), faces the beach, lurches forward on M1 (a short sprite tilt/offset tween, not an A7 clip), holds
+   through M2-M3, on M4 turns and walks back across the deck and out of view (hidden again), so that before 1:40 he is
+   not present afterwards and the 1:40 walk-in (ADVAY_ARRIVE_FROM -> ADVAY_AT_CAR) still starts exactly as
+   test_a10_layout expects.
+2. 4:45: raise Backdrops/FireLight energy (the existing light), Krish (the $Krishna node) runs to the railing, on B3
+   recoils and shakes (position jitter or tilt tween) then walks back slowly to his own spot.
+3. 5:25: keys_holder == "advay" -> Advay (made visible if needed) walks to Krish, then both walk to the SUV and the SUV
+   Headlights' light_energy goes up; otherwise Manikandan walks to Krish and both walk to the SUV, headlights up. Then
+   the existing dawn (crash card / safe dawn) runs unchanged; the crash's own headlight sweep must still work.
+Movement speed like the existing NPC walks; sprites face their walking direction the way billboard_art does. Every
+tween is owned by slice.gd and killed/reset in _on_loop_started so a new loop starts clean.
+Tests: add godot/tests/test_a10_staging.gd (extends harness.gd, frame counts, clock via test_advance_to with
+test_hold_clock): at midnight Advay leaves his hidden state and reaches the railing spot, and is hidden again before
+1:40; the 1:40 walk-in still starts at ADVAY_ARRIVE_FROM; at 4:45 Krish reaches the railing and later returns to his
+spot; FireLight energy rises above its pre-4:45 value; at 5:25 loop 1 Advay and Krish end near the SUV, loop 2 (keys
+safe) Manikandan and Krish end near the SUV; Headlights energy > 0 after 5:25; after a new loop starts, Advay, Krish
+and Manikandan are back at their start positions; LoopState signal list and SoundBank.trigger_counts unchanged.
+What must not change: every existing test and expected value (test_a10_layout's walk-in, test_a10_story, test_a9_*,
+test_slice_smoke, test_sound_triggers); Hari (A7 authority table); Story; LoopState; outcome logic; dialogue.json;
+save, menus, export preset; A5/A6 files; run-test.sh; project.godot; any .gdshader. If an existing test breaks, fix
+your code, not the test; if impossible, stop and report.
+Command rules: tests only via ./scripts/run-all-tests.sh (one test: ./scripts/run-all-tests.sh logs/<name>
+test_a10_staging.gd); no chaining with ; && or pipes; no cd; report denials.
+Finish with ./scripts/run-all-tests.sh logs/run8-after; add a "Run 8 — staging" section at the top of HANDOFF.md
+(files, positions chosen, exact commands, results counted from "exit=" lines, what a human must look at). Do not open
+a Godot window. Do not commit. Work fast: the hard cutoff for this run is 17:50.

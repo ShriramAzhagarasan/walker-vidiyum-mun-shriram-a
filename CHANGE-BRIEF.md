@@ -433,3 +433,39 @@ Presentation fixes only, made in build run 7b. The story lines and outcomes are 
   top-left corner, over the clock.
 - **Run 7b's earlier list stays:** the F9 panel never covers the dialogue box, the title warning never covers the
   subtitle, and the controls hint lists all four walk directions.
+
+---
+
+## Revision 6 — 2026-12-20, ~16:45: stage the chain with the existing characters (Shriram's decision)
+
+**Why.** Shriram, after playing the captions: "there is a lot of dialogues happening in the game but I don't see an
+animation at all … there needs to be a gameplay for all of that." Real interactive scenes (fighting the fire, the
+beach fight) need new art and mechanics and are roadmap (GDD §19). Shriram asked whether an AI-generated video could
+stand in for gameplay. Claude said no, because it would misrepresent the build. Shriram chose "Stage + concept art":
+stage the scenes in the real game with the characters already there, and, only if time remains, add labelled AI
+concept stills of the roadmap scenes to the GDD film.
+
+**Staging (presentation only, `slice.gd`; existing characters, sprites and lights; no new art, sound, signal or
+mechanic):**
+1. **Midnight, with M1–M4:**
+   - Advay walks to the railing on the beach side and faces the beach.
+   - On M1 his sprite lurches forward in a throw.
+   - He holds through M2 and M3.
+   - On M4 he turns and storms back across the deck, then leaves view, so he is again absent until 1:40.
+2. **4:45, with B1–B3:**
+   - The existing fire light over the beach flares.
+   - Krish runs to the railing.
+   - On B3 he recoils and shakes, as if burned, then walks back slowly, still visibly shaken. He stays at his own spot
+     after that.
+3. **5:25, with Beat C:**
+   - **If Advay holds the keys:** Advay walks to Krish, both walk to the SUV, and the SUV's headlights switch on.
+   - **If the keys are safe:** Manikandan does the same instead.
+   - Then the existing dawn: the crash card, or the safe dawn.
+
+**Fallback.** If this isn't gated by 18:15, the submission stays at `647055e` with the current films.
+
+**Boundaries:** as Revisions 4–5.
+- No change to the outcome logic, Advay's planner, the 1:40 emission order or the A7 authority table (Hari isn't
+  moved).
+- Every existing test and expected value is unchanged, including `test_a10_layout`'s 1:40 walk-in and
+  `test_a10_story`.
