@@ -7,10 +7,14 @@ its log. Nothing is estimated; where a measurement failed or can't be read, this
 Forward+ on Metal 4.0, device "Apple M1 Pro (Apple7)", as printed by the profile and by the exported app.
 
 **Final revision.** The numbers below were measured at the final game revision **`647055e`** on 2026-12-20, ~12:37–12:52.
-**Correction (2026-12-20, found by the walkthrough-film agent):** an earlier version of this line said "with nothing
-else running". That was wrong. The film agent's 4K Movie Maker capture (launch A) ran on the same Mac from 12:40 to
-about 12:56 (`youtube/claude-liam-vidiyum-mun-a10-walkthrough/capture/run_capture.out`), so the profile and the cost
-runs shared the CPU and GPU with it. Treat the figures below as an **upper bound** on cost, measured under load. The measurements at `3be79e1` (2026-12-19), before the SUV model and the story captions,
+**Timing, stated exactly (2026-12-20):**
+- An earlier version of this line said "with nothing else running".
+- The walkthrough-film agent then reported that its 4K capture overlapped these runs. That isn't what the file times
+  show: the profile log was written at 12:38:31 and the last cost log at 12:38:48, while the film's launch A began at
+  12:40:16 (`youtube/claude-liam-vidiyum-mun-a10-walkthrough/capture/run_capture.out`).
+- But the GDD-film agent was also working on this Mac during these runs, so other load can't be ruled out.
+
+Treat the figures below as an upper bound. The measurements at `3be79e1` (2026-12-19), before the SUV model and the story captions,
 follow in sections 1–4 and are kept as history. The earlier cost logs are in `evidence/a10/performance/at-3be79e1/`.
 
 ## 0. Final revision `647055e`
