@@ -736,7 +736,7 @@ felt renaming from krishna to krish made the character easy to remember"
 `7d925d1`, `c6ba9e8` and run 7). The A9 grade feedback (no tryout, no observed column) moved the human checks forward.
 The Krish rename is Revision 4.*
 
-### The five capacities, Shriram's final wording (2026-12-20 ~17:50, placed verbatim; Claude's evidence notes in italics)
+### The five capacities, Shriram's final wording (2026-12-20 ~17:50, placed verbatim; worded with ChatGPT's help per Shriram, SOURCES.md; Claude's evidence notes in italics)
 
 **PA – Plausibility Auditing.** When I played the game, I realized that some scenes were mostly dialogue without enough
 action happening on screen. Everything technically worked, but it didn't feel engaging enough, so I decided to address

@@ -244,3 +244,6 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
   - Both agents also reported defects in the game footage at `73ff5e7` that no test caught; run 7b fixed them.
 - **Approvals (2026-12-20):** Shriram approved the GATE T overrides on both films, the licence (MIT for code, CC BY 4.0
   for writing) and Revisions 2–7, and gave his OK to tag `a10`.
+- **The five Supervisory Capacities (FRICTIONAL.md, final wording):** Shriram's moments and judgements, worded with
+  ChatGPT's help (Shriram, 2026-12-20: "yes chatgpt helped me with the wording"). His first, unassisted PA and IJ notes
+  are kept above them in FRICTIONAL.md.
