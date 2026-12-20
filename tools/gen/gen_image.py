@@ -18,7 +18,8 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VENV = ROOT.parent / "virtualenvironments" / "vidiyum-img" / "bin"
+VENV = next((v for v in (ROOT.parent / "vidiyum-img" / "bin", ROOT.parent / "virtualenvironments" / "vidiyum-img" / "bin")
+             if v.exists()), ROOT.parent / "vidiyum-img" / "bin")   # A10: the repo now sits beside the venv
 RAW = ROOT / "gen" / "raw"
 LOG = ROOT / "gen" / "log.jsonl"
 MODELS = {"klein": "flux2-klein-4b", "zimage": "z-image-turbo"}
