@@ -5,6 +5,13 @@ extends "res://tests/harness.gd"
 ## closes and selects the Selvam or Advay variant from knowledge.KNOW_SELVAM; never in loop 1.
 ## "Krishna" is renamed to "Krish" in every player-shown string. SoundBank.trigger_counts and
 ## LoopState signals are both unchanged across the new silent midnight event.
+##
+## CHANGE-BRIEF Revision 5 (complete the chain): Beat A (10:30 PM argument A1/A2) fires once per
+## loop when the clock first passes 22:30; Beat B (4:45 AM rockets/fire B1-B3) rides the existing
+## fire_glow signal once per loop; Beat C (5:30 AM drive, once per loop when clock passes 29:30)
+## picks C1/C2 when keys_holder == "advay" and S1 otherwise. None of them emits a LoopState signal
+## or a SoundBank trigger beyond what is already there (fire_glow is not an SFX; 22:30 and 29:30
+## cross no timeline event).
 
 const StoryData = preload("res://logic/story_data.gd")
 const Cards = preload("res://ui/screen_cards.gd")
@@ -33,6 +40,7 @@ func run() -> bool:
 	await _test_loop2_beat3_advay()
 	await _test_loop1_no_beat3_second_pass()
 	await _test_crash_card()
+	await _test_rev5_beats()
 
 	slice.queue_free()
 	await steps(2)
@@ -78,6 +86,15 @@ func _beat3_variant() -> String:
 				return "selvam"
 			return "advay"
 	return ""
+
+## Rev 5: ids from caption_line + caption_queue that match the given set, in queue order.
+func _ids_from(want: Array) -> Array:
+	var seen: Array = []
+	for c in _all_captions():
+		var id := String(c.get("id", ""))
+		if id in want:
+			seen.append(id)
+	return seen
 
 ## Wall-clock wait so Story.MIN_LINE_SECONDS (0.15 s, read from Time.get_ticks_msec) is met
 ## between taps under --fixed-fps 60, where `steps(10)` can elapse in microseconds of wall time.
@@ -292,3 +309,92 @@ func _test_crash_card() -> void:
 	ls.test_setup(2, {"KNOW_SELVAM": false, "KNOW_KEYS": false})
 	await steps(5)
 	check("next loop_started: cards.crash_shown cleared", not cards.crash_shown, cards.crash_shown)
+
+# ---------- Rev 5 beats: A (10:30 PM), B (4:45 AM, fire_glow), C (5:30 AM, variant) ----------
+
+func _test_rev5_beats() -> void:
+	# Fresh loop 1 for Beat A and the advay Beat C variant.
+	ls.test_setup(1, {"KNOW_SELVAM": false, "KNOW_KEYS": false})
+	await steps(5)
+	check("Rev 5 L1 start: no Beat A caption at 20:00", _ids_from(["A1", "A2"]).is_empty(), _snapshot())
+
+	# Beat A: not before 22:30 (one minute short).
+	ls.test_advance_to(22 * 60 + 29)
+	await steps(3)
+	check("Beat A: not shown before 22:30 (clock=22:29)", _ids_from(["A1", "A2"]).is_empty(), _snapshot())
+
+	# Crossing 22:30: no LoopState signal, no SoundBank trigger. Beat A appears in order.
+	sig_log.clear()
+	var counts_before: Dictionary = sound.trigger_counts.duplicate()
+	ls.test_advance_to(22 * 60 + 31)
+	await steps(3)
+	check("Beat A cross 22:30: LoopState emits no signal",
+		sig_log.is_empty(), sig_log)
+	check("Beat A cross 22:30: SoundBank.trigger_counts unchanged",
+		sound.trigger_counts == counts_before, "before=%s after=%s" % [counts_before, sound.trigger_counts])
+	check("Beat A: A1, A2 shown after 22:30, in order",
+		_ids_from(["A1", "A2"]) == ["A1", "A2"], _snapshot())
+
+	# Advancing further does not re-add Beat A.
+	ls.test_advance_to(23 * 60 + 30)
+	await steps(3)
+	check("Beat A: not re-added when clock keeps advancing (still 2 lines)",
+		_ids_from(["A1", "A2"]).size() == 2, _snapshot())
+
+	# Advance past 1:40 so keys_holder becomes "advay" (loop 1 crash path), then up to 28:44 (just before fire_glow).
+	ls.test_advance_to(ls.FIRE_GLOW_TIME - 1)
+	await steps(3)
+	check("Rev 5 L1: keys with Advay after 1:40 (pre-Beat C baseline)",
+		ls.keys_holder == "advay", ls.keys_holder)
+	check("Beat B: not shown before 4:45 (clock=28:44)",
+		_ids_from(["B1", "B2", "B3"]).is_empty(), _snapshot())
+
+	# Crossing fire_glow (4:45): the only signal emitted is fire_glow; no new SoundBank trigger.
+	sig_log.clear()
+	counts_before = sound.trigger_counts.duplicate()
+	ls.test_advance_to(ls.FIRE_GLOW_TIME)
+	await steps(3)
+	check("Beat B cross 4:45: LoopState emits only fire_glow (recorder pattern)",
+		sig_log == ["fire_glow"], sig_log)
+	check("Beat B cross 4:45: SoundBank.trigger_counts unchanged (fire_glow is not an SFX)",
+		sound.trigger_counts == counts_before, "before=%s after=%s" % [counts_before, sound.trigger_counts])
+	check("Beat B: B1, B2, B3 shown at 4:45, in order",
+		_ids_from(["B1", "B2", "B3"]) == ["B1", "B2", "B3"], _snapshot())
+
+	# Advancing further within the loop does not re-queue Beat B.
+	ls.test_advance_to(ls.FIRE_GLOW_TIME + 30)
+	await steps(3)
+	check("Beat B: not re-added when clock keeps advancing (still 3 lines)",
+		_ids_from(["B1", "B2", "B3"]).size() == 3, _snapshot())
+
+	# Beat C: not before 29:30; crossing 29:30 is silent (no signal, no SoundBank trigger).
+	ls.test_advance_to(29 * 60 + 29)
+	await steps(3)
+	check("Beat C: not shown before 5:30 (clock=29:29)",
+		_ids_from(["C1", "C2", "S1"]).is_empty(), _snapshot())
+	sig_log.clear()
+	counts_before = sound.trigger_counts.duplicate()
+	ls.test_advance_to(29 * 60 + 31)
+	await steps(3)
+	check("Beat C cross 5:30: LoopState emits no signal",
+		sig_log.is_empty(), sig_log)
+	check("Beat C cross 5:30: SoundBank.trigger_counts unchanged",
+		sound.trigger_counts == counts_before, "before=%s after=%s" % [counts_before, sound.trigger_counts])
+	check("Beat C L1: advay variant C1/C2 shown, S1 not shown (keys_holder=advay)",
+		_ids_from(["C1", "C2", "S1"]) == ["C1", "C2"], _snapshot())
+
+	# Beat C safe variant: loop 2, ask about Selvam before 1:40 -> keys with Mani -> S1 at 5:30.
+	ls.test_setup(2, {"KNOW_SELVAM": true, "KNOW_KEYS": true})
+	await steps(5)
+	check("Rev 5 L2 start: no Beat C captions at 20:00",
+		_ids_from(["C1", "C2", "S1"]).is_empty(), _snapshot())
+	ls.test_advance_to(25 * 60 + 30)
+	check("Rev 5 L2 safe: ask_about_selvam succeeds", ls.ask_about_selvam(), ls.flags)
+	check("Rev 5 L2 safe: keys_holder=manikandan after ask",
+		ls.keys_holder == "manikandan", ls.keys_holder)
+	ls.test_advance_to(29 * 60 + 31)
+	await steps(3)
+	check("Beat C L2 safe: S1 shown, C1/C2 not shown (keys_holder=manikandan)",
+		_ids_from(["C1", "C2", "S1"]) == ["S1"], _snapshot())
+	check("Rev 5 L2 safe: Beat B also fired in this loop (B1, B2, B3 present)",
+		_ids_from(["B1", "B2", "B3"]) == ["B1", "B2", "B3"], _snapshot())

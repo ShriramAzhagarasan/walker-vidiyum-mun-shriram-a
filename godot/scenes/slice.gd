@@ -58,6 +58,13 @@ var _lit_key := Vector2(-1, -1)
 # Rev 4 Beats 1 and 3: once-per-loop guards; no new LoopState signal (it stays silent at midnight).
 var _beat1_shown := false
 var _beat3_shown := false
+# Rev 5 Beats A/B/C: once-per-loop guards. Beat A at 10:30 PM and Beat C at 5:30 AM poll the clock
+# in _process (no new signal); Beat B rides the existing fire_glow signal connected in _ready.
+var _beatA_shown := false
+var _beatB_shown := false
+var _beatC_shown := false
+const BEAT_A_MINUTES := 22 * 60 + 30            ## 10:30 PM: Vastav's plea, Advay's retort
+const BEAT_C_MINUTES := 29 * 60 + 30            ## 5:30 AM: the drive (variant by keys_holder)
 
 func _ready() -> void:
 	hari.camera = rig.camera
@@ -75,6 +82,7 @@ func _ready() -> void:
 	LoopState.clue_saved.connect(_on_clue_saved)
 	LoopState.keys_exchanged.connect(_on_keys_exchanged)
 	LoopState.advay_arrived.connect(_on_advay_arrived)
+	LoopState.fire_glow.connect(_on_fire_glow)                           # Rev 5 Beat B: rides the existing signal
 	LoopState.dawn_crash.connect(_on_dawn_crash)
 	LoopState.safe_dawn.connect(_on_safe_dawn)
 	LoopState.slice_ended.connect(cards.show_end_card.bind(true))
@@ -96,6 +104,14 @@ func _process(delta: float) -> void:
 	if not _beat1_shown and LoopState.flags.get("ADVAY_PLANNED", false):
 		_beat1_shown = true
 		cards.show_caption("midnight_humiliation")
+	# Rev 5 Beat A: 10:30 PM argument, once per loop. Clock is read, never written.
+	if not _beatA_shown and LoopState.clock_minutes >= BEAT_A_MINUTES:
+		_beatA_shown = true
+		cards.show_caption("argument_1030")
+	# Rev 5 Beat C: 5:30 AM drive, once per loop; the variant depends on who holds the keys.
+	if not _beatC_shown and LoopState.clock_minutes >= BEAT_C_MINUTES:
+		_beatC_shown = true
+		cards.show_caption("drive_530_advay" if LoopState.keys_holder == "advay" else "drive_530_safe")
 
 func _nearest_interactable() -> String:
 	var best := ""
@@ -121,6 +137,9 @@ func _on_loop_started(_index: int) -> void:
 	_keys_path.clear()
 	_beat1_shown = false
 	_beat3_shown = false
+	_beatA_shown = false
+	_beatB_shown = false
+	_beatC_shown = false
 	rig.snap()
 
 func _on_dialogue_closed(id: String) -> void:
@@ -145,6 +164,13 @@ func _on_keys_exchanged(from: String, to: String) -> void:
 func _on_advay_arrived(took_keys: bool) -> void:
 	advay.position = ADVAY_AT_CAR
 	cards.show_caption("advay_takes_keys" if took_keys else "advay_refused")
+
+## Rev 5 Beat B: 4:45 AM rockets/fire captions ride the existing fire_glow signal (one per loop).
+func _on_fire_glow() -> void:
+	if _beatB_shown:
+		return
+	_beatB_shown = true
+	cards.show_caption("fire_445")
 
 func _on_dawn_crash() -> void:
 	# visual twins: headlight sweep from the SUV, camera shake, then the white-out

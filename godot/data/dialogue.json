@@ -8,6 +8,7 @@
 		"advay": "Advay",
 		"selvam": "Selvam",
 		"krishna": "Krish",
+		"vastav": "Vastav",
 		"narration": "",
 		"notes": "Notes"
 	},
@@ -326,6 +327,62 @@
 				"speaker": "hari_thought",
 				"text": "Amma call… marupadiyum. Car. Keys. Advay.",
 				"gloss": "Amma's call. Again. … The car. The keys. Advay."
+			}
+		],
+		"argument_1030": [
+			{
+				"id": "A1",
+				"speaker": "vastav",
+				"text": "Advay, please da. Kaalaila ezhu manikku officials varaanga. Oru naal amaidhiya irukkattum.",
+				"gloss": "Advay, please. Officials come at seven. One quiet night, da."
+			},
+			{
+				"id": "A2",
+				"speaker": "advay",
+				"text": "Un appa indha full beach-ae vaangittaaru, nee meenavanga-kitta bayapadriya?",
+				"gloss": "Your dad bought this whole beach and you're scared of fishermen?"
+			}
+		],
+		"fire_445": [
+			{
+				"id": "B1",
+				"speaker": "narration",
+				"text": "(Rockets streak toward the village boats. The drying nets catch fire.)",
+				"gloss": ""
+			},
+			{
+				"id": "B2",
+				"speaker": "krishna",
+				"text": "Dei — valai! Thanni, thanni!",
+				"gloss": "Dei — the nets! Water, water!"
+			},
+			{
+				"id": "B3",
+				"speaker": "narration",
+				"text": "(Krish beats at the flames. His arm is burned.)",
+				"gloss": ""
+			}
+		],
+		"drive_530_advay": [
+			{
+				"id": "C1",
+				"speaker": "advay",
+				"text": "Ukkaaru, Krish. Naan unna hospital-ku kootittu poren.",
+				"gloss": "Get in, Krish. I'm taking you to the hospital."
+			},
+			{
+				"id": "C2",
+				"speaker": "narration",
+				"text": "(Advay has been drinking since ten.)",
+				"gloss": ""
+			}
+		],
+		"drive_530_safe": [
+			{
+				"id": "S1",
+				"speaker": "manikandan",
+				"text": "Thambi, ukkaaru. Naan hospital-ku kootittu poren.",
+				"gloss": "Sit, son. I'll take you to the hospital."
 			}
 		]
 	},

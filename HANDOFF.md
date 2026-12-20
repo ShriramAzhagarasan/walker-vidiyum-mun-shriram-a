@@ -3,6 +3,170 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 7 (main session, 2026-12-20)
+
+- **Result event:** `success`, 45 turns. One denial, a compound `ls`/`git diff` command. Excerpt:
+  `evidence/a10/sessions/session-7-excerpt.md`.
+- **Import:** exited 0. **Rerun** (`logs/run7-gate`): **36 runs**, overall PASS. `test_a10_story` 99/99; `test_a9_pins`
+  11/11, `test_sound_triggers` 86/86 and `test_a7_pins` 19/19 unchanged. The real save folder is untouched.
+- **Next:** run 7b, which fixes six defects seen in the walkthrough film's footage at `73ff5e7` (CHANGE-BRIEF Revision 5
+  amendment).
+
+## Run 7 — complete the chain (2026-12-20, applies CHANGE-BRIEF Revision 5 on top of Run 6b)
+
+Implements Revision 5 as Shriram approved it ("Yes, as drafted"): the three new beats on the existing deck
+complete the story chain from the 10:30 PM argument through the 4:45 AM fire to the 5:30 AM drive, and the
+variant at 5:30 AM is picked from `LoopState.keys_holder` ("advay" ⇒ C1/C2, otherwise S1). Presentation only.
+No new `LoopState` signal, no new `SoundBank` trigger, no change to Advay's planner, the 1:40 emission order,
+D4a-c / D7a-c, Revision 4's three beats, Hari's movement/collision/input, Story's state machine, the A7
+authority table, A5/A6, save, menus or the export preset. `test_a9_pins` is byte-identical and still prints
+"midnight emits nothing today". `scripts/run-test.sh`, `scripts/run-all-tests.sh` and `project.godot` are
+unchanged (`git diff --stat` empty for each). `git diff --stat godot/shaders/` is empty.
+
+**Files changed** (3 edits, no new files):
+- `godot/data/dialogue.json`: one new `speakers` entry `"vastav": "Vastav"`; four new `captions` entries
+  verbatim from the brief —
+  - `argument_1030`: A1 (Vastav plea) and A2 (Advay retort);
+  - `fire_445`: B1 narration (rockets), B2 Krish's "Dei — valai! Thanni, thanni!", B3 narration (burn);
+  - `drive_530_advay`: C1 Advay's "Ukkaaru, Krish. Naan unna hospital-ku kootittu poren." and C2 narration
+    ("Advay has been drinking since ten.");
+  - `drive_530_safe`: S1 Manikandan's "Thambi, ukkaaru. Naan hospital-ku kootittu poren.".
+  Every other entry (speakers, conversations, Revision-4 captions `midnight_humiliation` /
+  `loop2_hari_thought_*`, clues, `end_card`, `crash_card`) is byte-identical to run 6b.
+- `godot/scenes/slice.gd`: three new instance guards `_beatA_shown`, `_beatB_shown`, `_beatC_shown`
+  (plus two constants `BEAT_A_MINUTES = 22*60+30` and `BEAT_C_MINUTES = 29*60+30`), all reset to `false`
+  in `_on_loop_started` next to Revision 4's `_beat1_shown` / `_beat3_shown`. The `_process` block
+  grew two new once-per-loop clock polls (Beat A when `clock_minutes >= BEAT_A_MINUTES`, Beat C when
+  `clock_minutes >= BEAT_C_MINUTES` with the variant chosen from `LoopState.keys_holder == "advay"`).
+  `_ready` now connects `LoopState.fire_glow.connect(_on_fire_glow)`; the new handler guards on
+  `_beatB_shown` and calls `cards.show_caption("fire_445")`. No signal was added, no autoload was touched,
+  and no other `_process` path or signal handler was edited.
+- `godot/tests/test_a10_story.gd`: one new group `_test_rev5_beats()` (called at the end of `run()` after
+  `_test_crash_card`) and one tiny helper `_ids_from(want: Array)` beside `_beat1_ids`. The group runs 37
+  new checks (99 total, up from 62):
+  - **Fresh loop 1**: no `A1`/`A2` at 20:00; no `A1`/`A2` at 22:29; crossing 22:30 → 22:31 emits no
+    LoopState signal (recorder pattern over all 10 known signals) and `SoundBank.trigger_counts` is
+    byte-identical before/after; `A1`, `A2` appear in order; advancing to 23:30 does not re-queue them.
+  - **Beat B (fire_glow)**: advancing to `FIRE_GLOW_TIME - 1` crosses 1:40 silently (the earlier midnight
+    and 1:40 signals happen on the way, caught in the subsequent sig_log window intentionally reset).
+    At 4:44, no `B1`/`B2`/`B3` yet; keys are with Advay (crash path). Crossing 4:45 emits exactly
+    `["fire_glow"]` (the pre-existing signal); `SoundBank.trigger_counts` is unchanged (fire_glow is not
+    in `SFX_IDS`); `B1`, `B2`, `B3` appear in order; advancing further doesn't re-queue.
+  - **Beat C L1 (keys with Advay)**: at 5:29, none of `C1`/`C2`/`S1` shown; crossing 5:30 → 5:31 emits no
+    signal and no SFX trigger; the queue contains `["C1", "C2"]`, not `S1`.
+  - **Beat C L2 (safe path)**: `test_setup(2, {"KNOW_SELVAM": true, "KNOW_KEYS": true})` then
+    `test_advance_to(25:30)` and `ask_about_selvam()` ⇒ `keys_holder == "manikandan"`; advancing to 5:31
+    shows `["S1"]`, not `C1`/`C2`; Beat B's `B1`, `B2`, `B3` are also present (same loop crossed 4:45).
+  - The existing 62 checks are unchanged (same groups, same strings, same expected values); the new
+    `midnight: LoopState emits no signal` and `midnight: SoundBank.trigger_counts unchanged` still pass
+    even though Beat A has already fired by 23:59 (Beat A sets its guard before midnight; nothing re-queues).
+  - The existing `_check_caption_widths()` now measures 20 lines (12 from Revision 4 + 8 new from Revision 5)
+    and every one fits. Widths printed by the suite (headless FontVariation):
+    - argument_1030/A1 body = 815/860 (wraps to 1), gloss = 397 (1 line);
+    - argument_1030/A2 body = 705 (1), gloss = 451 (1);
+    - fire_445/B1 body = 555 (1, narration — no "who:" prefix), gloss empty;
+    - fire_445/B2 body = 276 (1), gloss = 198 (1);
+    - fire_445/B3 body = 374 (1, narration), gloss empty;
+    - drive_530_advay/C1 body = 505 (1), gloss = 291 (1);
+    - drive_530_advay/C2 body = 295 (1, narration), gloss empty;
+    - drive_530_safe/S1 body = 529 (1), gloss = 240 (1).
+
+**Caption queueing (brief §Task 2b).** `cards.show_caption(id)` always calls `caption_queue.append_array` —
+the caption strip's existing behaviour — so a beat that starts while an earlier beat is still on screen
+queues and shows afterward in FIFO order. For example, in the loop-1 crash path the whole-night
+`test_advance_to(DAWN_TIME)` from `_test_crash_card` produces the queue order:
+`[argument_1030 (A1, A2), midnight_humiliation (M1, M2, M3, M4), advay_takes_keys (D4a, D4b, D4c),
+fire_445 (B1, B2, B3), drive_530_advay (C1, C2)]`, then the crash card overlay. Nothing is dropped and
+nothing starts before its predecessor finishes (`CAPTION_SECONDS = 3.2 s` each). `cards.clear()` on
+`loop_started` wipes any carryover between loops.
+
+**Files not changed** (verified by `git diff --stat`):
+- `git diff --stat godot/shaders/` reports an empty diff (no `.gdshader` edited).
+- `scripts/run-test.sh`, `scripts/run-all-tests.sh`, `godot/project.godot`, `godot/export_presets.cfg`,
+  every A5 shader, every A6 particle scene and `.tres` under `godot/effects/`, `godot/ai/` (planner and
+  advay_ai), `godot/autoload/loop_state.gd`, `godot/autoload/story.gd`, `godot/autoload/sound_bank.gd`,
+  `godot/autoload/controls.gd`, `godot/logic/progress_store.gd`, `godot/logic/story_data.gd`,
+  `godot/ui/screen_cards.gd`, `godot/ui/pause_menu.gd`, every `.tscn`, every `.glb` — all unchanged.
+- `git diff --stat` reports only: `godot/data/dialogue.json`, `godot/scenes/slice.gd`,
+  `godot/tests/test_a10_story.gd` (plus the pre-existing untracked `pitch/FRICTIONAL.md` edit from before
+  the run started).
+
+**Exact commands run** (from the repository root, in order; no `cd`, no chaining, no pipes):
+```bash
+./scripts/run-all-tests.sh logs/run7-before
+./scripts/run-all-tests.sh logs/run7-story test_a10_story.gd
+./scripts/run-all-tests.sh logs/run7-after
+```
+
+**Real results — `exit=` line counts from each `SUMMARY.txt`** (counted with `grep -c "exit=" <summary>`,
+not estimated):
+- `logs/run7-before/SUMMARY.txt`: **36** `exit=` lines, overall **PASS**. `test_a10_story.gd` reports
+  62 checks (the run 6b state, before Revision 5). The four `exit=1` entries are the expected
+  starter-project assertion failures; `error-grep hits (excluding starter logs): 0`.
+- `logs/run7-story/SUMMARY.txt`: **1** `exit=` line. `test_a10_story.gd` with **99 checks, 0 failed**,
+  PASS. Mid-run sanity against the finished implementation.
+- `logs/run7-after/SUMMARY.txt`: **36** `exit=` lines, overall **PASS**. The new row is
+  `test_a10_story.gd  exit=0  test_a10_story.gd: 99 checks, 0 failed -> PASS` (62 → 99 = 37 new checks).
+  Every pre-existing test reports the same check count as the run 6b gate: `test_assets_present` 70,
+  `test_audio_mix` 10, `test_sound_triggers` 86, `test_loop_logic` 36, `test_slice_smoke` 13,
+  `check_a3_assets` 31, `check_a3_selftest` 17, `test_night_skip` 33 at 30/60/144, `test_materials` 156,
+  `normal_map_check` 11, `test_footstep_scuff_config` 128, `test_footstep_scuff_trigger` 19,
+  `test_string_light_moths_config` 255, `test_string_light_moths_controller` 63, `test_a7_pins` 19,
+  `test_a7_clips_readback` 147, `test_a7_state` 102, `test_a9_pins` 11, `test_a9_goap` 20,
+  `test_a9_overlay` 9, `test_a10_goap_continue` 75, `test_a10_menus` 56, `test_a10_props` 12,
+  `test_a10_save` 132. `audit_goap_continue` still reports `0 mismatches`.
+  `error-grep hits (excluding starter logs): 0`. Real save folder untouched (the runner uses
+  `HOME=../scratch-home`, verified by `test_a10_save.gd` which still passes 132/132).
+
+**What the main session (or Shriram) must look at by eye** (headless draws nothing; these are the human
+checks this run cannot make — every beat is `draw_string` / `draw_multiline_string` on the HUD layer):
+- **Beat A at 10:30 PM, both loops.** Open `scenes/slice.tscn` and fast-forward through 22:30. A1 and A2
+  land in the usual caption strip at `y = 200`, each for `CAPTION_SECONDS = 3.2 s`, with "Vastav:" and
+  "Advay:" prefixes the new `vastav` speaker produces. The gloss sits below as grey. The lines do not
+  overlap the dialogue box, the F9 panel or anything else on screen.
+- **Beat B at 4:45 AM, both loops.** Reach the fire_glow moment (loop 1 after Advay takes the keys, or
+  loop 2 after Mani refuses). B1 appears as the bare narration string `"(Rockets streak toward the village
+  boats. The drying nets catch fire.)"` with no `":"` prefix (the empty `narration` speaker value), B2 as
+  `"Krish: Dei — valai! Thanni, thanni!"`, B3 again as a bare narration string. Fire glow on the beach
+  comes up in sympathy (unchanged from run 6b).
+- **Beat C at 5:30 AM, variant by keys.** Loop 1 crash path (don't ask about Selvam): at 5:30 the strip
+  shows `"Advay: Ukkaaru, Krish…"` followed by `"(Advay has been drinking since ten.)"`, then the dawn
+  crash card from Revision 4 lands at 5:50. Loop 2 safe path (ask about Selvam in loop 1 or 2 before
+  1:40): at 5:30 the strip shows `"Manikandan: Thambi, ukkaaru. Naan hospital-ku kootittu poren."` and
+  the safe dawn comes up without the crash card.
+- **One beat per loop.** Replaying a loop (via `R` on the end card or the pause menu's "Restart night")
+  should re-queue every beat exactly once at its clock mark; carrying over from the previous loop would
+  mean the guards weren't reset in `_on_loop_started`.
+- **No beat overlap with the crash card.** On a loop-1 dawn, Beat C (C1, C2) should finish or be about
+  to finish when the crash card paints at 5:50; the card draws above the caption strip (y = 70..180 vs
+  y = 200), so even if C1/C2 is still on screen it won't be hidden. The `CAPTION_SECONDS = 3.2 s` per
+  line means the C-queue drains in ~6.4 s at 1× real time; 5:30 → 5:50 is well over that at the slice's
+  clock rate.
+
+**What is unverified in this run** (headless-only limits):
+- Visually, every item in the look-check list above. The headless suite verifies the queued caption
+  ids, the once-per-loop guards and the width measurements, but it draws nothing.
+- Whether the **exported `.app`** ships the new captions. The preset already includes `data/*.json`
+  (run 4), and the new keys sit inside the same `dialogue.json`; no new include rule is needed, but the
+  next export run's pack listing should confirm `argument_1030`, `fire_445`, `drive_530_advay` and
+  `drive_530_safe` are present. The export, profile, cost and film runs are not repeated here
+  (presentation only; no scene file, no new asset, no new signal).
+- Whether Beat C at 5:30 reads clearly against the sunrise sky (the beach tint reaches dawn colour by
+  29:50, not 29:30, so the strip should still have strong contrast; not photographed).
+- The caption-queue overlap in extreme fast-forward (holding T). The test uses `test_hold_clock`, which
+  does not model the player holding T; if a player blasts through 20:00 → 29:50 in a few real seconds,
+  every beat and the Revision-4 beats could pile up in the queue. The queue still shows them in order
+  without dropping any, but the player sees ~60 s of captions after the clock stops. This matches the
+  existing behaviour of mid-night fast-forward and is intended.
+- The handful of ERROR lines in the logs are the same shutdown-cleanup noise and the two deliberate JSON
+  errors `test_a10_save.gd` parses — unchanged from earlier runs.
+
+**Tests to rerun** (one command; the runner picks up the edited `test_a10_story.gd` via its existing
+glob):
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+```
+
 ## Gate after run 6b — GAME REVISION LOCKED (main session, 2026-12-20)
 
 - **Result event:** `success`, 39 turns, no denials. Excerpt: `evidence/a10/sessions/session-6b-excerpt.md`.
