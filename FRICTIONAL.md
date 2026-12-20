@@ -735,3 +735,35 @@ felt renaming from krishna to krish made the character easy to remember"
 *Evidence: the A8 review ("the game lives or dies on the story") led to Revisions 4–5, the story pass (commits
 `7d925d1`, `c6ba9e8` and run 7). The A9 grade feedback (no tryout, no observed column) moved the human checks forward.
 The Krish rename is Revision 4.*
+
+### The five capacities, Shriram's final wording (2026-12-20 ~17:50, placed verbatim; Claude's evidence notes in italics)
+
+**PA – Plausibility Auditing.** When I played the game, I realized that some scenes were mostly dialogue without enough
+action happening on screen. Everything technically worked, but it didn't feel engaging enough, so I decided to address
+that in A10 Revision 6.
+*Evidence: TEST-REPORT A10.13 (his 16:30 and 16:55 playtest messages); CHANGE-BRIEF Revision 6; build run 8
+(staging), commit after `ef4e626`'s parent; `test_a10_staging` 30/30.*
+
+**PF – Problem Formulation.** Before starting the A10 implementation, I decided that saving loop progress, adding
+menus, and producing a macOS export were the main priorities. I also wanted to check what happens when a player
+continues from a saved game instead of only testing a fresh start. (93e6a8d)
+*Evidence: CHANGE-BRIEF §1 decisions 1–4, committed at `93e6a8d` before build run 1. The audit
+`audit_goap_continue.gd` found 0 mismatches across (b)–(e). The gates found the dropped note (Revision 2) and the Esc
+bugs.*
+
+**TO – Tool Orchestration.** I approved the order of persistence first, then menus, the GOAP audit, and finally export.
+Each agent run used HANDOFF.md to understand what was already completed and what needed to happen next.
+*Evidence: CHANGE-BRIEF Part H (approved 2026-12-19); `prompts/a10/run-*.txt`; HANDOFF.md gate notes after every run;
+session excerpts in `evidence/a10/sessions/`.*
+
+**IJ – Interpretive Judgment.** The A8 feedback that the game lives or dies on its story stayed with me. I wanted
+Advay's humiliation and the consequences of his choices to be more visible, because tests can confirm the events
+happen but cannot tell whether players actually feel their importance. (A10 Revisions 4–5)
+*Evidence: Revisions 4–5 (`7d925d1`, run 6 at `c6ba9e8`, run 7); `test_a10_story` 99/99; stills in
+`evidence/a10/look-run6*`.*
+
+**EI – Executive Integration.** From A2 onward, I kept building on the same deck and two-loop story rather than
+creating separate demonstrations for each assignment. I wanted the shaders, particles, animations, GOAP, and menus to
+contribute to one connected game instead of feeling like unrelated features.
+*Evidence: tags `a2`–`a9` all build `slice.tscn`. README "What the game does" lists every layer in the one build;
+the clean-clone rehearsal passed 37/37 runs.*
