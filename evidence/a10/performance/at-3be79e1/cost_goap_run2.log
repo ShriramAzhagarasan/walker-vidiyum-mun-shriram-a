@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28689040847> Story:<Node#29494347225> SoundBank:<Node#29846668763>
+A real game, worst decision step (loop 2, midnight+1:40 in one step), 1 agent: mean 0.1162 ms  max 0.1960 ms
+[PASS] A real worst decision step within 0.5 ms per agent (max)   196.0 us
+B 4 agents deciding in one frame: total mean 0.4232 ms  max 0.4450 ms; per agent mean 0.1058 ms  max 0.1113 ms
+[PASS] B 4 agents within 2 ms combined (max)   445.0 us
+[PASS] B per agent within 0.5 ms (max/4)   111.2 us
+C F9 overlay text rebuild per frame: mean 0.0031 ms  max 0.0040 ms
+Frame budget at 60 fps: 16.667 ms; AI budget 2 ms (12%). Machine: Apple M1 Pro, macOS
+[PASS] test script ran to completion   true
+
+cost_goap.gd: 5 checks, 0 failed -> PASS
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

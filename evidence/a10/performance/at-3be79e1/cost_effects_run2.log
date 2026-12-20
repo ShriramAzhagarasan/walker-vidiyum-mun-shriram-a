@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28437382603> Story:<Node#29242688984> SoundBank:<Node#29595010522>
+[PASS] Effect A heavy: 4 scuffs instanced before sampling   4
+[PASS] Effect B heavy: all 3 emitters emitting before sampling   3 of 3 emitting
+
+=== cost_effects results (per-frame CPU time, Time.get_ticks_usec) ===
+[COST] 1 empty                     n=300  mean=     5.3 us  sd=     0.5 us  min=5 us  max=7 us
+[COST] 2 slice, both effects off   n=300  mean=    31.2 us  sd=     2.1 us  min=29 us  max=36 us
+[COST] 3 Effect A, 4 scuffs alive  n=300  mean=    40.1 us  sd=     4.2 us  min=31 us  max=96 us
+[COST] 4 Effect B, 3 emitters on   n=300  mean=    30.5 us  sd=     0.6 us  min=30 us  max=34 us
+
+[COST] OK    empty vs slice-off: means 5.3 us vs 31.2 us differ by 25.9 us (noise 2.1 us).
+[COST] OK    slice-off vs A 4 bursts: means 31.2 us vs 40.1 us differ by 8.9 us (noise 4.2 us).
+[COST] WARN  slice-off vs B 3 emitters: means 31.2 us vs 30.5 us differ by 0.7 us, within one standard deviation (2.1 us). Either the effect has no measurable CPU price here, or this script is measuring itself.
+[COST] OK    A 4 bursts vs B 3 emitters: means 40.1 us vs 30.5 us differ by 9.6 us (noise 4.2 us).
+
+[PASS] cost_effects produced four cases   empty=300 baseline=300 A=300 B=300 samples
+[PASS] test script ran to completion   true
+
+cost_effects.gd: 5 checks, 0 failed -> PASS
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

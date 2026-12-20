@@ -6,6 +6,67 @@ its log. Nothing is estimated; where a measurement failed or can't be read, this
 **Machine:** Apple M1 Pro, macOS (Darwin 25.6.0). **Engine:** Godot 4.7.2.stable.official.ed1daf0bf. **Renderer:**
 Forward+ on Metal 4.0, device "Apple M1 Pro (Apple7)", as printed by the profile and by the exported app.
 
+**Final revision.** The numbers below were measured at the final game revision **`647055e`** on 2026-12-20, ~12:40–12:55,
+with nothing else running. The measurements at `3be79e1` (2026-12-19), before the SUV model and the story captions,
+follow in sections 1–4 and are kept as history. The earlier cost logs are in `evidence/a10/performance/at-3be79e1/`.
+
+## 0. Final revision `647055e`
+
+**Whole-night profile** (windowed, 1280×720, vsync on at the 120 Hz display; scripted input, not a playtest;
+`evidence/a10/performance/profile_level.{log,csv}`):
+
+| Phase | Frames | Frame time mean | p50 | p95 | p99 | max | Draw calls mean / max | Video memory |
+|---|---|---|---|---|---|---|---|---|
+| 8 PM – midnight | 8,710 | 8.38 ms | 8.27 | 11.74 | 13.49 | 20.92 | 165 / 206 | 220.4 MB |
+| midnight – 1:40 AM | 3,598 | 8.41 ms | 8.28 | 11.84 | 13.25 | **125.06** | 161 / 206 | 220.5 MB |
+| 1:40 AM – dawn (F9 on) | 9,025 | 8.38 ms | 8.25 | 11.72 | 13.41 | 23.18 | 170 / 238 | 221.6 MB |
+| **Whole night** | **21,333** | **8.38 ms** | 8.26 | 11.75 | **13.43** | 125.06 | 166 / 238 | 220.9 MB |
+
+**Against `3be79e1`:**
+- **p99 frame time** rose from 12.11 ms to 13.43 ms.
+- **Mean draw calls** rose from 108 to 166. That's most likely the A3 SUV model's meshes replacing one flat card. We
+  inferred this from what changed; we didn't measure it per node.
+- **One 125 ms frame** falls between midnight and 1:40. That window is where the first story captions draw, including
+  the first Tamil glyphs. It's a single frame in 21,333, so it looks like a one-time hitch; the cause isn't measured.
+- **Still not captured:** GPU time (0.000 throughout) and a trustworthy `TIME_PROCESS`, as in section 1.
+
+**A6 particle cost** (`cost_effects.gd`, 3 runs, µs per frame; `cost_effects_run1-3.log`):
+
+| Case | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Empty | 6.1 | 5.8 | 5.2 |
+| Slice, both effects off | 32.1 | 32.1 | 30.7 |
+| Effect A, 4 bursts | 41.5 | 41.7 | 41.5 |
+| Effect B, 3 emitters | 31.7 | 31.6 | 31.8 |
+
+Effect A adds +9.4, +9.6 and +10.8 µs over off, about 0.01 ms against its 0.15 ms budget. Effect B is still
+indistinguishable from off headless, by construction.
+
+**A9 AI cost** (`cost_goap.gd`, 3 runs; `cost_goap_run1-3.log`):
+
+| Measure | Run 1 | Run 2 | Run 3 | Budget |
+|---|---|---|---|---|
+| Worst decision step, mean / max | 0.123 / 0.211 ms | 0.123 / 0.253 ms | 0.117 / 0.170 ms | 0.5 ms per agent |
+| 4 agents, total max | 0.623 ms | 0.548 ms | 0.504 ms | 2 ms |
+| F9 rebuild, mean | 0.003 ms | 0.003 ms | 0.003 ms | (debug) |
+
+All three runs at the final revision kept the worst step under 0.5 ms. Across all nine runs on record (six at
+`3be79e1`, three here), the worst step went over 0.5 ms in **2 of 9**, both at `3be79e1` (section 3). So the tail is
+real, and is reported, not averaged away.
+
+**Final budget verdict:**
+
+| Item | Budget | Final revision | Verdict |
+|---|---|---|---|
+| Whole level, 60 fps | 16.7 ms | p99 13.4 ms; max 125 ms (1 frame) | met at p99; missed by one frame |
+| A6 Effect A | 0.15 ms | about 0.010 ms | met |
+| A9, per agent | 0.5 ms | mean 0.12 ms; max under 0.5 ms in 3 of 3 here (2 of 9 over overall) | met on average; the tail is reported |
+| A9, 4 agents | 2 ms | max 0.50–0.62 ms | met |
+
+---
+
+*History: measured at `3be79e1`, before the SUV model and the story captions.*
+
 ## 1. Whole-level profile (the A8 pitch's "will exist" item)
 
 `godot --path godot --script res://tools/profile_level.gd -- 0 <csv>`, run **windowed**, so the GPU renders. Logs:
