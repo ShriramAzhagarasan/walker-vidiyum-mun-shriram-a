@@ -18,3 +18,7 @@ compile-stage gate still runs (paperwork, beat lint, shape gate, approvals, no s
 decode, final-frame QC, receipt).
 
 **Human approval:** pending (Shriram). The main session should confirm or reject before publishing.
+
+
+## Human approval
+**Approved by Shriram on 2026-12-20, ~17:30** (asked "GATE T overrides on both films … yes / no"; answered "yes"). This approval covers the reasons above, which are the game's own HUD/caption text and night pixels inside real captures and the verbatim evidence images. It is renewed for the re-rendered final cut only if that cut flags the same kinds of region.

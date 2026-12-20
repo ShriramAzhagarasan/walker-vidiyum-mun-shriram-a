@@ -495,3 +495,9 @@ system. They're short conversations, not quests.
 - **Unchanged:** no new sound or mechanic; every existing test and expected value.
 
 **Fallback.** If not gated by 19:45, the submission uses the last gated revision.
+
+**Shriram's approvals, 2026-12-20 ~17:30** (asked four yes/no questions; he answered "yes, yes, yes, yes"):
+1. the GATE T overrides on both films;
+2. the licence: MIT for code and CC BY 4.0 for writing;
+3. Revisions 2–7;
+4. tagging `a10` and pushing tonight, once everything is placed and checked.

@@ -242,3 +242,5 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
     `9e7cad889b456dc060ac50e7683a5aec3dcb0f00bce6159921ede3279947b46a`. It reuses the walkthrough's captures by hash.
   - **The text-size gate (GATE T) override** in each reel's `_qc/GATE-T-OVERRIDE.md` is pending Shriram's approval.
   - Both agents also reported defects in the game footage at `73ff5e7` that no test caught; run 7b fixed them.
+- **Approvals (2026-12-20):** Shriram approved the GATE T overrides on both films, the licence (MIT for code, CC BY 4.0
+  for writing) and Revisions 2–7, and gave his OK to tag `a10`.
