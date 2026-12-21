@@ -1,56 +1,22 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 [PASS] autoloads present   LoopState:<Node#28437382603> Story:<Node#29242688984> SoundBank:<Node#29595010522>
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
-         [2] _measure_slice_both_off (res://tests/cost_effects.gd:74)
-         [3] run (res://tests/cost_effects.gd:45)
-         [4] _measure_empty (res://tests/cost_effects.gd:70)
-         [5] _sample (res://tests/cost_effects.gd:176)
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
-         [2] _measure_effect_a_heavy (res://tests/cost_effects.gd:83)
-         [3] run (res://tests/cost_effects.gd:46)
-         [4] _measure_slice_both_off (res://tests/cost_effects.gd:79)
-         [5] steps (res://tests/harness.gd:45)
 [PASS] Effect A heavy: 4 scuffs instanced before sampling   4
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
-         [2] _measure_effect_b_heavy (res://tests/cost_effects.gd:105)
-         [3] run (res://tests/cost_effects.gd:47)
-         [4] _measure_effect_a_heavy (res://tests/cost_effects.gd:101)
-         [5] steps (res://tests/harness.gd:45)
 [PASS] Effect B heavy: all 3 emitters emitting before sampling   3 of 3 emitting
 
 === cost_effects results (per-frame CPU time, Time.get_ticks_usec) ===
-[COST] 1 empty                     n=300  mean=     5.8 us  sd=     2.9 us  min=5 us  max=51 us
-[COST] 2 slice, both effects off   n=300  mean=    32.1 us  sd=     9.3 us  min=29 us  max=170 us
-[COST] 3 Effect A, 4 scuffs alive  n=300  mean=    41.7 us  sd=     8.2 us  min=32 us  max=117 us
-[COST] 4 Effect B, 3 emitters on   n=300  mean=    31.6 us  sd=    10.0 us  min=30 us  max=196 us
+[COST] 1 empty                     n=300  mean=     5.4 us  sd=     0.5 us  min=5 us  max=8 us
+[COST] 2 slice, both effects off   n=300  mean=    42.8 us  sd=     7.1 us  min=35 us  max=137 us
+[COST] 3 Effect A, 4 scuffs alive  n=300  mean=    48.9 us  sd=     5.4 us  min=38 us  max=114 us
+[COST] 4 Effect B, 3 emitters on   n=300  mean=    38.4 us  sd=     1.9 us  min=37 us  max=46 us
 
-[COST] OK    empty vs slice-off: means 5.8 us vs 32.1 us differ by 26.3 us (noise 9.3 us).
-[COST] OK    slice-off vs A 4 bursts: means 32.1 us vs 41.7 us differ by 9.6 us (noise 9.3 us).
-[COST] WARN  slice-off vs B 3 emitters: means 32.1 us vs 31.6 us differ by 0.5 us, within one standard deviation (10.0 us). Either the effect has no measurable CPU price here, or this script is measuring itself.
-[COST] OK    A 4 bursts vs B 3 emitters: means 41.7 us vs 31.6 us differ by 10.2 us (noise 10.0 us).
+[COST] OK    empty vs slice-off: means 5.4 us vs 42.8 us differ by 37.4 us (noise 7.1 us).
+[COST] WARN  slice-off vs A 4 bursts: means 42.8 us vs 48.9 us differ by 6.1 us, within one standard deviation (7.1 us). Either the effect has no measurable CPU price here, or this script is measuring itself.
+[COST] WARN  slice-off vs B 3 emitters: means 42.8 us vs 38.4 us differ by 4.4 us, within one standard deviation (7.1 us). Either the effect has no measurable CPU price here, or this script is measuring itself.
+[COST] OK    A 4 bursts vs B 3 emitters: means 48.9 us vs 38.4 us differ by 10.5 us (noise 5.4 us).
 
 [PASS] cost_effects produced four cases   empty=300 baseline=300 A=300 B=300 samples
 [PASS] test script ran to completion   true
 
 cost_effects.gd: 5 checks, 0 failed -> PASS
-WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 6 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
 ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

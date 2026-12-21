@@ -1,45 +1,38 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M1 Pro (Apple7)
 
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
-         [2] _run (res://tools/profile_level.gd:32)
 PROFILE: macOS | Apple M1 Pro | Apple M1 Pro (Apple7) | 4.0
 PROFILE: renderer=forward_plus  window=(1280, 720)  vsync=1  Godot 4.7.2-stable (official)
-PROFILE: 21333 frames recorded; CSV /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/evidence/a10/performance/profile_level.csv
-PROFILE: --- 8 PM - midnight: 8710 frames ---
-PROFILE:   frame_ms    mean     8.375  p50     8.265  p95    11.736  p99    13.492  max    20.922
-PROFILE:   process_ms  mean    14.221  p50    13.446  p95    17.462  p99    20.503  max    54.793
-PROFILE:   physics_ms  mean     4.200  p50     1.456  p95     3.289  p99     4.487  max   341.139
+PROFILE: 20527 frames recorded; CSV /Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/evidence/a10/performance/profile_level.csv
+PROFILE: --- 8 PM - midnight: 8744 frames ---
+PROFILE:   frame_ms    mean     8.341  p50     8.377  p95    10.685  p99    11.770  max    19.611
+PROFILE:   process_ms  mean    12.855  p50    11.501  p95    17.488  p99    70.050  max    70.050
+PROFILE:   physics_ms  mean     2.347  p50     1.338  p95     2.445  p99     6.297  max   408.197
 PROFILE:   gpu_ms      mean     0.000  p50     0.000  p95     0.000  p99     0.000  max     0.000
-PROFILE:   draw_calls  mean   164.523  p50   165.000  p95   200.000  p99   203.000  max   206.000
-PROFILE:   primitives  mean 21247.087  p50 21464.000  p95 29634.000  p99 29966.000  max 30220.000
-PROFILE:   vram_mb     mean   220.438  p50   220.438  p95   220.438  p99   220.438  max   221.125
-PROFILE: --- midnight - 1:40 AM: 3598 frames ---
-PROFILE:   frame_ms    mean     8.409  p50     8.275  p95    11.840  p99    13.246  max   125.061
-PROFILE:   process_ms  mean    17.267  p50    13.146  p95    18.947  p99   124.554  max   124.554
-PROFILE:   physics_ms  mean     1.235  p50     1.132  p95     2.564  p99     3.383  max     3.383
+PROFILE:   draw_calls  mean   167.322  p50   166.000  p95   204.000  p99   207.000  max   211.000
+PROFILE:   primitives  mean 21317.459  p50 21718.000  p95 29654.000  p99 29986.000  max 30240.000
+PROFILE:   vram_mb     mean   224.703  p50   224.703  p95   224.703  p99   224.703  max   225.391
+PROFILE: --- midnight - 1:40 AM: 3563 frames ---
+PROFILE:   frame_ms    mean     8.491  p50     8.427  p95    10.266  p99    12.015  max    63.421
+PROFILE:   process_ms  mean    13.535  p50    11.559  p95    20.991  p99    56.421  max    56.421
+PROFILE:   physics_ms  mean     1.130  p50     0.676  p95     3.543  p99     4.352  max     4.352
 PROFILE:   gpu_ms      mean     0.000  p50     0.000  p95     0.000  p99     0.000  max     0.000
-PROFILE:   draw_calls  mean   161.223  p50   158.000  p95   198.000  p99   203.000  max   206.000
-PROFILE:   primitives  mean 23847.765  p50 23740.000  p95 29726.000  p99 30106.000  max 30346.000
-PROFILE:   vram_mb     mean   220.472  p50   220.438  p95   220.609  p99   220.609  max   221.297
-PROFILE: --- 1:40 AM - dawn (F9 overlay on): 9025 frames ---
-PROFILE:   frame_ms    mean     8.380  p50     8.251  p95    11.717  p99    13.414  max    23.179
-PROFILE:   process_ms  mean    13.935  p50    13.385  p95    18.669  p99    22.717  max    22.717
-PROFILE:   physics_ms  mean     1.276  p50     0.924  p95     3.044  p99     4.873  max     4.873
+PROFILE:   draw_calls  mean   164.592  p50   160.000  p95   203.000  p99   207.000  max   210.000
+PROFILE:   primitives  mean 23891.308  p50 23756.000  p95 29746.000  p99 30126.000  max 30366.000
+PROFILE:   vram_mb     mean   418.447  p50   548.016  p95   548.188  p99   548.188  max   548.875
+PROFILE: --- 1:40 AM - dawn (F9 overlay on): 8220 frames ---
+PROFILE:   frame_ms    mean     9.202  p50     8.985  p95    11.328  p99    12.631  max    75.313
+PROFILE:   process_ms  mean    12.079  p50    11.774  p95    13.489  p99    21.658  max    21.658
+PROFILE:   physics_ms  mean     2.250  p50     0.607  p95     6.662  p99    13.181  max    13.181
 PROFILE:   gpu_ms      mean     0.000  p50     0.000  p95     0.000  p99     0.000  max     0.000
-PROFILE:   draw_calls  mean   169.587  p50   169.000  p95   211.000  p99   234.000  max   238.000
-PROFILE:   primitives  mean 24570.192  p50 24174.000  p95 30044.000  p99 30370.000  max 31452.000
-PROFILE:   vram_mb     mean   221.610  p50   221.609  p95   221.609  p99   221.609  max   222.469
-PROFILE: --- whole night: 21333 frames ---
-PROFILE:   frame_ms    mean     8.383  p50     8.261  p95    11.749  p99    13.431  max   125.061
-PROFILE:   process_ms  mean    14.614  p50    13.363  p95    18.594  p99    22.717  max   124.554
-PROFILE:   physics_ms  mean     2.463  p50     1.135  p95     3.044  p99     4.487  max   341.139
+PROFILE:   draw_calls  mean   150.830  p50   152.000  p95   210.000  p99   239.000  max   244.000
+PROFILE:   primitives  mean 10332.097  p50  5170.000  p95 29584.000  p99 30340.000  max 31460.000
+PROFILE:   vram_mb     mean   554.800  p50   554.812  p95   554.812  p99   554.812  max   556.016
+PROFILE: --- whole night: 20527 frames ---
+PROFILE:   frame_ms    mean     8.712  p50     8.660  p95    10.929  p99    12.243  max    75.313
+PROFILE:   process_ms  mean    12.662  p50    11.663  p95    16.735  p99    56.421  max    70.050
+PROFILE:   physics_ms  mean     2.097  p50     1.091  p95     6.236  p99     7.753  max   408.197
 PROFILE:   gpu_ms      mean     0.000  p50     0.000  p95     0.000  p99     0.000  max     0.000
-PROFILE:   draw_calls  mean   166.109  p50   165.000  p95   204.000  p99   217.000  max   238.000
-PROFILE:   primitives  mean 23091.565  p50 23766.000  p95 29862.000  p99 30224.000  max 31452.000
-PROFILE:   vram_mb     mean   220.939  p50   220.438  p95   221.609  p99   221.609  max   222.469
+PROFILE:   draw_calls  mean   160.244  p50   158.000  p95   205.000  p99   222.000  max   244.000
+PROFILE:   primitives  mean 17365.150  p50 19986.000  p95 29654.000  p99 30046.000  max 31460.000
+PROFILE:   vram_mb     mean   390.519  p50   548.016  p95   554.812  p99   554.812  max   556.016
