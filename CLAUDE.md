@@ -50,6 +50,10 @@ scripts/run-test.sh test_a9_pins.gd 60                        # A9 pins: Advay's
 scripts/run-test.sh test_a9_goap.gd 60                        # A9 rules R1-R5 (CHANGE-BRIEF D.3)
 scripts/run-test.sh test_a9_overlay.gd 60                     # A9 F9 debug view in the slice
 scripts/run-test.sh cost_goap.gd 60                           # A9 cost vs D.4 budget; run 3x in fresh processes
+# A10: run everything (HOME redirected to ../scratch-home; writes SUMMARY.txt; exits 1 on any failure)
+./scripts/run-all-tests.sh logs/<name>                         # or one test: ./scripts/run-all-tests.sh logs/<name> <test.gd>
+#   A10 suites it includes: test_a10_save, test_a10_menus, test_a10_goap_continue, test_a10_props, test_a10_story,
+#   test_a10_layout, test_a10_staging, test_a10_guests, test_a10_caption_staleness, audit_goap_continue
 # A9 teaching projects: every check must PASS on the solution and FAIL ON AN ASSERTION on the starter
 for c in check_e1_planner check_e2_action check_e3_replan check_e4_overlay; do
   GODOT_PROJECT=teach/solution scripts/run-test.sh $c.gd 60

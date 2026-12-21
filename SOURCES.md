@@ -248,3 +248,44 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
   ChatGPT's help (Shriram, 2026-12-20: "yes chatgpt helped me with the wording"). His first, unassisted PA and IJ notes
   are kept above them in FRICTIONAL.md.
 - **The A10 reflection (FRICTIONAL.md, 2026-12-20):** written by Shriram without ChatGPT (asked whether ChatGPT helped with the wording, he answered "not at all").
+
+### A10 labour-separation disclosure (syllabus): who did what, the stage reached, the five capacities
+
+**Stage reached.** We read "stage" as the Walker cycle the assignment names (Game brief → Build → Playtest → Inspect →
+Revise → Export); the syllabus's own stage names aren't in this repo. **We reached Export:** export-ready on this
+machine, not verified on another Mac (README "Assignment 10"; `evidence/a10/export/`). Every earlier stage has its own
+record:
+- **brief:** CHANGE-BRIEF, `93e6a8d`;
+- **build:** HANDOFF runs 1–9c;
+- **playtest:** TEST-REPORT A10.13;
+- **inspect and revise:** Revisions 2–7 and their amendments.
+
+| Area | Shriram (human) | Claude (AI) | Generative models |
+|---|---|---|---|
+| Scope and decisions | §1 decisions; Parts A, D, E, F, G (wording with ChatGPT's help); approved B, C, H; "SUV only"; Revisions 4–7; declined an AI video as gameplay; chose to roadmap the full house | §0 facts; drafted B, C, H and the revision texts; laid out the options | — |
+| Story lines (Revisions 4, 5, 7) | Approved every line; renamed Krish | Drafted the English from the story bible; rough Tamil at Shriram's request | — |
+| Code and tests | — | About 20 scoped `claude -p` build runs, gated by the main session (HANDOFF) | — |
+| Playtesting and judgement | Played the game; his observations drove Revision 6 and roadmap rows F87, F93–F95 | Look-check stills and probes (`evidence/a10/look-*`); film agents' footage | — |
+| Guest portraits | Approved the guests and lines | Prompts with A2's recipe; picked the seeds; cutouts | FLUX.2 [klein] 4B (Apache 2.0), via mflux; rembg isnet-anime |
+| Concept art | Chose "Stage + concept art" | Prompts; picked the seeds; labelled not-in-game | FLUX.2 [klein] 4B |
+| Docs | Reflection (his own, without ChatGPT); five capacities (wording with ChatGPT's help); approvals | GDD, PERFORMANCE, README, TEST-REPORT, SUBMISSION, HANDOFF; AI-recorded FRICTIONAL entries | — |
+| Films | Approved the GATE T overrides; uploads | Two Brutalist film agents (capture, narration, render, gates) | Kokoro `am_onyx` (narration) |
+
+**The five Supervisory Capacities:** Shriram's own moments, with evidence, are in FRICTIONAL.md, "The five
+capacities, Shriram's final wording". In brief:
+- **PA:** the scenes were only dialogue; Revision 6.
+- **PF:** the A10 brief's priorities and the continue-from-save audit (`93e6a8d`).
+- **TO:** persistence → menus → audit → export, each run starting from HANDOFF.md.
+- **IJ:** the A8 review led to Revisions 4–5, and he renamed Krish.
+- **EI:** one deck and two loops, carried from A2 to A10.
+
+### A10 generated assets
+| File | Asset id(s) | Model, seed | Use | Licence |
+|---|---|---|---|---|
+| `godot/assets/art/npc/nila.png` | NPC-NILA s501 | FLUX.2 [klein] 4B; rembg isnet-anime cutout | guest Nila, in game | Apache 2.0 (model) |
+| `godot/assets/art/npc/kk.png` | NPC-KK s512 | same | guest KK, in game | Apache 2.0 |
+| `godot/assets/art/npc/lakshmi.png` | NPC-LAKSHMI s521 | same | guest Lakshmi aunty, in game | Apache 2.0 |
+| `godot/assets/art/npc/disha.png` | NPC-DISHA s532 | same | guest Disha, in game | Apache 2.0 |
+| `design/concept/a10-concept-*.png` (3 files) | CONCEPT-A10-FENCE-FIGHT s22, NETS-FIRE s21, HALL-PARTY s22 | FLUX.2 [klein] 4B | GDD §19 roadmap and the GDD film; **not in the game** | Apache 2.0 |
+
+Prompts, seeds and commands for every image are in `gen/log.jsonl`; cutout steps are in `gen/edit_log.jsonl`.
