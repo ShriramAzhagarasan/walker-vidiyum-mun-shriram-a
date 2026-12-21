@@ -438,6 +438,7 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F86 | A first floor with locked rooms | FULL | proposed | §19 | which rooms unlock, and with what, is human decision pending |
 | F87 | A path from the pool down to a walkable beach, where the fishermen fight with Advay happens | FULL | proposed | §19; bible §7 midnight | the beach is a painted backdrop today |
 | F88 | 10–15 party guests Hari can talk to | FULL | proposed | §19; bible §5 cast (Nila, KK, Lakshmi aunty, Disha and others) | each needs art and dialogue written by Shriram |
+| F88a | Four party guests Hari can talk to: Nila, KK, Lakshmi aunty, Disha (bible §5), placed on the deck | CORE | tested | Revision 7; `slice.gd`, `story.gd`; `test_a10_guests` 100/100 (run 9 gate); `evidence/a10/look-run9/` | one-sided lines (F94); 6–11 more guests are still F88 |
 | F89 | An open bar: pick a drink and drink it | FULL | proposed | §19 | |
 | F90 | Drinking blurs Hari's vision and makes him buzzed, more with each drink | FULL | proposed | §19 | needs a screen shader, which only Shriram writes (CLAUDE.md ownership) |
 | F91 | A DJ who plays music; the player picks from 5 songs | FULL | proposed | §19 | 5 tracks with licences; the A2 mix and ducking rules apply |
@@ -446,15 +447,15 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F94 | Hari replies to the party guests: two-sided conversations | FULL | proposed | Shriram's final playtest (A10.13) | Revision 7's guest lines are one-sided |
 | F95 | The safe-dawn end card ("…but someone is missing") tells the player who is missing (Muthu) and points to the next loop | FULL | proposed | Shriram's final playtest (A10.13): he read the card as an alert | the card has existed since `6d1530a` |
 
-**Label counts (95 features, recounted from the rows on 2026-12-20):** proposed 36 · implemented 9 · tested 46 · human decision pending 4. Human checks that
+**Label counts (96 features, recounted from the rows on 2026-12-20):** proposed 36 · implemented 9 · tested 47 · human decision pending 4. Human checks that
 sit inside tested rows (H3, H6, H9, H13 and PX3) are listed in §18.
 
 ## 15. Scope and out of scope
 
-**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **57 / 95 = 60 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope is unchanged at 57), above the
+**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **58 / 96 = 60 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope is unchanged at 57), above the
 40 % warning line. This is a visible warning, not proof of bad design:
 - The denominator counts only features the bible or a brief names; no optional feature was added to dilute it.
-- 53 of the 57 CORE rows are implemented or tested (44 tested). The other four are human checks (F61, F74, F78,
+- 54 of the 58 CORE rows are implemented or tested (45 tested). The other four are human checks (F61, F74, F78,
   F79). Among the implemented ones, F82 (an A10 fresh-clone run) is the
   cheapest to turn into a test.
 - **Effort uncertainty:** the FULL rows (35 of 92, including the roadmap rows F84–F92) are the bible's whole game; bible §13 calls "rigged, animated 3D
