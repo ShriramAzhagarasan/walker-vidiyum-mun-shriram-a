@@ -247,3 +247,4 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
 - **The five Supervisory Capacities (FRICTIONAL.md, final wording):** Shriram's moments and judgements, worded with
   ChatGPT's help (Shriram, 2026-12-20: "yes chatgpt helped me with the wording"). His first, unassisted PA and IJ notes
   are kept above them in FRICTIONAL.md.
+- **The A10 reflection (FRICTIONAL.md, 2026-12-20):** written by Shriram without ChatGPT (asked whether ChatGPT helped with the wording, he answered "not at all").
