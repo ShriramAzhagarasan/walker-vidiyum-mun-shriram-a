@@ -29,3 +29,4 @@ file '/Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualen
 file '/Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough/clips/B28.mp4'
 file '/Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough/clips/B29.mp4'
 file '/Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough/clips/B30.mp4'
+file '/Users/shriramalagarasan/Desktop/NortheasternUniversity/Fall2026/virtualenvironments/walker-vidiyum-mun-shriram-a/youtube/claude-liam-vidiyum-mun-a10-walkthrough/clips/B31.mp4'

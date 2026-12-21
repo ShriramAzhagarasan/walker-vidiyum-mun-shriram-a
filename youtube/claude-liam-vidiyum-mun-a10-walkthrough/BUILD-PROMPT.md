@@ -7,8 +7,8 @@ Paths: `R=…/walker-vidiyum-mun-shriram-a`, `REEL=$R/youtube/claude-liam-vidiyu
 Every Godot run: `HOME=…/virtualenvironments/scratch-home-film` (the scripts set it).
 
 ```text
-0. Read CAPTURE.md. Confirm git -C $R status --porcelain godot is empty at 647055e (final game revision).
-   Evidence images: python3 tools/make_evidence_images.py logs/run7b-gate (needs capture/export-title.avi still).
+0. Read CAPTURE.md. Confirm git -C $R status --porcelain godot is empty at 797cd84 (final game revision).
+   Evidence images: python3 tools/make_evidence_images.py logs/run9c-gate (needs capture/export-title.avi still).
 1. Dry-run each route headless (6 s each):
    HOME=<scratch> godot --headless --path $REEL/capture-project --script res://capture_driver.gd --fixed-fps 30 -- take=dry-A route=A
    (prepare the copy first: sh $REEL/tools/prepare_capture_copy.sh; routes B, C, D need the save the previous one left)
@@ -19,7 +19,7 @@ Every Godot run: `HOME=…/virtualenvironments/scratch-home-film` (the scripts s
 6. python3 runtime/scripts/remotion_scenes.py $REEL --only <each GRAPHIC beat> --force   (sequential)
 7. python3 $REEL/tools/write_docs.py ; ./art godot-waikthrough --check $REEL
 8. ./art final $REEL --height 2160 --fps 30 --out $REEL/exports/landscape
-   GATE T flagged only game footage / verbatim log images (see _qc/GATE-T-OVERRIDE.md, PENDING human approval), so
+   GATE T flagged only game footage / verbatim log images (see _qc/GATE-T-OVERRIDE.md; approved by Shriram 2026-12-20 17:30), so
    the master was compiled with the command art final runs after GATE T:
    python3 runtime/scripts/compile.py $REEL --height 2160 --fps 30 --out $REEL/exports/landscape
 9. Gates (as the A9 film): cd $B/runtime/scripts; M=$REEL/exports/landscape/claude-liam-vidiyum-mun-a10-walkthrough.mp4

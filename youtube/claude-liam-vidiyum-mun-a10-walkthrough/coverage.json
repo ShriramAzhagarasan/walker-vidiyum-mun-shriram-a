@@ -2,34 +2,34 @@
  "schema_version": 1,
  "game": {
   "name": "walker-vidiyum-mun-shriram-a",
-  "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a"
+  "build_id": "9808a24726fc98e71519b3e908e4f0092003c2222e29ddec118f8d0b0b4c4b84"
  },
  "captures": {
   "run-A": {
    "path": "capture/run-A.mp4",
-   "sha256": "a3d4bdd0ee8dd6c85bb9829517bd4dc168cf0d7723ce0ec9fc9f9fc432abf697",
-   "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a",
+   "sha256": "a23de48d4cfd2e2b2878856838551b4d72699083085acde7fedcfa3c19b90e7e",
+   "build_id": "9808a24726fc98e71519b3e908e4f0092003c2222e29ddec118f8d0b0b4c4b84",
    "method": "scripted-input",
    "input_log": "capture/run-A-inputs.jsonl"
   },
   "run-B": {
    "path": "capture/run-B.mp4",
-   "sha256": "951428fe65763a1710bad8267fc74ccaad54a0f58d662bf6ea4339d3ddd93513",
-   "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a",
+   "sha256": "6df88c7ad9016c205214e430da7318189b92526d96ef79792e69cc2484712182",
+   "build_id": "9808a24726fc98e71519b3e908e4f0092003c2222e29ddec118f8d0b0b4c4b84",
    "method": "scripted-input",
    "input_log": "capture/run-B-inputs.jsonl"
   },
   "run-C": {
    "path": "capture/run-C.mp4",
-   "sha256": "76962ef6f7f3e5f4042924bd9619c9c97d456ab5b0ecb2421ac32f50a275fa5f",
-   "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a",
+   "sha256": "4209ceb658449deb2392aba4968622da248b17aaffc5e77ad0bee57e4dfc184e",
+   "build_id": "9808a24726fc98e71519b3e908e4f0092003c2222e29ddec118f8d0b0b4c4b84",
    "method": "scripted-input",
    "input_log": "capture/run-C-inputs.jsonl"
   },
   "run-D": {
    "path": "capture/run-D.mp4",
    "sha256": "c0b7dcd95cb845708819b3a61a5ed8373a0948589a035315e4b9e1b5cf6db0fd",
-   "build_id": "dcea03f8ce570a506fff613fa63ab8dead0359192bda756e9c10569489ccbb9a",
+   "build_id": "9808a24726fc98e71519b3e908e4f0092003c2222e29ddec118f8d0b0b4c4b84",
    "method": "scripted-input",
    "input_log": "capture/run-D-inputs.jsonl"
   }
@@ -126,17 +126,41 @@
    ]
   },
   {
-   "id": "railing-music-crossfade-a3-suv",
+   "id": "talkable-guests",
    "status": "implemented",
    "evidence": [
     {
      "capture": "run-A",
      "beat_id": "B06",
      "start_s": 67.53333333333333,
-     "action_s": 74.2,
-     "end_s": 84.2,
-     "observation": "At the railing the music crossfades to gaana; walking back, the A3 Blender SUV is in frame.",
-     "riff": "Revision 3 amendment: SUV only in the slice; shrine and fence stay in the A3 showcase."
+     "action_s": 72.947,
+     "end_s": 81.06666666666666,
+     "observation": "E near Lakshmi aunty opens lakshmi_talk (two lines).",
+     "riff": "Rev 7: four talkable guests."
+    },
+    {
+     "capture": "run-B",
+     "beat_id": "B17",
+     "start_s": 33.166666666666664,
+     "action_s": 38.7,
+     "end_s": 44.233333333333334,
+     "observation": "E near Disha opens disha_talk (two lines).",
+     "riff": "Second guest, second launch."
+    }
+   ]
+  },
+  {
+   "id": "a3-suv-model",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-A",
+     "beat_id": "B09",
+     "start_s": 110.93333333333334,
+     "action_s": 115.987,
+     "end_s": 123.56666666666666,
+     "observation": "Back at the SUV: the A3 Blender model in place of the flat card.",
+     "riff": "Revision 3 amendment: SUV only; shrine and fence stay in the A3 showcase."
     }
    ]
   },
@@ -171,18 +195,18 @@
     {
      "capture": "run-A",
      "beat_id": "B14",
-     "start_s": 173.4,
-     "action_s": 176.6,
-     "end_s": 181.4,
+     "start_s": 174.76666666666668,
+     "action_s": 177.967,
+     "end_s": 182.76666666666668,
      "observation": "P mid-call, Down to Restart night, Enter: 8 PM again, loop 2.",
      "riff": "Restart keeps the loop number."
     },
     {
      "capture": "run-A",
      "beat_id": "B15",
-     "start_s": 200.1,
-     "action_s": 205.193,
-     "end_s": 212.83333333333334,
+     "start_s": 201.46666666666667,
+     "action_s": 206.56,
+     "end_s": 214.2,
      "observation": "Pause, Quit to title: title returns with Continue — night 2 focused.",
      "riff": "Quit to title saves nothing extra; the loop-start save is what Continue reads."
     }
@@ -195,9 +219,9 @@
     {
      "capture": "run-A",
      "beat_id": "B08",
-     "start_s": 94.4,
-     "action_s": 98.087,
-     "end_s": 112.83333333333333,
+     "start_s": 92.5,
+     "action_s": 96.187,
+     "end_s": 110.93333333333334,
      "observation": "Holding T races the clock at the SUV.",
      "riff": "The game's own x8, not a test jump."
     }
@@ -210,9 +234,9 @@
     {
      "capture": "run-A",
      "beat_id": "B08",
-     "start_s": 94.4,
-     "action_s": 108.225,
-     "end_s": 112.83333333333333,
+     "start_s": 92.5,
+     "action_s": 106.325,
+     "end_s": 110.93333333333334,
      "observation": "F9 shows 'none yet' at 11:5x PM; at 12:00 AM the plan WalkToCar > DemandKeysFromMani > Drive, cost 4.",
      "riff": "The overlay reads the planner, never writes it."
     }
@@ -225,9 +249,9 @@
     {
      "capture": "run-A",
      "beat_id": "B07",
-     "start_s": 84.2,
-     "action_s": 90.32,
-     "end_s": 94.4,
+     "start_s": 81.06666666666666,
+     "action_s": 87.927,
+     "end_s": 92.5,
      "observation": "10:30 PM at 1x: A1 Vastav (one quiet night, officials at seven), A2 Advay (your dad bought this whole beach…).",
      "riff": "Rev 5: the first link of the chain, as captions."
     }
@@ -240,18 +264,18 @@
     {
      "capture": "run-A",
      "beat_id": "B12",
-     "start_s": 138.26666666666668,
-     "action_s": 143.567,
-     "end_s": 159.46666666666667,
+     "start_s": 140.8,
+     "action_s": 145.808,
+     "end_s": 160.83333333333334,
      "observation": "4:45 AM at 1x: B1 rockets at the boats, nets on fire; B2 Krish; B3 Krish's arm is burned.",
      "riff": "Rev 5: on the existing fire glow."
     },
     {
      "capture": "run-B",
-     "beat_id": "B20",
-     "start_s": 108.2,
-     "action_s": 115.04,
-     "end_s": 131.0,
+     "beat_id": "B21",
+     "start_s": 117.3,
+     "action_s": 124.27,
+     "end_s": 140.53333333333333,
      "observation": "Loop 2: the same 4:45 beat plays again.",
      "riff": "The ask doesn't stop the fire."
     }
@@ -264,18 +288,18 @@
     {
      "capture": "run-A",
      "beat_id": "B12",
-     "start_s": 138.26666666666668,
-     "action_s": 155.227,
-     "end_s": 159.46666666666667,
+     "start_s": 140.8,
+     "action_s": 156.827,
+     "end_s": 160.83333333333334,
      "observation": "5:25 AM loop 1 (Advay has the keys): C1 'Get in, Krish…', C2 '(Advay has been drinking since ten.)', then the crash.",
      "riff": "The drive follows the key holder."
     },
     {
      "capture": "run-B",
-     "beat_id": "B20",
-     "start_s": 108.2,
-     "action_s": 126.44,
-     "end_s": 131.0,
+     "beat_id": "B21",
+     "start_s": 117.3,
+     "action_s": 135.887,
+     "end_s": 140.53333333333333,
      "observation": "5:25 AM loop 2 (keys with Manikandan): S1 Manikandan drives Krish.",
      "riff": "Same beat, other branch."
     }
@@ -288,9 +312,9 @@
     {
      "capture": "run-A",
      "beat_id": "B08",
-     "start_s": 94.4,
-     "action_s": 102.695,
-     "end_s": 112.83333333333333,
+     "start_s": 92.5,
+     "action_s": 100.795,
+     "end_s": 110.93333333333334,
      "observation": "12:00 AM captions M1-M4 at the fence while F9 shows the midnight replan reason.",
      "riff": "Rev 4: Advay's motive on screen, not only in the bible."
     }
@@ -303,9 +327,9 @@
     {
      "capture": "run-A",
      "beat_id": "B09",
-     "start_s": 112.83333333333333,
-     "action_s": 120.71,
-     "end_s": 122.1,
+     "start_s": 110.93333333333334,
+     "action_s": 121.672,
+     "end_s": 123.56666666666666,
      "observation": "E at 1:2x AM: Manikandan's Selvam call; on close, the clue is saved to phone notes.",
      "riff": "Knowledge carries across loops."
     }
@@ -318,9 +342,9 @@
     {
      "capture": "run-A",
      "beat_id": "B10",
-     "start_s": 122.1,
-     "action_s": 126.522,
-     "end_s": 134.73333333333332,
+     "start_s": 123.56666666666666,
+     "action_s": 127.953,
+     "end_s": 136.1,
      "observation": "At 1:40 AM Advay demands and takes the keys; overlay ticks the steps.",
      "riff": "Decided within one clock event."
     }
@@ -333,9 +357,9 @@
     {
      "capture": "run-A",
      "beat_id": "B13",
-     "start_s": 159.46666666666667,
-     "action_s": 163.647,
-     "end_s": 173.4,
+     "start_s": 160.83333333333334,
+     "action_s": 165.013,
+     "end_s": 174.76666666666668,
      "observation": "5:50 AM: headlights, horn, white-out.",
      "riff": "The failure state."
     }
@@ -348,9 +372,9 @@
     {
      "capture": "run-A",
      "beat_id": "B13",
-     "start_s": 159.46666666666667,
-     "action_s": 163.647,
-     "end_s": 173.4,
+     "start_s": 160.83333333333334,
+     "action_s": 165.013,
+     "end_s": 174.76666666666668,
      "observation": "During the white-out: '5:50 AM. The casuarina bend on ECR.' / 'Advay was driving. Krish was in the passenger seat.'",
      "riff": "Rev 4: the stakes, stated."
     }
@@ -363,9 +387,9 @@
     {
      "capture": "run-A",
      "beat_id": "B15",
-     "start_s": 200.1,
-     "action_s": 201.119,
-     "end_s": 212.83333333333334,
+     "start_s": 201.46666666666667,
+     "action_s": 202.485,
+     "end_s": 214.2,
      "observation": "After the repeat call: Hari (thinking) caption, Selvam variant (he knows KNOW_SELVAM).",
      "riff": "Rev 4 Beat 3: memory made visible."
     }
@@ -378,9 +402,9 @@
     {
      "capture": "run-A",
      "beat_id": "B13",
-     "start_s": 159.46666666666667,
-     "action_s": 171.31,
-     "end_s": 173.4,
+     "start_s": 160.83333333333334,
+     "action_s": 172.677,
+     "end_s": 174.76666666666668,
      "observation": "8:00 PM loop 2: STARTLED, the repeat call; knowledge kept.",
      "riff": "Recovery keeps the clues."
     }
@@ -393,9 +417,9 @@
     {
      "capture": "run-A",
      "beat_id": "B15",
-     "start_s": 200.1,
-     "action_s": 211.56,
-     "end_s": 212.83333333333334,
+     "start_s": 201.46666666666667,
+     "action_s": 212.927,
+     "end_s": 214.2,
      "observation": "Down to Quit, Enter: the game process ends (capture log ends; Movie Maker finalised).",
      "riff": "Quit is a real exit."
     }
@@ -422,10 +446,10 @@
    "evidence": [
     {
      "capture": "run-B",
-     "beat_id": "B17",
-     "start_s": 46.46666666666667,
-     "action_s": 59.933,
-     "end_s": 63.3,
+     "beat_id": "B18",
+     "start_s": 56.166666666666664,
+     "action_s": 72.887,
+     "end_s": 77.06666666666666,
      "observation": "Loop 2 midnight plan identical to loop 1.",
      "riff": "He plans from beliefs; loyalty isn't visible."
     }
@@ -437,10 +461,10 @@
    "evidence": [
     {
      "capture": "run-B",
-     "beat_id": "B18",
-     "start_s": 63.3,
-     "action_s": 80.2,
-     "end_s": 85.83333333333333,
+     "beat_id": "B19",
+     "start_s": 77.06666666666666,
+     "action_s": 93.967,
+     "end_s": 99.6,
      "observation": "Choice cursor down/up, Ask about Selvam; keys to Manikandan, KEYS pose, note; overlay unchanged.",
      "riff": "The player's lever."
     }
@@ -452,10 +476,10 @@
    "evidence": [
     {
      "capture": "run-B",
-     "beat_id": "B19",
-     "start_s": 85.83333333333333,
-     "action_s": 90.083,
-     "end_s": 100.0,
+     "beat_id": "B20",
+     "start_s": 99.6,
+     "action_s": 103.7,
+     "end_s": 113.26666666666667,
      "observation": "1:40 AM refused; overlay: Save face, SulkOnDeck cost 1, reason 'Manikandan refused…'; Advay walks off.",
      "riff": "Replan inside the same event."
     }
@@ -467,10 +491,10 @@
    "evidence": [
     {
      "capture": "run-B",
-     "beat_id": "B21",
-     "start_s": 131.0,
-     "action_s": 136.78,
-     "end_s": 140.63333333333333,
+     "beat_id": "B22",
+     "start_s": 140.53333333333333,
+     "action_s": 146.313,
+     "end_s": 150.16666666666666,
      "observation": "5:50 AM sunrise, no crash; end card.",
      "riff": "Completion."
     }
@@ -482,7 +506,7 @@
    "evidence": [
     {
      "capture": "run-C",
-     "beat_id": "B22",
+     "beat_id": "B23",
      "start_s": 0.0,
      "action_s": 3.14,
      "end_s": 10.466666666666667,
@@ -497,7 +521,7 @@
    "evidence": [
     {
      "capture": "run-C",
-     "beat_id": "B23",
+     "beat_id": "B24",
      "start_s": 51.06666666666667,
      "action_s": 56.927,
      "end_s": 60.833333333333336,
@@ -512,7 +536,7 @@
    "evidence": [
     {
      "capture": "run-D",
-     "beat_id": "B24",
+     "beat_id": "B25",
      "start_s": 0.0,
      "action_s": 2.0,
      "end_s": 10.0,

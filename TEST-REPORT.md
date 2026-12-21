@@ -951,6 +951,8 @@ pausing or restarting at 1:40.
 - **[HUMAN] Quit, relaunch, confirm:**
   - Shriram quit and relaunched, and Continue worked: "everythign worked out as expected" (A10.13).
   - His real save, from his play session, is in the real folder: `progress.json` at 17:13 read loop 3.
+  - It was rewritten at 19:51 with `completed: true` after his final full session (about 19:45–19:50, ending on the
+    safe-dawn end card he sent). The walkthrough agent confirmed that all its captures used `scratch-home-film`.
 
 ## A10.7 The whole game [HUMAN]
 Shriram played one full session from launch to the loop-2 end card on `797cd84`, following the route in A10.13:

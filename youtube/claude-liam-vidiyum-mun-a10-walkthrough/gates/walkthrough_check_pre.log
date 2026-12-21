@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "game": "walker-vidiyum-mun-shriram-a",
+  "implemented_features": 31,
+  "planned_features": 1,
+  "evidence_intervals": 36,
+  "captures": {
+    "run-A": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 214.233333
+    },
+    "run-B": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 150.166667
+    },
+    "run-C": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 60.833333
+    },
+    "run-D": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 10.033333
+    }
+  },
+  "scope": "Structural/media evidence only; visual truth, inventory completeness, native render provenance and final-film QC still require review."
+}

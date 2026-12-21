@@ -1,7 +1,7 @@
 total 8
-drwxr-xr-x@  6 shriramalagarasan  staff   192 Dec 20 13:11 .
-drwxr-xr-x@  3 shriramalagarasan  staff    96 Dec 20 12:40 ..
-drwxr-xr-x@  6 shriramalagarasan  staff   192 Dec 20 13:12 logs
--rw-r--r--@  1 shriramalagarasan  staff    23 Dec 20 13:12 progress.json
-drwxr-xr-x@ 71 shriramalagarasan  staff  2272 Dec 20 12:40 shader_cache
-drwxr-xr-x@  2 shriramalagarasan  staff    64 Dec 20 12:40 vulkan
+drwxr-xr-x@  6 shriramalagarasan  staff   192 Dec 20 20:25 .
+drwxr-xr-x@  3 shriramalagarasan  staff    96 Dec 20 19:46 ..
+drwxr-xr-x@  6 shriramalagarasan  staff   192 Dec 20 20:26 logs
+-rw-r--r--@  1 shriramalagarasan  staff    23 Dec 20 20:26 progress.json
+drwxr-xr-x@ 71 shriramalagarasan  staff  2272 Dec 20 19:46 shader_cache
+drwxr-xr-x@  2 shriramalagarasan  staff    64 Dec 20 19:46 vulkan

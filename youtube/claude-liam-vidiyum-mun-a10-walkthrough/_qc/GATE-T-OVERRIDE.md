@@ -1,4 +1,4 @@
-# GATE T override — documented, not silent (PENDING HUMAN APPROVAL)
+# GATE T override — documented, not silent (approved)
 
 `./art final` ran `type_check.py` (GATE T) on 2026-12-20 14:56 and reported 19 FAIL beats (`TYPECHECK.md`, copy in
 `_qc/TYPECHECK-final-1.md`). Every flagged blob is inside real engine footage or a reproduced log/screenshot image,
@@ -17,7 +17,7 @@ the master was compiled with `runtime/scripts/compile.py`, the exact command `./
 compile-stage gate still runs (paperwork, beat lint, shape gate, approvals, no slates, audio presence/duration, full
 decode, final-frame QC, receipt).
 
-**Human approval:** pending (Shriram). The main session should confirm or reject before publishing.
+**Human approval:** Shriram approved this override for these kinds of region on 2026-12-20 at 17:30 (relayed by the main session). The 797cd84 cut was checked again: `_qc/TYPECHECK-797cd84.md`.
 
 
 ## Human approval

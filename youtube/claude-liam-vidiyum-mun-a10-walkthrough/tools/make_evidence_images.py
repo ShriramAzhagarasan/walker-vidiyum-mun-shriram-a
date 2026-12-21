@@ -96,7 +96,7 @@ W, H = 1280 + 40 + txt.width, max(txt.height, 720 + 80)
 im = Image.new('RGB', (W, H), (24, 27, 34))
 im.paste(shot, (0, 0)); im.paste(txt, (1320, 0))
 d = ImageDraw.Draw(im)
-d.text((8, 735), 'exported .app (647055e), its title screen', font=ImageFont.truetype('/System/Library/Fonts/Menlo.ttc', 30), fill=(232, 236, 242))
+d.text((8, 735), 'exported .app (' + (REPO / 'evidence/a10/export/REVISION.txt').read_text().split()[1] + '), its title screen', font=ImageFont.truetype('/System/Library/Fonts/Menlo.ttc', 30), fill=(232, 236, 242))
 d.text((8, 775), 'Movie Maker, 1280x720 window, not upscaled', font=ImageFont.truetype('/System/Library/Fonts/Menlo.ttc', 26), fill=(150, 160, 175))
 im.save(R / 'evidence/export_terminal.png'); print('wrote evidence/export_terminal.png', im.size)
 

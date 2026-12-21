@@ -59,8 +59,8 @@ R = {  # beat -> (take, start_s, end_s)
     'deck':      ('A', t('A', 'scene') + 0.6, t('A', 'walk_end', what='Krishna') + 0.4),
     'pause':     ('A', t('A', 'walk_end', what='Krishna') + 0.4, t('A', 'check', prefix='Resume unpaused') + 0.8),
     'railing':   ('A', t('A', 'check', prefix='Resume unpaused') + 0.8, t('A', 'route', prefix='story beat loop 1 10:30 PM') - 0.3),
-    'argument1': ('A', t('A', 'route', prefix='story beat loop 1 10:30 PM') - 0.3, t('A', 'route', prefix='loop 1: hold T at the SUV') - 0.3),
-    'midnight1': ('A', t('A', 'route', prefix='loop 1: hold T at the SUV') - 0.3, t('A', 'check', prefix='midnight plan') + 13.5),
+    'argument1': ('A', t('A', 'route', prefix='story beat loop 1 10:30 PM') - 0.3, t('A', 'route', prefix='loop 1: hold T mid deck') - 0.3),
+    'midnight1': ('A', t('A', 'route', prefix='loop 1: hold T mid deck') - 0.3, t('A', 'check', prefix='midnight plan') + 13.5),
     'overhear':  ('A', t('A', 'check', prefix='midnight plan') + 13.5, t('A', 'sfx_event', id='clue_saved', clue='KNOW_SELVAM') + 2.4),
     'keys1':     ('A', t('A', 'sfx_event', id='clue_saved', clue='KNOW_SELVAM') + 2.4, t('A', 'advay_arrived') + 10.9),
     'ff_dawn':   ('A', t('A', 'advay_arrived') + 10.9, t('A', 'route', prefix='story beat loop 1 4:45 AM') + 0.0),
@@ -69,6 +69,7 @@ R = {  # beat -> (take, start_s, end_s)
     'restart':   ('A', t('A', 'loop_started', loop=2) + 8.4, t('A', 'check', prefix='Restart night: same loop') + 4.5),
     'quit1':     ('A', t('A', 'route', prefix='loop 2: pause, Quit to title') - 4.2, end('A')),
     'continue':  ('B', 0.0, t('B', 'scene') + 4.0),
+    'disha':     ('B', t('B', 'route', prefix='loop 2: walk to Disha') - 0.2, t('B', 'route', prefix='loop 2: hold T, walk mid deck') + 0.0),
     'midnight2': ('B', t('B', 'route', prefix='story beat done loop 2 10:30 PM') - 0.3, t('B', 'route', prefix='loop 2: Ask about Selvam') - 0.2),
     'ask':       ('B', t('B', 'route', prefix='loop 2: Ask about Selvam') - 0.2, t('B', 'route', prefix='loop 2: hold T to 1:36') - 0.2),
     'replan':    ('B', t('B', 'route', prefix='loop 2: hold T to 1:36') - 0.2, t('B', 'input', key='F9', pressed=True, n=2) + 0.8),
@@ -188,24 +189,22 @@ beat('pause', 'PLAY',
               "Pause menu focus and Resume."))
 
 beat('railing', 'PLAY',
-     "At the railing, the party music gives way to the village gaana from across the fence. Then back to the "
-     "driveway, where the SUV is now the Blender model from assignment three. The shrine and fence models stay in "
-     "the A3 showcase. Placed on the beach, no camera here could see them, and the painted backdrop already shows both, so Shriram cut them.",
-     gameplay('railing', [{"at": "0.15", "event": "walk to the railing: music crossfades to gaana"},
-                          {"at": "0.7", "event": "walk back: the A3 Blender SUV model at the driveway"}],
-              "Railing crossfade; the A3 SUV model."))
+     "Then Lakshmi aunty, one of four guests you can now talk to. Vastav's grandmother used to pray at that rock with "
+     "the village women, she says; there was no fence then. Then back to the middle of the deck.",
+     gameplay('railing', [{"at": "0.15", "event": "walk to Lakshmi aunty"}, {"at": "0.35", "event": "E: lakshmi_talk, two lines"},
+                          {"at": "0.8", "event": "walk back to mid deck"}], "A talkable guest: Lakshmi aunty (Rev 7)."))
 
 beat('argument1', 'STORY',
-     "Back at the car: T to ten twenty-five, then real time. At ten thirty, Vastav begs Advay for one quiet night, "
+     "Mid deck: T to ten twenty-five, then real time. At ten thirty, Vastav begs Advay for one quiet night, "
      "because officials come at seven. Advay: your dad bought this whole beach, and you're scared of fishermen?",
      gameplay('argument1', [{"at": "0.1", "event": "T held to 10:25 PM"}, {"at": "0.3", "event": "10:30 PM: A1 Vastav, A2 Advay"}],
               "10:30 PM: the argument (Rev 5)."))
 
 beat('midnight1', 'STORY',
-     "At the car, holding T runs the clock eight times faster. I stop at eleven fifty and press F9: no plan yet. "
-     "Then midnight, at normal speed. At the fence, Selvam tells Advay to go back to London, both sides laugh, and "
-     "Advay says nobody laughs at him. Nobody. In that same moment the overlay prints why he plans, and the plan: "
-     "walk to the car, demand the keys, drive. Cost four.",
+     "Holding T runs the clock eight times faster. I stop at eleven fifty and press F9: no plan yet. Then midnight, at "
+     "normal speed. Advay walks to the deck edge and shouts at the village boys; Selvam tells him to go back to London. "
+     "Both sides laugh, and Advay storms off: nobody laughs at him. In that same moment the overlay prints his reason, "
+     "and the plan: walk to the car, demand the keys, drive. Cost four.",
      gameplay('midnight1', [{"at": "0.05", "event": "T held at the SUV: clock races"},
                             {"at": "0.2", "event": "11:50 PM, F9: 'Goal: none yet'"},
                             {"at": "0.35", "event": "12:00 AM: plan WalkToCar > DemandKeysFromMani > Drive, cost 4; reason 'midnight: Selvam made him look small…'"},
@@ -213,8 +212,9 @@ beat('midnight1', 'STORY',
               "Midnight: the humiliation captions and the plan, F9 open."))
 
 beat('overhear', 'PLAY',
-     "T again, to one twenty-one. Manikandan is on the phone with Selvam, and Hari listens to the end. "
-     "The clue goes into his phone notes, with a chime.",
+     "Back at the car, the SUV is the Blender model from assignment three; the shrine and fence models stay in the A3 "
+     "showcase, since the painted backdrop already shows them. T to one twenty-one: Manikandan is on the phone with "
+     "Selvam, Hari listens to the end, and the clue goes into his phone notes, with a chime.",
      gameplay('overhear', [{"at": "0.05", "event": "T held to 1:21 AM"}, {"at": "0.3", "event": "E: overhear the Selvam call"},
                            {"at": "0.85", "event": "clue saved: phone-notes card"}], "Overhearing the Selvam call."))
 
@@ -229,9 +229,9 @@ beat('ff_dawn', 'PLAY',
      gameplay('ff_dawn', [{"at": "0.1", "event": "F9 off, T held"}, {"at": "0.9", "event": "5:49 AM"}], "Fast-forward to dawn."))
 
 beat('fire1', 'STORY',
-     "T again, then real time from four forty. At four forty-five, rockets hit the village boats, the drying nets catch "
-     "fire, and Krish burns his arm beating at the flames. At five twenty-five, Advay offers to drive him to the "
-     "hospital, and the game adds: he has been drinking since ten.",
+     "T again, then real time from four forty. At four forty-five rockets hit the village boats; Krish runs to the deck "
+     "edge and burns his arm beating at the flames. At five twenty-five Advay walks over, says he'll take him to the "
+     "hospital, and the two hurry to the SUV. The game adds: he has been drinking since ten.",
      gameplay('fire1', [{"at": "0.05", "event": "4:45 AM fire glow; B1-B3: rockets, nets on fire, Krish burned"}, {"at": "0.55", "event": "5:25 AM: C1 Advay offers the drive, C2 (drinking since ten)"}],
               "4:45 and 5:25 AM, loop 1 (Rev 5)."))
 
@@ -263,9 +263,14 @@ beat('continue', 'PLAY',
                            {"at": "0.6", "event": "Enter: loop 2 at 8 PM, STARTLED, the repeat call"}],
               "Relaunch and Continue.", label="SECOND LAUNCH · " + LABEL))
 
+beat('disha', 'PLAY',
+     "Second launch, a second guest: Disha, by the gate. You keep looking at the sea, she tells Hari, like it owes you something.",
+     gameplay('disha', [{"at": "0.2", "event": "walk to Disha"}, {"at": "0.4", "event": "E: disha_talk, two lines"}],
+              "A talkable guest: Disha (Rev 7).", label="SECOND LAUNCH · " + LABEL))
+
 beat('midnight2', 'PLAY',
-     "F9 is open again. At midnight the fence scene plays again, and Advay plans exactly what he planned in loop one, "
-     "because he can't see that Manikandan is loyal. He only believes the keys are with Mani.",
+     "F9 is open again, mid deck. At midnight the fence scene plays again, and Advay plans exactly what he planned in "
+     "loop one, because he can't see that Manikandan is loyal. Then back to the car.",
      gameplay('midnight2', [{"at": "0.0", "event": "loop-2 thought caption"}, {"at": "0.1", "event": "F9 on: 'none yet'"},
                             {"at": "0.3", "event": "T held to 11:56"}, {"at": "0.5", "event": "12:00 AM: same plan, cost 4; captions M1-M4"}], "Loop 2 midnight plan.",
               label="SECOND LAUNCH · " + LABEL))
@@ -288,8 +293,8 @@ beat('replan', 'RECOVER',
               label="SECOND LAUNCH · " + LABEL))
 
 beat('fire2', 'STORY',
-     "Loop two, on the deck. The rockets and the fire happen again; asking about Selvam didn't stop them. But at five "
-     "twenty-five it's Manikandan who drives Krish to the hospital, because he still has the keys.",
+     "Loop two, mid deck. The rockets and the fire happen again; asking about Selvam didn't stop them. But at five "
+     "twenty-five it's Manikandan who walks Krish to the car, because he still has the keys.",
      gameplay('fire2', [{"at": "0.05", "event": "4:45 AM captions (Rev 5)"}, {"at": "0.55", "event": "5:25 AM: S1 Manikandan drives Krish"}],
               "4:45 and 5:25 AM, loop 2 (Rev 5).", label="SECOND LAUNCH · " + LABEL))
 
@@ -328,49 +333,48 @@ beat('cycle', 'REVISION',
              ("Captions", "outlived dawn → cleared"), ("Advay at 1:40", "popped in → walks up")], [0.2, 0.35, 0.5, 0.62],
             "observed in this film's footage at 73ff5e7 (not shown) · fixed and gated at 647055e · HANDOFF.md Run 7b"))
 
-GATE = 'logs/run7b-gate'   # the gate summary quoted on screen; switch to the gate of the captured revision
+GATE = 'logs/run9c-gate'   # the gate summary quoted on screen; switch to the gate of the captured revision
 _gl = (REPO / GATE / 'SUMMARY.txt').read_text().splitlines()
 RUNS = [l for l in _gl if ' exit=' in l]
 N_RUNS = len(RUNS)
 N_STARTER = sum(1 for l in RUNS if l.startswith('starter'))
 OVERALL = next(l for l in _gl if l.startswith('overall:'))
 AUDIT = next(l.split('RESULT: ', 1)[1] for l in RUNS if 'RESULT:' in l)
-NUMW = {33: 'thirty-three', 34: 'thirty-four', 35: 'thirty-five', 36: 'thirty-six', 37: 'thirty-seven', 38: 'thirty-eight'}
+NUMW = {33: 'thirty-three', 34: 'thirty-four', 35: 'thirty-five', 36: 'thirty-six', 37: 'thirty-seven', 38: 'thirty-eight', 39: 'thirty-nine', 40: 'forty', 41: 'forty-one'}
 beat('tests', 'EVIDENCE',
      f"What's checked, and how. The gate's summary lists {NUMW[N_RUNS]} test runs, overall pass. The {['', '', '', '', 'four'][N_STARTER]} teaching starter checks "
      "fail on purpose. An audit compared continuing from a save against a straight run, with zero mismatches. "
-     "And a whole-night profile on this M1 Pro at this revision: ninety-nine percent of frames under thirteen point four "
-     "milliseconds, at 720p, with one 125 millisecond frame. It ran while my 4K capture was also running on this Mac, "
-     "so read it with that in mind. GPU time wasn't captured.",
+     "And a whole-night profile on this M1 Pro at this revision: ninety-nine percent of frames under twelve point two "
+     "milliseconds at 720p, and one step of about three hundred thirty megabytes of video memory at twelve forty AM, "
+     "flat after that, cause not identified. GPU time wasn't captured.",
      figure("What is checked, and how", "RECORDED OUTPUT · headless tests + one scripted windowed profile · not a playtest",
             'evidence/tests_terminal.png', f"{GATE}/SUMMARY.txt and profile_level.log, verbatim lines",
             [("Test runs", f"{N_RUNS} listed · {OVERALL.split(': ')[1]}"), ("Save vs straight audit", "0 mismatches"),
-             ("Whole-night p99", "13.4 ms at 720p; max 125 ms"), ("GPU time", "not captured")], [0.12, 0.35, 0.6, 0.85],
-            f"{GATE}/SUMMARY.txt · evidence/a10/performance/profile_level.log (647055e) · PERFORMANCE.md §0"))
+             ("Whole-night p99", "12.2 ms at 720p; VRAM +330 MB step"), ("GPU time", "not captured")], [0.12, 0.35, 0.6, 0.85],
+            f"{GATE}/SUMMARY.txt · evidence/a10/performance/profile_level.log (797cd84) · PERFORMANCE.md §0"))
 
 beat('export', 'EVIDENCE',
      "The Mac export was rebuilt at this same revision: a universal app, ad-hoc signed. Its title screen opens on this "
      "M1 Pro, and Gatekeeper rejects it, as the pitch predicted, so a stranger needs right-click, Open. Advay's worst "
-     "decision step measured 0.17 to 0.25 milliseconds in three runs, under the half-millisecond budget. A day earlier, "
+     "decision step measured 0.135 to 0.181 milliseconds in three runs, under the half-millisecond budget. A day earlier, "
      "two of six runs went over, so that tail is noisy.",
      figure("The export, and the AI budget", "RECORDED OUTPUT · the export's title screen was captured; a full night in the export was not",
             'evidence/export_terminal.png', "evidence/a10/export and cost_goap logs, verbatim lines",
             [("macOS app", "universal · ad-hoc signed"), ("Gatekeeper", "rejected: right-click, Open"),
-             ("Launch on M1 Pro", "Metal 4.0 · Forward+"), ("AI budget 0.5 ms", "max 0.17–0.25 ms, 3 runs")], [0.1, 0.3, 0.5, 0.75],
-            "evidence/a10/export/{REVISION,codesign,gatekeeper}.txt, launch-smoke.log (export at 647055e) · cost_goap_run1-3.log (647055e) · PERFORMANCE.md §0"))
+             ("Launch on M1 Pro", "Metal 4.0 · Forward+"), ("AI budget 0.5 ms", "max 0.135–0.181 ms, 3 runs")], [0.1, 0.3, 0.5, 0.75],
+            "evidence/a10/export/{REVISION,codesign,gatekeeper}.txt, launch-smoke.log (export at 797cd84) · cost_goap_run1-3.log (797cd84) · PERFORMANCE.md §0"))
 
 beat('verdict', 'VERDICT',
-     "Let's recap with Claude. Working, in this capture: both menus with keyboard focus, the midnight scene and the "
-     "crash card, a reset that keeps the clues, Advay's plan, refusal and replan, and a save that survives relaunches. "
-     "Rough edges I saw: the new SUV model reads as a black silhouette at night, and the ten-thirty and four forty-five "
-     "scenes are captions only; from the deck you don't see the fence or the boats. "
-     "Untested: a whole night in the exported app, and any other Mac. Planned, not built: the rest of the document's "
-     "ECR. Whether it's fun is a human's call.",
+     "Let's recap with Claude. Working, in this capture: both menus with keyboard focus, the night's story beats staged "
+     "on the deck, the crash card, a reset that keeps the clues, Advay's plan, refusal and replan, and a save that "
+     "survives relaunches. Rough edges I saw: at the deck edge Advay and Krish come so close to the camera that they "
+     "crowd the frame, the fire itself isn't in view from mid deck, and the SUV reads as a black silhouette at night. "
+     "Untested: a whole night in the exported app, and any other Mac. Whether it's fun is a human's call.",
      remotion("ClaudeVerdictArtifact", {
          "artifactTitle": "Verdict", "artifactHeading": f"Vidiyum Mun, git {REV}, scripted capture.",
          "brandLabel": "@NikBearBrown",
-         "artifactLines": ["Works (seen here): menus + focus, the night's story beats, crash card, loop 2 keeps clues, GOAP plan / refusal / replan, save across relaunches.",
-                           "Rough edges seen: the SUV model reads as a black silhouette at night; the 10:30 and 4:45 scenes are captions only.",
+         "artifactLines": ["Works (seen here): menus + focus, staged story beats, crash card, loop 2 keeps clues, GOAP plan / refusal / replan, save across relaunches.",
+                           "Rough edges seen: Advay and Krish crowd the camera at the deck edge; the fire is out of view from mid deck; the SUV is a black silhouette at night.",
                            "Untested: a whole night in the exported app; a second Mac; fun (a human call).",
                            "Planned, not built: the rest of the GDD's ECR, driving, more loops."]},
          [{"at": "0.1", "event": "verdict card"}, {"at": "0.25", "event": "works"}, {"at": "0.5", "event": "rough edges"},
@@ -474,7 +478,9 @@ F = [
  ("walk-cycle-scuffs-moths-marble", [ev('deck', 0.6, "Hari walks across the marble deck with the walk sheet, scuffs and moths visible.",
                                         "A5-A7 features live in one scene; whether motion reads is judged by eye in QC.")]),
  ("mute-toggles", [ev('deck', 0.85, "M dims the music icon then restores it; N dims SFX then restores it.", "Visual twin of an audio toggle.")]),
- ("railing-music-crossfade-a3-suv", [ev('railing', 0.4, "At the railing the music crossfades to gaana; walking back, the A3 Blender SUV is in frame.", "Revision 3 amendment: SUV only in the slice; shrine and fence stay in the A3 showcase.")]),
+ ("talkable-guests", [ev('railing', 0.4, "E near Lakshmi aunty opens lakshmi_talk (two lines).", "Rev 7: four talkable guests."),
+                      ev('disha', 0.5, "E near Disha opens disha_talk (two lines).", "Second guest, second launch.")]),
+ ("a3-suv-model", [ev('overhear', 0.4, "Back at the SUV: the A3 Blender model in place of the flat card.", "Revision 3 amendment: SUV only; shrine and fence stay in the A3 showcase.")]),
  ("talk-krish", [ev('pause', 0.2, "E opens Krish's lines near him.", "Interaction is proximity + E.")]),
  ("pause-menu", [ev('pause', 0.6, "P opens PAUSED with Resume focused; Down/Down/Up/Up move focus; Enter on Resume unpauses.", "Real Buttons with focus on open."),
                  ev('restart', 0.4, "P mid-call, Down to Restart night, Enter: 8 PM again, loop 2.", "Restart keeps the loop number."),

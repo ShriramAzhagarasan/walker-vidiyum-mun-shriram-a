@@ -1,19 +1,19 @@
 {
   "status": "PASS",
   "game": "walker-vidiyum-mun-shriram-a",
-  "implemented_features": 30,
+  "implemented_features": 31,
   "planned_features": 1,
-  "evidence_intervals": 34,
+  "evidence_intervals": 36,
   "captures": {
     "run-A": {
       "width": 3840,
       "height": 2160,
-      "duration_s": 212.866667
+      "duration_s": 214.233333
     },
     "run-B": {
       "width": 3840,
       "height": 2160,
-      "duration_s": 140.633333
+      "duration_s": 150.166667
     },
     "run-C": {
       "width": 3840,

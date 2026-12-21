@@ -34,8 +34,8 @@
 ## The four launches (four separate processes, same scratch HOME)
 | Launch | Precondition | Route |
 |---|---|---|
-| A | scratch user data deleted: no save | title (no Continue) → focus Down/Up → New night → comic (Enter on panel 4) → loop 1: call, walk, M/N, Krishna, pause menu focus + Resume, T to 11:50, F9, midnight plan, T to 1:21, overhear, 1:40 Advay takes keys, F9 off, T to 5:44, crash → loop 2: Restart night mid-call → repeat call → Quit to title (Continue — night 2) → Quit button ends the process |
-| B | save from A (loop 2, both clues) | title Continue — night 2 → loop 2 → F9 → T to 11:56 → midnight plan → Ask about Selvam → T to 1:36 → 1:40 refused, replan, sulk → F9 off → T to 5:44 → safe dawn → end card (driver quits) |
+| A | scratch user data deleted: no save | title (no Continue) → focus Down/Up → New night → comic (Enter on panel 4) → loop 1: call, walk, M/N, Krish, pause menu focus + Resume, Lakshmi aunty (talk), mid deck: 10:30 at 1x, T to 11:50, F9, midnight staging + plan, walk to the SUV, T to 1:21, overhear, 1:40 Advay walks up and takes the keys, F9 off, T mid deck to 4:40, 4:45 and 5:25 at 1x, crash → loop 2: Restart night mid-call → repeat call → Quit to title (Continue — night 2) → Quit button ends the process |
+| B | save from A (loop 2, both clues) | title Continue — night 2 → loop 2 → F9 → Disha (talk) → T mid deck, 10:30 at 1x → T to 11:56 → midnight staging + plan → walk to the SUV → Ask about Selvam → T to 1:36 → 1:40 refused, replan, sulk → F9 off → mid deck, 4:45 and 5:25 at 1x → safe dawn → end card (driver quits) |
 | C | save from B (completed) | title Replay from the last night → loop 2 → tap through call → ask → T to dawn → end card → R → loop 1 (driver quits) |
 | D | **setup outside the game**: `progress.json` overwritten with truncated JSON by `tools/run_capture.sh` | title shows the corrupt-save warning, Continue hidden → Quit button |
 
@@ -47,8 +47,10 @@ Save file snapshots before/after each launch: `evidence/saves/`.
 | `probe-4k` (40 s of A) | 974e2d5 | PROBE OK, 3840×2160 MJPEG + PCM | No: pipeline check only (deleted) |
 | A, B (1st try), B, C, D | 73ff5e7 | A OK; B 1st try **CAPTURE FAIL: foreign input reached the game: Left Mouse Button** (a real click on the window, caught by InputMonitor); B, C, D OK | **No.** Superseded by Revision 5 (`capture/superseded-73ff5e7/`). This footage is where six on-screen defects were found (HANDOFF.md Run 7b). |
 | export-title (73ff5e7 export) | 73ff5e7 | 1280×720 | No (superseded) |
-| **run-A, run-B, run-C, run-D** | **647055e** (final; `godot/` clean) | all `CAPTURE OK` (`capture/run_capture.out`): A 6,382 frames (212.73 s), B 4,219 (140.63 s), C 1,825 (60.83 s), D 297 (9.90 s); 0 foreign events | **Yes: the film's footage** |
-| export-title (647055e export) | 647055e | the exported .app's own 1280×720 window, Movie Maker, `--quit-after 270`, no input | Yes, as a labelled still in the export evidence beat only (not a coverage capture: below 2160p) |
+| run-A..D | 647055e | all CAPTURE OK; rendered as an 8:12 cut (SHA-256 a78b0ccd…) | **No.** Superseded by Revisions 6–7 (`capture/superseded-647055e/`, AVIs deleted for disk, MP4/WAV/logs kept) |
+| run-A 1st try | 797cd84 | **CAPTURE FAIL: foreign input reached the game: Left Mouse Button** at frame 134 (a real click on the window; InputMonitor stopped the take) | No (`capture/failed-797cd84/`) |
+| **run-A, run-B, run-C, run-D** | **797cd84** (FINAL; `godot/` clean) | see `capture/run_capture.out` and `capture/SHA256.txt` | **Yes: the film's footage** |
+| export-title (797cd84 export) | 797cd84 | the exported .app's own 1280×720 window, Movie Maker, `--quit-after 270`, no input | Yes, as a labelled still in the export evidence beat only (not a coverage capture: below 2160p) |
 
 Story stops (Revision 5): the driver releases T five game minutes before 10:30 PM, 4:45 AM and 5:25 AM and waits at 1x
 until the caption queue is empty (`_story_stop`), as a reading player would; launch C fast-forwards through them.

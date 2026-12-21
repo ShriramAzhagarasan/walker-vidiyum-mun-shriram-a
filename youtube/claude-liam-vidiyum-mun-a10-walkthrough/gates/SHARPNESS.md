@@ -1,8 +1,8 @@
 # SHARPNESS GATE — claude-liam-vidiyum-mun-a10-walkthrough
 
 Compiled master: `claude-liam-vidiyum-mun-a10-walkthrough.mp4`
-Median Laplacian variance: **426.7**
-Failure threshold: 213.3 (50% of median)
+Median Laplacian variance: **461.9**
+Failure threshold: 230.9 (50% of median)
 
 > Soft beats = rotation applied to `crispEdges` pixel-art.
 > Fix: use translation/scale only — never rotate. See PIXEL-ART LAW in
@@ -10,34 +10,35 @@ Failure threshold: 213.3 (50% of median)
 
 | Beat | LV | % of median | Status |
 |------|----|-------------|--------|
-| B00 | 729.0 | 171% | PASS — 171% |
-| B01 | 259.4 | 61% | PASS — 61% |
-| B02 | 375.3 | 88% | PASS — 88% |
-| B03 | 372.6 | 87% | PASS — 87% |
-| B04 | 390.2 | 91% | PASS — 91% |
-| B05 | 277.1 | 65% | PASS — 65% |
-| B06 | 235.5 | 55% | PASS — 55% |
-| B07 | 402.0 | 94% | PASS — 94% |
-| B08 | 829.6 | 194% | PASS — 194% |
-| B09 | 890.9 | 209% | PASS — 209% |
-| B10 | 706.3 | 166% | PASS — 166% |
-| B11 | 407.0 | 95% | PASS — 95% |
-| B12 | 409.2 | 96% | PASS — 96% |
-| B13 | 471.6 | 111% | PASS — 111% |
-| B14 | 490.2 | 115% | PASS — 115% |
-| B15 | 277.6 | 65% | PASS — 65% |
-| B16 | 426.7 | 100% | PASS — 100% |
-| B17 | 861.5 | 202% | PASS — 202% |
-| B18 | 872.8 | 205% | PASS — 205% |
-| B19 | 717.0 | 168% | PASS — 168% |
-| B20 | 310.0 | 73% | PASS — 73% |
-| B21 | 309.6 | 73% | PASS — 73% |
-| B22 | 429.5 | 101% | PASS — 101% |
-| B23 | 298.2 | 70% | PASS — 70% |
-| B24 | 452.3 | 106% | PASS — 106% |
-| B25 | 923.2 | 216% | PASS — 216% |
-| B26 | 1103.5 | 259% | PASS — 259% |
-| B27 | 1022.7 | 240% | PASS — 240% |
-| B28 | 481.7 | 113% | PASS — 113% |
-| B29 | 424.0 | 99% | PASS — 99% |
-| B30 | 136.5 | 32% | PASS — 32% |
+| B00 | 729.0 | 158% | PASS — 158% |
+| B01 | 259.4 | 56% | PASS — 56% |
+| B02 | 377.7 | 82% | PASS — 82% |
+| B03 | 162.7 | 35% | PASS — 35% |
+| B04 | 392.8 | 85% | PASS — 85% |
+| B05 | 281.5 | 61% | PASS — 61% |
+| B06 | 461.9 | 100% | PASS — 100% |
+| B07 | 522.4 | 113% | PASS — 113% |
+| B08 | 742.8 | 161% | PASS — 161% |
+| B09 | 895.8 | 194% | PASS — 194% |
+| B10 | 710.7 | 154% | PASS — 154% |
+| B11 | 419.4 | 91% | PASS — 91% |
+| B12 | 460.9 | 100% | PASS — 100% |
+| B13 | 473.2 | 102% | PASS — 102% |
+| B14 | 493.8 | 107% | PASS — 107% |
+| B15 | 279.7 | 61% | PASS — 61% |
+| B16 | 428.4 | 93% | PASS — 93% |
+| B17 | 606.2 | 131% | PASS — 131% |
+| B18 | 759.3 | 164% | PASS — 164% |
+| B19 | 873.8 | 189% | PASS — 189% |
+| B20 | 717.3 | 155% | PASS — 155% |
+| B21 | 461.9 | 100% | PASS — 100% |
+| B22 | 339.8 | 74% | PASS — 74% |
+| B23 | 431.9 | 94% | PASS — 94% |
+| B24 | 300.5 | 65% | PASS — 65% |
+| B25 | 454.9 | 98% | PASS — 98% |
+| B26 | 923.2 | 200% | PASS — 200% |
+| B27 | 1116.3 | 242% | PASS — 242% |
+| B28 | 1034.0 | 224% | PASS — 224% |
+| B29 | 508.3 | 110% | PASS — 110% |
+| B30 | 424.0 | 92% | PASS — 92% |
+| B31 | 136.5 | 30% | PASS — 30% |
