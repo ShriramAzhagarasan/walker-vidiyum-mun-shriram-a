@@ -24,41 +24,15 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 [PASS] esc/save: reloaded save still at loop 3   { "status": "ok", "data": { "loop": 3, "knowledge": { "KNOW_SELVAM": true, "KNOW_KEYS": false }, "notes": ["KNOW_SELVAM"], "completed": false } }
 [PASS] esc/title: Esc on title did not pause the tree (no pause menu on title)   false
 [PASS] after start_new_night: running, loop 1   true 1
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
-         [2] _slice_load_after_new_night_keeps_loop_1 (res://tests/test_a10_menus.gd:221)
-         [3] run (res://tests/test_a10_menus.gd:67)
-         [4] _title_esc_does_not_clear_save (res://tests/test_a10_menus.gd:207)
-         [5] steps (res://tests/harness.gd:45)
 [PASS] slice load after start_new_night: still loop 1   1
 [PASS] save file reads loop 1 after slice load   { "status": "ok", "data": { "loop": 1, "knowledge": { "KNOW_SELVAM": false, "KNOW_KEYS": false }, "notes": [], "completed": false } }
 [PASS] continue_saved returned true   true
 [PASS] after continue_saved: loop 2   2
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
-         [2] _slice_load_after_continue_keeps_saved_loop (res://tests/test_a10_menus.gd:245)
-         [3] run (res://tests/test_a10_menus.gd:68)
-         [4] _slice_load_after_new_night_keeps_loop_1 (res://tests/test_a10_menus.gd:232)
-         [5] steps (res://tests/harness.gd:45)
 [PASS] slice load after continue_saved: loop stays 2   2
 [PASS] save file still reads loop 2 (slice didn't overwrite)   { "status": "ok", "data": { "loop": 2, "knowledge": { "KNOW_SELVAM": true, "KNOW_KEYS": false }, "notes": ["KNOW_SELVAM"], "completed": false } }
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
 [PASS] pause/resume: slice is the current scene   res://scenes/slice.tscn
 [PASS] pause/resume: not paused on load   false
-[PASS] pause/resume: pause_menu added to HUD   @Control@293:<Control#102055806935>
+[PASS] pause/resume: pause_menu added to HUD   @Control@305:<Control#107239966616>
 [PASS] pause/resume: pause_menu hidden initially   false
 [PASS] pause/resume: Esc paused the tree   true
 [PASS] pause/resume: pause_menu visible after pause   true
@@ -66,31 +40,19 @@ If you want to set size, change the anchors or consider using set_deferred().
 [PASS] pause: accessibility_name non-empty for 'Resume'   'Resume' -> 'Resume the night'
 [PASS] pause: accessibility_name non-empty for 'Restart night'   'Restart night' -> 'Restart the current loop'
 [PASS] pause: accessibility_name non-empty for 'Quit to title'   'Quit to title' -> 'Quit to the title screen'
-[PASS] pause/resume: Resume has focus   @Button@296:<Button#102206801887>
+[PASS] pause/resume: Resume has focus   @Button@308:<Button#107374184349>
 [PASS] pause/resume: Enter on Resume unpaused the tree   false
 [PASS] pause/resume: pause_menu hidden after Resume   false
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
 [PASS] pause/restart: pre-pause loop 2, clock past 1:30   2 1530
 [PASS] pause/restart: paused and menu visible   true true
-[PASS] pause/restart: Restart night now has focus   @Button@384:<Button#112810002186>
+[PASS] pause/restart: Restart night now has focus   @Button@400:<Button#119638329108>
 [PASS] pause/restart: unpaused after Restart   false
 [PASS] pause/restart: loop_index kept (2)   2
 [PASS] pause/restart: clock back to 8 PM   1200.0
 [PASS] pause/restart: knowledge preserved   { "KNOW_SELVAM": true, "KNOW_KEYS": true }
-WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
-If you want to set size, change the anchors or consider using set_deferred().
-     at: _set_size (scene/gui/control.cpp:1519)
-     GDScript backtrace (most recent call first):
-         [0] _ready (res://ui/pause_menu.gd:21)
-         [1] _ready (res://scenes/slice.gd:90)
 [PASS] pause/quit: slice loaded   res://scenes/slice.tscn
 [PASS] pause/quit: paused   true
-[PASS] pause/quit: Quit to title has focus   @Button@472:<Button#124705048576>
+[PASS] pause/quit: Quit to title has focus   @Button@492:<Button#133244651343>
 [PASS] pause/quit: current scene is intro.tscn   res://scenes/intro.tscn
 [PASS] pause/quit: tree not paused after Quit to title   false
 [PASS] test script ran to completion   true

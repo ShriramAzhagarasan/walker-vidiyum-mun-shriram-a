@@ -11,7 +11,7 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 REPO = R.parents[1]
-GATE = sys.argv[1] if len(sys.argv) > 1 else 'logs/run7b-gate'
+GATE = sys.argv[1] if len(sys.argv) > 1 else 'logs/run9c-gate'
 
 def sha(p):
     h = hashlib.sha256()
@@ -49,6 +49,12 @@ COPY = [  # (repo path, reel path, method, supports)
     ('logs/run7b-see-fail-a/SUMMARY.txt', 'evidence/gate/run7b-see-fail-a-SUMMARY.txt', 'copied; the layout test run before the fix', 'test_a10_layout failed first (B15B)'),
     ('logs/run7b-see-fail-bcef/SUMMARY.txt', 'evidence/gate/run7b-see-fail-bcef-SUMMARY.txt', 'copied; the layout test run before the fix', 'test_a10_layout failed first (B15B)'),
     ('logs/run7b-see-fail-d/SUMMARY.txt', 'evidence/gate/run7b-see-fail-d-SUMMARY.txt', 'copied; the layout test run before the fix', 'test_a10_layout failed first (B15B)'),
+    ('design/concept/README.md', 'evidence/concept/README.md', 'copied; provenance of the AI concept art', 'concept art is AI-generated, proposed, not in the game (B21C)'),
+    ('design/concept/a10-concept-fence-fight.png', 'evidence/concept/a10-concept-fence-fight.png', 'copied; AI concept art (FLUX.2 klein)', 'roadmap concept, labelled (B21C)'),
+    ('design/concept/a10-concept-nets-fire.png', 'evidence/concept/a10-concept-nets-fire.png', 'copied; AI concept art (FLUX.2 klein)', 'roadmap concept, labelled (B21C)'),
+    ('design/concept/a10-concept-hall-party.png', 'evidence/concept/a10-concept-hall-party.png', 'copied; AI concept art (FLUX.2 klein)', 'roadmap concept, labelled (B21C)'),
+    ('evidence/a10/look-run9/guests_ingame.png', 'evidence/look-run9/guests_ingame.png', "copied; Claude's look-check still, run 9 (not footage)", 'four guests in game (B18B)'),
+    ('TEST-REPORT.md', 'evidence/docs/TEST-REPORT.md', 'copied snapshot at build time', 'A10.1 clean-clone rehearsal 37/37; A10.13 Shriram playtest quotes (B18B, B26)'),
     ('README.md', 'evidence/docs/README.md', 'copied snapshot at build time', 'Gatekeeper open-anyway steps now in the README (B27)'),
     ('evidence/a10/sessions/session-2-excerpt.md', 'evidence/sessions/session-2-excerpt.md', 'copied; labelled excerpt of the run-2 claude -p transcript', 'run 2 tool calls (TO candidate, B31)'),
     ('CHANGE-BRIEF.md', 'evidence/docs/CHANGE-BRIEF.md', 'copied snapshot at build time', "Part E predictions (Shriram's), Part C, Revisions 2-4 (B11, B17, B18, B24, B26)"),
@@ -74,8 +80,8 @@ SECTIONS = {
     '1. Metadata and decision status': ['B02'], '2. Vision': ['B03'], '3. Pillars': ['B03'], '4. Core loop': ['B04'],
     '5. Player-experience goals': ['B05'], '6. Mechanics': ['B06', 'B07', 'B08', 'B09', 'B10', 'B11', 'B12', 'B13', 'B14', 'B15'],
     '7. Systems and the Godot implementation contract': ['B16'], '8. Progression': ['B04'], '9. World': ['B17'],
-    '10. Narrative': ['B18'], '11. Characters': ['B18'], '12. Art direction': ['B19'], '13. Sound and music': ['B19'],
-    '14. Features (per-feature status table)': ['B20'], '15. Scope and out of scope': ['B21'], '16. Technical constraints': ['B27', 'B22'],
+    '10. Narrative': ['B18', 'B18B'], '11. Characters': ['B18', 'B18B'], '12. Art direction': ['B19'], '13. Sound and music': ['B19'],
+    '14. Features (per-feature status table)': ['B20', 'B26B'], '15. Scope and out of scope': ['B21'], '16. Technical constraints': ['B27', 'B22'],
     '17. Risks': ['B27'], '18. Open questions and human decisions pending': ['B28'], 'Appendix A — Acceptance tests': ['B29'],
     'Appendix B — Traceability': ['B05'], 'Appendix C — Provenance': ['B30'], 'Appendix D — Revision history': ['B30'],
 }
@@ -86,7 +92,7 @@ for h in heads:
     if h in SECTIONS:
         secs.append({"heading": h, "beat_ids": SECTIONS[h]})
     elif h.startswith('19. Roadmap'):
-        secs.append({"heading": h, "beat_ids": ['B21B']})
+        secs.append({"heading": h, "beat_ids": ['B21B', 'B21C']})
     elif h.startswith('Correction note'):
         secs.append({"heading": h, "beat_ids": ['B30']})
     else:

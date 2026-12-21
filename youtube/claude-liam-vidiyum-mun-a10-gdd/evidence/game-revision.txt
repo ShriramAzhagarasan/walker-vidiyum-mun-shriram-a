@@ -1,3 +1,3 @@
-HEAD 647055e7ae6b2cfd30533c2e2e8923c10fea7e23
-godot last changed: 647055e7ae6b2cfd30533c2e2e8923c10fea7e23 A10 run 7b (claude -p, gated): six defects seen in film footage fixed test-first (F9 over dialogue box, warning over subtitle, half controls hint, pause menu size 0, captions outliving the night + Beat C at 5:25, Advay walks to the car); test_a10_layout 43/43; gate 37 runs PASS; FINAL GAME REVISION
+HEAD a77d57808e4891c8ee78e574e7579e8ab9580653
+godot last changed: 797cd84a7159fd6884bff3d54b4e550c8a84fefc A10 run 9c (claude -p, gated): the 5:25 drive hurries so Krish reaches the car before dawn at 1x (real-rate test failed first); test_a10_staging 36/36; gate 40 runs PASS; FINAL GAME REVISION
 godot/ working tree changes (must be empty):

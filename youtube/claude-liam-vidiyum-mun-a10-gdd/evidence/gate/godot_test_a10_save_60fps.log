@@ -313,7 +313,7 @@ WARNING: progress: cannot open user://a10_test/fail_keeps_old/progress.json.tmp 
 [PASS] test script ran to completion   true
 
 test_a10_save.gd: 132 checks, 0 failed -> PASS
-WARNING: 66 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 78 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 14 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

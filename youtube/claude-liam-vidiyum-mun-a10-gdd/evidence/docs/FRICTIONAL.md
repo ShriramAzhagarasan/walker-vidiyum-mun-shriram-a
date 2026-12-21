@@ -719,3 +719,72 @@ Due to time constraints, no learner tryout was completed and recorded before sub
   record it as the roadmap (GDD §19, rows F84–F92) and to build it after A10.
 - **The A9 grade** (80/100, lost on no tryout and no observed column) changed the plan. Shriram's human checks were
   moved to the front of what remains.
+
+## 2026-12-20: The five Supervisory Capacities (Shriram's words, placed verbatim; Claude's evidence notes in italics)
+
+**PA (Plausibility Auditing).** "PA was true for me because i spotted a lot of mistakes and calculated the timing
+pretty wrong because when the build was finished, i noticed there were only dialogues and no playable elemnts and a lot
+of the party elemetns which i wanted to build and amek this a complete game couldn't be done"
+*Evidence: Shriram's playtest messages in TEST-REPORT A10.13 (16:30, "there is a lot of dialogues … I don't see an
+animation at all"; 16:55, "it should feel I reach the beach and not … a view of it"). They led to CHANGE-BRIEF
+Revision 6 (staging, build run 8) and to the GDD §19 roadmap (F84–F92).*
+
+**IJ (Interpretive Judgment).** "i took a judgement of each and every review the TA and prf gave me and improved things
+on top of it because i felt their guidance was necessary for me to see how well i could improve my game … and also i
+felt renaming from krishna to krish made the character easy to remember"
+*Evidence: the A8 review ("the game lives or dies on the story") led to Revisions 4–5, the story pass (commits
+`7d925d1`, `c6ba9e8` and run 7). The A9 grade feedback (no tryout, no observed column) moved the human checks forward.
+The Krish rename is Revision 4.*
+
+### The five capacities, Shriram's final wording (2026-12-20 ~17:50, placed verbatim; worded with ChatGPT's help per Shriram, SOURCES.md; Claude's evidence notes in italics)
+
+**PA – Plausibility Auditing.** When I played the game, I realized that some scenes were mostly dialogue without enough
+action happening on screen. Everything technically worked, but it didn't feel engaging enough, so I decided to address
+that in A10 Revision 6.
+*Evidence: TEST-REPORT A10.13 (his 16:30 and 16:55 playtest messages); CHANGE-BRIEF Revision 6; build run 8
+(staging), commit after `ef4e626`'s parent; `test_a10_staging` 30/30.*
+
+**PF – Problem Formulation.** Before starting the A10 implementation, I decided that saving loop progress, adding
+menus, and producing a macOS export were the main priorities. I also wanted to check what happens when a player
+continues from a saved game instead of only testing a fresh start. (93e6a8d)
+*Evidence: CHANGE-BRIEF §1 decisions 1–4, committed at `93e6a8d` before build run 1. The audit
+`audit_goap_continue.gd` found 0 mismatches across (b)–(e). The gates found the dropped note (Revision 2) and the Esc
+bugs.*
+
+**TO – Tool Orchestration.** I approved the order of persistence first, then menus, the GOAP audit, and finally export.
+Each agent run used HANDOFF.md to understand what was already completed and what needed to happen next.
+*Evidence: CHANGE-BRIEF Part H (approved 2026-12-19); `prompts/a10/run-*.txt`; HANDOFF.md gate notes after every run;
+session excerpts in `evidence/a10/sessions/`.*
+
+**IJ – Interpretive Judgment.** The A8 feedback that the game lives or dies on its story stayed with me. I wanted
+Advay's humiliation and the consequences of his choices to be more visible, because tests can confirm the events
+happen but cannot tell whether players actually feel their importance. (A10 Revisions 4–5)
+*Evidence: Revisions 4–5 (`7d925d1`, run 6 at `c6ba9e8`, run 7); `test_a10_story` 99/99; stills in
+`evidence/a10/look-run6*`.*
+
+**EI – Executive Integration.** From A2 onward, I kept building on the same deck and two-loop story rather than
+creating separate demonstrations for each assignment. I wanted the shaders, particles, animations, GOAP, and menus to
+contribute to one connected game instead of feeling like unrelated features.
+*Evidence: tags `a2`–`a9` all build `slice.tscn`. README "What the game does" lists every layer in the one build;
+the clean-clone rehearsal passed 37/37 runs.*
+
+## 2026-12-20: A10 reflection (Shriram's; placed verbatim)
+
+The biggest thing I learned in A10 was that passing tests doesn't always mean the game feels complete. When I actually
+played it, I noticed there was too much dialogue and not enough action, even though the systems were working
+correctly. I also realized that the beach felt more like a background image than a place the player could explore.
+Claude helped build and test things quickly, but some issues only became obvious when I played the game myself, so
+next time I would start playtesting much earlier. I chose to prioritize the walkable beach because I want players to
+feel like they are actually part of the story, rather than just watching events happen. Being able to explore the beach
+could make the night feel more real and give more weight to Advay's actions, the fire, and the crash, because players
+would experience the place and understand what is at stake before things go wrong.
+
+## 2026-12-20 ~20:10: a second player on his own Mac (AI-recorded from Shriram's account)
+- **Who and where:** Sajeev Salem Sivarajan played the exported build on his own Mac at 8:06 PM. He got past the macOS
+  prompt himself, found the title's controls hint "pretty helpful", talked to everyone, and read the loop when "bing
+  bang … the game restarted".
+- **The help:** he needed Shriram's hint to find the 1:20–1:40 window to ask Manikandan. He called that "trial and
+  error … confusing", and said the game "lacked a lot of animations, gameplay", agreeing with Shriram's own playtest.
+- **What landed:** Advay's motive ("he wanted to prove he was the man") and wanting another loop ("yes obviously").
+- **What changed in the record:** the A8 pitch's first "will exist" item is now **delivered**, making the ledger
+  4 / 2 / 0. A clue pointing to Manikandan before 1:40 is the obvious next step; it isn't built.

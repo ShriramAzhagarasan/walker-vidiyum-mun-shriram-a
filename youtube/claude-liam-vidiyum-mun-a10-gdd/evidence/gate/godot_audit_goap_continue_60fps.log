@@ -143,7 +143,7 @@ Last replan (1:40 ...
   (e) notes after reload match straight notes == | ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]               | ["KNOW_SELVAM", "KNOW_KEYS", "KEYS_WITH_MANI"]              
 
 RESULT: audit_goap_continue.gd: 0 mismatches across straight-vs-continue(b)/(e)
-WARNING: 156 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 60 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 14 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

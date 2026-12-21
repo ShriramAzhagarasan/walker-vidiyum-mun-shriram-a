@@ -1,4 +1,4 @@
-# GATE T override — documented, not silent (PENDING HUMAN APPROVAL)
+# GATE T override — documented, not silent (APPROVED by Shriram, 2026-12-20 17:30, as relayed by the main session)
 
 `./art final` ran `type_check.py` (GATE T) on 2026-12-20 15:35 and blocked with 10 FAIL beats. One was the film's own
 text (B23: the ExecutedData note had 24 words, over the 12-word limit); it was **fixed at the source** (note shortened to
@@ -18,8 +18,15 @@ The validator was not edited and no beat was relabelled to evade it. Following t
 runs after GATE T; every compile-stage gate still runs (paperwork, beat lint, shape gate, approvals, no slates,
 audio presence/duration, full decode, final-frame QC, receipt).
 
-**Human approval:** pending (Shriram). The main session should confirm or reject before publishing.
+**Human approval:** approved by Shriram at 17:30 on 2026-12-20, relayed to this agent by the main session (the approval itself is in the main session's record, not written by this agent). It covers the documented scope: captured game pixels and evidence images only; any new film-text failure must still be fixed at the source.
 
 
 ## Human approval
 **Approved by Shriram on 2026-12-20, ~17:30** (asked "GATE T overrides on both films … yes / no"; answered "yes"). This approval covers the reasons above, which are the game's own HUD/caption text and night pixels inside real captures and the verbatim evidence images. It is renewed for the re-rendered final cut only if that cut flags the same kinds of region.
+
+## Final render at 797cd84 (2026-12-20 21:42, `_qc/TYPECHECK-final.md`)
+11 FAIL beats: the 9 above (same kind), plus two beats added after the 17:30 approval, flagged the same way:
+- **B18B** contrast-local 1.06:1, blob at (1132,870)–(1240,906) inside the run-9 look-check still (dark game pixels).
+- **B21C** contrast-local 1.10:1, blob at (1742,822)–(1811,853) inside the AI concept art image.
+No film text was flagged (B26B, the new text board, passes). These two are in the approved scope (pixels inside evidence
+images), but they postdate the approval; the main session may want Shriram to confirm they are covered.

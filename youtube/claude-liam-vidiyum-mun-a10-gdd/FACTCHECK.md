@@ -95,3 +95,13 @@ EI the build itself. No human approval or quote is invented.
 - GDD: 92 features (46 tested · 9 implemented · 33 proposed · 4 pending), CORE 57/92 = 62 % (69 % before F84–F92); §18 D2, D5, D9 resolved; §19 roadmap. Approval still pending (H1).
 - TEST-REPORT.md has no A10 section at 14:40: ledger row 5 stays pending.
 - Story chain frames in `figures/story.png` are from the final run-A/run-B; the caption beats fire after the clock passes their time, so the HUD clock in a frame can read later than the beat's nominal time (e.g. B3 at 5:11).
+
+## Final revision 797cd84 (re-read 2026-12-20 ~19:45)
+- Gate `logs/run9c-gate/SUMMARY.txt`: 40 `exit=` lines, PASS; new suites test_a10_staging 36, test_a10_guests 100, test_a10_caption_staleness 7; existing counts unchanged from run 7b.
+- Revisions 6 (staging with existing characters) and 7 (four guests: Nila, KK, Lakshmi aunty, Disha), amendments (stale captions dropped under T; the drive hurries): CHANGE-BRIEF; runs 8, 9, 9b, 9c in HANDOFF.md, each with a failing-first test.
+- Shriram's playtest quotes (B18B): TEST-REPORT A10.13, verbatim ("there is a lot of dialogues happening in the game but i don't see an animation at all…"; the beach "should feel i reach the beach and not … a view of it"); the narration paraphrases the first in plain grammar.
+- Ledger row 5 (B26): TEST-REPORT A10.1 clean-clone rehearsal at 4fb931d: import exit 0, `git status --short` empty, 37 runs PASS; A10.10 (clone of tag a10) is recorded after tagging.
+- Performance at 797cd84 (PERFORMANCE.md §0, measured 19:06–19:09, film agents idle until 19:10): p99 12.24 ms, worst frames 63 and 75 ms (cause not measured), one +330 MB video-memory step at 12:40 AM then flat, GPU time not captured; GOAP worst step 0.135–0.181 ms over 3 runs. The earlier "upper bound" sentence no longer applies and is not shown.
+- Export SHA-256 re-read from `evidence/a10/export/SHA256.txt` (redone at 797cd84, commit a5cceba).
+- GATE T override: approved by Shriram 17:30 (relayed by the main session).
+- Second player (B24, B26B, B22): Sajeev Salem Sivarajan, his own Mac, 2026-12-20 8:06 PM, exported build of 797cd84; consent to be quoted ("yes you can use it"); one hint from Shriram (talk to the driver after the fence fight). Quotes verbatim from TEST-REPORT A10.13 (spelling kept on screen; narration reads them in plain grammar). GDD F79 now tested; ledger 4 delivered / 2 changed / 0 dropped (README). F78 (a whole night, save/continue in the export) and H9 (timed first 60 s) remain as the GDD states them.

@@ -6,18 +6,65 @@ its log. Nothing is estimated; where a measurement failed or can't be read, this
 **Machine:** Apple M1 Pro, macOS (Darwin 25.6.0). **Engine:** Godot 4.7.2.stable.official.ed1daf0bf. **Renderer:**
 Forward+ on Metal 4.0, device "Apple M1 Pro (Apple7)", as printed by the profile and by the exported app.
 
-**Final revision.** The numbers below were measured at the final game revision **`647055e`** on 2026-12-20, ~12:37–12:52.
-**Timing, stated exactly (2026-12-20):**
-- An earlier version of this line said "with nothing else running".
-- The walkthrough-film agent then reported that its 4K capture overlapped these runs. That isn't what the file times
-  show: the profile log was written at 12:38:31 and the last cost log at 12:38:48, while the film's launch A began at
-  12:40:16 (`youtube/claude-liam-vidiyum-mun-a10-walkthrough/capture/run_capture.out`).
-- But the GDD-film agent was also working on this Mac during these runs, so other load can't be ruled out.
+**Final revision: `797cd84`** (2026-12-20). The measurements below ran from 19:06 to 19:09
+(`evidence/a10/performance/RUN-TIMES.txt`). No other Godot process was running when they started, and the film agents
+were idle until 19:10. The measurements at `647055e` and `3be79e1` follow as history.
 
-Treat the figures below as an upper bound. The measurements at `3be79e1` (2026-12-19), before the SUV model and the story captions,
-follow in sections 1–4 and are kept as history. The earlier cost logs are in `evidence/a10/performance/at-3be79e1/`.
+## 0. Final revision `797cd84`
 
-## 0. Final revision `647055e`
+**Whole-night profile** (windowed, 1280×720, vsync on at the 120 Hz display; scripted input, not a playtest;
+`profile_level.{log,csv}`):
+
+| Phase | Frames | Frame time mean | p95 | p99 | max | Draw calls mean / max | Video memory |
+|---|---|---|---|---|---|---|---|
+| 8 PM – midnight | 8,744 | 8.34 ms | 10.69 | 11.77 | 19.61 | 167 / 211 | 224.7 MB |
+| midnight – 1:40 AM | 3,563 | 8.49 ms | 10.27 | 12.02 | 63.42 | 165 / 210 | 224.7 → 548 MB (see below) |
+| 1:40 AM – dawn (F9 on) | 8,220 | 9.20 ms | 11.33 | 12.63 | 75.31 | 151 / 244 | 554.8 MB |
+| **Whole night** | **20,527** | **8.71 ms** | 10.93 | **12.24** | 75.31 | 160 / 244 | |
+
+- **Frame time:** p99 is 12.2 ms against the 16.7 ms budget at 60 fps. The worst single frames are 63 ms (midnight to
+  1:40) and 75 ms (after 1:40). Both are single spikes; their cause isn't measured.
+- **Video memory: one step of about +330 MB at 12:40 AM**, then flat to dawn. Read from the CSV:
+  - flat at 224.7 MB until clock minute 1479.6;
+  - 224.7 → 493.2 → 518.8 → 548.0 MB within 0.3 game minutes;
+  - flat at about 555 MB to dawn.
+  
+  So it's one allocation, not a leak. It's new since `647055e`, where memory stayed at about 221 MB all night. 12:40 is
+  about when the midnight beat ends, with Advay storming off (staging, run 8). That's a guess from the timing; the
+  cause isn't identified.
+- **Still not captured:** GPU time (it reads 0.000), as in the history sections below.
+
+**A6 particle cost** (`cost_effects.gd`, 3 runs, µs per frame):
+
+| Case | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Empty | 5.4 | 5.4 | 5.6 |
+| Slice, both effects off | 40.0 | 42.8 | 39.7 |
+| Effect A, 4 bursts | 48.4 | 48.9 | 49.9 |
+| Effect B, 3 emitters | 39.0 | 38.4 | 39.2 |
+
+The slice itself now costs about 40 µs, against about 32 µs at `647055e`: the four guests and the staging logic.
+Effect A adds +8.4, +6.1 and +10.2 µs, about 0.01 ms against its 0.15 ms budget.
+
+**A9 AI cost** (`cost_goap.gd`, 3 runs):
+
+| Measure | Run 1 | Run 2 | Run 3 | Budget |
+|---|---|---|---|---|
+| Worst decision step, mean / max | 0.119 / 0.135 ms | 0.121 / 0.168 ms | 0.122 / 0.181 ms | 0.5 ms |
+| 4 agents, total max | 0.552 ms | 0.532 ms | 0.620 ms | 2 ms |
+
+All three are within budget. Across all twelve runs on record, the worst step went over 0.5 ms in 2, both at `3be79e1`.
+
+| Item | Budget | Final revision `797cd84` | Verdict |
+|---|---|---|---|
+| Whole level, 60 fps | 16.7 ms | p99 12.2 ms; max 75 ms (single frames) | met at p99; missed by single frames |
+| A6 Effect A | 0.15 ms | about 0.008 ms | met |
+| A9, per agent | 0.5 ms | max 0.135–0.181 ms here (2 of 12 over, overall) | met here; the tail is reported |
+| A9, 4 agents | 2 ms | max 0.53–0.62 ms | met |
+
+---
+
+## 0b. Earlier revision `647055e` (history; before staging, guests and the caption fixes)
 
 **Whole-night profile** (windowed, 1280×720, vsync on at the 120 Hz display; scripted input, not a playtest;
 `evidence/a10/performance/profile_level.{log,csv}`):

@@ -24,7 +24,7 @@ sys.path.insert(0, str(REEL / 'tools'))
 from source_snapshot import snapshot  # noqa: E402
 
 import os
-GATE = os.environ.get("GATE", "logs/run7b-gate")
+GATE = os.environ.get("GATE", "logs/run9c-gate")
 TITLE = "Vidiyum Mun: The Design, Against the Build"
 SLUG = "claude-liam-vidiyum-mun-a10-gdd"
 TOPIC = "WALKER · GODOT GDD · A10"
@@ -72,6 +72,7 @@ for _l in (REPO / GATE / 'SUMMARY.txt').read_text().splitlines():
 def CH(name):
     return _CH[name]
 
+F79_DONE = any(l.startswith('| F79 ') and '| tested |' in l for l in GDD)
 CAP = json.loads((REEL / 'tools/capacities.json').read_text())
 STORY = json.loads((REEL / 'tools/story_state.json').read_text())
 REV4 = STORY['rev4_gated']
@@ -103,17 +104,31 @@ def t(k, event, n=1, prefix=None, **match):
             return e['t']
     raise SystemExit(f'{k}: event {event} {prefix or ""} {match} #{n} not in {SRC[k]}')
 
+def _first(k, prefixes):
+    for pf in prefixes:
+        try:
+            return t(k, 'route', prefix=pf)
+        except SystemExit:
+            pass
+    raise SystemExit(f'{k}: none of {prefixes}')
+
+def _replan_end():
+    try:
+        return t('B', 'input', key='F9', pressed=True, n=2) + 0.8
+    except SystemExit:
+        return _first('B', ['loop 2: walk mid deck', 'loop 2: hold T, walk to the railing']) - 0.2
+
 def end(k):
     return EV[k][-1]['t']
 
 RG = {
     'title':     ('A', 0.0, t('A', 'input', key='Enter', pressed=True) - 0.1),   # end on the title, before the comic
     'deck':      ('A', t('A', 'scene') + 0.6, t('A', 'walk_end', what='Krishna') + 0.4),
-    'midnight1': ('A', t('A', 'route', prefix='loop 1: hold T at the SUV') - 0.3, t('A', 'caption', id='M4') + 3.3),
+    'midnight1': ('A', _first('A', ['loop 1: hold T mid deck', 'loop 1: hold T at the SUV']) - 0.3, t('A', 'caption', id='M4') + 3.3),
     'keys1':     ('A', t('A', 'sfx_event', id='clue_saved', clue='KNOW_SELVAM') + 2.4, t('A', 'advay_arrived') + 10.9),
     'continue':  ('B', 0.0, t('B', 'scene') + 4.0),
     'ask':       ('B', t('B', 'route', prefix='loop 2: Ask about Selvam') - 0.2, t('B', 'route', prefix='loop 2: hold T to 1:36') - 0.2),
-    'replan':    ('B', t('B', 'route', prefix='loop 2: hold T to 1:36') - 0.2, t('B', 'input', key='F9', pressed=True, n=2) + 0.8),
+    'replan':    ('B', t('B', 'route', prefix='loop 2: hold T to 1:36') - 0.2, _replan_end()),
     'corrupt':   ('D', 0.0, end('D')),
 }
 RG = {k: (tk, round(a * 30) / 30, round(b * 30) / 30) for k, (tk, a, b) in RG.items()}
@@ -391,6 +406,17 @@ B18_SHOT = (figure("The story the review asked for", B18_STATUS, "story", ex(STO
 beat("B18", "NARRATIVE", "comparison", B18_N, B18_SHOT,
      "§10 Narrative, §11 Characters; the A8 review's story-vs-mechanics thread; Revision 4 (switch: tools/story_state.json).")
 
+beat("B18B", "PLAYTEST", "observed",
+     "Then Shriram played it himself, and found what no test reads. His words: there is a lot of dialogue happening in the game, but I don't see an animation at all. "
+     "Revision six staged the chain with the characters already on the deck: Advay at the fence, Krish recoiling from the fire, someone walking Krish to the car. "
+     "Revision seven added four guests to talk to. Each run went in test-first. His other note, that the beach should feel reached, not just seen, went to the roadmap.",
+     figure("Shriram played it", "HUMAN CHECK (Shriram, TEST-REPORT A10.13) → Revisions 6–7, runs 8–9c, each test-first", "playtest", None,
+            "LOOK-CHECK STILL · Claude, run 9 · not gameplay footage",
+            "TEST-REPORT A10.13 (Shriram's messages, verbatim) · CHANGE-BRIEF Revisions 6–7 · HANDOFF.md runs 8–9c",
+            [("His note", "\"only dialogue\""), ("Revision 6", "staged, existing cast"), ("Revision 7", "four guests"), ("The beach", "roadmap, F87")],
+            [0.15, 0.4, 0.62, 0.85]),
+     "Human playtest → Revisions 6–7 (PA as a human check).")
+
 beat("B19", "ART", "observed",
      "Art and sound, as they play: painted characters on a 3D deck, the marble floor, footstep scuffs, moths, the walk cycle. Every character still was generated with FLUX two klein, and the music was generated too, under a non-commercial licence, so a commercial release would need new music. Whether the gaana sounds like Chennai is for Shriram's ears.",
      play('deck', [{"at": "0.2", "event": "8 PM deck; call"}, {"at": "0.6", "event": "walk: marble, scuffs, moths"}], "Art and sound in play (take A).", audio_db=-18.0),
@@ -413,7 +439,7 @@ beat("B20", "FEATURES", "comparison", B20_N,
      "§14 Features.")
 
 beat("B21", "SCOPE", "pending",
-     f"Scope. The method Claude followed warns when core rows pass forty percent of the table; here they're {words(CORE_PCT)}." + (f" It was {words(CORE_WAS)} until today's roadmap rows; the document says why the ratio fell: those rows record Shriram's direction, not padding, and the core scope is unchanged." if CORE_WAS else " The document shows the warning instead of hiding it, and argues the count is honest: nothing optional was added to dilute it.") + " Out of scope: a second location, 3D characters, driving, the endings, web export, notarisation. Whether the rest becomes a roadmap or the next slice is Shriram's decision.",
+     f"Scope. The method Claude followed warns when core rows pass forty percent of the table; here they're {words(CORE_PCT)}." + (f" It was {words(CORE_WAS)} until today's roadmap rows; the document says why the ratio fell: those rows record Shriram's direction, not padding" + ("; the only core addition is the four guests now built." if any('F88a' in l and l.startswith('**CORE ratio') for l in GDD) else ", and the core scope is unchanged.") if CORE_WAS else " The document shows the warning instead of hiding it, and argues the count is honest: nothing optional was added to dilute it.") + " Out of scope: a second location, 3D characters, driving, the endings, web export, notarisation. Whether the rest becomes a roadmap or the next slice is Shriram's decision.",
      board("A warning, shown instead of hidden", "§15 Scope and out of scope", ex('**CORE ratio (zelda-gdd.md', 2),
            "WARNING, NOT A VERDICT · scope choice: HUMAN DECISION PENDING", "What is in, what is out, who decides",
            [("CORE ratio", f"{sum(FCORE.values())} / {len(FROWS)} = {CORE_PCT} %, above the 40 % line"),
@@ -435,9 +461,20 @@ if HAS19:
                 [0.25, 0.5, 0.62, 0.8]),
          "§19 Roadmap (Shriram's direction): the full house and party, proposed.")
 
+if HAS19 and (REEL / 'figures/concept.png').exists():
+    beat("B21C", "CONCEPT", "proposed",
+         "What that roadmap might look like, labelled on every frame: AI concept art, proposed, not in the game. "
+         "Shriram asked for an AI-generated gameplay video; that was declined, because it would misrepresent the build. "
+         "He chose to stage the scenes in the real game instead, and keep the concept art here, with the roadmap.",
+         figure("Concept art for the roadmap", "AI CONCEPT ART · PROPOSED · NOT IN THE GAME (design/concept/README.md)", "concept", None,
+                "FLUX.2 [klein] 4B, seeds logged in gen/log.jsonl", "design/concept/README.md · GDD §19 F84, F87, F88, F91 · CHANGE-BRIEF Revision 6",
+                [("Fence fight", "F87, proposed"), ("Nets fire", "F87, proposed"), ("Hall party", "F84, F88, F91"), ("In the game", "none of it")],
+                [0.15, 0.3, 0.45, 0.8]),
+         "§19 concept art, labelled; Shriram's choice of stage + concept art over an AI gameplay video.")
+
 beat("B22", "EXPORT", "comparison",
-     "The export. One preset named macOS: it ships the dialogue file, which the game reads raw, and leaves out tests, tools and every markdown file. The app is universal, because the template has no arm-only binary, and ad-hoc signed. It launched on this M one Pro, Metal, Forward plus. Gatekeeper rejects it, as the pitch predicted. A whole night inside the app, and any other Mac, are still unchecked.",
-     figure("The export, and what it proves", "TESTED: built, packed, launched here · HUMAN DECISION PENDING: a night in the app (H2), another Mac (H4)", "export",
+     "The export. One preset named macOS: it ships the dialogue file, which the game reads raw, and leaves out tests, tools and every markdown file. The app is universal, because the template has no arm-only binary, and ad-hoc signed. It launched on this M one Pro, Metal, Forward plus. Gatekeeper rejects it, as the pitch predicted. " + ("Tonight a second player ran it on his own Mac and played it to the end." if F79_DONE else "A whole night inside the app, and any other Mac, are still unchecked."),
+     figure("The export, and what it proves", ("TESTED: built, packed, launched · HUMAN CHECK: Sajeev, his own Mac, to the end (F79)" if F79_DONE else "TESTED: built, packed, launched here · HUMAN DECISION PENDING: a night in the app (H2), another Mac (H4)"), "export",
             ex('- The template archive is universal-only;'), "", "verbatim lines from evidence/a10/export/ (SHA256.txt as recorded at render time; padding collapsed) · HANDOFF.md run 4 + gate",
             [("Pack", "dialogue in, tests out"), ("Binary", "universal, ad-hoc"), ("Launch", "Metal 4.0, exit 0"), ("Gatekeeper", "rejected")],
             [0.08, 0.32, 0.55, 0.72]),
@@ -457,7 +494,8 @@ GMEAN = sum(float(m.group(1)) for m in _cost) / len(_cost)
 GMAX = max(float(m.group(2)) for m in _cost)
 GOVER = sum(float(m.group(2)) > 0.5 for m in _cost)
 _ptxt = (REPO / 'PERFORMANCE.md').read_text()
-_pc = _re.search(r'final game revision \*\*`([0-9a-f]{7})`', _ptxt) or _re.search(r'at commit `([0-9a-f]{7})`', _ptxt)
+_pc = _re.search(r'\*\*Final revision:? `([0-9a-f]{7})`', _ptxt) or _re.search(r'final game revision \*\*`([0-9a-f]{7})`', _ptxt) or _re.search(r'at commit `([0-9a-f]{7})`', _ptxt)
+_vm = _re.search(r'one step of about \+(\d+) MB at ([\d:]+) AM', _ptxt)
 PCOMMIT = _pc.group(1) if _pc else '?'
 def say(x, nd=1):
     w, f = f'{x:.{nd}f}'.split('.')
@@ -467,7 +505,8 @@ PERF_NOTE = (f"MEASURED at {PCOMMIT}" + (" · no GPU time" if GPU_ZERO else "")
 beat("B23", "PROFILE", "observed",
      "And the profile the pitch promised: a whole scripted night, windowed, on the M one Pro. "
      f"Ninety-nine percent of frames came in under {say(P99)} milliseconds, against sixteen point seven for sixty frames per second. "
-     + (f"The single worst frame took {words(round(PMAX))} milliseconds, once, between midnight and one forty, where the first captions draw; the file says the cause isn't measured. " if PMAX > 50 else f"The single worst frame took {words(round(PMAX))} milliseconds. ") + ("GPU time wasn't captured, and the file says so. " if GPU_ZERO else "")
+     + (f"The worst single frame took {words(round(PMAX))} milliseconds; the file says its cause isn't measured. " if PMAX > 50 else f"The single worst frame took {words(round(PMAX))} milliseconds. ")
+     + (f"Video memory steps up once, by about {words(int(_vm.group(1)))} megabytes, at " + words(int(_vm.group(2).split(':')[0])) + " " + words(int(_vm.group(2).split(':')[1])) + ", then stays flat: one allocation, not a leak, cause not identified. " if _vm else "") + ("GPU time wasn't captured, and the file says so. " if GPU_ZERO else "")
      + "Advay's decision step averages " + ("about a quarter" if 0.2 <= GMEAN / 0.5 <= 0.3 else f"{words(round(GMEAN / 0.5 * 100))} percent") + " of its half-millisecond budget"
      + (f", but in {words(GOVER)} of {words(len(_cost))} runs the worst step broke it." if GOVER else f", and in all {words(len(_cost))} runs the worst step stayed under it.")
      + (" The file says to treat these numbers as an upper bound." if 'Treat the figures below as an upper bound' in _ptxt else ""),
@@ -479,10 +518,10 @@ beat("B23", "PROFILE", "observed",
      "Ledger item 3 evidence: PERFORMANCE.md §1, §3 (numbers parsed from its logs).")
 
 beat("B24", "LEDGER", "comparison",
-     "Now the pitch ledger. The A eight pitch listed what will exist, and Shriram predicted each outcome before the build. The export, opened by someone else: he predicted changed. It's exported and launched here, but nobody else has opened it, so the row is pending. On-screen controls in the first minute: predicted delivered. The line is on the title; a stranger's first sixty seconds haven't been timed. The whole-level profile: predicted delivered, and delivered.",
+     "Now the pitch ledger. The A eight pitch listed what will exist, and Shriram predicted each outcome before the build. " + ("The export, opened by someone else: he predicted changed, and it was delivered. Tonight Sajeev Salem Sivarajan opened it on his own Mac, got past the macOS prompt himself, and played to the end with one hint. " if F79_DONE else "The export, opened by someone else: he predicted changed. It's exported and launched here, but nobody else has opened it, so the row is pending. ") + "On-screen controls in the first minute: predicted delivered. The line is on the title; a stranger's first sixty seconds haven't been timed. The whole-level profile: predicted delivered, and delivered.",
      figure("Pitch ledger, rows 1–3", "A8 \"WILL EXIST\" · predictions: Shriram's (CHANGE-BRIEF Part E) · outcomes: the record", "ledger1",
             None, "pitch/PROJECT-BRIEF.md · CHANGE-BRIEF Part E", "pitch/PROJECT-BRIEF.md \"Will exist\" · CHANGE-BRIEF Part E · HANDOFF.md · PERFORMANCE.md",
-            [("Export, someone else", "PENDING (H4)"), ("Controls, first minute", "IMPLEMENTED"), ("Whole-level profile", "DELIVERED"), ("Rows 4–6", "next")],
+            [("Export, someone else", "DELIVERED" if F79_DONE else "PENDING (H4)"), ("Controls, first minute", "IMPLEMENTED"), ("Whole-level profile", "DELIVERED"), ("Rows 4–6", "next")],
             [0.22, 0.55, 0.85, 0.99]),
      "Pitch ledger rows 1–3.")
 
@@ -492,12 +531,26 @@ beat("B25", "PLAY", "observed",
      "Ledger row 2 evidence: the title and its controls line.")
 
 beat("B26", "LEDGER", "comparison",
-     "Polish into a finished level: predicted changed, and changed. Menus, a save and the Blender SUV went in; the shrine and fence didn't, and the look checks are Shriram's. A test report a stranger can rerun: predicted delivered. There's a one-command runner and a gate log of " + RUNS_W + " runs," + " but no fresh clone has rerun it for this assignment, and no stranger has. Pending. And no save system: changed, built and tested.",
-     figure("Pitch ledger, rows 4–6", "A8 \"WILL EXIST\" + \"OUT\" · predictions: Shriram's · two rows still PENDING a human or a rerun", "ledger2",
+     "Polish into a finished level: predicted changed, and changed. Menus, a save and the Blender SUV went in; the shrine and fence didn't, and the look checks are Shriram's. A test report a stranger can rerun: predicted delivered, and delivered: TEST-REPORT has its A10 section, and a clean-clone rehearsal passed thirty-seven runs with nothing left untracked. The clone of the final tag comes after tagging. And no save system: changed, built and tested.",
+     figure("Pitch ledger, rows 4–6", "A8 \"WILL EXIST\" + \"OUT\" · predictions: Shriram's · README tally: 4 delivered, 2 changed, 0 dropped", "ledger2",
             ex('- **D7** Progress now persists to disk'), "", f"{GATE}/SUMMARY.txt ({RUNS} runs, counted) · scripts/run-all-tests.sh · test_a10_save {CH("test_a10_save")}",
-            [("Rows 1–3", "above"), ("Polish", "CHANGED"), ("Stranger rerun", "PENDING (AT18)"), ("No save system", "CHANGED · TESTED")],
+            [("Rows 1–3", "above"), ("Polish", "CHANGED"), ("Test report", "DELIVERED (rehearsal)"), ("No save system", "CHANGED · TESTED")],
             [0.0, 0.1, 0.45, 0.88]),
      "Pitch ledger rows 4–6.")
+
+if F79_DONE:
+    beat("B26B", "STRANGER", "observed",
+         "And the first player who isn't Shriram, in his own words. On the controls: the controls on the screen were pretty helpful. On Advay: I believe Advay was just drunk, and I guess he wanted to prove he was the man. "
+         "That's the ego the planner was built to show, read back by a player. And the honest part: he couldn't have worked out to get the keys between one twenty and one forty without a hint, "
+         "and he felt the game lacked animation and gameplay, though the story lore had room to grow.",
+         board("A second player, on his own Mac", "§14 F79 · the pitch's \"someone other than me\"", ex('| F79 | Someone else opens the export'),
+               "HUMAN CHECK · Sajeev Salem Sivarajan, 2026-12-20 8:06 PM, consent to quote · one hint given", "His words, verbatim (TEST-REPORT A10.13)",
+               [("Controls", "\"the controls on the screen were pretty helpful\""),
+                ("Advay", "\"i believe advay was just drunk and i guess he wanted to prove he was the man\""),
+                ("The puzzle", "\"I couldn't have understod to get the keys from the guy between 1:20pm to 1:40pm\""),
+                ("The gap", "\"the game lacked a lot of animations, gameplay\" · \"a good story lore\"")],
+               [0.12, 0.3, 0.62, 0.82]),
+         "Second player (Sajeev): PX3/PX5 evidence from a human, with the hint disclosed.")
 
 beat("B27", "RISKS", "comparison",
      "Constraints and risks, each with its evidence. The constraint that matters most is about proof: headless runs draw nothing, so no look or feel claim can come from them. The risks: a stranger's Mac blocks the app" + (", and the README now gives the open-anyway steps, though the document still lists them as proposed. " if (README_GK and GDD_F80_PROPOSED) else (", and the README gives the open-anyway steps. " if README_GK else ", and the README steps that would help are still only proposed. ")) + "" + ("The planner's worst step broke its budget in two of six earlier runs" + (", but not in the final three. " if GOVER == 0 else ". ")) + "" + ("Advay's motive is now shown, but whether it lands is untested. " if REV4 else "Advay's motive never reaches the player. ") + "And the music can't ship commercially.",

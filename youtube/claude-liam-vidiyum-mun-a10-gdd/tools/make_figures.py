@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 R = Path(__file__).resolve().parents[1]
 REPO = R.parents[1]
-GATE = sys.argv[1] if len(sys.argv) > 1 else 'logs/run7b-gate'
+GATE = sys.argv[1] if len(sys.argv) > 1 else 'logs/run9c-gate'
 FONTS = R.parents[2] / 'brutalist.art/runtime/fonts'
 OUT = R / 'figures'
 OUT.mkdir(exist_ok=True)
@@ -356,11 +356,11 @@ def fig_accept():
 
 # ---- B23/B25 pitch ledger table ----------------------------------------------------------------------
 LEDGER = [
-    ('A macOS desktop export, opened by someone other than me.', 'Changed', 'Exported and launched on this M1 Pro; Gatekeeper rejects; nobody else has opened it.', 'PENDING (H4)', PEND),
+    ('A macOS desktop export, opened by someone other than me.', 'Changed', 'Sajeev opened it on his own Mac (Dec 20) and played to the end, with one hint.', 'DELIVERED · human check', TESTED),
     ('On-screen controls in the first minute.', 'Delivered', 'Controls line on the title, built from the bindings. A stranger\'s first 60 s: not timed.', 'IMPLEMENTED · 60 s PENDING', IMPL),
     ('A whole-level profile on the M1 Pro, with the machine and the numbers.', 'Delivered', 'One scripted night, windowed 720p: p99 12.1 ms. GPU time not captured.', 'DELIVERED · MEASURED', TESTED),
     ('Polish that turns the slice into a finished level.', 'Changed', 'Menus, save, the Blender SUV. Shrine + fence stay in the showcase. Look checks pending.', 'CHANGED, as predicted', IMPL),
-    ('A test report a stranger can rerun against the build\'s commit.', 'Delivered', 'One-command runner + gate logs. No A10 fresh-clone rerun; no stranger has rerun it.', 'PENDING (AT18)', PEND),
+    ('A test report a stranger can rerun against the build\'s commit.', 'Delivered', 'TEST-REPORT A10; clean-clone rehearsal 37/37, git status empty. Tag clone after tagging.', 'DELIVERED · tag clone next', TESTED),
     ('"No save system" (from Out)', 'Changed', 'Loop progress saved under Part C + Rev. 2; test_a10_save 132/132.', 'CHANGED · TESTED', TESTED),
 ]
 
@@ -616,7 +616,40 @@ def fig_roadmap():
     text(d, (20, 1040), 'Solid = built today (the slice compresses the driveway SUV and the pool into one deck). Dashed = proposed (F84–F92).', SANS(40), SOFT)
     save(im, 'roadmap')
 
+def _band(im, d, x, y, w, h, text_):
+    band = Image.new('RGB', (w, 120), (20, 20, 28)); im.paste(band, (x, y + h - 120))
+    a, b = text_.split(' · NOT')
+    d.text((x + 14, y + h - 116), a, font=SANS_B(44), fill=(255, 253, 248))
+    d.text((x + 14, y + h - 60), 'NOT' + b, font=SANS_B(44), fill=(255, 253, 248))
+
+def fig_concept():
+    names = [('a10-concept-fence-fight.png', 'Midnight: the fence fight (F87)'), ('a10-concept-nets-fire.png', '4:45: the nets fire (F87)'),
+             ('a10-concept-hall-party.png', 'The hall party (F84, F88, F91)')]
+    if not all((REPO / 'design/concept' / n).exists() for n, _ in names):
+        print('  concept: missing'); return
+    im, d = canvas(1190)
+    w = 1060; h = round(w * 768 / 1344)
+    for i, (n, lab) in enumerate(names):
+        x = i * 1120
+        im.paste(Image.open(REPO / 'design/concept' / n).convert('RGB').resize((w, h), Image.LANCZOS), (x, 120))
+        _band(im, d, x, 120, w, h, 'AI CONCEPT ART · PROPOSED · NOT IN THE GAME')
+        text(d, (x + 4, 120 + h + 20), lab, SANS_B(44))
+    text(d, (0, 30), 'Generated with FLUX.2 [klein] 4B for the §19 roadmap; none of this is in the build (design/concept/README.md)', SANS(44), SOFT)
+    text(d, (0, 1060), 'Shriram asked for an AI "gameplay video"; it was declined because it would misrepresent the build. He chose stage + concept art.', SANS(42), SOFT)
+    save(im, 'concept')
+
+def fig_playtest():
+    a = REPO / 'evidence/a10/look-run9/guests_ingame.png'
+    if not a.exists():
+        print('  playtest: missing'); return
+    im, d = canvas(1190)
+    ha = 1040; wa = round(ha * 16 / 9)
+    x = (W - wa) // 2
+    im.paste(Image.open(a).convert('RGB').resize((wa, ha), Image.LANCZOS), (x, 0))
+    text(d, (x, ha + 30), 'guests_ingame.png: Nila, KK, Lakshmi aunty, Disha (Revision 7, run 9) · LOOK-CHECK STILL, not gameplay footage', SANS(42), SOFT)
+    save(im, 'playtest')
+
 if __name__ == '__main__':
     fig_loop(); fig_goap(); fig_systems(); fig_world(); fig_features(); fig_open(); fig_accept()
     fig_ledger({0, 1, 2}, 'ledger1'); fig_ledger({3, 4, 5}, 'ledger2')
-    fig_audit(); fig_export(); fig_story(); fig_vision(); fig_revise(); fig_roadmap()
+    fig_audit(); fig_export(); fig_story(); fig_vision(); fig_revise(); fig_roadmap(); fig_concept(); fig_playtest()

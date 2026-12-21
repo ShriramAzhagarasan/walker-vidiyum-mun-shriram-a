@@ -2,7 +2,7 @@
  "schema_version": 1,
  "document": {
   "path": "GDD.md",
-  "sha256": "5614a4452038cf581651dad89cfe1954da15894cccd5d681135a5361745d2871",
+  "sha256": "e7c44a1b22c24f8b2329f34acfa4650dfa5edd4c4f3b86d14348adae138f7145",
   "revision": "GDD r1 + correction note (approval: human decision pending)"
  },
  "sections": [
@@ -72,13 +72,15 @@
   {
    "heading": "10. Narrative",
    "beat_ids": [
-    "B18"
+    "B18",
+    "B18B"
    ]
   },
   {
    "heading": "11. Characters",
    "beat_ids": [
-    "B18"
+    "B18",
+    "B18B"
    ]
   },
   {
@@ -96,7 +98,8 @@
   {
    "heading": "14. Features (per-feature status table)",
    "beat_ids": [
-    "B20"
+    "B20",
+    "B26B"
    ]
   },
   {
@@ -127,7 +130,8 @@
   {
    "heading": "19. Roadmap: the full house and party (Shriram's direction, 2026-12-20)",
    "beat_ids": [
-    "B21B"
+    "B21B",
+    "B21C"
    ]
   },
   {
@@ -224,93 +228,99 @@
   },
   {
    "beat_id": "B21",
-   "start_line": 451,
-   "end_line": 452,
-   "text": "**CORE ratio (zelda-gdd.md \"Design and approval boundaries\").** CORE rows / all rows = **57 / 92 = 62 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope is unchanged at 57), above the\n40 % warning line. This is a visible warning, not proof of bad design:"
+   "start_line": 455,
+   "end_line": 456,
+   "text": "**CORE ratio (zelda-gdd.md \"Design and approval boundaries\").** CORE rows / all rows = **58 / 96 = 60 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope was 57 then; F88a, the four built guests, made it 58), above the\n40 % warning line. This is a visible warning, not proof of bad design:"
   },
   {
    "beat_id": "B21B",
-   "start_line": 538,
-   "end_line": 538,
+   "start_line": 541,
+   "end_line": 541,
    "text": "> \"currently the rest of the house cannot be explored, and we want more characters in this game who we can just"
   },
   {
    "beat_id": "B22",
-   "start_line": 471,
-   "end_line": 471,
+   "start_line": 474,
+   "end_line": 474,
    "text": "- The template archive is universal-only; the preset is `universal`, not arm64 (`HANDOFF.md` run 4)."
   },
   {
    "beat_id": "B26",
-   "start_line": 503,
-   "end_line": 503,
+   "start_line": 506,
+   "end_line": 506,
    "text": "- **D7** Progress now persists to disk (A10 §1 decision 1), replacing the pitch's \"no save system\"."
   },
   {
+   "beat_id": "B26B",
+   "start_line": 427,
+   "end_line": 427,
+   "text": "| F79 | Someone else opens the export on their Mac and reaches the end card | CORE | tested | Human check recorded: Sajeev Salem Sivarajan, his own Mac, 2026-12-20 8:06 PM (TEST-REPORT A10.9, A10.13) | he needed one hint to find the 1:20–1:40 window |"
+  },
+  {
    "beat_id": "B27",
-   "start_line": 477,
-   "end_line": 477,
+   "start_line": 480,
+   "end_line": 480,
    "text": "- Headless draws nothing: no look, readability or feel claim can come from a headless run (CLAUDE.md \"Headless facts\")."
   },
   {
    "beat_id": "B28",
-   "start_line": 508,
-   "end_line": 508,
+   "start_line": 511,
+   "end_line": 511,
    "text": "- **H1** Approve or revise this GDD revision."
   },
   {
    "beat_id": "B30",
-   "start_line": 636,
-   "end_line": 637,
+   "start_line": 639,
+   "end_line": 640,
    "text": "- **Run counts:** this draft quoted \"37 runs\" for `logs/run4-gate/SUMMARY.txt`, copied from the main session's gate\n  notes. The file has 34 runs (count its `exit=` lines). The verdict (overall PASS) is unchanged."
   }
  ],
  "evidence": [
   {
    "path": "evidence/gate/SUMMARY.txt",
-   "sha256": "bd4683aeabfef5d19a42d8fe47872d75e45b1fdd91ab7001ab414150dba282e7",
+   "sha256": "91a8aa216a3a46cb69e6b08234047d794fc5006cb5e00d5121bab0763a93f36b",
    "method": "copied from the repo; scripts/run-all-tests.sh output; exit= lines counted by the film",
    "supports": "test run count and PASS/FAIL per suite (B02, B06, B08, B11, B15, B20, B26)",
-   "source": "logs/run7b-gate/SUMMARY.txt"
+   "source": "logs/run9c-gate/SUMMARY.txt"
   },
   {
    "path": "evidence/gate/godot_audit_goap_continue_60fps.log",
-   "sha256": "abc0b8e3c9db5911884a22b970e076e1147eb550ef87f9b7a0f43cf85ccf98ec",
+   "sha256": "da02ccb96be331e3ebff595e8c42cfffa418bc2345d267f6ee49962d2051175e",
    "method": "copied; headless audit output",
    "supports": "continue-vs-straight audit: 71 == lines, 0 != lines, (b)-(e) results (B14)",
-   "source": "logs/run7b-gate/godot_audit_goap_continue_60fps.log"
+   "source": "logs/run9c-gate/godot_audit_goap_continue_60fps.log"
   },
   {
    "path": "evidence/gate/godot_test_a10_save_60fps.log",
-   "sha256": "db8c90bdc067ef5cfde555e17b93942c152d37ec50e78500e0ebc45b0d5e9722",
+   "sha256": "de4c1566e8348908e219d78229429e24b6c636fa1fcbeb6b084254a3f2f93228",
    "method": "copied; headless test output",
    "supports": "save rules 132/132 (B11, B26)",
-   "source": "logs/run7b-gate/godot_test_a10_save_60fps.log"
+   "source": "logs/run9c-gate/godot_test_a10_save_60fps.log"
   },
   {
    "path": "evidence/gate/godot_test_a10_menus_60fps.log",
-   "sha256": "4034a47ce284670da668d525dedb8276f28abd7d9099b872f84e9ee2bb316c9e",
+   "sha256": "00513a232a3a0367cfc9ab97605c9a0fde43492ca15a250825a9f311cdb4a279",
    "method": "copied; headless test output",
    "supports": "menus incl. Esc-on-title checks (B15)",
-   "source": "logs/run7b-gate/godot_test_a10_menus_60fps.log"
+   "source": "logs/run9c-gate/godot_test_a10_menus_60fps.log"
   },
   {
    "path": "evidence/gate/godot_test_a9_goap_60fps.log",
-   "sha256": "d48454347670e291b773dfb320a09246bfdee745986f3a180f15e53a753f7539",
+   "sha256": "1562bf3f443006ba07bb47138d7c9bacb89a8478f16c4dda431d47456972b54b",
    "method": "copied; headless test output",
    "supports": "GOAP rules R1-R5 (B08)",
-   "source": "logs/run7b-gate/godot_test_a9_goap_60fps.log"
+   "source": "logs/run9c-gate/godot_test_a9_goap_60fps.log"
   },
   {
    "path": "evidence/gate/godot_test_a9_pins_60fps.log",
    "sha256": "0f2d0b8421dd29da2db1fd07eb75241844d7ecb9bca6552c7c80b2eef058ad5a",
    "method": "copied; headless test output",
    "supports": "1:40 outcome read on the next line (B08, B10)",
-   "source": "logs/run7b-gate/godot_test_a9_pins_60fps.log"
+   "source": "logs/run9c-gate/godot_test_a9_pins_60fps.log"
   },
   {
    "path": "evidence/export/SHA256.txt",
-   "sha256": "bc69116b0618d103fb8a4f13be44feca6d11a519c9926d8ab44db7908331f747",
+   "sha256": "b12961db702fb871bb7eb99ad90d944709a9faabaf8ea3b51be9bc33ec2b3103",
    "method": "copied; recorded by the main session with shasum -a 256",
    "supports": "export SHA-256 (B22)",
    "source": "evidence/a10/export/SHA256.txt"
@@ -338,14 +348,14 @@
   },
   {
    "path": "evidence/export/pack-listing.txt",
-   "sha256": "10ec3498325b5e7a5a2c348b3acdf5bc9ed15e041a2d0829cf3d91107c12dfda",
+   "sha256": "e5c0e744dbc798377e4c915e7de1f766656cb7c5139a06f87ebafb671bb38b60",
    "method": "copied; unzip -l of the exported pack",
    "supports": "dialogue.json shipped; 211 files (B22)",
    "source": "evidence/a10/export/pack-listing.txt"
   },
   {
    "path": "evidence/performance/profile_level.log",
-   "sha256": "91dbb3c58d2f61e344000948ca6bd4e5923859446e327e8018d0012c6ac74cb9",
+   "sha256": "674a8dda01dcfcfa70d98df499f55511664781d90a08559f71ffc1efb3c776ec",
    "method": "copied; windowed scripted whole-night profile",
    "supports": "final-revision whole-night profile: p99 13.431 ms, max 125.061 ms, gpu_ms 0 (B23, B24)",
    "source": "evidence/a10/performance/profile_level.log"
@@ -359,21 +369,21 @@
   },
   {
    "path": "evidence/performance/cost_goap_run1.log",
-   "sha256": "87d146e6a4c8e4a752535681085218be4aae034206dfb0e686ca6ccab06ba001",
+   "sha256": "fe0409b107c338baf535a8d314aa77b16e095d639ca1d496c5ccb69dbf38863b",
    "method": "copied; headless cost script at 647055e",
    "supports": "final-revision GOAP cost (B23)",
    "source": "evidence/a10/performance/cost_goap_run1.log"
   },
   {
    "path": "evidence/performance/cost_goap_run2.log",
-   "sha256": "f7914fef82aba235367f0462c1a720301a43a81eb9febe21205f2f9e12ed4803",
+   "sha256": "689f011fcc57eed1bcb5f0e27352464076a9a8f7fe810b5ffb51625f0cf68e27",
    "method": "copied; headless cost script at 647055e",
    "supports": "final-revision GOAP cost (B23)",
    "source": "evidence/a10/performance/cost_goap_run2.log"
   },
   {
    "path": "evidence/performance/cost_goap_run3.log",
-   "sha256": "c4127ebca353161504293341491a6e64c960c3370caca2cc8574f09c1328e26e",
+   "sha256": "17c2bf051b59cea64f59fce0bedd8c1209159cd4022acf15b386ac72e17ae8b9",
    "method": "copied; headless cost script at 647055e",
    "supports": "final-revision GOAP cost (B23)",
    "source": "evidence/a10/performance/cost_goap_run3.log"
@@ -387,7 +397,7 @@
   },
   {
    "path": "evidence/docs/PERFORMANCE.md",
-   "sha256": "e336f70f73cc1efb9fcac92b6814510353dcbf90ac25d7b5819f5700f3dd90d0",
+   "sha256": "1cfc23cf075b59efcfd9778ad0f3c40e599962ec57412a986c867c1e752bf5a5",
    "method": "copied snapshot of the repo file at build time",
    "supports": "profile and cost tables (B23)",
    "source": "PERFORMANCE.md"
@@ -408,10 +418,10 @@
   },
   {
    "path": "evidence/gate/godot_test_a10_story_60fps.log",
-   "sha256": "78b51601740233c51d4511b5b10b07d248e11a4ffd7dcb0d6c4bf9de7f7b7bf7",
+   "sha256": "ca6e6e4a45b3c568963545de4191cac2534fd133932b50726e74351c5745af5d",
    "method": "copied; headless test output",
    "supports": "Revision 4 story beats and the Krish rename pinned (B18)",
-   "source": "logs/run7b-gate/godot_test_a10_story_60fps.log"
+   "source": "logs/run9c-gate/godot_test_a10_story_60fps.log"
   },
   {
    "path": "evidence/look-run6b/m2_wrapped.png",
@@ -422,10 +432,10 @@
   },
   {
    "path": "evidence/gate/godot_test_a10_layout_60fps.log",
-   "sha256": "340f37025d471bdb433597b3e55c89ba4d7259841f3f6b7fadfee90492aec280",
+   "sha256": "164e1836bf0eb0cde8340938e44b30bba0034ed068eb50feb1424475a936ab08",
    "method": "copied; headless test output",
    "supports": "run 7b layout fixes pinned, 43/43 (B15B)",
-   "source": "logs/run7b-gate/godot_test_a10_layout_60fps.log"
+   "source": "logs/run9c-gate/godot_test_a10_layout_60fps.log"
   },
   {
    "path": "evidence/gate/run7b-see-fail-a-SUMMARY.txt",
@@ -449,8 +459,50 @@
    "source": "logs/run7b-see-fail-d/SUMMARY.txt"
   },
   {
+   "path": "evidence/concept/README.md",
+   "sha256": "6dbb0c805d3e6de6756c85bed8ac31ee7d921ca7ca63973cb89ee28e10098b44",
+   "method": "copied; provenance of the AI concept art",
+   "supports": "concept art is AI-generated, proposed, not in the game (B21C)",
+   "source": "design/concept/README.md"
+  },
+  {
+   "path": "evidence/concept/a10-concept-fence-fight.png",
+   "sha256": "19e7fa4940289c755843813a60718c9a6686daf724c4a8b80ee7b6f40b6898f8",
+   "method": "copied; AI concept art (FLUX.2 klein)",
+   "supports": "roadmap concept, labelled (B21C)",
+   "source": "design/concept/a10-concept-fence-fight.png"
+  },
+  {
+   "path": "evidence/concept/a10-concept-nets-fire.png",
+   "sha256": "aad2681c025f0d8513cf39fe242a79c50dec0709ae15d0318e8a3e9edf7fe186",
+   "method": "copied; AI concept art (FLUX.2 klein)",
+   "supports": "roadmap concept, labelled (B21C)",
+   "source": "design/concept/a10-concept-nets-fire.png"
+  },
+  {
+   "path": "evidence/concept/a10-concept-hall-party.png",
+   "sha256": "0d935b6cf31c47eb59ca63ce24717f37cc7ea0b39c68184713a446a118b05c3f",
+   "method": "copied; AI concept art (FLUX.2 klein)",
+   "supports": "roadmap concept, labelled (B21C)",
+   "source": "design/concept/a10-concept-hall-party.png"
+  },
+  {
+   "path": "evidence/look-run9/guests_ingame.png",
+   "sha256": "6d5a5209614bca43ebd351cd580c3279a43ab11a35a35498091f7a99eaa96121",
+   "method": "copied; Claude's look-check still, run 9 (not footage)",
+   "supports": "four guests in game (B18B)",
+   "source": "evidence/a10/look-run9/guests_ingame.png"
+  },
+  {
+   "path": "evidence/docs/TEST-REPORT.md",
+   "sha256": "e9521bc00ed3b5b9a76468f486096c4d0543a85f87f7cf306f7391436fe1c536",
+   "method": "copied snapshot at build time",
+   "supports": "A10.1 clean-clone rehearsal 37/37; A10.13 Shriram playtest quotes (B18B, B26)",
+   "source": "TEST-REPORT.md"
+  },
+  {
    "path": "evidence/docs/README.md",
-   "sha256": "dfdc3b7fc6ebf970232bbc0c4b5cc09471cfb7265cd593d91d6a2237af2392f0",
+   "sha256": "9eef855a157bbba69539ecc4f6a2970be520f22af8d0e0a4188e4e6301369cfa",
    "method": "copied snapshot at build time",
    "supports": "Gatekeeper open-anyway steps now in the README (B27)",
    "source": "README.md"
@@ -464,7 +516,7 @@
   },
   {
    "path": "evidence/docs/CHANGE-BRIEF.md",
-   "sha256": "fcb51ac647d643aa3ed8cbc517a4894f1931d051f54f566e4ca2cbd30a72d870",
+   "sha256": "2868fd56e325cdf52f0c8078bb50986a90ece733358fcf16a99614cec9058802",
    "method": "copied snapshot at build time",
    "supports": "Part E predictions (Shriram's), Part C, Revisions 2-4 (B11, B17, B18, B24, B26)",
    "source": "CHANGE-BRIEF.md"
@@ -478,7 +530,7 @@
   },
   {
    "path": "evidence/docs/FRICTIONAL.md",
-   "sha256": "836303e7fde98578036e8bfdb3d01d09d77b108d72c0b0a82b345ca2ab35f255",
+   "sha256": "3150c47ce6e11c45c15810aefff010d0531e05097e58c90c853bf7d0fb0cd257",
    "method": "copied snapshot at build time",
    "supports": "gate findings tests missed; run-2 HOME denial (B15, B31)",
    "source": "FRICTIONAL.md"
@@ -496,14 +548,20 @@
    "supports": "the relation printed on the figure and its caption"
   },
   {
+   "path": "figures/concept.png",
+   "sha256": "d40a35b135a6bf95c177ab15482432018c760e5ed753ee70e83654a7d5f15da5",
+   "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
+   "supports": "the relation printed on the figure and its caption"
+  },
+  {
    "path": "figures/export.png",
-   "sha256": "69bd95accab6396fdbf2005559b3528b588a30e8996662a26c72fe2163ccc564",
+   "sha256": "a2a4be41e91f874fa8f38af1078f947844423762cf9ecd153e7e104f6e495094",
    "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
    "supports": "the relation printed on the figure and its caption"
   },
   {
    "path": "figures/features.png",
-   "sha256": "f920953051c87f0bfcc97908ae9c78782997039682096b9845da70334c049aab",
+   "sha256": "5cb8f3a6e2760a2f50e295c19770dfed5c3202d70cf0c137f15202aeffa518c8",
    "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
    "supports": "the relation printed on the figure and its caption"
   },
@@ -515,13 +573,13 @@
   },
   {
    "path": "figures/ledger1.png",
-   "sha256": "dfb785812a50ff5ce4a62a3b84678f58b7fbba355b491aa05f04936c1d04ebb0",
+   "sha256": "d21ca8b02a4d93b197d0f11c301dd7f5ca8493842b804ed4bde90bba13d4020c",
    "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
    "supports": "the relation printed on the figure and its caption"
   },
   {
    "path": "figures/ledger2.png",
-   "sha256": "84fd478030e450a3623b35808f80a5408ae201e3f5cd37ddd6df574cc31558f0",
+   "sha256": "88129944bffb21c03cee248d527cbb6e1fe4c5aad9b77124fc0b5129fc8030b0",
    "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
    "supports": "the relation printed on the figure and its caption"
   },
@@ -538,8 +596,14 @@
    "supports": "the relation printed on the figure and its caption"
   },
   {
+   "path": "figures/playtest.png",
+   "sha256": "de3d87cfe756919e2bb844f1b57f94a86c87b35770ea22ce86dc1def66c41eb8",
+   "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
+   "supports": "the relation printed on the figure and its caption"
+  },
+  {
    "path": "figures/revise.png",
-   "sha256": "f978802ce8d4f0ac954d17770d9e407fd16450ab0258ae176a9bfe85f293131a",
+   "sha256": "db742436fcb3fd2ad430296a33ceb6cbd2a6602cdaca6e3f911387b3a36112b9",
    "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
    "supports": "the relation printed on the figure and its caption"
   },
@@ -551,7 +615,7 @@
   },
   {
    "path": "figures/story.png",
-   "sha256": "97633e55938fd994ecf3165da0e645c3345578955d49f1f0fed65fa926ae41ca",
+   "sha256": "8bcc22ce40e39ba9c90556cf363e346771c55d16d0cf617838eab17b8f58ec90",
    "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
    "supports": "the relation printed on the figure and its caption"
   },
@@ -563,7 +627,7 @@
   },
   {
    "path": "figures/vision.png",
-   "sha256": "e6a91205bc0673688c794c33e45e545d01e23e1feb229933a14762b62a66b1ad",
+   "sha256": "d62bb7e3e329c2184a52d6923b4e92e6ba7aabad098c0c925bbfed3cfa5ab429",
    "method": "drawn by tools/make_figures.py from the named repo files (explanatory figure, not engine output)",
    "supports": "the relation printed on the figure and its caption"
   },
@@ -575,19 +639,19 @@
   },
   {
    "path": "capture/run-A.mp4",
-   "sha256": "a3d4bdd0ee8dd6c85bb9829517bd4dc168cf0d7723ce0ec9fc9f9fc432abf697",
+   "sha256": "a23de48d4cfd2e2b2878856838551b4d72699083085acde7fedcfa3c19b90e7e",
    "method": "copied byte-for-byte from the A10 walkthrough reel's capture/ (scripted-input Movie Maker take, same build)",
    "supports": "gameplay beats B07, B09, B10, B12, B13, B19, B25"
   },
   {
    "path": "capture/run-B.mp4",
-   "sha256": "951428fe65763a1710bad8267fc74ccaad54a0f58d662bf6ea4339d3ddd93513",
+   "sha256": "6df88c7ad9016c205214e430da7318189b92526d96ef79792e69cc2484712182",
    "method": "copied byte-for-byte from the A10 walkthrough reel's capture/ (scripted-input Movie Maker take, same build)",
    "supports": "gameplay beats B07, B09, B10, B12, B13, B19, B25"
   },
   {
    "path": "capture/run-C.mp4",
-   "sha256": "76962ef6f7f3e5f4042924bd9619c9c97d456ab5b0ecb2421ac32f50a275fa5f",
+   "sha256": "4209ceb658449deb2392aba4968622da248b17aaffc5e77ad0bee57e4dfc184e",
    "method": "copied byte-for-byte from the A10 walkthrough reel's capture/ (scripted-input Movie Maker take, same build)",
    "supports": "gameplay beats B07, B09, B10, B12, B13, B19, B25"
   },
@@ -599,19 +663,19 @@
   },
   {
    "path": "capture/run-A-inputs.jsonl",
-   "sha256": "2ab41795e93aed6128f996d218e297f9d8d42cb23a45ed3097580a8579d2f462",
+   "sha256": "f7c40bdde9bffd32efedb5b475fce79ce421fd2bdd5239679bb4612b72aa5067",
    "method": "copied byte-for-byte from the A10 walkthrough reel's capture/ (scripted-input Movie Maker take, same build)",
    "supports": "gameplay beats B07, B09, B10, B12, B13, B19, B25"
   },
   {
    "path": "capture/run-B-inputs.jsonl",
-   "sha256": "3c67f2aa51cbeb6b18febf60d8b181e0563edc5091f4d4a048bc096d30893236",
+   "sha256": "a8e8c84c5af23a3b7c70b372b49ec84288702e6a29e53ce4c5633b13d4f7281e",
    "method": "copied byte-for-byte from the A10 walkthrough reel's capture/ (scripted-input Movie Maker take, same build)",
    "supports": "gameplay beats B07, B09, B10, B12, B13, B19, B25"
   },
   {
    "path": "capture/run-C-inputs.jsonl",
-   "sha256": "cf244fafc2b76810957613be21eb0959da67e1184fc39296d35d796a3e556383",
+   "sha256": "75c3549228a0bf027e937957b2924850c96c01d446eb3ac7c30c8696a5aeca53",
    "method": "copied byte-for-byte from the A10 walkthrough reel's capture/ (scripted-input Movie Maker take, same build)",
    "supports": "gameplay beats B07, B09, B10, B12, B13, B19, B25"
   },

@@ -433,3 +433,87 @@ Presentation fixes only, made in build run 7b. The story lines and outcomes are 
   top-left corner, over the clock.
 - **Run 7b's earlier list stays:** the F9 panel never covers the dialogue box, the title warning never covers the
   subtitle, and the controls hint lists all four walk directions.
+
+---
+
+## Revision 6 — 2026-12-20, ~16:45: stage the chain with the existing characters (Shriram's decision)
+
+**Why.** Shriram, after playing the captions: "there is a lot of dialogues happening in the game but I don't see an
+animation at all … there needs to be a gameplay for all of that." Real interactive scenes (fighting the fire, the
+beach fight) need new art and mechanics and are roadmap (GDD §19). Shriram asked whether an AI-generated video could
+stand in for gameplay. Claude said no, because it would misrepresent the build. Shriram chose "Stage + concept art":
+stage the scenes in the real game with the characters already there, and, only if time remains, add labelled AI
+concept stills of the roadmap scenes to the GDD film.
+
+**Staging (presentation only, `slice.gd`; existing characters, sprites and lights; no new art, sound, signal or
+mechanic):**
+1. **Midnight, with M1–M4:**
+   - Advay walks to the railing on the beach side and faces the beach.
+   - On M1 his sprite lurches forward in a throw.
+   - He holds through M2 and M3.
+   - On M4 he turns and storms back across the deck, then leaves view, so he is again absent until 1:40.
+2. **4:45, with B1–B3:**
+   - The existing fire light over the beach flares.
+   - Krish runs to the railing.
+   - On B3 he recoils and shakes, as if burned, then walks back slowly, still visibly shaken. He stays at his own spot
+     after that.
+3. **5:25, with Beat C:**
+   - **If Advay holds the keys:** Advay walks to Krish, both walk to the SUV, and the SUV's headlights switch on.
+   - **If the keys are safe:** Manikandan does the same instead.
+   - Then the existing dawn: the crash card, or the safe dawn.
+
+**Fallback.** If this isn't gated by 18:15, the submission stays at `647055e` with the current films.
+
+**Boundaries:** as Revisions 4–5.
+- No change to the outcome logic, Advay's planner, the 1:40 emission order or the A7 authority table (Hari isn't
+  moved).
+- Every existing test and expected value is unchanged, including `test_a10_layout`'s 1:40 walk-in and
+  `test_a10_story`.
+
+---
+
+## Revision 7 — 2026-12-20, ~17:20: four party guests to talk to (Shriram's decision; lines drafted by Claude and approved)
+
+**Why.** Shriram, after playing: the party feels "way too bland … keep at least 10–15 people in the party I can talk
+to." The full guest list is roadmap (GDD §19, F88). Shriram chose "Yes, add 4 guests" from STORY-BIBLE-v3 §5. The art
+is generated with A2's exact character recipe (FLUX.2 klein, the same style line, then the rembg cutout; logged in
+`gen/log.jsonl` and `gen/edit_log.jsonl`). Shriram approved the lines below on 2026-12-20 ("approve the guest
+lines"). Tamil is Claude's rough translation.
+
+| Guest | id | Lines (text — gloss) |
+|---|---|---|
+| **Nila**, 24, photographer | nila | N1 "Smile for 'the last night on the beach.' … Kidding. I'm not here for the party." · N2 "That fence went up last year. Every post of it is in my camera roll now, with a timestamp." · N3 "Whatever happens on that sand tonight, I'll have it on camera." |
+| **KK**, 27, startup founder | kk | K1 "Hari, right? Engineering? Bro, I'm hiring. Equity, not salary." · K2 "Advay owes me three lakhs. His dad cut him off. So I keep his glass full. He signs things when he's happy." |
+| **Lakshmi aunty**, 70s | lakshmi ("Lakshmi aunty") | L1 "Vastav-oda paati indha paara-la village ponnungaloda sendhu kumbiduvaa. Appo fence-ae illa." — "Vastav's grandmother used to pray at that rock with the village women. There was no fence then." · L2 "Indha beach ellaarukkum dhaan, kanna." — "This beach belongs to everyone, dear." |
+| **Disha**, 22, architecture student | disha | D1 "You keep looking at the sea like it owes you something." · D2 "Disha. Architecture. I came with Nila. I draw buildings that don't exist yet." |
+
+**Scope.** Each guest is a billboard NPC on the deck, placed out of the existing walk paths, the 1:40 walk-in and the
+Revision 6 staging routes. Hari talks to them with E/Space like Manikandan and Krish, using the same conversation
+system. They're short conversations, not quests.
+- **What may change:** `Story`'s interactable dispatch, to add the four ids. Hari's state machine, the flash timer
+  and every existing conversation stay unchanged.
+- **Unchanged:** no new sound or mechanic; every existing test and expected value.
+
+**Fallback.** If not gated by 19:45, the submission uses the last gated revision.
+
+**Shriram's approvals, 2026-12-20 ~17:30** (asked four yes/no questions; he answered "yes, yes, yes, yes"):
+1. the GATE T overrides on both films;
+2. the licence: MIT for code and CC BY 4.0 for writing;
+3. Revisions 2–7;
+4. tagging `a10` and pushing tonight, once everything is placed and checked.
+
+### Revision 7, amendment — 2026-12-20 ~17:50 (Claude; from the main session's look check of run 8)
+
+A windowed look check that played the night with T held (`evidence/a10/look-run8/`, script `look_stage2.gd`) showed
+the story captions falling hours behind the clock under fast-forward. Each line lasts 3.2 real seconds, about 80 game
+minutes at ×8.
+- At 4:47 the screen still showed the 1:40 line "Anna, keys kudunga".
+- At 5:38 it showed the 4:45 rockets line.
+- Advay waited at the car until 5:29, because he waits for his 1:40 lines to finish (run 7b).
+
+**Change (build run 9b):** a caption sequence remembers the game minute its beat started. A line that comes up more
+than 15 game minutes after that is dropped, along with the rest of its sequence, instead of being shown late. Starting
+a new beat drops any older leftover sequence.
+- At 1×, every line still shows: four lines take about 40 game minutes, so the 15-minute window is measured per line
+  from when the previous line ended.
+- The clock itself isn't slowed, so `test_night_skip` stays unchanged.

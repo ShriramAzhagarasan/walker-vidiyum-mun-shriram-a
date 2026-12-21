@@ -1,13 +1,13 @@
 {
- "status": "draft",
- "note": "DRAFT candidate moments written by Claude from the record, awaiting Shriram's own five. Replace 'lines' and 'narration' with Shriram's text verbatim, set status to 'shriram', then follow BUILD-PROMPT.md 'Re-render the capacities beat'.",
- "heading": "Claude's candidates · Shriram's own five moments go in FRICTIONAL.md",
+ "status": "shriram",
+ "note": "Shriram's five capacities, final wording (FRICTIONAL.md 'The five capacities, Shriram's final wording', 2026-12-20 ~17:50; worded with ChatGPT's help per Shriram, SOURCES.md). Quoted short; evidence notes are Claude's.",
+ "heading": "Five Supervisory Capacities · Shriram's words (worded with ChatGPT's help)",
  "lines": [
-  "PA, Plausibility Auditing: the F9 panel covered the clock HUD while its test passed (f7188a3); six layout defects seen only in the films' footage, fixed in run 7b (647055e).",
-  "PF, Problem Formulation: the A10 brief, four decisions and the predictions, committed before any build run (93e6a8d).",
-  "TO, Tool Orchestration: run 2 was denied every HOME= test command, so the runner got a one-test filter (FRICTIONAL A10, run 2).",
-  "IJ, Interpretive Judgment: Advay learns Manikandan is loyal only by being refused (A9 brief D.1 decision 2, 6cbc5a4).",
-  "EI, Executive Integration: one deck, two loops, every layer A2 to A9 in one build, saved and exported."
+  "PA: \"some scenes were mostly dialogue without enough action\" → Revision 6 (TEST-REPORT A10.13; test_a10_staging).",
+  "PF: save, menus and a macOS export first, and \"what happens when a player continues from a saved game\" (93e6a8d).",
+  "TO: persistence, then menus, the GOAP audit, export; \"each agent run used HANDOFF.md\" (Part H; prompts/a10).",
+  "IJ: \"the game lives or dies on its story\"; tests \"cannot tell whether players actually feel\" it (Revisions 4–5).",
+  "EI: \"the same deck and two-loop story\" from A2 on, every layer in one game (tags a2–a9; clean clone 37/37)."
  ],
- "narration": "Let's recap with Claude. These five moments are Claude's candidates; Shriram's own go in his reflection, in FRICTIONAL. Plausibility auditing: seeing that the debug panel covered the clock while its test passed, and the six layout defects only the footage showed. Problem formulation: the brief, decisions and predictions committed before any build. Tool orchestration: rewiring the test runner after a run was denied its isolated home folder. Interpretive judgment: Advay learns Manikandan's loyalty only by being refused. Executive integration: one deck, two loops, every layer in one build. Claude organised and checked. Approving the design, and judging whether it's worth playing, stay human."
+ "narration": "Let's recap with Claude, in Shriram's words; he wrote them with ChatGPT's help. Plausibility auditing: when he played, some scenes were mostly dialogue without enough action, so Revision six staged them. Problem formulation: save, menus and an export came first, and he wanted to know what happens when a player continues from a save. Tool orchestration: persistence, menus, the audit, then export, each run picking up from the handoff. Interpretive judgment: the game lives or dies on its story, and tests cannot tell whether players feel it. Executive integration: one deck, one two-loop story, every layer in one game. Claude organised and checked; approving the design, and judging whether it's worth playing, stay human."
 }

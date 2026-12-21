@@ -40,7 +40,10 @@ engine images and captures may be reused with hashes, capture method and source-
 - B00 and B32 composer views are **reconstructions** ("ILLUSTRATIVE RECONSTRUCTION · NOT A TRANSCRIPT" / a suggested prompt).
 
 ## Human vs AI
-- Shriram: the story, cast, decisions, Part E predictions, the Revision 3 amendment and Revision 4 choices, approvals
+- Shriram's five Supervisory Capacities (B31) are his final wording from FRICTIONAL.md, "worded with ChatGPT's help" (his disclosure), quoted short; the evidence notes are Claude's.
+- Sajeev Salem Sivarajan's words (B26B, B24): TEST-REPORT A10.13, verbatim, quoted with his consent; the hint he was given is disclosed on screen.
+- `design/concept/*.png` (B21C): AI concept art (FLUX.2 [klein] 4B), labelled on every frame "AI CONCEPT ART · PROPOSED · NOT IN THE GAME"; provenance in `design/concept/README.md`.
+- Shriram: the story, cast, decisions, Part E predictions, the Revision 3 amendment and Revision 4–7 choices, playtest notes (TEST-REPORT A10.13), approvals
   where dated records exist. His five Supervisory Capacities moments are **pending**; B31 shows clearly labelled drafts.
 - Claude: GDD r1, briefs' drafts B/C/H, every build run, this film's script, figures and checks.
 - Toolkit: brutalist.art (`godot-gdd`, `ai-explainer`, `riff`), Remotion compositions `ClaudeComposerAsk`,
