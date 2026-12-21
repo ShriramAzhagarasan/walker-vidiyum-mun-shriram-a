@@ -235,12 +235,13 @@ Downloaded 2026-10-29 through the Poly Haven API, unmodified. Credits also in `g
 - **The two A10 films** (Brutalist, course-provided, `nikbearbrown/brutalist.art`; skills
   `skills/make/godot-waikthrough` and `skills/make/godot-gdd`, walker mode). Each was made by a Claude agent that read
   the skill and followed it. Narration is Liam, voiced locally by Kokoro `am_onyx`. The game footage is real engine
-  captures at `647055e`, with scripted keyboard input labelled as such; it isn't a playtest.
-  - **Walkthrough:** `claude-liam-vidiyum-mun-a10-walkthrough.mp4`, 8:12, SHA-256
-    `a78b0ccd79613ded39641511fbeb2a162d38ca74561b7836b4050ffc9b41d4a2`.
-  - **GDD defence:** `claude-liam-vidiyum-mun-a10-gdd.mp4`, 12:33, SHA-256
-    `9e7cad889b456dc060ac50e7683a5aec3dcb0f00bce6159921ede3279947b46a`. It reuses the walkthrough's captures by hash.
-  - **The text-size gate (GATE T) override** in each reel's `_qc/GATE-T-OVERRIDE.md` is pending Shriram's approval.
+  captures at `797cd84`, with scripted keyboard input labelled as such; it isn't a playtest.
+  - **Walkthrough:** `claude-liam-vidiyum-mun-a10-walkthrough.mp4`, 8:31, SHA-256
+    `cf2684f29ccd4f85b6194d63e7c29e8ef826d3a2af4d98a82e049757b576acc6` (final, at `797cd84`).
+  - **GDD defence:** `claude-liam-vidiyum-mun-a10-gdd.mp4`, 13:50, SHA-256
+    `916b0dea9ec556ec9131faa3e974152394f396031ea3d2401ca5a92a84a8cf7b` (final, at `797cd84`). It reuses the walkthrough's captures by hash.
+  - **The text-size gate (GATE T) override** in each reel's `_qc/GATE-T-OVERRIDE.md` is approved by Shriram (17:30, extended
+    at 21:45).
   - Both agents also reported defects in the game footage at `73ff5e7` that no test caught; run 7b fixed them.
 - **Approvals (2026-12-20):** Shriram approved the GATE T overrides on both films, the licence (MIT for code, CC BY 4.0
   for writing) and Revisions 2–7, and gave his OK to tag `a10`.

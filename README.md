@@ -150,8 +150,12 @@ finished it on his own Mac.
 Totals: **4 delivered, 2 changed, 0 dropped.**
 
 **Films:**
-- **Walkthrough** (`godot-waikthrough`, walker mode): ⟨link, file name and SHA-256 added after rendering⟩
-- **GDD defence** (`godot-gdd`, walker mode): ⟨link, file name and SHA-256 added after rendering⟩
+- **Walkthrough** (`godot-waikthrough`, walker mode): [claude-liam-vidiyum-mun-a10-walkthrough.mp4](https://northeastern-my.sharepoint.com/:v:/g/personal/azhagarasan_s_northeastern_edu/IQCqJEvbkmqhTI1VdkydeW_rAfPgWUft08zmydpPQS5g2qk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=fJcrLs) (Northeastern
+  OneDrive), 3840×2160, 30 fps, 8:31, SHA-256 `cf2684f29ccd4f85b6194d63e7c29e8ef826d3a2af4d98a82e049757b576acc6`. Records: [youtube/claude-liam-vidiyum-mun-a10-walkthrough/](youtube/claude-liam-vidiyum-mun-a10-walkthrough/).
+- **GDD defence** (`godot-gdd`, walker mode): [claude-liam-vidiyum-mun-a10-gdd.mp4](https://northeastern-my.sharepoint.com/:v:/g/personal/azhagarasan_s_northeastern_edu/IQAlZ1FbeBbbSaY5UmbyHCSzAaYwFM3zmUJc_8L1plrn-v8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=jKFbvZ) (Northeastern OneDrive),
+  3840×2160, 30 fps, 13:50, SHA-256 `916b0dea9ec556ec9131faa3e974152394f396031ea3d2401ca5a92a84a8cf7b`. Records: [youtube/claude-liam-vidiyum-mun-a10-gdd/](youtube/claude-liam-vidiyum-mun-a10-gdd/).
+- **Both films show the game-source revision `797cd84`.** Their text-size gate (GATE T) override is approved by Shriram,
+  with the reasons in each reel's `_qc/GATE-T-OVERRIDE.md`.
 
 **Licence:** [LICENSE](LICENSE). Shriram's code is MIT, and his writing and design are CC BY 4.0. Generated and
 third-party assets keep their own terms (SOURCES.md). Nothing from the unlicensed walker-jumpman is relicensed.

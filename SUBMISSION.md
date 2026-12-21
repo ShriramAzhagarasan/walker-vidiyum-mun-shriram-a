@@ -18,8 +18,8 @@ Export target; templates installed (yes/no): macOS (universal, ad-hoc signed); y
 Export package filename and SHA-256 (if built): Vidiyum Mun.zip, 2f6a603593a9ff18c6af6e16daddd3bc2c5fb871ab2508f4daca06f97ff4449b (built at 797cd84; kept out of git)
 Pitch ledger (delivered / changed / dropped counts): 4 / 2 / 0
 License for my contributions: MIT for code, CC BY 4.0 for writing and design (LICENSE); third-party and generated assets keep their own terms (SOURCES.md)
-Walkthrough film URL, filename, SHA-256: ⟨added after rendering⟩
-GDD film URL, filename, SHA-256: ⟨added after rendering⟩
+Walkthrough film URL, filename, SHA-256: https://northeastern-my.sharepoint.com/:v:/g/personal/azhagarasan_s_northeastern_edu/IQCqJEvbkmqhTI1VdkydeW_rAfPgWUft08zmydpPQS5g2qk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=fJcrLs , claude-liam-vidiyum-mun-a10-walkthrough.mp4 (8:31, 4K), cf2684f29ccd4f85b6194d63e7c29e8ef826d3a2af4d98a82e049757b576acc6
+GDD film URL, filename, SHA-256: https://northeastern-my.sharepoint.com/:v:/g/personal/azhagarasan_s_northeastern_edu/IQAlZ1FbeBbbSaY5UmbyHCSzAaYwFM3zmUJc_8L1plrn-v8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=jKFbvZ , claude-liam-vidiyum-mun-a10-gdd.mp4 (13:50, 4K), 916b0dea9ec556ec9131faa3e974152394f396031ea3d2401ca5a92a84a8cf7b
 Summary of my work: see below
 Known limitations: see below
 ```
