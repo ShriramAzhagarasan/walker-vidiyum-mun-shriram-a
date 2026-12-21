@@ -122,14 +122,15 @@ records.
 | Performance | Whole-night profile on the M1 Pro; A6 and A9 cost scripts at the final revision. | [PERFORMANCE.md](PERFORMANCE.md) §0 |
 | GDD | [GDD.md](GDD.md): 92 features, each labelled proposed, implemented, tested or human decision pending, plus §19's roadmap of the full house and party. | Claude's draft from the approved Game Bible; Shriram's approval is pending |
 
-**State claimed: export-ready on this machine. Not verified on another Mac.**
+**State claimed: export-ready, verified on two Macs.** It was built and launched here, and a second player opened and
+finished it on his own Mac.
 - **What's verified:**
   - The release export built from the final revision with templates installed (`export-release.log`).
   - The `.app` launched on the M1 Pro: "Metal 4.0 - Forward+", exit 0 (`launch-smoke.log`).
   - Its pack contains everything the game reads (`pack-listing.txt`).
 - **What isn't:**
   - Gatekeeper rejects the ad-hoc signature (`gatekeeper.txt`), so a stranger must use Open Anyway.
-  - Opening it on someone else's Mac is the pitch's unfinished promise (ledger below).
+  - The second Mac is one machine, one player. Other macOS versions and Intel Macs are untested.
 - **The export package:**
   - File: `Vidiyum Mun.zip` (77,894,920 bytes, built at `797cd84`).
   - SHA-256: `2f6a603593a9ff18c6af6e16daddd3bc2c5fb871ab2508f4daca06f97ff4449b`
@@ -139,14 +140,14 @@ records.
 
 | A8 "will exist" | Shriram's prediction (Part E) | Outcome | Evidence or reason |
 |---|---|---|---|
-| A macOS desktop export, opened by someone other than me | changed | **changed** | Exported and launched on this Mac; no one else has opened it. FRICTIONAL A10 entries. |
+| A macOS desktop export, opened by someone other than me | changed | **delivered** | Sajeev Salem Sivarajan opened the exported app on his own Mac (2026-12-20, 8:06 PM), got past the macOS prompt himself, and played to the end with one hint. TEST-REPORT A10.9 and A10.13. |
 | On-screen controls in the first minute | delivered | **delivered** | The title lists every play key (`test_a10_layout` check (c)); the pause menu repeats the music, sfx and fast-forward keys. |
 | A whole-level profile on the M1 Pro, with the machine and the numbers | delivered | **delivered** | PERFORMANCE.md §0, with the GPU-time gap stated. |
 | Polish that turns the slice into a finished level | changed | **changed** | The story chain, menus, save, SUV model and fixes from the film footage were added. The full house and party is roadmap (GDD §19), not built. FRICTIONAL 2026-12-20. |
 | A test report a stranger can rerun against the build's commit | delivered | **delivered** | `./scripts/run-all-tests.sh`; TEST-REPORT A10; the clean-clone run of tag `a10`. |
 | *(Out: "no save system")* | changed | **changed** | Loop progress is saved (CHANGE-BRIEF §1 decision 1, Part C). |
 
-Totals: **3 delivered, 3 changed, 0 dropped.**
+Totals: **4 delivered, 2 changed, 0 dropped.**
 
 **Films:**
 - **Walkthrough** (`godot-waikthrough`, walker mode): ⟨link, file name and SHA-256 added after rendering⟩
@@ -158,7 +159,7 @@ third-party assets keep their own terms (SOURCES.md). Nothing from the unlicense
 **Known limitations:**
 - **Not built:** the full game (the house, beach, guests, bar and DJ: GDD §19).
 - **Not verified:**
-  - the export on another Mac;
+  - the export beyond the second Mac;
   - GPU time (not captured);
   - a screen reader (accessible names are set, but nothing has been tested with one).
 - **Rough translation:** the story captions' Tamil is Claude's rough translation, unchecked by a native speaker.

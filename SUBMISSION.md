@@ -13,10 +13,10 @@ Godot version, renderer, and operating system: Godot 4.7.2.stable.official.ed1da
 Renderer changed for export (yes/no; if yes, from what): no (Forward+ throughout; the export only needed the etc2_astc import flag)
 Game-AI or systems element (from Assignment 9, or changed and why), in one sentence: A9's GOAP for Advay, now in the finished game. He plans at midnight from what he believes, after Selvam humiliates him at the fence; acts at 1:40; and when Manikandan refuses, replans and sulks. An audit shows that continuing from a save matches playing straight through (0 mismatches).
 Persisted data and save rules (one line): loop progress (loop, clues, phone notes, completed) in user://progress.json; version read first; a newer file is never overwritten; the whole file is validated before live state changes; warn and stay playable; temp file then rename; empty default path in tests, which run with HOME redirected (CHANGE-BRIEF Part C, Revision 2).
-State claimed (source-ready or export-ready) and its evidence: export-ready on this machine (built from the final revision with templates; the .app launched on the M1 Pro, Metal Forward+, exit 0; pack listing inspected). Not verified on another Mac; Gatekeeper rejects the ad-hoc signature (evidence/a10/export/).
+State claimed (source-ready or export-ready) and its evidence: export-ready (built from the final revision with templates; the .app launched on the M1 Pro, Metal Forward+, exit 0; pack listing inspected; and a second player, Sajeev Salem Sivarajan, opened and finished it on his own Mac, getting past the macOS prompt himself, TEST-REPORT A10.9). Gatekeeper rejects the ad-hoc signature on first open (evidence/a10/export/).
 Export target; templates installed (yes/no): macOS (universal, ad-hoc signed); yes (4.7.2.stable, macos.zip)
 Export package filename and SHA-256 (if built): Vidiyum Mun.zip, 2f6a603593a9ff18c6af6e16daddd3bc2c5fb871ab2508f4daca06f97ff4449b (built at 797cd84; kept out of git)
-Pitch ledger (delivered / changed / dropped counts): 3 / 3 / 0
+Pitch ledger (delivered / changed / dropped counts): 4 / 2 / 0
 License for my contributions: MIT for code, CC BY 4.0 for writing and design (LICENSE); third-party and generated assets keep their own terms (SOURCES.md)
 Walkthrough film URL, filename, SHA-256: ⟨added after rendering⟩
 GDD film URL, filename, SHA-256: ⟨added after rendering⟩
@@ -49,7 +49,7 @@ Known limitations: see below
 - **Not built:** the full game in the Game Bible: the house, first floor, driveway, walkable beach, 10–15 guests, the
   bar with its drunk effect, and the DJ (GDD §19, proposed).
 - **Not verified:**
-  - the export on another Mac;
+  - the export beyond the second Mac;
   - GPU time in the profile;
   - a screen reader.
 - **Rough translation:** the story captions' Tamil is Claude's rough translation, unchecked by a native speaker.

@@ -778,3 +778,13 @@ next time I would start playtesting much earlier. I chose to prioritize the walk
 feel like they are actually part of the story, rather than just watching events happen. Being able to explore the beach
 could make the night feel more real and give more weight to Advay's actions, the fire, and the crash, because players
 would experience the place and understand what is at stake before things go wrong.
+
+## 2026-12-20 ~20:10: a second player on his own Mac (AI-recorded from Shriram's account)
+- **Who and where:** Sajeev Salem Sivarajan played the exported build on his own Mac at 8:06 PM. He got past the macOS
+  prompt himself, found the title's controls hint "pretty helpful", talked to everyone, and read the loop when "bing
+  bang … the game restarted".
+- **The help:** he needed Shriram's hint to find the 1:20–1:40 window to ask Manikandan. He called that "trial and
+  error … confusing", and said the game "lacked a lot of animations, gameplay", agreeing with Shriram's own playtest.
+- **What landed:** Advay's motive ("he wanted to prove he was the man") and wanting another loop ("yes obviously").
+- **What changed in the record:** the A8 pitch's first "will exist" item is now **delivered**, making the ledger
+  4 / 2 / 0. A clue pointing to Manikandan before 1:40 is the obvious next step; it isn't built.

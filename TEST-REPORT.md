@@ -974,7 +974,9 @@ Evidence is in `evidence/a10/export/`, made at `797cd84`.
 - **Launch** (`launch-smoke.log`): "Metal 4.0 - Forward+ - Apple M1 Pro", run with `--quit-after 600`, exit 0, no
   script errors. This doesn't show that dialogue, audio or a whole night work in the export.
 - **[HUMAN] Playing the exported build** (a local `.app`, opened with right-click → Open): Shriram opened it on his
-  route (A10.13, "everythign worked out as expected"). Opening it on someone else's Mac: **not done** (pitch ledger: changed).
+  route (A10.13, "everythign worked out as expected"). - **Opened on someone else's Mac: done.** Sajeev Salem Sivarajan opened the exported app on his own Mac on 2026-12-20 at
+  8:06 PM, got past the macOS permission prompt himself ("it asked me for eprmissions but i granted it and clicked
+  allow"), and played to the end with one hint (A10.13). Pitch ledger: delivered.
 
 ## A10.10 Final clean clone of tag `a10` from GitHub [AUTO]
 *(Recorded after tagging.)*
@@ -987,7 +989,8 @@ PERFORMANCE.md §0, at `797cd84`:
   across all runs on record.
 
 ## A10.12 Pitch ledger
-README "Assignment 10": **3 delivered, 3 changed, 0 dropped.** Each "changed" item has a FRICTIONAL entry.
+README "Assignment 10": **4 delivered, 2 changed, 0 dropped** (the export opened by someone else became delivered
+with Sajeev's session). Each "changed" item has a FRICTIONAL entry.
 
 ## A10.13 Human playtest [HUMAN]
 *(Shriram's own full session, and any other player in their actual words.)*
@@ -1018,8 +1021,8 @@ README "Assignment 10": **3 delivered, 3 changed, 0 dropped.** Each "changed" it
     - **Hari doesn't reply to the guests** (Revision 7 gave them one-sided lines): roadmap row F94.
     - None of this was changed before the deadline. The films and the export are at `797cd84`.
 - **Second player: Sajeev Salem Sivarajan, 2026-12-20, 8:06 PM** (consent: "yes you can use it"; full name as he gave
-  it). He played the exported build of `797cd84`; Shriram typed up his account. **Machine:** *to be confirmed*, whether
-  it was his own Mac or Shriram's.
+  it). He played the exported build of `797cd84`; Shriram typed up his account. **Machine: his own Mac** (confirmed by Shriram,
+  2026-12-20). So the export was opened, played and finished by someone other than Shriram, on another Mac.
   - **His account of the session, verbatim:**
     1. "it asked me for eprmissions but i granted it and clicked allow"
     2. "the game loaded and i clicked on new story, the controls on the screen were pretty helpful"

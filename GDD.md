@@ -424,7 +424,7 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F76 | macOS preset: ships `dialogue.json`, excludes tests/previews/tools/audit/md | CORE | tested | `evidence/a10/export/pack-listing.txt` (211 files; 0 must-not hits); `HANDOFF.md` run 4 | recorded check |
 | F77 | Exported app launches (Metal, Forward+) | CORE | tested | `evidence/a10/export/launch-smoke.log`; SHA-256 in `SHA256.txt` | shows the title starts only |
 | F78 | A whole night, dialogue, audio and save/continue in the exported app | CORE | human decision pending | `HANDOFF.md` run 4 "What the main session (or Shriram) must verify" | |
-| F79 | Someone else opens the export on their Mac and reaches the end card | CORE | human decision pending | pitch §5; A10 Part D | Gatekeeper rejects the ad-hoc app (`evidence/a10/export/gatekeeper.txt`) |
+| F79 | Someone else opens the export on their Mac and reaches the end card | CORE | tested | Human check recorded: Sajeev Salem Sivarajan, his own Mac, 2026-12-20 8:06 PM (TEST-REPORT A10.9, A10.13) | he needed one hint to find the 1:20–1:40 window |
 | F80 | README open-anyway steps for Gatekeeper | CORE | implemented | `README.md` "Run it" (added in the A10 README rewrite) | not yet followed by a stranger (F79) |
 | F81 | Whole-level profile on the M1 Pro | CORE | tested | `PERFORMANCE.md` §1, `evidence/a10/performance/profile_level.{log,csv}` | p99 12.1 ms; GPU time not captured |
 | F82 | Fresh clone imports and passes the same tests (A10) | CORE | implemented | 13 `.uid` files committed (`FRICTIONAL.md`, run 1 gate) | no A10 fresh-clone run recorded; last one A7.10 |
@@ -447,7 +447,7 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F94 | Hari replies to the party guests: two-sided conversations | FULL | proposed | Shriram's final playtest (A10.13) | Revision 7's guest lines are one-sided |
 | F95 | The safe-dawn end card ("…but someone is missing") tells the player who is missing (Muthu) and points to the next loop | FULL | proposed | Shriram's final playtest (A10.13): he read the card as an alert | the card has existed since `6d1530a` |
 
-**Label counts (96 features, recounted from the rows on 2026-12-20):** proposed 36 · implemented 9 · tested 47 · human decision pending 4. Human checks that
+**Label counts (96 features, recounted from the rows on 2026-12-20):** proposed 36 · implemented 9 · tested 48 · human decision pending 3. Human checks that
 sit inside tested rows (H3, H6, H9, H13 and PX3) are listed in §18.
 
 ## 15. Scope and out of scope
@@ -455,8 +455,7 @@ sit inside tested rows (H3, H6, H9, H13 and PX3) are listed in §18.
 **CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **58 / 96 = 60 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope was 57 then; F88a, the four built guests, made it 58), above the
 40 % warning line. This is a visible warning, not proof of bad design:
 - The denominator counts only features the bible or a brief names; no optional feature was added to dilute it.
-- 54 of the 58 CORE rows are implemented or tested (45 tested). The other four are human checks (F61, F74, F78,
-  F79). Among the implemented ones, F82 (an A10 fresh-clone run) is the
+- 55 of the 58 CORE rows are implemented or tested (46 tested). The other 3 are human checks (F61, F74, F78). Among the implemented ones, F82 (an A10 fresh-clone run) is the
   cheapest to turn into a test.
 - **Effort uncertainty:** the FULL rows (35 of 92, including the roadmap rows F84–F92) are the bible's whole game; bible §13 calls "rigged, animated 3D
   characters" the biggest single job. None of the four bible phases (§13) has started.
