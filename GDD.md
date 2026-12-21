@@ -452,7 +452,7 @@ sit inside tested rows (H3, H6, H9, H13 and PX3) are listed in §18.
 
 ## 15. Scope and out of scope
 
-**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **58 / 96 = 60 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope is unchanged at 57), above the
+**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **58 / 96 = 60 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope was 57 then; F88a, the four built guests, made it 58), above the
 40 % warning line. This is a visible warning, not proof of bad design:
 - The denominator counts only features the bible or a brief names; no optional feature was added to dilute it.
 - 54 of the 58 CORE rows are implemented or tested (45 tested). The other four are human checks (F61, F74, F78,
