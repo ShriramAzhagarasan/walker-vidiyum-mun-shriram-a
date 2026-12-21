@@ -981,7 +981,20 @@ Evidence is in `evidence/a10/export/`, made at `797cd84`.
   allow"), and played to the end with one hint (A10.13). Pitch ledger: delivered.
 
 ## A10.10 Final clean clone of tag `a10` from GitHub [AUTO]
-*(Recorded after tagging.)*
+Run by the main session on 2026-12-20 at about 22:40. Evidence is in `evidence/a10/clean-clone-a10/`.
+- **The clone:** `git clone --branch a10 https://github.com/ShriramAzhagarasan/walker-vidiyum-mun-shriram-a.git
+  ../a10-check` checked out `34e99de`.
+- **Engine:** `godot --version` gave `4.7.2.stable.official.ed1daf0bf`.
+- **Import:** `godot --headless --path godot --import`, run with a scratch HOME, exited 0 (`a10-check-import.log`).
+- **`git status --short` after the import:** empty (`a10-check-status.txt`). Every generated `.uid` and `.import` file
+  is committed.
+- **`./scripts/run-all-tests.sh logs/a10-clean-clone`:** **40 runs, overall PASS** (`SUMMARY.txt`). Every game suite
+  passed; the A9 teaching checks pass on `teach/solution` and fail on assertions on `teach/starter`, as required; 0
+  error-grep hits.
+- **Main scene:** `timeout 120 godot --headless --path godot --quit-after 120` exited 0 with no script errors
+  (`a10-check-mainscene.log`).
+- **The final commit:** the tag was then moved to the commit that adds this record and its evidence. That commit
+  changes only `TEST-REPORT.md` and `evidence/`; `git diff 34e99de a10 -- godot scripts teach` is empty.
 
 ## A10.11 Frame budget [AUTO]
 PERFORMANCE.md §0, at `797cd84`:
