@@ -884,7 +884,7 @@ wrong.)*
 
 # Assignment 10: final project (from brief to export)
 
-**Revision:** game source `647055e` (final), tested from `4fb931d`.
+**Revision:** game source `797cd84` (final; gate `logs/run9c-gate`, 40 runs PASS). The clean-clone rehearsal below ran at `4fb931d`, before runs 8–9c.
 **Engine:** Godot 4.7.2.stable.official.ed1daf0bf. **Renderer:** Forward+ (Metal 4.0 on macOS; unchanged for the
 export). **OS:** macOS (Darwin 25.6.0), Apple M1 Pro. **Date:** 2026-12-19 to 2026-12-20.
 *Claude recorded the [AUTO] sections from the logs named. The [HUMAN] sections are Shriram's, in his words; where none
@@ -962,11 +962,11 @@ recorded.** The A3 shrine and fence are not in the level (CHANGE-BRIEF Revision 
   tried.
 
 ## A10.9 Export [AUTO] + [HUMAN]
-Evidence is in `evidence/a10/export/`, made at `647055e`.
+Evidence is in `evidence/a10/export/`, made at `797cd84`.
 - **The pack** (`pack-listing.txt`): 213 files. It contains `data/dialogue.json`, the SUV model and every script.
   `tests/`, `tools/`, `previews/`, `audit/` and `*.md`: 0 matches.
-- **The release** (`export-release.log`): exported with no errors; `Vidiyum Mun.zip`, 77,447,762 bytes, SHA-256
-  `0a2dfb0b2ebe65cf56c7c31ba961cf94e9fab9ca25c7645322069f990bd112dd`.
+- **The release** (`export-release.log`): exported with no errors; `Vidiyum Mun.zip`, 77,894,920 bytes, SHA-256
+  `2f6a603593a9ff18c6af6e16daddd3bc2c5fb871ab2508f4daca06f97ff4449b`.
 - **Signature** (`codesign.txt`): adhoc, universal (x86_64 arm64). **Gatekeeper** (`gatekeeper.txt`): rejected.
 - **Launch** (`launch-smoke.log`): "Metal 4.0 - Forward+ - Apple M1 Pro", run with `--quit-after 600`, exit 0, no
   script errors. This doesn't show that dialogue, audio or a whole night work in the export.
@@ -977,8 +977,8 @@ Evidence is in `evidence/a10/export/`, made at `647055e`.
 *(Recorded after tagging.)*
 
 ## A10.11 Frame budget [AUTO]
-PERFORMANCE.md §0, at `647055e`:
-- **The whole night:** p99 frame time 13.4 ms; one 125 ms frame; GPU time not captured.
+PERFORMANCE.md §0, at `797cd84`:
+- **The whole night:** p99 frame time 12.2 ms; single frames up to 75 ms; one +330 MB video-memory step at 12:40 AM, flat after; GPU time not captured.
 - **A6 Effect A:** about 0.010 ms against 0.15 ms.
 - **A9:** mean 0.12 ms; the worst step was under 0.5 ms in 3 of 3 runs at the final revision, and over it in 2 of 9
   across all runs on record.
@@ -989,7 +989,7 @@ README "Assignment 10": **3 delivered, 3 changed, 0 dropped.** Each "changed" it
 ## A10.13 Human playtest [HUMAN]
 *(Shriram's own full session, and any other player in their actual words.)*
 
-- **Shriram, 2026-12-20 ~16:55, playing `647055e` (his message, verbatim, with his screenshot at loop 2, 1:45 AM, on the
+- **Shriram, 2026-12-20 ~16:55, playing `797cd84` (his message, verbatim, with his screenshot at loop 2, 1:45 AM, on the
   railing):** "also this part of the game looks very bad, when i enter to the beach, it should feel i reach the beach and
   not something like where i just see a view of it". *Claude's note:* the beach is the painted `beach_backdrop.png`
   seen from the deck. A walkable beach is GDD §19 F87, proposed, and first in the post-A10 build order.

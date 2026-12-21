@@ -8,14 +8,14 @@ Student: Shriram Alagarasan
 Project name: walker-vidiyum-mun-shriram-a, Vidiyum Mun (விடியும் முன், "Before Dawn")
 GitHub repository URL: https://github.com/ShriramAzhagarasan/walker-vidiyum-mun-shriram-a
 Tag a10 commit SHA: given in the Canvas note (a commit can't contain its own SHA)
-Game-source revision shown in both films: 647055e (647055e7ae6b2cfd30533c2e2e8923c10fea7e23); later commits change only docs, evidence and film records (`git diff 647055e a10 -- godot scripts` is empty)
+Game-source revision shown in both films: 797cd84 (797cd84a7159fd6884bff3d54b4e550c8a84fefc); later commits change only docs, evidence and film records (`git diff 797cd84 a10 -- godot scripts` is empty)
 Godot version, renderer, and operating system: Godot 4.7.2.stable.official.ed1daf0bf; Forward+ (Metal 4.0); macOS on an Apple M1 Pro
 Renderer changed for export (yes/no; if yes, from what): no (Forward+ throughout; the export only needed the etc2_astc import flag)
 Game-AI or systems element (from Assignment 9, or changed and why), in one sentence: A9's GOAP for Advay, now in the finished game. He plans at midnight from what he believes, after Selvam humiliates him at the fence; acts at 1:40; and when Manikandan refuses, replans and sulks. An audit shows that continuing from a save matches playing straight through (0 mismatches).
 Persisted data and save rules (one line): loop progress (loop, clues, phone notes, completed) in user://progress.json; version read first; a newer file is never overwritten; the whole file is validated before live state changes; warn and stay playable; temp file then rename; empty default path in tests, which run with HOME redirected (CHANGE-BRIEF Part C, Revision 2).
 State claimed (source-ready or export-ready) and its evidence: export-ready on this machine (built from the final revision with templates; the .app launched on the M1 Pro, Metal Forward+, exit 0; pack listing inspected). Not verified on another Mac; Gatekeeper rejects the ad-hoc signature (evidence/a10/export/).
 Export target; templates installed (yes/no): macOS (universal, ad-hoc signed); yes (4.7.2.stable, macos.zip)
-Export package filename and SHA-256 (if built): Vidiyum Mun.zip, 0a2dfb0b2ebe65cf56c7c31ba961cf94e9fab9ca25c7645322069f990bd112dd (built at 647055e; kept out of git)
+Export package filename and SHA-256 (if built): Vidiyum Mun.zip, 2f6a603593a9ff18c6af6e16daddd3bc2c5fb871ab2508f4daca06f97ff4449b (built at 797cd84; kept out of git)
 Pitch ledger (delivered / changed / dropped counts): 3 / 3 / 0
 License for my contributions: MIT for code, CC BY 4.0 for writing and design (LICENSE); third-party and generated assets keep their own terms (SOURCES.md)
 Walkthrough film URL, filename, SHA-256: ⟨added after rendering⟩
@@ -31,6 +31,9 @@ Known limitations: see below
   - Wrote the brief's Parts A, D, E, F and G with ChatGPT's help.
   - Approved the save rules, the test contract and the run order.
   - Decided the A3 props question ("SUV only") and approved both story passes (Revisions 4 and 5).
+  - After playing it ("there is a lot of dialogues … I don't see an animation at all"), chose the staging and the
+    labelled concept art (Revision 6), and the four guests (Revision 7). Declined an AI-generated video in place of
+    gameplay.
   - Renamed Krish, and chose to roadmap the full house and party (GDD §19) rather than rush it.
   - The human checks and reflection are in TEST-REPORT A10 and FRICTIONAL.md.
 - **Claude (AI):**

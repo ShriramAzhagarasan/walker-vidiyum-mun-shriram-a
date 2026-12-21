@@ -95,17 +95,19 @@ Whole-level profile (windowed): `godot --path godot --script res://tools/profile
 The brief is [CHANGE-BRIEF.md](CHANGE-BRIEF.md), committed before the first build run (`93e6a8d`).
 - **Its parts:** Shriram's §1 decisions and Parts A, D, E, F and G; Claude's §0 facts and the drafts of B, C and H,
   which Shriram approved.
-- **Its five dated revisions:**
+- **Its dated revisions:**
   1. Revision 2: the save keeps all three phone notes.
   2. Revision 3: the A3 SUV in the level.
   3. Revision 4: the story pass and the Krish rename.
   4. Revision 5: completing the chain.
-  5. Amendments from defects seen in the film footage.
-- **The build runs:** eleven scoped `claude -p` sessions (runs 1–7 with follow-ups 2b, 3b, 5b, 6b and 7b), each gated
-  by the main session. The record is [HANDOFF.md](HANDOFF.md), with the prompts in `prompts/a10/` and session excerpts
+  5. Revision 6: staging the scenes with the characters.
+  6. Revision 7: four party guests.
+  7. Amendments from defects seen in the film footage and in look checks.
+- **The build runs:** scoped `claude -p` sessions (runs 1–9 with follow-ups 2b, 3b, 5b, 6b, 7b, 9b and 9c), each
+  gated by the main session. The record is [HANDOFF.md](HANDOFF.md), with the prompts in `prompts/a10/` and session excerpts
   in `evidence/a10/sessions/`.
 
-**Game-source revision shown in both films: `647055e`.** The commits after it change only docs, evidence and film
+**Game-source revision shown in both films: `797cd84`.** The commits after it change only docs, evidence and film
 records.
 
 | A10 piece | What it is | Evidence |
@@ -113,9 +115,10 @@ records.
 | GOAP in the finished game | Advay plans at midnight from beliefs and acts at 1:40. The audit compares continuing from a save with playing straight through. | `test_a10_goap_continue` 75/75; `audit_goap_continue`: 0 mismatches across scenarios (b)–(e) |
 | Persistence | `user://progress.json` holds the loop, clues, notes and completion. Rules: version read first, a newer file never overwritten, the whole file validated, temp then rename, an empty default path in tests. | `test_a10_save` 132/132; real save folder unchanged in every gate (HANDOFF) |
 | Front door | Title menu (New night / Continue / Quit) and pause menu (Resume / Restart night / Quit to title). Real Buttons with focus and `accessibility_name`. | `test_a10_menus` 56/56; `test_a10_layout` 43/43 |
-| Story | Shown in captions, in order: the 10:30 argument, the midnight humiliation, the 4:45 rockets and fire, the 5:25 drive, the crash card, and Hari's loop-2 thought. Krish is renamed on screen. | `test_a10_story` 99/99; stills in `evidence/a10/look-run6*`, `look-run7b` |
+| Story | Shown in captions **and staged with the characters**, in order: the 10:30 argument; the midnight humiliation (Advay strides to the deck edge, shouts and storms off); the 4:45 rockets and fire (Krish runs to the edge and is burned); the 5:25 drive (Advay, or in the safe loop Manikandan, hurries Krish to the SUV); the crash card; and Hari's loop-2 thought. Captions keep pace when fast-forwarding. Krish is renamed on screen. | `test_a10_story` 99/99, `test_a10_staging` 36/36, `test_a10_caption_staleness` 7/7; stills in `evidence/a10/look-run6*`, `look-run7b`, `look-run8` |
+| Party guests | Four people to talk to, from the story bible: Nila (photographer), KK (founder), Lakshmi aunty, Disha. Each has a portrait in the game's style and short lines that seed the mystery. | `test_a10_guests` 100/100; `evidence/a10/look-run9/` |
 | A3 SUV in the level | `suv.glb` replaces the flat SUV card. The shrine and fence stay in the A3 showcase, with the reason given. | `test_a10_props` 12/12; `evidence/a10/look-run5/` |
-| Export | macOS preset, universal, ad-hoc signed; excludes tests, tools, previews, audit and `.md`; includes `dialogue.json`. | `evidence/a10/export/` (pack listing, 213 files; SHA-256; codesign; Gatekeeper; launch log) |
+| Export | macOS preset, universal, ad-hoc signed; excludes tests, tools, previews, audit and `.md`; includes `dialogue.json`. | `evidence/a10/export/` (pack listing, 221 files; SHA-256; codesign; Gatekeeper; launch log) |
 | Performance | Whole-night profile on the M1 Pro; A6 and A9 cost scripts at the final revision. | [PERFORMANCE.md](PERFORMANCE.md) §0 |
 | GDD | [GDD.md](GDD.md): 92 features, each labelled proposed, implemented, tested or human decision pending, plus §19's roadmap of the full house and party. | Claude's draft from the approved Game Bible; Shriram's approval is pending |
 
@@ -128,8 +131,8 @@ records.
   - Gatekeeper rejects the ad-hoc signature (`gatekeeper.txt`), so a stranger must use Open Anyway.
   - Opening it on someone else's Mac is the pitch's unfinished promise (ledger below).
 - **The export package:**
-  - File: `Vidiyum Mun.zip` (77,447,762 bytes, built at `647055e`).
-  - SHA-256: `0a2dfb0b2ebe65cf56c7c31ba961cf94e9fab9ca25c7645322069f990bd112dd`
+  - File: `Vidiyum Mun.zip` (77,894,920 bytes, built at `797cd84`).
+  - SHA-256: `2f6a603593a9ff18c6af6e16daddd3bc2c5fb871ab2508f4daca06f97ff4449b`
   - Kept out of git, as course media.
 
 **Pitch ledger** (the A8 `pitch/PROJECT-BRIEF.md` "Will exist" list, plus the "Out" item that changed):
