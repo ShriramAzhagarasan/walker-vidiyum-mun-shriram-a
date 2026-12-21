@@ -767,3 +767,14 @@ creating separate demonstrations for each assignment. I wanted the shaders, part
 contribute to one connected game instead of feeling like unrelated features.
 *Evidence: tags `a2`–`a9` all build `slice.tscn`. README "What the game does" lists every layer in the one build;
 the clean-clone rehearsal passed 37/37 runs.*
+
+## 2026-12-20: A10 reflection (Shriram's; placed verbatim)
+
+The biggest thing I learned in A10 was that passing tests doesn't always mean the game feels complete. When I actually
+played it, I noticed there was too much dialogue and not enough action, even though the systems were working
+correctly. I also realized that the beach felt more like a background image than a place the player could explore.
+Claude helped build and test things quickly, but some issues only became obvious when I played the game myself, so
+next time I would start playtesting much earlier. I chose to prioritize the walkable beach because I want players to
+feel like they are actually part of the story, rather than just watching events happen. Being able to explore the beach
+could make the night feel more real and give more weight to Advay's actions, the fire, and the crash, because players
+would experience the place and understand what is at stake before things go wrong.
