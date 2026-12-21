@@ -1017,6 +1017,40 @@ README "Assignment 10": **3 delivered, 3 changed, 0 dropped.** Each "changed" it
       dialogue: roadmap row F93, cutscene panels.
     - **Hari doesn't reply to the guests** (Revision 7 gave them one-sided lines): roadmap row F94.
     - None of this was changed before the deadline. The films and the export are at `797cd84`.
+- **Second player: Sajeev Salem Sivarajan, 2026-12-20, 8:06 PM** (consent: "yes you can use it"; full name as he gave
+  it). He played the exported build of `797cd84`; Shriram typed up his account. **Machine:** *to be confirmed*, whether
+  it was his own Mac or Shriram's.
+  - **His account of the session, verbatim:**
+    1. "it asked me for eprmissions but i granted it and clicked allow"
+    2. "the game loaded and i clicked on new story, the controls on the screen were pretty helpful"
+    3. "i watched the story and things were pretty straightforward,"
+    4. "i was interacting with the guests and yes i notced the beachand the drive, it alked to eveyone, firdt i talked
+       to the mom on call, and then talked ith evetyone"
+    5. "but then afternoticing going on, there wasn't a proper gameplay or what should i do so i was a little clueless
+       and then bing bang tand the game restarted so i knew this was a timeloop game"
+    6. "shriram told me tot alk tot he driver after the fight with the fishermen so i knew talking to the driver at that
+       time and getting the driver to not give him the keys would help me beat the game"
+  - **Help given:** Shriram told him to talk to the driver after the fight with the fishermen (his point 6). So the
+    loop-2 solution was not found unaided.
+  - **His answers afterwards, verbatim:**
+    1. *What is the game about?* "yea so i get the game was a time loop game bout this guy who comes to a party and
+       there is obviously a lot ofbackground lore which i think is interesting"
+    2. *Why did Advay take the keys?* "i believe advay was just drunk and i guess he wanted to prove he was the man or
+       like he's rich or something"
+    3. *Did you want another loop?* "yes obviously because the firs tloop you couldn't do much as nothing was really
+       understood"
+    4. *What was confusing or broken?* "I couldn't have understod to get the keys from the guy between 1:20pm to 1:40pm
+       i guess that could be a trial and eror but still that was confusing and i feel the game lacked a lot of
+       animations, gameplay but there is definelty space to improve as it hasa good story lore on top of which the game
+       could be improved"
+  - *Claude's reading, not his words:*
+    - **The motive landed:** he reads Advay as drunk and wanting "to prove he was the man", which is the ego the A9
+      design and Revision 4 aimed at.
+    - **The loop's purpose landed** only when the crash restarted the night.
+    - **The 1:20–1:40 window to ask Manikandan isn't discoverable without a hint.** He needed Shriram's tip, and called
+      it trial and error.
+    - **He also found it lacking in animation and gameplay,** as Shriram did. These are the roadmap (GDD §19).
+    - **A new next step from this:** a clue that points the player to Manikandan before 1:40 (proposed; not built).
 
 ## A10.14 Inspect-and-revise cycles (observation → revision)
 1. **The A3 props were invisible.** Claude's look-check stills (`evidence/a10/look-run5/`) showed the shrine and fence

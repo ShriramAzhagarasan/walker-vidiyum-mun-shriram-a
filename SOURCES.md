@@ -289,3 +289,5 @@ capacities, Shriram's final wording". In brief:
 | `design/concept/a10-concept-*.png` (3 files) | CONCEPT-A10-FENCE-FIGHT s22, NETS-FIRE s21, HALL-PARTY s22 | FLUX.2 [klein] 4B | GDD §19 roadmap and the GDD film; **not in the game** | Apache 2.0 |
 
 Prompts, seeds and commands for every image are in `gen/log.jsonl`; cutout steps are in `gen/edit_log.jsonl`.
+- **Playtester:** Sajeev Salem Sivarajan played the exported build on 2026-12-20 at 8:06 PM and agreed to be quoted
+  ("yes you can use it"). His words are in TEST-REPORT A10.13.
