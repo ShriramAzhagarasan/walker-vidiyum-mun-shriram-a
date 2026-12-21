@@ -442,13 +442,16 @@ PASS, Godot 4.7.2.stable.official.ed1daf0bf).
 | F90 | Drinking blurs Hari's vision and makes him buzzed, more with each drink | FULL | proposed | §19 | needs a screen shader, which only Shriram writes (CLAUDE.md ownership) |
 | F91 | A DJ who plays music; the player picks from 5 songs | FULL | proposed | §19 | 5 tracks with licences; the A2 mix and ducking rules apply |
 | F92 | Fishermen Hari can talk to before and after the fight | FULL | proposed | §19; bible §6 (Selvam and the village boys) | state-dependent dialogue across the loop |
+| F93 | The story beats as cutscene panels: illustrated stills shown in game with the midnight, 4:45 and 5:25 captions, like the intro motion comic | FULL | proposed | Shriram's final playtest, 2026-12-20 (TEST-REPORT A10.13) | the concept stills in `design/concept/` are references, not in game |
+| F94 | Hari replies to the party guests: two-sided conversations | FULL | proposed | Shriram's final playtest (A10.13) | Revision 7's guest lines are one-sided |
+| F95 | The safe-dawn end card ("…but someone is missing") tells the player who is missing (Muthu) and points to the next loop | FULL | proposed | Shriram's final playtest (A10.13): he read the card as an alert | the card has existed since `6d1530a` |
 
-**Label counts (92 features, recounted from the rows on 2026-12-20):** proposed 33 · implemented 9 · tested 46 · human decision pending 4. Human checks that
+**Label counts (95 features, recounted from the rows on 2026-12-20):** proposed 36 · implemented 9 · tested 46 · human decision pending 4. Human checks that
 sit inside tested rows (H3, H6, H9, H13 and PX3) are listed in §18.
 
 ## 15. Scope and out of scope
 
-**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **57 / 92 = 62 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope is unchanged at 57), above the
+**CORE ratio (zelda-gdd.md "Design and approval boundaries").** CORE rows / all rows = **57 / 95 = 60 %** (it was 57 / 83 = 69 % before the roadmap rows F84–F92 were added on 2026-12-20; they record Shriram's direction, not extra features to dilute the ratio, which zelda-gdd.md forbids — the CORE scope is unchanged at 57), above the
 40 % warning line. This is a visible warning, not proof of bad design:
 - The denominator counts only features the bible or a brief names; no optional feature was added to dilute it.
 - 53 of the 57 CORE rows are implemented or tested (44 tested). The other four are human checks (F61, F74, F78,
