@@ -22,3 +22,5 @@ decode, final-frame QC, receipt).
 
 ## Human approval
 **Approved by Shriram on 2026-12-20, ~17:30** (asked "GATE T overrides on both films … yes / no"; answered "yes"). This approval covers the reasons above, which are the game's own HUD/caption text and night pixels inside real captures and the verbatim evidence images. It is renewed for the re-rendered final cut only if that cut flags the same kinds of region.
+
+**Re-render at 797cd84:** Shriram's 17:30 approval covers this cut's flags, which are the same kinds of region (game HUD text, night pixels, evidence images). Confirmed 2026-12-20 ~21:45.

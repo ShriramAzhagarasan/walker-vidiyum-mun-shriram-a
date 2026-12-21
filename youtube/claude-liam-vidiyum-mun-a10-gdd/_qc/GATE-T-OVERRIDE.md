@@ -30,3 +30,5 @@ audio presence/duration, full decode, final-frame QC, receipt).
 - **B21C** contrast-local 1.10:1, blob at (1742,822)–(1811,853) inside the AI concept art image.
 No film text was flagged (B26B, the new text board, passes). These two are in the approved scope (pixels inside evidence
 images), but they postdate the approval; the main session may want Shriram to confirm they are covered.
+
+**Extended by Shriram on 2026-12-20, ~21:45** ("yes the gate t approval covers them too"): the approval also covers the two beats added after 17:30, B18B (look-check still) and B21C (concept art), flagged the same way.
