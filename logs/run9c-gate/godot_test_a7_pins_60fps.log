@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28437382603> Story:<Node#29242688984> SoundBank:<Node#29595010522>
+[PASS] P1 load: Amma's call is open and Hari shows PHONE   PHONE
+[PASS] P1 call closed with real E presses -> IDLE   IDLE
+[PASS] P1 holding D shows WALK   WALK
+[PASS] P2 60 frames of D moves Hari 1.949 m +x (movement unchanged)   (1.949176, 0.0, 0.0)
+[PASS] P2 _travel advances with the distance walked   1.91250002086163
+[PASS] P1 releasing D returns to IDLE   IDLE
+[PASS] P1 loop-1 shown states in order   ["PHONE", "IDLE", "WALK", "IDLE"]
+[PASS] P3 loop 2: STARTLED shown on the first frame   STARTLED
+[PASS] P3 loop 2: Amma's repeat call is open under the flash   amma_call_repeat
+[PASS] P3 the STARTLED flash lasts 72 frames at 60 fps (1.2 s, +/-1)   72
+[PASS] P3 shown state stays STARTLED for the whole flash, through E taps   ["STARTLED"]
+[PASS] P3 held D moves nothing while STARTLED (movement locked)   (0.0, 0.0, 0.0)
+[PASS] P3 after the flash the base line keeps STARTLED shown (no new signal)   ["STARTLED"]
+[PASS] P1 loop-2 shown states in order   ["STARTLED", "PHONE", "IDLE"]
+[PASS] P4 P pauses the tree during STARTLED   true
+[PASS] P4 the flash timer doesn't move while paused   [1.03333333333333, 1.0, 1.0]
+[PASS] P4 unpause resumes the flash timer   0.83333333333333
+[PASS] test script ran to completion   true
+
+test_a7_pins.gd: 19 checks, 0 failed -> PASS
+WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

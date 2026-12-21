@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28437382603> Story:<Node#29242688984> SoundBank:<Node#29595010522>
+[PASS] LoopState signal list is unchanged (no new signal for Rev 6 staging)   ["advay_arrived", "clue_saved", "dawn_crash", "fire_glow", "keys_exchanged", "loop_started", "pause_changed", "phone_buzz", "safe_dawn", "slice_ended"]
+[PASS] Beat 1 pre-midnight: Advay hidden   false
+[PASS] Beat 1 post-midnight: Advay forced visible for staging   true
+[PASS] Beat 1 post-midnight: Advay spawned at ADVAY_MIDNIGHT_FROM   pos=(15.45333, 0.0, 3.6) from=(15.5, 0.0, 3.6)
+[PASS] Beat 1 at rail: Advay reached ADVAY_RAIL_SPOT   pos=(12.0, 0.0, 3.6) rail=(12.0, 0.0, 3.6)
+[PASS] Beat 1 post-staging: Advay is hidden again before 1:40   visible=false clock=1441.0
+[PASS] 1:40 walk-in: Advay visible for his arrival   true
+[PASS] 1:40 walk-in: starts at ADVAY_ARRIVE_FROM (not AT_CAR)   pos=(10.65333, 0.0, -0.5) arrive_from=(10.7, 0.0, -0.5)
+[PASS] 1:40 walk-in: Advay reached ADVAY_AT_CAR after ~3.33 s   pos=(6.5, 0.0, -0.5) at_car=(6.5, 0.0, -0.5)
+[PASS] Beat B pre-4:45: Krish is at KRISHNA_START   pos=(15.5, 0.0, 0.8) start=(15.5, 0.0, 0.8)
+[PASS] Beat B at rail: Krish reached KRISH_RAIL_SPOT   pos=(15.5, 0.0, 3.599998) rail=(15.5, 0.0, 3.6)
+[PASS] Beat B: FireLight energy rose above the pre-4:45 value   before=0.0 after=1.0
+[PASS] Beat B post-staging: Krish returned to KRISHNA_START   pos=(15.5, 0.0, 0.811651) start=(15.5, 0.0, 0.8)
+[PASS] Beat C L1 pre-check: keys_holder == advay (crash path)   advay
+[PASS] Beat C L1: Advay ended near the SUV   pos=(5.0, 0.0, -1.4) SUV=(2.4, 0.0, -2.2) dist=2.72029399871826
+[PASS] Beat C L1: Krish ended near the SUV   pos=(5.6, 0.0, -1.4) SUV=(2.4, 0.0, -2.2) dist=3.29848432540894
+[PASS] Beat C L1: SUV Headlights energy > 0 after 5:25   3.0
+[PASS] Beat C L2 safe: ask_about_selvam succeeded   { "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+[PASS] Beat C L2 safe: keys_holder == manikandan   manikandan
+[PASS] Beat C L2 safe: Manikandan ended near the SUV   pos=(5.0, 0.0, -1.4) SUV=(2.4, 0.0, -2.2) dist=2.72029399871826
+[PASS] Beat C L2 safe: Krish ended near the SUV   pos=(5.6, 0.0, -1.4) SUV=(2.4, 0.0, -2.2) dist=3.29848432540894
+[PASS] Beat C L2 safe: SUV Headlights energy > 0 after 5:25   3.0
+[PASS] Beat C 1x L1 pre-check: keys_holder == advay (crash path)   advay
+[PASS] Beat C 1x L1: Advay within 1.5 m of SUV_DRIVER_POS before 29:48   clock=1788.02037037042 pos=(5.0, 0.0, -1.4) dist=0.0
+[PASS] Beat C 1x L1: Krish within 1.5 m of SUV_PASSENGER_POS before 29:48   clock=1788.02037037042 pos=(5.6, 0.0, -1.4) dist=0.0
+[PASS] Beat C 1x L2 safe pre-check: keys_holder == manikandan (safe path)   manikandan
+[PASS] Beat C 1x L2 safe: Manikandan within 1.5 m of SUV_DRIVER_POS before 29:48   clock=1788.02037037042 pos=(5.0, 0.0, -1.4) dist=0.0
+[PASS] Beat C 1x L2 safe: Krish within 1.5 m of SUV_PASSENGER_POS before 29:48   clock=1788.02037037042 pos=(5.6, 0.0, -1.4) dist=0.0
+[PASS] new loop: Advay back at ADVAY_AT_CAR (hidden)   pos=(6.5, 0.0, -0.5) visible=false
+[PASS] new loop: Krish back at KRISHNA_START   pos=(15.5, 0.0, 0.8) start=(15.5, 0.0, 0.8)
+[PASS] new loop: Manikandan back at MANIKANDAN_START   pos=(5.2, 0.0, -0.9) start=(5.2, 0.0, -0.9)
+[PASS] new loop: SUV Headlights energy reset to 0   0.0
+[PASS] Beat 1 (midnight): SoundBank.trigger_counts unchanged   before={ "phone_buzz": 7, "clue_saved": 4, "keys_exchanged": 4, "dawn_crash": 0, "safe_dawn": 0 } after={ "phone_buzz": 7, "clue_saved": 4, "keys_exchanged": 4, "dawn_crash": 0, "safe_dawn": 0 }
+[PASS] Beat B (4:45) staging motion: SoundBank.trigger_counts unchanged after Krish moves   before={ "phone_buzz": 7, "clue_saved": 5, "keys_exchanged": 5, "dawn_crash": 0, "safe_dawn": 0 } after={ "phone_buzz": 7, "clue_saved": 5, "keys_exchanged": 5, "dawn_crash": 0, "safe_dawn": 0 }
+[PASS] test script ran to completion   true
+
+test_a10_staging.gd: 36 checks, 0 failed -> PASS
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 2 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

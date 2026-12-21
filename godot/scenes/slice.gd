@@ -41,6 +41,11 @@ const SUV_PASSENGER_POS := Vector3(5.6, 0, -1.4)
 const NPC_WALK_SPEED := 1.4
 const KRISH_RUN_SPEED := 2.4
 const KRISH_WALK_BACK_SPEED := 0.7
+# Run 9c: Beat C is an emergency (Krish is burned), so the driver and Krish hurry. At the 1x
+# clock rate the window between Beat C (29:25) and the dawn crash card (29:50) is only ~7.5 real
+# seconds; the 1.4 m/s walk left them at x ≈ 10.8 at 5:45 in probe_stage_run9b, nowhere near the
+# SUV. 3.5 m/s is a jog, enough to clear both legs in L1 (14.5 m) and L2 safe (20 m).
+const BEAT_C_HURRY_SPEED := 3.5
 const BEAT1_RAIL_SECONDS := 9.6
 const HEADLIGHTS_STAGE_ENERGY := 3.0
 # Clock colour stops: [minutes, sky top, sky horizon, ambient, light colour, light energy].
@@ -353,7 +358,7 @@ func _update_advay(delta: float) -> void:
 ## Rev 6: Krish's movement. Beat C (walk to SUV) takes priority over Beat B (rail / return).
 func _update_krishna(delta: float) -> void:
 	if _beatC_stage == 2:
-		_step_toward(krishna, SUV_PASSENGER_POS, NPC_WALK_SPEED, delta)
+		_step_toward(krishna, SUV_PASSENGER_POS, BEAT_C_HURRY_SPEED, delta)
 		return
 	if _beatC_stage == 1:
 		return                                                           # waiting for the driver to reach him
@@ -379,11 +384,11 @@ func _tick_beatC(driver: Node3D, driver_target: Vector3, delta: float) -> void:
 	if _beatC_stage == 1:
 		var approach := krishna.position
 		approach.x -= 0.6                                                # stand beside Krish, not on top of him
-		if _step_toward(driver, approach, NPC_WALK_SPEED, delta):
+		if _step_toward(driver, approach, BEAT_C_HURRY_SPEED, delta):
 			_beatC_stage = 2
 		return
 	if _beatC_stage == 2:
-		var driver_arrived := _step_toward(driver, driver_target, NPC_WALK_SPEED, delta)
+		var driver_arrived := _step_toward(driver, driver_target, BEAT_C_HURRY_SPEED, delta)
 		if driver_arrived and krishna.position.distance_to(SUV_PASSENGER_POS) < 0.1:
 			_beatC_stage = 3
 			_raise_headlights()

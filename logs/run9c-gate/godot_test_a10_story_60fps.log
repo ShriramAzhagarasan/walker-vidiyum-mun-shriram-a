@@ -1,0 +1,128 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#29175580109> Story:<Node#29796337114> SoundBank:<Node#30148658652>
+[PASS] LoopState declares exactly the 10 known signals (no new signal for Beat 1)   ["advay_arrived", "clue_saved", "dawn_crash", "fire_glow", "keys_exchanged", "loop_started", "pause_changed", "phone_buzz", "safe_dawn", "slice_ended"]
+[PASS] dialogue.json parses to a Dictionary   27
+[PASS] dialogue.json 'speakers' contains no 'Krishna'   []
+[PASS] dialogue.json 'conversations' contains no 'Krishna'   []
+[PASS] dialogue.json 'captions' contains no 'Krishna'   []
+[PASS] dialogue.json 'clues' contains no 'Krishna'   []
+[PASS] dialogue.json 'end_card' contains no 'Krishna'   []
+[PASS] dialogue.json 'crash_card' contains no 'Krishna'   []
+[PASS] speakers.krishna value is 'Krish'   Krish
+[PASS] intro.gd PANELS contain no 'Krishna'   []
+[PASS] caption-width check: dialogue.json parses   27
+[PASS] caption-width check: non-empty captions block   9
+[WIDTH] advay_takes_keys/D4a body=751/860 px (wraps to 1 at 860 px) gloss=495/860 px (wraps to 1)
+[PASS] caption advay_takes_keys/D4a body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=751 px
+[PASS] caption advay_takes_keys/D4a gloss fits in 1 line at 860 px (wraps to 1)   single-line width=495 px
+[WIDTH] advay_takes_keys/D4b body=197/860 px (wraps to 1 at 860 px) gloss=60/860 px (wraps to 1)
+[PASS] caption advay_takes_keys/D4b body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=197 px
+[PASS] caption advay_takes_keys/D4b gloss fits in 1 line at 860 px (wraps to 1)   single-line width=60 px
+[WIDTH] advay_takes_keys/D4c body=296/860 px (wraps to 1 at 860 px) gloss=151/860 px (wraps to 1)
+[PASS] caption advay_takes_keys/D4c body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=296 px
+[PASS] caption advay_takes_keys/D4c gloss fits in 1 line at 860 px (wraps to 1)   single-line width=151 px
+[WIDTH] advay_refused/D7a body=153/860 px (wraps to 1 at 860 px) gloss=103/860 px (wraps to 1)
+[PASS] caption advay_refused/D7a body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=153 px
+[PASS] caption advay_refused/D7a gloss fits in 1 line at 860 px (wraps to 1)   single-line width=103 px
+[WIDTH] advay_refused/D7b body=429/860 px (wraps to 1 at 860 px) gloss=332/860 px (wraps to 1)
+[PASS] caption advay_refused/D7b body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=429 px
+[PASS] caption advay_refused/D7b gloss fits in 1 line at 860 px (wraps to 1)   single-line width=332 px
+[WIDTH] advay_refused/D7c body=181/860 px (wraps to 1 at 860 px) gloss=0/860 px (wraps to 0)
+[PASS] caption advay_refused/D7c body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=181 px
+[PASS] caption advay_refused/D7c gloss fits in 1 line at 860 px (wraps to 0)   single-line width=0 px
+[WIDTH] midnight_humiliation/M1 body=524/860 px (wraps to 1 at 860 px) gloss=352/860 px (wraps to 1)
+[PASS] caption midnight_humiliation/M1 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=524 px
+[PASS] caption midnight_humiliation/M1 gloss fits in 1 line at 860 px (wraps to 1)   single-line width=352 px
+[WIDTH] midnight_humiliation/M2 body=1101/860 px (wraps to 2 at 860 px) gloss=691/860 px (wraps to 1)
+[PASS] caption midnight_humiliation/M2 body fits in 2 line(s) at 860 px (wraps to 2)   single-line width=1101 px
+[PASS] caption midnight_humiliation/M2 gloss fits in 1 line at 860 px (wraps to 1)   single-line width=691 px
+[WIDTH] midnight_humiliation/M3 body=253/860 px (wraps to 1 at 860 px) gloss=0/860 px (wraps to 0)
+[PASS] caption midnight_humiliation/M3 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=253 px
+[PASS] caption midnight_humiliation/M3 gloss fits in 1 line at 860 px (wraps to 0)   single-line width=0 px
+[WIDTH] midnight_humiliation/M4 body=461/860 px (wraps to 1 at 860 px) gloss=208/860 px (wraps to 1)
+[PASS] caption midnight_humiliation/M4 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=461 px
+[PASS] caption midnight_humiliation/M4 gloss fits in 1 line at 860 px (wraps to 1)   single-line width=208 px
+[WIDTH] loop2_hari_thought_selvam/T1s body=1008/860 px (wraps to 2 at 860 px) gloss=654/860 px (wraps to 1)
+[PASS] caption loop2_hari_thought_selvam/T1s body fits in 2 line(s) at 860 px (wraps to 2)   single-line width=1008 px
+[PASS] caption loop2_hari_thought_selvam/T1s gloss fits in 1 line at 860 px (wraps to 1)   single-line width=654 px
+[WIDTH] loop2_hari_thought_advay/T1a body=495/860 px (wraps to 1 at 860 px) gloss=318/860 px (wraps to 1)
+[PASS] caption loop2_hari_thought_advay/T1a body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=495 px
+[PASS] caption loop2_hari_thought_advay/T1a gloss fits in 1 line at 860 px (wraps to 1)   single-line width=318 px
+[WIDTH] argument_1030/A1 body=815/860 px (wraps to 1 at 860 px) gloss=397/860 px (wraps to 1)
+[PASS] caption argument_1030/A1 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=815 px
+[PASS] caption argument_1030/A1 gloss fits in 1 line at 860 px (wraps to 1)   single-line width=397 px
+[WIDTH] argument_1030/A2 body=705/860 px (wraps to 1 at 860 px) gloss=451/860 px (wraps to 1)
+[PASS] caption argument_1030/A2 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=705 px
+[PASS] caption argument_1030/A2 gloss fits in 1 line at 860 px (wraps to 1)   single-line width=451 px
+[WIDTH] fire_445/B1 body=555/860 px (wraps to 1 at 860 px) gloss=0/860 px (wraps to 0)
+[PASS] caption fire_445/B1 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=555 px
+[PASS] caption fire_445/B1 gloss fits in 1 line at 860 px (wraps to 0)   single-line width=0 px
+[WIDTH] fire_445/B2 body=276/860 px (wraps to 1 at 860 px) gloss=198/860 px (wraps to 1)
+[PASS] caption fire_445/B2 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=276 px
+[PASS] caption fire_445/B2 gloss fits in 1 line at 860 px (wraps to 1)   single-line width=198 px
+[WIDTH] fire_445/B3 body=374/860 px (wraps to 1 at 860 px) gloss=0/860 px (wraps to 0)
+[PASS] caption fire_445/B3 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=374 px
+[PASS] caption fire_445/B3 gloss fits in 1 line at 860 px (wraps to 0)   single-line width=0 px
+[WIDTH] drive_530_advay/C1 body=505/860 px (wraps to 1 at 860 px) gloss=291/860 px (wraps to 1)
+[PASS] caption drive_530_advay/C1 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=505 px
+[PASS] caption drive_530_advay/C1 gloss fits in 1 line at 860 px (wraps to 1)   single-line width=291 px
+[WIDTH] drive_530_advay/C2 body=295/860 px (wraps to 1 at 860 px) gloss=0/860 px (wraps to 0)
+[PASS] caption drive_530_advay/C2 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=295 px
+[PASS] caption drive_530_advay/C2 gloss fits in 1 line at 860 px (wraps to 0)   single-line width=0 px
+[WIDTH] drive_530_safe/S1 body=529/860 px (wraps to 1 at 860 px) gloss=240/860 px (wraps to 1)
+[PASS] caption drive_530_safe/S1 body fits in 2 line(s) at 860 px (wraps to 1)   single-line width=529 px
+[PASS] caption drive_530_safe/S1 gloss fits in 1 line at 860 px (wraps to 1)   single-line width=240 px
+[PASS] every caption line fits as the strip draws it (20 lines checked)   true
+[PASS] ScreenCards present in slice   ScreenCards:<Control#56186898095>
+[PASS] loop 1 opens with amma_call_first   1 amma_call_first
+[PASS] loop 1 close of amma_call_first does not fire Beat 3   captions=[] crash_shown=false
+[PASS] loop 1: Beat 1 not shown before midnight (clock=23:59)   captions=["A1", "A2"] crash_shown=false
+[PASS] midnight: LoopState emits no signal (recorder pattern)   []
+[PASS] midnight: SoundBank.trigger_counts unchanged   before={ "phone_buzz": 1, "clue_saved": 0, "keys_exchanged": 0, "dawn_crash": 0, "safe_dawn": 0 } after={ "phone_buzz": 1, "clue_saved": 0, "keys_exchanged": 0, "dawn_crash": 0, "safe_dawn": 0 }
+[PASS] loop 1: Beat 1 shown after midnight (M1, M2, M3, M4 in order)   captions=["A1", "A2", "M1", "M2", "M3", "M4"] crash_shown=false
+[PASS] loop 1: Beat 1 not re-added when clock keeps advancing (still 4 lines)   captions=["A1", "A2", "M1", "M2", "M3", "M4"] crash_shown=false
+[PASS] loop 2 selvam: amma_call_repeat open   amma_call_repeat
+[PASS] loop 2 selvam: cards cleared on loop start (no Beat 1 yet)   captions=[] crash_shown=false
+[PASS] loop 2 selvam: amma_call_repeat is closed before Beat 3 check   active=false id=amma_call_repeat
+[PASS] loop 2 selvam: Beat 3 Selvam variant shown after Amma closes   captions=["T1s"] crash_shown=false
+[PASS] loop 2: Beat 1 shown after midnight (M1, M2, M3, M4 in order)   captions=["T1s", "M1", "M2", "M3", "M4", "A1", "A2"] crash_shown=false
+[PASS] loop 2 no-selvam: amma_call_repeat open   amma_call_repeat
+[PASS] loop 2 no-selvam: Beat 3 Advay variant shown after Amma closes   captions=["T1a"] crash_shown=false
+[PASS] loop 1 (again): conversation is amma_call_first (not _repeat)   amma_call_first
+[PASS] loop 1 (again): Beat 3 never shown   captions=[] crash_shown=false
+[PASS] pre-crash: cards.crash_shown is false   false
+[PASS] crash card title matches brief (verbatim)   5:50 AM. The casuarina bend on ECR.
+[PASS] crash card line matches brief (verbatim)   Advay was driving. Krish was in the passenger seat.
+[PASS] crash card tamil matches brief (verbatim)   Advay dhaan ottinaan. Pakkathu seat-la Krish.
+[PASS] crash: cards.crash_shown true after dawn_crash   true
+[PASS] next loop_started: cards.crash_shown cleared   false
+[PASS] Rev 5 L1 start: no Beat A caption at 20:00   captions=[] crash_shown=false
+[PASS] Beat A: not shown before 22:30 (clock=22:29)   captions=[] crash_shown=false
+[PASS] Beat A cross 22:30: LoopState emits no signal   []
+[PASS] Beat A cross 22:30: SoundBank.trigger_counts unchanged   before={ "phone_buzz": 7, "clue_saved": 1, "keys_exchanged": 1, "dawn_crash": 1, "safe_dawn": 0 } after={ "phone_buzz": 7, "clue_saved": 1, "keys_exchanged": 1, "dawn_crash": 1, "safe_dawn": 0 }
+[PASS] Beat A: A1, A2 shown after 22:30, in order   captions=["A1", "A2"] crash_shown=false
+[PASS] Beat A: not re-added when clock keeps advancing (still 2 lines)   captions=["A1", "A2"] crash_shown=false
+[PASS] Rev 5 L1: keys with Advay after 1:40 (pre-Beat C baseline)   advay
+[PASS] Beat B: not shown before 4:45 (clock=28:44)   captions=["A1", "A2", "D4a", "D4b", "D4c", "M1", "M2", "M3", "M4"] crash_shown=false
+[PASS] Beat B cross 4:45: LoopState emits only fire_glow (recorder pattern)   ["fire_glow"]
+[PASS] Beat B cross 4:45: SoundBank.trigger_counts unchanged (fire_glow is not an SFX)   before={ "phone_buzz": 7, "clue_saved": 2, "keys_exchanged": 2, "dawn_crash": 1, "safe_dawn": 0 } after={ "phone_buzz": 7, "clue_saved": 2, "keys_exchanged": 2, "dawn_crash": 1, "safe_dawn": 0 }
+[PASS] Beat B: B1, B2, B3 shown at 4:45, in order   captions=["A1", "A2", "D4a", "D4b", "D4c", "M1", "M2", "M3", "M4", "B1", "B2", "B3"] crash_shown=false
+[PASS] Beat B: not re-added when clock keeps advancing (still 3 lines)   captions=["A1", "A2", "D4a", "D4b", "D4c", "M1", "M2", "M3", "M4", "B1", "B2", "B3"] crash_shown=false
+[PASS] Beat C: not shown before 5:25 (clock=29:24)   captions=["A1", "A2", "D4a", "D4b", "D4c", "M1", "M2", "M3", "M4", "B1", "B2", "B3"] crash_shown=false
+[PASS] Beat C cross 5:25: LoopState emits no signal   []
+[PASS] Beat C cross 5:25: SoundBank.trigger_counts unchanged   before={ "phone_buzz": 7, "clue_saved": 2, "keys_exchanged": 2, "dawn_crash": 1, "safe_dawn": 0 } after={ "phone_buzz": 7, "clue_saved": 2, "keys_exchanged": 2, "dawn_crash": 1, "safe_dawn": 0 }
+[PASS] Beat C L1: advay variant C1/C2 shown, S1 not shown (keys_holder=advay)   captions=["A1", "A2", "D4a", "D4b", "D4c", "M1", "M2", "M3", "M4", "B1", "B2", "B3", "C1", "C2"] crash_shown=false
+[PASS] Rev 5 L2 start: no Beat C captions at 20:00   captions=[] crash_shown=false
+[PASS] Rev 5 L2 safe: ask_about_selvam succeeds   { "KEYS_SAFE": true, "ADVAY_PLANNED": true, "ADVAY_DONE": false, "FIRE_GLOW_DONE": false, "DAWN_DONE": false }
+[PASS] Rev 5 L2 safe: keys_holder=manikandan after ask   manikandan
+[PASS] Beat C L2 safe: S1 shown, C1/C2 not shown (keys_holder=manikandan)   captions=["D7a", "D7b", "D7c", "B1", "B2", "B3", "M1", "M2", "M3", "M4", "A1", "A2", "S1"] crash_shown=false
+[PASS] Rev 5 L2 safe: Beat B also fired in this loop (B1, B2, B3 present)   captions=["D7a", "D7b", "D7c", "B1", "B2", "B3", "M1", "M2", "M3", "M4", "A1", "A2", "S1"] crash_shown=false
+[PASS] test script ran to completion   true
+
+test_a10_story.gd: 99 checks, 0 failed -> PASS
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 12 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

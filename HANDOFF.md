@@ -3,6 +3,116 @@
 *Rewritten at the end of every A10 build run (CHANGE-BRIEF Part H). The next run starts by reading this and
 rerunning every test listed under "Tests to rerun". The previous runs' handoffs are in git history.*
 
+## Gate after run 9c — FINAL GAME REVISION (main session, 2026-12-20 ~19:05)
+
+- **Result events:** `success` (46 turns), then `success` (9). The denials were `sed` and `git -C` reads. **Rerun**
+  (`logs/run9c-gate`): **40 runs**, overall PASS. `test_a10_staging` 36/36; it failed first on the four real-rate Beat C
+  checks, and now the driver and Krish jog at 3.5 m/s and reach the SUV before 5:48.
+- **This commit is the final game-source revision** for both films, the export and PERFORMANCE.md. Later commits are
+  docs, evidence and film records only.
+
+## Run 9c — the drive hurries (2026-12-20)
+
+Run 9b's gate found that `probe_stage_run9b.txt` at 1x play left Advay and Krish at x ≈ 10.8 at 5:45, with the
+SUV body at x = 2.4; the 5:50 crash card fired before either reached the car. `test_a10_staging` passed only
+because its Beat C checks used `test_advance_to` jumps (no frames spent walking) and a loose 4 m tolerance
+around `SUV_POS`. Beat C is an emergency in the story — Krish's arm is burned — so the driver and Krish hurry
+to the SUV. Presentation only: no change to `LoopState`, `Story`, `SoundBank`, the GOAP planner,
+`progress_store.gd`, the menu flow, the export preset, Hari's state machine or flash timer, A5/A6/A7 files,
+`scripts/run-test.sh`, `scripts/run-all-tests.sh`, `godot/project.godot`, `godot/data/dialogue.json`,
+`godot/autoload/*.gd` or any `.gdshader`. `git diff --stat godot/shaders/` is empty.
+
+**Files changed** (1 edit, 1 test extended):
+
+- `godot/scenes/slice.gd`: new constant `BEAT_C_HURRY_SPEED = 3.5` (jog, not a sprint; fits the drive-him-
+  to-hospital emergency). `_tick_beatC` and the Beat C branch of `_update_krishna` use it instead of
+  `NPC_WALK_SPEED`. Every other speed constant (`NPC_WALK_SPEED`, `KRISH_RUN_SPEED`, `KRISH_WALK_BACK_SPEED`)
+  is unchanged, so Beat 1's midnight walk-in, the 1:40 arrival/leave at 1.4 m/s (`test_a10_layout` (f) still
+  reads the same ~3.33 s) and Beat B's 4:45 rail run and walk-back read the same as before. Stage 1 → 2
+  transition is unchanged: Krish still starts walking toward the SUV at the moment the driver reaches him.
+  The headlights tween at stage 3 is unchanged, and the dawn-crash sweep still ramps from 3.0 → 14.0.
+- `godot/tests/test_a10_staging.gd`: 6 new checks (test now 36 total, was 30) in a new group
+  `_test_beatC_reaches_suv_at_1x`:
+  - Two new constants `SUV_DRIVER_POS = (5.0, 0, -1.4)` and `SUV_PASSENGER_POS = (5.6, 0, -1.4)` (mirror of
+    `slice.gd`'s stops beside the SUV body at x = 2.4).
+  - For loop 1 (crash path) and loop 2 safe (keys moved to Mani via `ask_about_selvam`), `test_setup` →
+    `test_advance_to(29*60 + 24)` fires the midnight/1:40/4:45 events. Then the test drains the caption
+    queue and resets Beat B, and — instead of `test_advance_to` jumps — bumps `ls.clock_minutes` by
+    `MINUTES_PER_SECOND / 60` once per frame until it reaches `29*60 + 48` (23 game minutes = ~6.96 real
+    seconds; two game-minutes before the 29:50 dawn card). Asserts both the driver and Krish are within
+    1.5 m of their SUV stop positions.
+  - Pre-check rows verify `keys_holder` is `advay` (L1) / `manikandan` (L2 safe) before each 1x run.
+
+**Failing lines seen first** (revert the `slice.gd` edits and re-run
+`./scripts/run-all-tests.sh logs/run9c-see-fail test_a10_staging.gd`; log saved to
+`logs/run9c-see-fail/godot_test_a10_staging_60fps.log`):
+
+```
+[FAIL] Beat C 1x L1: Advay within 1.5 m of SUV_DRIVER_POS before 29:48
+       clock=1788.02037037042 pos=(10.15004, 0.0, -0.255902) dist=5.27559471130371
+[FAIL] Beat C 1x L1: Krish within 1.5 m of SUV_PASSENGER_POS before 29:48
+       clock=1788.02037037042 pos=(10.73949, 0.0, -0.257895) dist=5.26486158370972
+[FAIL] Beat C 1x L2 safe: Manikandan within 1.5 m of SUV_DRIVER_POS before 29:48
+       clock=1788.02037037042 pos=(14.78381, 0.0, 0.779638) dist=10.0236597061157
+[FAIL] Beat C 1x L2 safe: Krish within 1.5 m of SUV_PASSENGER_POS before 29:48
+       clock=1788.02037037042 pos=(15.5, 0.0, 0.8) dist=10.1414985656738
+```
+
+At 1.4 m/s Advay (L1) finishes stage 1 but only gets halfway through stage 2 before 29:48. In L2 safe, Mani
+is still 0.1 m short of Krish's approach when the window closes, so Beat C never transitions to stage 2 and
+Krish is still parked at `KRISHNA_START` (15.5, 0.8).
+
+**Exact commands and results** (counted from `exit=` lines in each `SUMMARY.txt`):
+
+```
+./scripts/run-all-tests.sh logs/run9c-before                                  # baseline, before any edit
+./scripts/run-all-tests.sh logs/run9c-see-fail test_a10_staging.gd            # new group, pre-fix (4/36 fail)
+./scripts/run-all-tests.sh logs/run9c-fixcheck test_a10_staging.gd            # staging only, post-fix (36/36)
+./scripts/run-all-tests.sh logs/run9c-after                                   # final full suite
+```
+
+- `logs/run9c-before/SUMMARY.txt`: **40** `exit=` lines (36 game `exit=0`, 4 solution `exit=0`, 4 starter
+  `exit=1` — expected), overall **PASS**. `error-grep hits (excluding starter logs): 0`.
+- `logs/run9c-see-fail/SUMMARY.txt`: `test_a10_staging.gd exit=1  36 checks, 4 failed -> FAIL`.
+- `logs/run9c-fixcheck/SUMMARY.txt`: `test_a10_staging.gd exit=0  36 checks, 0 failed -> PASS`.
+- `logs/run9c-after/SUMMARY.txt`: **40** `exit=` lines (36 game `exit=0`, 4 solution `exit=0`, 4 starter
+  `exit=1`), overall **PASS**. `error-grep hits (excluding starter logs): 0`. The only row that changed
+  from run 9b is `test_a10_staging.gd exit=0  36 checks, 0 failed -> PASS` (was 30/30; the 6 new rows are
+  the 1x Beat C group). Every other pre-existing test reports the same check count as run 9b's final
+  suite: `test_assets_present 70`, `test_audio_mix 10`, `test_sound_triggers 86`, `test_loop_logic 36`,
+  `test_slice_smoke 13`, `check_a3_assets 31`, `check_a3_selftest 17`, `test_night_skip 33` at 30/60/144,
+  `test_materials 156`, `normal_map_check 11`, `test_footstep_scuff_config 128`,
+  `test_footstep_scuff_trigger 19`, `test_string_light_moths_config 255`,
+  `test_string_light_moths_controller 63`, `test_a7_pins 19`, `test_a7_clips_readback 147`,
+  `test_a7_state 102`, `test_a9_pins 11`, `test_a9_goap 20`, `test_a9_overlay 9`,
+  `test_a10_caption_staleness 7`, `test_a10_goap_continue 75`, `test_a10_guests 100`,
+  `test_a10_layout 43`, `test_a10_menus 56`, `test_a10_props 12`, `test_a10_save 132`,
+  `test_a10_story 99`. `audit_goap_continue` still reports `0 mismatches`.
+
+**What a human must look at by eye** (headless draws nothing; these are the checks this run cannot make):
+- **1x play, crash path (Advay has the keys).** At 5:25 Advay should jog toward Krish and both should
+  jog together to the SUV; the headlights should turn on well before 5:50. The pace should read as a
+  hurry — jogging, not sprinting — and the sprite should face the direction of travel through both legs.
+- **1x play, safe path (Mani has the keys).** At 5:25 Mani should jog from his usual spot to Krish and
+  both should jog to the SUV before the safe dawn whites out. Same jog pace as the crash variant.
+- **T fast-forward through Beat C.** Still reads as a brief flash, not a frozen tableau.
+- **Earlier beats unchanged.** The midnight walk-in (Advay along the rail) and Krish's 4:45 run to the
+  rail should still read at their existing speeds — only 5:25 is faster.
+
+**What is unverified in this run** (headless-only limits):
+- Every visual item in the look-check list above.
+- Whether 3.5 m/s reads as a plausible jog for an emergency drive, or whether a human playtester would
+  expect a sprint. If a slower pace is preferred, the window to 29:48 could be widened by raising
+  `BEAT_C_HURRY_SPEED`; the test's 1.5 m tolerance leaves headroom (at 3.5 m/s, L2 uses 5.71 s of the
+  6.96 s budget).
+
+**Tests to rerun** (one command; the runner picks up the extended `test_a10_staging.gd` via the existing
+`test_a10_*.gd` glob):
+
+```bash
+./scripts/run-all-tests.sh logs/<run-name>
+```
+
 ## Gate after run 9b (main session, 2026-12-20 ~18:55)
 
 - **Result events:** `success` (37 turns), then `success` (6), with no denials. **Rerun** (`logs/run9b-gate`): **40 runs**,

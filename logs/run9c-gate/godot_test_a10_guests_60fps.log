@@ -1,0 +1,117 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[PASS] autoloads present   LoopState:<Node#28437382603> Story:<Node#29242688984> SoundBank:<Node#29595010522>
+[PASS] LoopState signal list unchanged (no new signal for Rev 7 guests)   ["advay_arrived", "clue_saved", "dawn_crash", "fire_glow", "keys_exchanged", "loop_started", "pause_changed", "phone_buzz", "safe_dawn", "slice_ended"]
+[PASS] Story.INTERACTABLES contains Mani, Krish and the four Rev 7 guests   ["disha", "kk", "krishna", "lakshmi", "manikandan", "nila"]
+[PASS] guest 'Nila' exists as a child of the slice   Nila:<Node3D#57814288217>
+[PASS] guest 'Nila' has a Sprite child   Sprite:<Sprite3D#57831065434>
+[PASS] guest 'Nila' loaded texture res://assets/art/npc/nila.png   res://assets/art/npc/nila.png
+[PASS] guest 'Nila' has a blob shadow (MeshInstance3D child)   true
+[PASS] guest 'KK' exists as a child of the slice   KK:<Node3D#58200164194>
+[PASS] guest 'KK' has a Sprite child   Sprite:<Sprite3D#58216941411>
+[PASS] guest 'KK' loaded texture res://assets/art/npc/kk.png   res://assets/art/npc/kk.png
+[PASS] guest 'KK' has a blob shadow (MeshInstance3D child)   true
+[PASS] guest 'Lakshmi' exists as a child of the slice   Lakshmi:<Node3D#58586040171>
+[PASS] guest 'Lakshmi' has a Sprite child   Sprite:<Sprite3D#58602817388>
+[PASS] guest 'Lakshmi' loaded texture res://assets/art/npc/lakshmi.png   res://assets/art/npc/lakshmi.png
+[PASS] guest 'Lakshmi' has a blob shadow (MeshInstance3D child)   true
+[PASS] guest 'Disha' exists as a child of the slice   Disha:<Node3D#58971916148>
+[PASS] guest 'Disha' has a Sprite child   Sprite:<Sprite3D#58988693365>
+[PASS] guest 'Disha' loaded texture res://assets/art/npc/disha.png   res://assets/art/npc/disha.png
+[PASS] guest 'Disha' has a blob shadow (MeshInstance3D child)   true
+[PASS] guest 'Nila' inside Deck/Bounds interior   pos=(24.0, 3.0) interior=[P: (0.0, -4.0), S: (26.0, 8.0)]
+[PASS] guest 'Nila' not inside the pool collider   pos=(24.0, 3.0) pool=[P: (9.0, -3.2), S: (7.0, 2.4)]
+[PASS] guest 'Nila' not inside the SUV collider   pos=(24.0, 3.0) suv=[P: (0.1, -3.15), S: (4.6, 1.9)]
+[PASS] guest 'KK' inside Deck/Bounds interior   pos=(20.0, -3.5) interior=[P: (0.0, -4.0), S: (26.0, 8.0)]
+[PASS] guest 'KK' not inside the pool collider   pos=(20.0, -3.5) pool=[P: (9.0, -3.2), S: (7.0, 2.4)]
+[PASS] guest 'KK' not inside the SUV collider   pos=(20.0, -3.5) suv=[P: (0.1, -3.15), S: (4.6, 1.9)]
+[PASS] guest 'Lakshmi' inside Deck/Bounds interior   pos=(17.5, -3.5) interior=[P: (0.0, -4.0), S: (26.0, 8.0)]
+[PASS] guest 'Lakshmi' not inside the pool collider   pos=(17.5, -3.5) pool=[P: (9.0, -3.2), S: (7.0, 2.4)]
+[PASS] guest 'Lakshmi' not inside the SUV collider   pos=(17.5, -3.5) suv=[P: (0.1, -3.15), S: (4.6, 1.9)]
+[PASS] guest 'Disha' inside Deck/Bounds interior   pos=(2.5, 3.0) interior=[P: (0.0, -4.0), S: (26.0, 8.0)]
+[PASS] guest 'Disha' not inside the pool collider   pos=(2.5, 3.0) pool=[P: (9.0, -3.2), S: (7.0, 2.4)]
+[PASS] guest 'Disha' not inside the SUV collider   pos=(2.5, 3.0) suv=[P: (0.1, -3.15), S: (4.6, 1.9)]
+[PASS] guest 'Nila' is >= 1.2 m from Hari start   d=16.62
+[PASS] guest 'Nila' is >= 1.2 m from Manikandan   d=19.20
+[PASS] guest 'Nila' is >= 1.2 m from Krishna   d=8.78
+[PASS] guest 'Nila' is >= 1.2 m from Advay at car   d=17.85
+[PASS] guest 'KK' is >= 1.2 m from Hari start   d=13.29
+[PASS] guest 'KK' is >= 1.2 m from Manikandan   d=15.03
+[PASS] guest 'KK' is >= 1.2 m from Krishna   d=6.22
+[PASS] guest 'KK' is >= 1.2 m from Advay at car   d=13.83
+[PASS] guest 'Lakshmi' is >= 1.2 m from Hari start   d=10.97
+[PASS] guest 'Lakshmi' is >= 1.2 m from Manikandan   d=12.57
+[PASS] guest 'Lakshmi' is >= 1.2 m from Krishna   d=4.74
+[PASS] guest 'Lakshmi' is >= 1.2 m from Advay at car   d=11.40
+[PASS] guest 'Disha' is >= 1.2 m from Hari start   d=5.39
+[PASS] guest 'Disha' is >= 1.2 m from Manikandan   d=4.74
+[PASS] guest 'Disha' is >= 1.2 m from Krishna   d=13.18
+[PASS] guest 'Disha' is >= 1.2 m from Advay at car   d=5.32
+[PASS] guest 'Nila' is >= 1.2 m from guest 'KK'   d=7.63
+[PASS] guest 'Nila' is >= 1.2 m from guest 'Lakshmi'   d=9.19
+[PASS] guest 'Nila' is >= 1.2 m from guest 'Disha'   d=21.50
+[PASS] guest 'KK' is >= 1.2 m from guest 'Lakshmi'   d=2.50
+[PASS] guest 'KK' is >= 1.2 m from guest 'Disha'   d=18.67
+[PASS] guest 'Lakshmi' is >= 1.2 m from guest 'Disha'   d=16.35
+[PASS] guest 'Nila' is >= 1.2 m from midnight walk-in (MIDNIGHT_FROM -> RAIL_SPOT)   d=8.52
+[PASS] guest 'Nila' is >= 1.2 m from midnight exit (RAIL_SPOT -> MIDNIGHT_EXIT)   d=3.16
+[PASS] guest 'Nila' is >= 1.2 m from 1:40 walk-in (ARRIVE_FROM -> AT_CAR)   d=13.75
+[PASS] guest 'Nila' is >= 1.2 m from Advay leaves (AT_CAR -> ON_DECK)   d=7.87
+[PASS] guest 'Nila' is >= 1.2 m from Krish to rail (KRISHNA_START -> KRISH_RAIL)   d=8.50
+[PASS] guest 'Nila' is >= 1.2 m from Beat C Mani walks (MANIKANDAN_START -> Krish)   d=8.78
+[PASS] guest 'Nila' is >= 1.2 m from Beat C Krish to SUV (KRISHNA_START -> SUV_PASSENGER)   d=8.78
+[PASS] guest 'Nila' is >= 1.2 m from Beat C driver to SUV (AT_CAR -> SUV_DRIVER)   d=17.85
+[PASS] guest 'KK' is >= 1.2 m from midnight walk-in (MIDNIGHT_FROM -> RAIL_SPOT)   d=8.41
+[PASS] guest 'KK' is >= 1.2 m from midnight exit (RAIL_SPOT -> MIDNIGHT_EXIT)   d=4.26
+[PASS] guest 'KK' is >= 1.2 m from 1:40 walk-in (ARRIVE_FROM -> AT_CAR)   d=9.77
+[PASS] guest 'KK' is >= 1.2 m from Advay leaves (AT_CAR -> ON_DECK)   d=4.17
+[PASS] guest 'KK' is >= 1.2 m from Krish to rail (KRISHNA_START -> KRISH_RAIL)   d=6.22
+[PASS] guest 'KK' is >= 1.2 m from Beat C Mani walks (MANIKANDAN_START -> Krish)   d=6.22
+[PASS] guest 'KK' is >= 1.2 m from Beat C Krish to SUV (KRISHNA_START -> SUV_PASSENGER)   d=6.22
+[PASS] guest 'KK' is >= 1.2 m from Beat C driver to SUV (AT_CAR -> SUV_DRIVER)   d=13.83
+[PASS] guest 'Lakshmi' is >= 1.2 m from midnight walk-in (MIDNIGHT_FROM -> RAIL_SPOT)   d=7.38
+[PASS] guest 'Lakshmi' is >= 1.2 m from midnight exit (RAIL_SPOT -> MIDNIGHT_EXIT)   d=5.04
+[PASS] guest 'Lakshmi' is >= 1.2 m from 1:40 walk-in (ARRIVE_FROM -> AT_CAR)   d=7.43
+[PASS] guest 'Lakshmi' is >= 1.2 m from Advay leaves (AT_CAR -> ON_DECK)   d=2.94
+[PASS] guest 'Lakshmi' is >= 1.2 m from Krish to rail (KRISHNA_START -> KRISH_RAIL)   d=4.74
+[PASS] guest 'Lakshmi' is >= 1.2 m from Beat C Mani walks (MANIKANDAN_START -> Krish)   d=4.74
+[PASS] guest 'Lakshmi' is >= 1.2 m from Beat C Krish to SUV (KRISHNA_START -> SUV_PASSENGER)   d=4.74
+[PASS] guest 'Lakshmi' is >= 1.2 m from Beat C driver to SUV (AT_CAR -> SUV_DRIVER)   d=11.40
+[PASS] guest 'Disha' is >= 1.2 m from midnight walk-in (MIDNIGHT_FROM -> RAIL_SPOT)   d=9.52
+[PASS] guest 'Disha' is >= 1.2 m from midnight exit (RAIL_SPOT -> MIDNIGHT_EXIT)   d=9.52
+[PASS] guest 'Disha' is >= 1.2 m from 1:40 walk-in (ARRIVE_FROM -> AT_CAR)   d=5.32
+[PASS] guest 'Disha' is >= 1.2 m from Advay leaves (AT_CAR -> ON_DECK)   d=5.32
+[PASS] guest 'Disha' is >= 1.2 m from Krish to rail (KRISHNA_START -> KRISH_RAIL)   d=13.00
+[PASS] guest 'Disha' is >= 1.2 m from Beat C Mani walks (MANIKANDAN_START -> Krish)   d=4.74
+[PASS] guest 'Disha' is >= 1.2 m from Beat C Krish to SUV (KRISHNA_START -> SUV_PASSENGER)   d=5.38
+[PASS] guest 'Disha' is >= 1.2 m from Beat C driver to SUV (AT_CAR -> SUV_DRIVER)   d=5.06
+[PASS] loop 1 amma_call_first closed before guest tests   active=false id=amma_call_first
+[FIXTURE] moved Hari to (24.6, 0.0, 3.0) next to guest 'Nila' at (24.0, 0.0, 3.0)
+[PASS] standing next to 'Nila' ((24.6, 0.0, 3.0)), _nearest_interactable picks 'nila'   nearby_target=nila
+[FIXTURE] moved Hari to (20.6, 0.0, -3.5) next to guest 'KK' at (20.0, 0.0, -3.5)
+[PASS] standing next to 'KK' ((20.6, 0.0, -3.5)), _nearest_interactable picks 'kk'   nearby_target=kk
+[FIXTURE] moved Hari to (18.1, 0.0, -3.5) next to guest 'Lakshmi' at (17.5, 0.0, -3.5)
+[PASS] standing next to 'Lakshmi' ((18.1, 0.0, -3.5)), _nearest_interactable picks 'lakshmi'   nearby_target=lakshmi
+[FIXTURE] moved Hari to (3.1, 0.0, 3.0) next to guest 'Disha' at (2.5, 0.0, 3.0)
+[PASS] standing next to 'Disha' ((3.1, 0.0, 3.0)), _nearest_interactable picks 'disha'   nearby_target=disha
+[FIXTURE] opening 'nila_talk' at Hari pos (24.6, 0.0, 3.0)
+[PASS] pressing E next to 'Nila' opens 'nila_talk'   active=true id=nila_talk
+[PASS] 'nila_talk' first line id is 'N1'   N1
+[FIXTURE] opening 'kk_talk' at Hari pos (20.6, 0.0, -3.5)
+[PASS] pressing E next to 'KK' opens 'kk_talk'   active=true id=kk_talk
+[PASS] 'kk_talk' first line id is 'K1'   K1
+[FIXTURE] opening 'lakshmi_talk' at Hari pos (18.1, 0.0, -3.5)
+[PASS] pressing E next to 'Lakshmi' opens 'lakshmi_talk'   active=true id=lakshmi_talk
+[PASS] 'lakshmi_talk' first line id is 'L1'   L1
+[FIXTURE] opening 'disha_talk' at Hari pos (3.1, 0.0, 3.0)
+[PASS] pressing E next to 'Disha' opens 'disha_talk'   active=true id=disha_talk
+[PASS] 'disha_talk' first line id is 'D1'   D1
+[PASS] SoundBank.trigger_counts unchanged across the four guest talks   before={ "phone_buzz": 1, "clue_saved": 0, "keys_exchanged": 0, "dawn_crash": 0, "safe_dawn": 0 } after={ "phone_buzz": 1, "clue_saved": 0, "keys_exchanged": 0, "dawn_crash": 0, "safe_dawn": 0 }
+[PASS] test script ran to completion   true
+
+test_a10_guests.gd: 100 checks, 0 failed -> PASS
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

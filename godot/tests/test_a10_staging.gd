@@ -17,6 +17,8 @@ const MANIKANDAN_START := Vector3(5.2, 0, -0.9)
 const ADVAY_AT_CAR := Vector3(6.5, 0, -0.5)
 const ADVAY_ARRIVE_FROM := Vector3(10.7, 0, -0.5)
 const SUV_POS := Vector3(2.4, 0, -2.2)
+const SUV_DRIVER_POS := Vector3(5.0, 0, -1.4)
+const SUV_PASSENGER_POS := Vector3(5.6, 0, -1.4)
 
 var slice: Node
 var cards: Control
@@ -44,6 +46,7 @@ func run() -> bool:
 	await _test_beatB_and_firelight()
 	await _test_beatC_crash_variant()
 	await _test_beatC_safe_variant()
+	await _test_beatC_reaches_suv_at_1x()
 	await _test_loop_reset_positions()
 	await _test_soundbank_triggers_unchanged()
 
@@ -165,6 +168,71 @@ func _test_beatC_safe_variant() -> void:
 		"pos=%s SUV=%s dist=%s" % [krishna.position, SUV_POS, krishna.position.distance_to(SUV_POS)])
 	check("Beat C L2 safe: SUV Headlights energy > 0 after 5:25",
 		headlights.light_energy > 0.0, headlights.light_energy)
+
+## Run 9c: at the real 1x clock rate (MINUTES_PER_SECOND / 60 per frame, not test_advance_to
+## jumps), both the Beat C driver and Krish must reach the SUV between the Beat C start
+## (29:25) and the dawn crash card at 29:50 — the emergency (Krish is burned) demands a hurry.
+## Checked at 29:48 to leave two game-minutes of headroom before the white-out. probe_stage_run9b
+## recorded them at x ≈ 10.8 at 5:45 with the old 1.4 m/s walk; they never reached the car.
+func _test_beatC_reaches_suv_at_1x() -> void:
+	var dmin: float = ls.MINUTES_PER_SECOND / 60.0
+	var target_clock: float = 29.0 * 60.0 + 48.0
+
+	# L1 crash path: keys with Advay at 1:40, so Advay drives.
+	ls.test_setup(1, {"KNOW_SELVAM": false, "KNOW_KEYS": false})
+	await steps(5)
+	ls.test_advance_to(29.0 * 60.0 + 24.0)              # fires ADVAY_PLAN/ADVAY/FIRE_GLOW; stops short of Beat C
+	await steps(3)
+	check("Beat C 1x L1 pre-check: keys_holder == advay (crash path)",
+		ls.keys_holder == "advay", ls.keys_holder)
+	# Clear the midnight / arrival / fire captions so the Beat C staging drives Advay without
+	# waiting on _advay_arrival_captions_pending. (Run 9b already drops stale captions under T;
+	# here we're at 1x with no caption display time, so we drain the queue explicitly.)
+	cards.caption_queue.clear()
+	cards.caption_line = {}
+	slice._beatB_stage = 4
+	krishna.position = KRISHNA_START
+	var guard := 0
+	while ls.clock_minutes < target_clock and guard < 2000:
+		ls.clock_minutes += dmin
+		await steps(1)
+		guard += 1
+	check("Beat C 1x L1: Advay within 1.5 m of SUV_DRIVER_POS before 29:48",
+		advay.position.distance_to(SUV_DRIVER_POS) < 1.5,
+		"clock=%s pos=%s dist=%s" % [ls.clock_minutes, advay.position,
+			advay.position.distance_to(SUV_DRIVER_POS)])
+	check("Beat C 1x L1: Krish within 1.5 m of SUV_PASSENGER_POS before 29:48",
+		krishna.position.distance_to(SUV_PASSENGER_POS) < 1.5,
+		"clock=%s pos=%s dist=%s" % [ls.clock_minutes, krishna.position,
+			krishna.position.distance_to(SUV_PASSENGER_POS)])
+
+	# L2 safe path: Hari asks about Selvam before 1:40 → keys stay with Manikandan; he drives.
+	ls.test_setup(2, {"KNOW_SELVAM": true, "KNOW_KEYS": true})
+	await steps(5)
+	ls.test_advance_to(25.0 * 60.0 + 30.0)
+	ls.ask_about_selvam()
+	await steps(2)
+	ls.test_advance_to(29.0 * 60.0 + 24.0)
+	await steps(3)
+	check("Beat C 1x L2 safe pre-check: keys_holder == manikandan (safe path)",
+		ls.keys_holder == "manikandan", ls.keys_holder)
+	cards.caption_queue.clear()
+	cards.caption_line = {}
+	slice._beatB_stage = 4
+	krishna.position = KRISHNA_START
+	guard = 0
+	while ls.clock_minutes < target_clock and guard < 2000:
+		ls.clock_minutes += dmin
+		await steps(1)
+		guard += 1
+	check("Beat C 1x L2 safe: Manikandan within 1.5 m of SUV_DRIVER_POS before 29:48",
+		manikandan.position.distance_to(SUV_DRIVER_POS) < 1.5,
+		"clock=%s pos=%s dist=%s" % [ls.clock_minutes, manikandan.position,
+			manikandan.position.distance_to(SUV_DRIVER_POS)])
+	check("Beat C 1x L2 safe: Krish within 1.5 m of SUV_PASSENGER_POS before 29:48",
+		krishna.position.distance_to(SUV_PASSENGER_POS) < 1.5,
+		"clock=%s pos=%s dist=%s" % [ls.clock_minutes, krishna.position,
+			krishna.position.distance_to(SUV_PASSENGER_POS)])
 
 func _test_loop_reset_positions() -> void:
 	ls.test_setup(1, {"KNOW_SELVAM": false, "KNOW_KEYS": false})
